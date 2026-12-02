@@ -33,6 +33,9 @@ DATA = Path(os.environ.get("CARDMAKER_DATA", "/tmp/cardmaker-data")); DATA.mkdir
 CACHE = DATA / "cache"; CACHE.mkdir(exist_ok=True)
 ART_RAW = os.environ.get("ART_RAW", "https://raw.githubusercontent.com/billbisco/swccg-card-art/main/decipher")
 ART_CDN = os.environ.get("ART_CDN", "https://cdn.jsdelivr.net/gh/billbisco/swccg-card-art@main/decipher")
+# Players Committee picture crops (the art window only), swccg-guild/work#282.
+PC_RAW = ART_RAW.rsplit("/decipher", 1)[0] + "/pc"
+PC_CDN = ART_CDN.rsplit("/decipher", 1)[0] + "/pc"
 
 
 def rg_art_urls(gid: str) -> dict:
@@ -122,6 +125,10 @@ ART_MANIFEST = {}
 mp = ROOT / "webapp/art-manifest.json"
 if mp.exists():
     ART_MANIFEST = json.load(open(mp, encoding="utf-8")).get("cards", {})
+PC_IDS = set()
+_pc_ids = ROOT / "webapp/pc-art-ids.json"
+if _pc_ids.exists():
+    PC_IDS = set(json.load(open(_pc_ids, encoding="utf-8")))
 for _g in _RG_IDS:   # every Reflections Gold card has its art cut from the Remastered render (swccg-card-art reflections-gold/)
     ART_MANIFEST.setdefault(_g, {"status": "ok", "library": "reflections-gold"})
 SETS = {s["id"]: s["name"] for s in json.load(open(ROOT / "gempdata/sets.json", encoding="utf-8"))}
@@ -344,8 +351,12 @@ def resolve_art(spec: dict, face: str = "front", split: bool = False) -> dict | 
     if kind == "library" and gid and spec.get("wide") and scan_path(gid):
         kind = "scan"   # landscape printings: the library art is the portrait reprint's window; use the card's own face
     if kind == "library" and gid:
-        ver = a.get("version", "orig"); ext = "png" if ver == "orig" else "webp"
-        for base in (ART_RAW, ART_CDN):   # GitHub raw first (fast from the VPS), jsDelivr second (flaky from there)
+        ver = a.get("version", "orig")
+        bases = (PC_RAW, PC_CDN) if ver == "pc" else (ART_RAW, ART_CDN)
+        if ver == "pc":
+            ver = "orig"
+        ext = "png" if ver == "orig" else "webp"
+        for base in bases:   # GitHub raw first (fast from the VPS), jsDelivr second (flaky from there)
             try:
                 b_, v_, g_ = art_base(base, gid, ver); ext = "png" if v_ == "orig" else "webp"
                 p = fetch(f"{b_}/{v_}/{g_}.{ext}", CACHE / f"art-{b_.rsplit('/', 1)[-1]}-{v_}-{g_}.{ext}")
@@ -566,7 +577,8 @@ class H(BaseHTTPRequestHandler):
                     extra["art_match"] = LEGACY_ART[gid]
                 lib = ART_MANIFEST.get(lib_gid, {}).get("status") == "ok"
                 sys_card = spec.get("slip_type") == "System"   # a system's picture is the whole card: its own scan fits, a crop zooms
-                spec["art"] = {"kind": "library" if lib and not sys_card else "scan", "gempId": lib_gid if lib and not sys_card else gid, "version": "orig"}
+                pc = lib_gid in PC_IDS and not sys_card
+                spec["art"] = {"kind": "library" if (lib or pc) and not sys_card else "scan", "gempId": lib_gid if (lib or pc) and not sys_card else gid, "version": "pc" if pc else "orig"}
                 if CARDS[gid].get("legacy"):
                     vers = LEGACY_VERSIONS.get(gid, [])
                     extra["versions"] = [{k: v for k, v in x.items() if k != "text"} for x in vers]
@@ -590,8 +602,12 @@ class H(BaseHTTPRequestHandler):
                         elif hit.get("icons_missing"):
                             extra["warning"] = ("this version's recorded text lost its inline icons when it was read from the printed sheet: "
                                                 "put them back (CardMaker codes such as {set:hoth} {alter}) in game_text before rendering")
-                return self._json(dict({"spec": spec, "art_sources": (["library"] if lib else []) + ["scan", "upload", "none"],
-                                   "art_urls": rg_art_urls(gid) if gid in _RG_IDS else ({"orig": f"{ART_CDN}/orig/{lib_gid}.png", "x4": f"{ART_CDN}/x4/{lib_gid}.webp"} if lib else {})}, **extra))
+                urls = rg_art_urls(gid) if gid in _RG_IDS else ({"orig": f"{ART_CDN}/orig/{lib_gid}.png", "x4": f"{ART_CDN}/x4/{lib_gid}.webp"} if lib else {})
+                if lib_gid in PC_IDS:
+                    urls = dict(urls)
+                    urls["pc"] = f"{PC_CDN}/orig/{lib_gid}.png"
+                return self._json(dict({"spec": spec, "art_sources": (["library"] if (lib or lib_gid in PC_IDS) else []) + ["scan", "upload", "none"],
+                                   "art_urls": urls}, **extra))
             if path == "/api/options":
                 return self._json(OPTIONS)
             # static UI (nginx serves it in production; this is for local runs)

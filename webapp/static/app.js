@@ -49,11 +49,12 @@ function artUI(data) {
   const a = spec.art || { kind: "none" };
   const add = (key, label, img) => {
     const l = document.createElement("label");
-    const on = (key === "orig" || key === "x4") ? (a.kind === "library" && (a.version || "orig") === key) : a.kind === key;
+    const on = (key === "pc" || key === "orig" || key === "x4") ? (a.kind === "library" && (a.version || "orig") === key) : a.kind === key;
     l.innerHTML = `${img ? `<img src="${img}" alt="" loading="lazy">` : ""}<input type="radio" name="artpick" value="${key}" ${on ? "checked" : ""}> ${label}`;
     box.appendChild(l);
   };
   const u = (data && data.art_urls) || {};
+  if (u.pc) add("pc", "Players Committee", u.pc);
   if (u.orig) add("orig", "Printed art", u.orig);
   if (u.x4) add("x4", "AI 4× upscale", u.x4);
   if (spec.gempId) add("scan", "Card's own scan");
@@ -108,7 +109,7 @@ function readForm() {
   const pick = form.querySelector("input[name=artpick]:checked");
   if (pick) {
     const k = pick.value;
-    if (k === "orig" || k === "x4") s.art = { kind: "library", gempId: (spec.art && spec.art.kind === "library" && spec.art.gempId) || (lastData && lastData.spec && lastData.spec.art && lastData.spec.art.kind === "library" && lastData.spec.art.gempId) || s.gempId, version: k };   // Virtual Legacy: the Decipher card's art
+    if (k === "pc" || k === "orig" || k === "x4") s.art = { kind: "library", gempId: (spec.art && spec.art.kind === "library" && spec.art.gempId) || (lastData && lastData.spec && lastData.spec.art && lastData.spec.art.kind === "library" && lastData.spec.art.gempId) || s.gempId, version: k };   // Virtual Legacy: the Decipher card's art
     else if (k === "upload") s.art = { ...spec.art, zoom: +$("#fZoom").value, fx: +$("#fX").value, fy: +$("#fY").value };
     else s.art = { kind: k, gempId: (k === "scan" && spec.art && spec.art.kind === "scan" && spec.art.gempId) || s.gempId };   // rev 77: a scan picked as the first picture of a split window
   }
@@ -172,7 +173,7 @@ async function art2Shown(a2) {
   try {
     const d = await j(API + "card/" + encodeURIComponent(a2.gempId));
     lbl.textContent = `${d.spec.title} (${a2.gempId})`;
-    if (d.art_urls && d.art_urls.orig) img.src = d.art_urls.orig;
+    if (d.art_urls && (d.art_urls.pc || d.art_urls.orig)) img.src = d.art_urls.pc || d.art_urls.orig;
   } catch (_) { lbl.textContent = a2.gempId + " (unknown card)"; }
 }
 let a2Timer = null;
@@ -187,7 +188,7 @@ $("#art1Card").addEventListener("change", async e => {
   const g = await cardId(e.target.value); if (!g) return;
   const d = await j(API + "card/" + encodeURIComponent(g));
   const lib = (d.art_sources || []).includes("library");
-  spec = readForm(); spec.art = lib ? { kind: "library", gempId: d.spec.art.gempId, version: "orig" } : { kind: "scan", gempId: g };
+  spec = readForm(); spec.art = lib ? { kind: "library", gempId: d.spec.art.gempId, version: d.spec.art.version || "orig" } : { kind: "scan", gempId: g };
   artUI({ art_urls: d.art_urls }); changed();
 });
 $("#art2Card").addEventListener("suggest", e => suggest(e.detail));
