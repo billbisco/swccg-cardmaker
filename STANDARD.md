@@ -1873,3 +1873,16 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   corrections.json entries (9_3, 9_92, 10_1, 10_2, 10_30, 10_47, 7_84, 14_113, 2_135, 3_137, 10_29, 7_296) confirmed
   on their scans. pricecharting photos were tried for the cards with no scan: mostly 214-350 px re-shoots or the wrong
   printing, not usable. md5: only the 7 cards named change; hints 128 / 128.
+- Rev 85 (2026-12-02, Bill: the silver strip under the light-side character picture):
+  `frames/ls-character-rebel.png` kept its art hole about 10 master px (5 px on a 745 px face) above the
+  bright inner rim, so the frame's own metal showed as a silver strip under the picture. The printed card
+  (Premiere Obi-Wan, strangewayes 600 dpi scan, 1497×2073) and the Players Committee face both run the
+  picture to that rim, about 1 px at 745. The bottom lip, corners included, is now transparent up to the
+  rim. Top and side edges already met the rim and are unchanged. The picture pixels are untouched. Check:
+  the Committee Obi-Wan laid under the old frame lost its last dark row at y 676; under the opened frame
+  it matches the Committee face (y 681–682). Dark `ds-character-imperial` already meets Vader's picture at
+  the rim, so that frame was left as it was. The same check found 8 black pixels at the top-left of the
+  picture (holo x=86, y=303–310): the frame is transparent there and the picture continues, but
+  `frame_hole`'s three rays stopped 2px short, so the art rectangle missed them and the black canvas
+  showed. `frame_hole` now includes a connected transparent fringe within 3px of those rays. After that
+  the corner matches the Committee face and the bottom row is unchanged (y 681–682).
