@@ -533,10 +533,10 @@ def _gemp_to_spec(c: dict) -> dict:
         spec["copyright"] = ""; spec.pop("margin_left", None); spec.pop("margin_right", None)
     if typ in ("Device",):
         spec["device_frame"] = True
-    # modern PC cards print the PC's own redrawn spheres; Decipher, OVS and Virtual Block cards print Decipher's
-    # expansion sphere style: the PC's redraws by default (Bill 2026-11-01: the target look is the PC's); Decipher's own
-    # as printed is the editor's / API's "decipher". The 2009-14 Virtual Blocks (sets 1000+) printed Decipher's spheres.
-    spec["expansion_style"] = "decipher" if (sid.isdigit() and int(sid) >= 1000) or sid == "1000d" else "pc"
+    # Players Committee virtual cards keep the PC sphere (Bill 2026-11-01). Decipher's own sets, the Original
+    # Virtual sets, and the 2009-14 Virtual Blocks print Decipher's sphere. The PC redraw is brighter than the
+    # print on Coruscant, Tatooine, Theed, A New Hope, and Reflections II (#1409, measured 2026-12-02).
+    spec["expansion_style"] = "decipher" if (sid.isdigit() and (int(sid) < 200 or int(sid) >= 1000)) or sid == "1000d" else "pc"
     spec["border"] = "white" if sid in WHITE_BORDER_SETS else "black"   # rev 76: Unlimited / Revised / Anthology printings
     rings = [RING[i] for i in icons if i in RING]
     if rings:
