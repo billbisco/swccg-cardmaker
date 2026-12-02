@@ -1881,4 +1881,8 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   rim. Top and side edges already met the rim and are unchanged. The picture pixels are untouched. Check:
   the Committee Obi-Wan laid under the old frame lost its last dark row at y 676; under the opened frame
   it matches the Committee face (y 681–682). Dark `ds-character-imperial` already meets Vader's picture at
-  the rim, so that frame was left as it was. Live CardMaker was not deployed.
+  the rim, so that frame was left as it was. The same check found 8 black pixels at the top-left of the
+  picture (holo x=86, y=303–310): the frame is transparent there and the picture continues, but
+  `frame_hole`'s three rays stopped 2px short, so the art rectangle missed them and the black canvas
+  showed. `frame_hole` now includes a connected transparent fringe within 3px of those rays. After that
+  the corner matches the Committee face and the bottom row is unchanged (y 681–682).

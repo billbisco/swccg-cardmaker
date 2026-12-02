@@ -1919,7 +1919,27 @@ def frame_hole(t: dict) -> tuple:
             return i
         rows = [run(a[cy + d], cx, -1) for d in (-ah // 3, 0, ah // 3)], [run(a[cy + d], cx, 1) for d in (-ah // 3, 0, ah // 3)]
         cols = [run(a[:, cx + d], cy, -1) for d in (-aw // 3, 0, aw // 3)], [run(a[:, cx + d], cy, 1) for d in (-aw // 3, 0, aw // 3)]
-        _HOLE[key] = (min(rows[0]) + fx, min(cols[0]) + fy, max(rows[1]) + fx + 1, max(cols[1]) + fy + 1)
+        x0, y0, x1, y1 = min(rows[0]), min(cols[0]), max(rows[1]), max(cols[1])
+        # The three rays miss a transparent fringe at the rounded corners (8 black
+        # pixels at the top-left of Obi-Wan, where the picture is and the canvas showed).
+        # Pull the box out to that fringe, and no more than 3px, so a stray transparent
+        # crack cannot swallow the frame.
+        seen = np.zeros(a.shape, bool)
+        stack = [(cy, cx)]
+        seen[cy, cx] = True
+        hh, ww = a.shape
+        while stack:
+            y, x = stack.pop()
+            for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= ny < hh and 0 <= nx < ww and not seen[ny, nx] and a[ny, nx]:
+                    seen[ny, nx] = True
+                    stack.append((ny, nx))
+        ys, xs = np.nonzero(seen)
+        x0 = min(x0, max(int(xs.min()), x0 - 3))
+        y0 = min(y0, max(int(ys.min()), y0 - 3))
+        x1 = max(x1, min(int(xs.max()), x1 + 3))
+        y1 = max(y1, min(int(ys.max()), y1 + 3))
+        _HOLE[key] = (x0 + fx, y0 + fy, x1 + fx + 1, y1 + fy + 1)
     return _HOLE[key]
 
 
