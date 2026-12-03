@@ -594,7 +594,8 @@ class H(BaseHTTPRequestHandler):
                         return self._json({"error": f"unknown version {want!r}", "versions": extra["versions"]}, 404)
                     if hit:
                         implicit = not q.get("version", [""])[0]   # opened by the GEMP id that carries this version
-                        adapter.apply_version(spec, hit, text=not (implicit and hit.get("icons_missing")))
+                        adapter.apply_version(spec, hit, text=not (implicit and hit.get("icons_missing")),
+                                              labels=adapter.pc_labels_for(CARDS[gid]))
                         extra["version"] = {k: v for k, v in hit.items() if k != "text"}
                         if implicit and hit.get("icons_missing"):
                             extra["note"] = ("the recorded text of this version lost its inline icons; the card's own text is shown "

@@ -13896,6 +13896,7 @@
    "title": "•Dash In Rogue 10",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Light/large/dashinrogue10.gif",
    "original_title": "•Rogue 2 (V)",
+   "versions": {"PC-E1": {"title": "•Dash in Rogue 10"}},
    "slip_mark": "113"
   },
   "pc-legacy:5478": {
@@ -15378,7 +15379,10 @@
   "pc-legacy:6146": {
    "title": "•Bossk With Mortar Gun (V)",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/bosskwithmortargun.gif",
-   "original_title": "•Bossk With Mortar Gun (V)"
+   "original_title": "•Bossk With Mortar Gun (V)",
+   "lore": "Trandoshan *assassin* and *slaver*.",
+   "copyright": "© LUCASFILM LTD. & TM. TM, ® & © 1999 DECIPHER INC.",
+   "versions": {"PC-E1": {"title": "•Bossk with Mortar Gun", "caption": "•Bossk with Mortar Gun (V)"}}
   },
   "pc-legacy:6148": {
    "title": "•Brangus Glee (V)",

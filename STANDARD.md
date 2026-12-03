@@ -1905,3 +1905,14 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - Transcription fixes: He Is Not Ready (V) has no uniqueness dot (slip, PC face and wiki agree), and its Immune to Alter
     icon sits on its own line; Rebel Cell - Hidden Landing Site (V) Dark text keeps "Limit one copy on table."; One-Arm (V)
     "Wampas are [Selective Creature]" (was `{presence}`, the orange droid icon).
+- Rev 87 (2026-12-03, swccg-guild/work#1383: the PC-E1 CardMaker images of Dash in Rogue 10 and Bossk with Mortar Gun (V)):
+  - **A version can carry its own title.** The PC card list that gives a PC-E1 text also prints the title, and two of them
+    use lower case: "Dash in Rogue 10" (VBlock6Type) and "Bossk with Mortar Gun (V)" (VBlock8Type), 21 Jul 2012 captures.
+    `card_labels.json` entries take `"versions": {"<code or version id>": {"title": …, "caption": …}}`; `apply_version`
+    puts them on the spec, so `/api/card/<id>?version=PC-E1` rebuilds the wiki image. The card's own (printed) title is
+    unchanged. `legacy_versions.json` stays generated (tools/legacy/build_versions.py).
+  - **Printed lore on a legacy slip.** Where the PC card data carries the Decipher card's longer lore, `card_labels.json`
+    `"lore"` gives the lore the slip prints (CardMaker codes). Bossk With Mortar Gun (V): "Trandoshan *assassin* and
+    *slaver*." (PC image and master list), not "Trandoshan Assassin and Slaver. Modified his mortar gun …".
+  - Bossk With Mortar Gun (V) prints the 1999 copyright line "© LUCASFILM LTD. & TM. TM, ® & © 1999 DECIPHER INC." (PC
+    image); the Jabba's Palace 1998 form it got from its base set was wrong.
