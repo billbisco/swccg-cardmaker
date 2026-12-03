@@ -39,8 +39,10 @@ def expansion_icon(exp, style="decipher"):
     return SET_ICON.get(exp, None)
 
 
+# {icon:virtual-set symbol} = the grey Virtual card icon the VS2-4 slips print (Stalker, Imperial Occupation, Fear Will Keep
+# Them In Line); it was drawn as the set's own sphere ({ovs}) until swccg-guild/work#1412
 TOKEN_FIX = {"{icon:immune-alter}": "{alter}", "{icon:immune-control}": "{control}", "{icon:immune-sense}": "{sense}",
-             "{icon:virtual-set symbol}": "{ovs}", "{icon:republic}": "{republic-crest}", "{icon:republic-square}": "{republic-square}"}
+             "{icon:virtual-set symbol}": "{vcard}", "{icon:republic}": "{republic-crest}", "{icon:republic-square}": "{republic-square}"}
 
 
 # Rev 15 (Bill 2026-10-13) + Rev 58 (#72, 2026-11-03): every characteristic a slip or printed card sets in bold
@@ -137,6 +139,8 @@ def convert(c: dict, vs) -> dict:
         t += "-fade"      # Original Virtual era: the slips' red→cyan fade; "shield_style": "hybrid" keeps the primary frame
     elif t == "ds-shield" and c.get("shield_style") == "vb":
         t = "ds-shield-vb"   # card maker: Virtual Block Dark shield
+    elif t == "ls-shield" and c.get("shield_style") == "slip":
+        t = "ls-shield-dc-slip"   # swccg-guild/work#1412: the full-card VS16 slip's frame (Decipher cyan + the slip's red sweeps)
     elif t.endswith("-shield") and c.get("shield_style") == "decipher":
         t += "-dc"         # card maker: Decipher's printed shield frame
     art = c.get("art") or {}

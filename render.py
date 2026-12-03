@@ -419,8 +419,12 @@ for _k in ("ds-starship-wide", "ds-starship-wide-nolore"):
                                  icon_slots=[(x - 6, y + 10) for x, y in TEMPLATES[_k]["icon_slots"]],
                                  labels_rotated=True, label_presets={"art_credit": {"italic": False, "size": 51}})   # credit upright, 231 px long at 745
 # Decipher's printed creatures (Worrt, Bog-wing): black title and the banner (GUARD CREATURE) — card maker; the VS
-# remasters keep "creature" as approved (white title, empty banner)
+# remasters keep "creature" as approved (white title)
 TEMPLATES["creature-dc"] = dict(TEMPLATES["creature"], card_type=(271, 1466, 1109, 61), title_ink="#000", ctype_ink="#000")
+# swccg-guild/work#1412: the VS creature slips print their banner (SNOW CREATURE on One-Arm / Wampa (V), CREATURE -
+# FORCE EATER on Thrawn's Pet (V)) in black on the silver bar, as the Holotable originals do; the empty banner misprinted
+# the card. Same box and ink as Decipher's printed creatures (added after creature-dc is copied, so that stays as it was).
+TEMPLATES["creature"].update(card_type=(271, 1458, 1109, 61), ctype_ink="#000", ctype_size=54.5, ctype_spacing=3.2, ctype_stroke=1.4)   # rev 84 printed-banner set
 # rev 84 (frames): measured on the printed creatures (Bog-wing, Bubo, Worrt, Rancor, Sarlacc, Dragonsnake; card body
 # registered to the master): the frame itself matches print within 2 px, but the title starts 29 px further right and
 # 5 px higher; the lore is set flush left (no first-line indent) from x 318 to ~1294 at its 60 px pitch, first line
@@ -885,6 +889,9 @@ def game_text_html(text: str) -> str:
             out.append(f'<img class="gt-icon" src="{data_uri(ASSETS / f"icons/{g}.png")}" style="height:{hpx}px;vertical-align:{-4 if g == "glyph-star" else -10}px;margin-right:{6 if g == "glyph-star" else 0}px{";filter:invert(1)" if not card_ctx.get("_dark_text") else ""}">')
         elif name == "ovs":   # the slip prints its own Original Virtual set sphere inline (= "the (V) version of")
             out.append(f'<img class="gt-icon" src="{data_uri(ASSETS / f"icons/ovs-set-{arg or card_ctx.get('virtual_set', 3)}.png")}" style="height:56px">')
+        elif name == "vcard":   # VS2-4 slips: the grey Virtual card icon ("one [Virtual] Probe Droid"), not a set sphere
+            # (swccg-guild/work#1412; cut from the 4 Dec 2006 VirtualCards4.pdf: Stalker, Imperial Occupation)
+            out.append(f'<img class="gt-icon" src="{data_uri(ASSETS / "icons/ovs-virtual-card.png")}" style="height:56px">')
         elif name == "vset":   # VS17 slips: the Committee's diamond set mark with a number = "Virtual Set N's" (e.g. {vset:9})
             svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 86">'
                    '<polygon points="50,3 97,43 50,83 3,43" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>'
@@ -2233,6 +2240,12 @@ DC_PRINT: dict = {
                    # sphere's tail falls below the disc ring's at r 17-18 even with the gold's blur added)
                    "dc_system_ep1_sphere": 62},
 }
+# swccg-guild/work#1412: the VS16 full-card slip (Simple Tricks And Nonsense (V)) prints Decipher's Light shield frame with
+# red sweeps at the upper and lower right (make_shield_slip.py; card key "shield_style": "slip"): same plate, boxes and pieces
+TEMPLATES["ls-shield-dc-slip"] = dict(TEMPLATES["ls-shield-dc"], frame=("frames/ls-shield-slip.png", 148, 142))
+GT_BOX_PC["ls-shield-dc-slip"] = GT_BOX_PC["ls-shield-dc"]
+PC_GROW_TEMPLATES.add("ls-shield-dc-slip")
+DC_PRINT["ls-shield-dc-slip"] = DC_PRINT["ls-shield-dc"]
 
 
 # Rev 84 (Coruscant sphere): re-measured. Ring fit on Decipher's own 745 / 1039 px Coruscant faces (Allegations Of

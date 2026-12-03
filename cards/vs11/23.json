@@ -3,7 +3,7 @@
  "side": "Dark",
  "slip_type": "Effect",
  "card_type": "EFFECT",
- "title": "•He Is Not Ready",
+ "title": "He Is Not Ready",
  "caption": "He Is Not Ready (V)",
  "stats": [],
  "deploy": null,
@@ -23,6 +23,6 @@
  "virtual_set": 11,
  "expansion": "Dagobah",
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
- "notes": "Printed card is unique (•He Is Not Ready) but the slip heading and caption print NO dot ('He Is Not Ready (V)'); the wiki stub's uniqueness is blank too — title keeps the printed dot, caption as the slip prints it. Banner EFFECT. ▲ / ▼ where the stub expands the Reserve Deck phrases; red circle-slash A alone on the last line → {alter}. Lore corrected from the scan: 'All his life' (wiki 'live'), 'To the future; to the horizon' (semicolon; wiki has a comma), curly double quotes (wiki straight single). The only Decipher scan is Dagobah-D-heisnotready.gif (745 px), tagged D-E1 (PC errata face; its game text is the printed text, lore box as printed) — used as src. Copyright 1997 (Dagobah) by set. Modern: Virtual Block 4 only (VB4 -pre, 350 px).",
- "game_text_lines": "Deploy on table. Just after opponent draws a starting\nhand of 8 cards, unless you started an Objective and/or\nyou ▲ or ▼ any other Effects, opponent must place all\nbut 5 cards from hand in their Used Pile; re-circulate. {alter}"
+ "notes": "Printed Decipher card is unique (•He Is Not Ready), but the slip heading, the slip's title bar, the caption, the PC's Holotable face and the wiki (uniqueness Unrestricted) all have NO dot → title without the dot, as the (V) card prints it (the remaster had kept the printed dot until swccg-guild/work#1412). Banner EFFECT. ▲ / ▼ where the stub expands the Reserve Deck phrases; red circle-slash A alone on the last line → {alter} (its own line in game_text_lines, as the slip and the PC's face print it; swccg-guild/work#1412). Lore corrected from the scan: 'All his life' (wiki 'live'), 'To the future; to the horizon' (semicolon; wiki has a comma), curly double quotes (wiki straight single). The only Decipher scan is Dagobah-D-heisnotready.gif (745 px), tagged D-E1 (PC errata face; its game text is the printed text, lore box as printed) — used as src. Copyright 1997 (Dagobah) by set. Modern: Virtual Block 4 only (VB4 -pre, 350 px).",
+ "game_text_lines": "Deploy on table. Just after opponent draws a starting\nhand of 8 cards, unless you started an Objective and/or\nyou ▲ or ▼ any other Effects, opponent must place all\nbut 5 cards from hand in their Used Pile; re-circulate.\n{alter}"
 }

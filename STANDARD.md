@@ -1886,3 +1886,22 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   `frame_hole`'s three rays stopped 2px short, so the art rectangle missed them and the black canvas
   showed. `frame_hole` now includes a connected transparent fringe within 3px of those rays. After that
   the corner matches the Committee face and the bottom row is unchanged (y 681–682).
+- Rev 86 (2026-12-03, swccg-guild/work#1412: Original Virtual remasters that misprinted the card, found by the #443
+  image check against the Holotable originals and the 4 Dec 2006 slips):
+  - **VS creatures print their banner.** The `creature` template (VS remasters) had no type bar box, so One-Arm (V) and
+    Wampa (V) showed an empty bar where the slip prints SNOW CREATURE, and Thrawn's Pet (V) where it prints CREATURE -
+    FORCE EATER. The bar now carries the banner in black, set as on Decipher's printed creatures (rev 84: 54.5 px,
+    tracking 3.2, stroke 1.4, y 1458). `creature-dc` / `creature-dc-pc` are unchanged.
+  - **The VS2-4 grey Virtual card icon.** `{icon:virtual-set symbol}` in a transcription is the grey sphere the VS4 slips
+    print ("may ▼ one [Virtual] Probe Droid", Stalker (V); "a [Virtual] AT-AT, or a [Virtual] Epic Event", Imperial
+    Occupation (V)). `build_vs` drew it as the set's own sphere (`{ovs}`, the blue VS4 symbol); it now maps to the new token
+    `{vcard}` = `assets/icons/ovs-virtual-card.png`, cut from VirtualCards4.pdf (`tools/inline_icons/make_ovs_virtual_card.py`).
+    Fear Will Keep Them In Line (V) (VS2) prints the orange VS2 sphere there, so its transcription now says `{ovs}`
+    (render unchanged).
+  - **Simple Tricks And Nonsense (V)** is a full-card slip on Decipher's Light Defensive Shield frame with red sweeps at the
+    upper and lower right, and the shield disc. The era fade frame (Effect top half: green Effect disc, red frame) was
+    wrong for it. New card key `"shield_style": "slip"` → template `ls-shield-dc-slip` = `ls-shield-dc` with
+    `frames/ls-shield-slip.png` (`make_shield_slip.py`: the frame's cyan paint tinted where the registered slip is red).
+  - Transcription fixes: He Is Not Ready (V) has no uniqueness dot (slip, PC face and wiki agree), and its Immune to Alter
+    icon sits on its own line; Rebel Cell - Hidden Landing Site (V) Dark text keeps "Limit one copy on table."; One-Arm (V)
+    "Wampas are [Selective Creature]" (was `{presence}`, the orange droid icon).
