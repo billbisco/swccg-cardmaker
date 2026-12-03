@@ -1,0 +1,629 @@
+{
+ "7_4": {
+  "_page": "Ben Kenobi (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "SE-L-benkenobi-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploys only on Tatooine. When in a duel, adds 2 to your total. Once per turn, if a battle just ended, may 'revive' (place here from Lost Pile) your character forfeited from same site this turn. Immune to attrition < 5."
+ },
+ "1_19": {
+  "_page": "Luke Skywalker (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-lukeskywalker-Decipher-Errata-1998-glossary.png",
+  "gametext": "You may activate 1 extra Force each turn if Luke is not at a Tatooine site. Adds 3 to power of anything he pilots. When piloting Red 5, also adds 2 to maneuver. Immune to attrition < 3."
+ },
+ "106_7": {
+  "_page": "Red Squadron X-wing (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "OTSD-L-redsquadronxwing-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy -2 at Yavin 4 or to same location as Red Leader. Permanent pilot provides ability of 2 and adds 2 to power. Proton Torpedoes deploy and fire free aboard."
+ },
+ "5_87": {
+  "_page": "Redemption (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "CC-L-redemption-Decipher-Errata-1998-glossary.png",
+  "gametext": "May add 4 pilots and 4 passengers. Has ship-docking capability. Permanent pilot provides ability of 1. Your medical droids and Bacta Tank 'patients' may deploy aboard for free."
+ },
+ "4_1": {
+  "_page": "Son Of Skywalker (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Dagobah-L-sonofskywalker-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploys only on Dagobah or Cloud City. Adds 2 to power of anything he pilots. Once per game, during your deploy phase, a lightsaber may deploy on Luke (for free) from Reserve Deck; reshuffle. Immune to attrition < 4."
+ },
+ "6_42": {
+  "_page": "Tamtel Skreej (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "JP-L-tamtelskreej-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploys only on Tatooine. Adds 2 to power of anything he pilots. Once per game, Undercover may deploy on Tamtel from Reserve Deck; reshuffle. While at a site you control, Rebels are immune to None Shall Pass at that site."
+ },
+ "3_138": {
+  "_page": "Trample (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Hoth-D-trample-Decipher-Errata-2002-glossary.png",
+  "gametext": "If you have a piloted AT-AT or AT-ST present at a site, target opponent's character, 'crashed' vehicle or unpiloted vehicle without armor present. Draw destiny. Character lost if destiny > ability. Vehicle lost if destiny < 7."
+ },
+ "1_324": {
+  "_page": "Vader's Lightsaber (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-vaderslightsaber-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy on Vader. May add 1 to Force drain where present. May target a character or creature for free. Draw two destiny. Target hit, and its forfeit = 0, if total destiny > defense value."
+ },
+ "4_107": {
+  "_page": "Zuckuss (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Dagobah-D-zuckuss-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots. May move for free as a 'react.' Once during each battle, may use 1 Force to cause one alien of ability < 3 at same site to be forfeit = 0 for remainder of turn. Immune to attrition < 3."
+ },
+ "4_93": {
+  "_page": "Captain Needa (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Dagobah-D-captainneeda-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots. When piloting Avenger, that starship is also immune to attrition < 4. You may re-target applicable Utinni Effects to Needa. If in a battle where you choose to forfeit characters, you must forfeit Needa first."
+ },
+ "4_100": {
+  "_page": "Dengar (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Dagobah-D-dengar-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots. Power +1 for each opponent's character present. May reduce Han's forfeit to zero while present."
+ },
+ "3_77": {
+  "_page": "Medium Repeating Blaster Cannon (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Hoth-L-mediumrepeatingblastercannon-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy on a site. May be moved by two warriors for 1 additional Force. Your warrior present may target up to two characters or two creatures at same or adjacent site using 2 Force. Draw two destiny. Target(s) hit if total destiny > total defense value."
+ },
+ "4_14": {
+  "_page": "Rebel Flight Suit (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Dagobah-L-rebelflightsuit-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy on your pilot character. While piloting any starfighter, combat vehicle or shuttle vehicle, that character is considered to be the \"matching pilot\" (pilot adds at least 2 to maneuver and draws one battle destiny if not able to otherwise)."
+ },
+ "3_134": {
+  "_page": "Self-Destruct Mechanism (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Hoth-D-selfdestructmechanism-Decipher-Errata-2002-glossary.png",
+  "gametext": "Lose a droid to cancel all attrition against you at same site this turn. OR Retarget an opponent's weapon to one of your droids at same site as target. If droid is 'hit', use original target's forfeit number.",
+  "lore": "''Fraid there's not much left...I didn't hit it that hard; it musta had a self-destruct.'"
+ },
+ "4_131": {
+  "_page": "Shot In The Dark (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-D-shotinthedark-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploy on your side of table. Once per turn, you may lose 1 Force to draw the top card of your Reserve Deck into your hand. If that card is a space creature, you may immediately deploy it for free."
+ },
+ "4_106": {
+  "_page": "Warrant Officer M'Kae (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Dagobah-D-warrantofficermkae-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots. May use 1 Force to take one tractor beam, Our First Catch Of The Day or Besieged into hand from Reserve Deck; reshuffle."
+ },
+ "3_25": {
+  "_page": "Wes Janson (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Hoth-L-wesjanson-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 1 to weapon destiny draws of anything he is aboard as a passenger (adds 3 if aboard Rogue 3 or with Wedge or Jek)."
+ },
+ "4_180": {
+  "_page": "Zuckuss' Snare Rifle (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Dagobah-D-zuckusssnarerifle-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy on Zuckuss, or use 1 Force to deploy on any other bounty hunter. May target a character or creature using 2 Force. Draw destiny. Character captured if destiny -1 > defense value. Creature lost if destiny +1 > defense value.",
+  "lore": "Merr-Sonn Munitions, Inc. GRS-1 Snare Rifle. Shoots liquefied shockstun mist up to 150 meters. Liquid spraynet hardens into a translucent web, confining the stunned target."
+ },
+ "1_42": {
+  "_page": "A Tremor In The Force (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-L-atremorintheforce-Decipher-Errata-2002-glossary.png",
+  "gametext": "Once per game, during your deploy phase, 'insert' (face down) into opponent's Reserve Deck; reshuffle. When effect reaches top it is immediately lost, but opponent may not activate any more Force that turn. (Immune to Alter.)"
+ },
+ "6_174": {
+  "_page": "Antipersonnel Laser Cannon (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "JP-D-antipersonnellasercannon-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 3 Force to deploy on your transport vehicle. Your warrior present, if aboard, may target a character or creature using 3 Force. Draw destiny. Target hit if destiny +2 > defense value. May fire repeatedly for 2 Force each time."
+ },
+ "2_42": {
+  "_page": "Attack Run (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "ANH-L-attackrun-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploy on Death Star: Trench. During your move phase, you may make an Attack Run as follows: Enter Trench: Move up to 3 of your starfighters into trench (for free). Dark Side may immediately follow with up to 3 TIEs (for free). Provide Cover: Identify your lead starfighter (Proton Torpedoes* required) and wingmen (if any). Turbolaser Batteries and TIEs with weapons may now target your starfighters (wingmen first, then lead if no wingmen remaining). Hit starfighters are immediately lost. It's Away!: Draw two destiny. Pull Up!: All starfighters now move to Death Star system (for free). If (total destiny + X + Y - Z) > 15, Death Star is 'blown away.' X = ability of lead pilot or 3 if Targeting Computer is present. Y = total sites at largest Rebel Base (Yavin 4 or Hoth). Z = highest ability of TIE pilots present. *Your Proton Torpedoes are immune to Overload."
+ },
+ "4_108": {
+  "_page": "Bog-wing (Dark) (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-D-bogwing-Decipher-Errata-2002-glossary.png",
+  "gametext": "Ferocity = destiny -1. Habitat: exterior sites on Dagobah. Attacks a character by grabbing and carrying it as far as possible (up to two sites away).",
+  "lore": "Avian jungle-dweller. Fiercely territorial. Uses powerful talons to pick up and bear off victims. Carries up to nine times its own body weight. Feeds primarily on root lizards and vine snakes."
+ },
+ "4_3": {
+  "_page": "Bog-wing (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-D-bogwing-Decipher-Errata-2002-glossary.png",
+  "gametext": "Ferocity = destiny -1. Habitat: exterior sites on Dagobah. Attacks a character by grabbing and carrying it as far as possible (up to two sites away)."
+ },
+ "1_75": {
+  "_page": "Combined Attack (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-combinedattack-Decipher-Errata-1998-glossary.png",
+  "gametext": "During a battle, target opponent's starship present with two (or more) of your starship weapons. Add all weapon destiny draws together. Apply that total separately for each weapon."
+ },
+ "1_168": {
+  "_page": "Darth Vader (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-darthvader-Decipher-Errata-1998-glossary.png",
+  "gametext": "When in battle, adds 1 to each of your battle destiny draws. Adds 3 to power of anything he pilots. When piloting Vader's Custom TIE adds 4 to power and 3 to maneuver. Immune to attrition < 5.",
+  "lore": "Dark Lord of the Sith. Servant of Emperor. Encased in armor with cybernetic life support. Student of Obi-Wan Kenobi. Was the best starpilot in the galaxy. Cunning warrior."
+ },
+ "6_176": {
+  "_page": "Double Laser Cannon (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "JP-D-doublelasercannon-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 4 Force to deploy on Jabba's Sail Barge or your sandcrawler; it is power +3 and immune to attrition < 5. Your warrior present, if aboard, may target a vehicle using 2 Force. Draw destiny. Target hit if destiny +2 > defense value."
+ },
+ "7_216": {
+  "_page": "Floating Refinery (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "SE-D-floatingrefinery-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploy on a cloud sector (limit one per sector). Force you activate may be drawn into hand (one per turn for each of your Floating Refineries on table). Each cloud sector or gas miner drawn in this way may be revealed to retrieve 1 Force.",
+  "title": "••Floating Refinery",
+  "uniqueness": "**"
+ },
+ "4_142": {
+  "_page": "Frustration (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Dagobah-D-frustration-Decipher-Errata-1998-glossary.png",
+  "gametext": "During your control phase, peek at opponent's hand and target one non-Interrupt card you find there that has a deploy cost < total number of [Light Side Force] icons on table. Opponent must deploy target by the end of your next turn, or it is lost (if still in hand)."
+ },
+ "4_77": {
+  "_page": "Great Warrior (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-L-greatwarrior-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploy on a Dagobah site. Target a mentor here. Also, target or deploy (regardless of location deployment restrictions) an apprentice here. Attempt when targets are present at the beginning of your control phase. Draw training destiny. If destiny + apprentice's ability > 12, test completed: Place on apprentice. All opponent's Force drain bonuses are canceled. Mentor: One of your characters of ability > 2. Apprentice: One of your non-droid, non-Jedi characters of lesser ability than mentor. Each time you complete any Jedi Test, you may exchange one card in hand for one Jedi Test in your Lost Pile."
+ },
+ "4_10": {
+  "_page": "Han's Toolkit (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-L-hanstoolkit-Decipher-Errata-2002-glossary.png",
+  "gametext": "Use 1 force to deploy on one of you characters, vehicles or starships (free on Falcon or Han). While aboard a vehicle or starship, you may use 1 force to cancel any Interrupt or Effect of any kind which targets that vehicle or starship."
+ },
+ "2_50": {
+  "_page": "Houjix (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "ANH-L-houjix-Decipher-Errata-1998-glossary.png",
+  "gametext": "If you just forfeited all your cards that participated in a battle you lost, cancel all remaining battle damage. (Immune to Sense.) OR Cancel Sunsdown.",
+  "lore": "Dejarik creature. These ferocious-looking beasts are gentle, loyal, and often domesticated as guard animals or pets on Kinyen, the Gran homeworld."
+ },
+ "1_253": {
+  "_page": "I've Got A Problem Here (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-D-ivegotaproblemhere-Decipher-Errata-2002-glossary.png",
+  "gametext": "Use 1 Force to target opponent's starfighter with maneuver at a system or sector where a battle just finished. Draw destiny. Starfighter lost if destiny > maneuver."
+ },
+ "5_90": {
+  "_page": "Luke's Blaster Pistol (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "CC-L-lukesblasterpistol-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 1 Force to deploy on Luke, 3 on your other warrior. May target a character, creature or vehicle using 2 Force. (If targeted by Luke, target loses immunity to attrition for remainder of turn.) Draw destiny. Add 1 if targeting a character or creature. Target hit if total destiny > defense value.",
+  "lore": "Merr-Sonn Model 57. Part of an arms lot purchased for the Alliance from a black market dealer on Ord Mantell. Carried by Luke as backup for his father's lightsaber."
+ },
+ "4_110": {
+  "_page": "Mynock (Dark) (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-D-mynock-Decipher-Errata-2002-glossary.png",
+  "gametext": "Habitat: unrestricted. Moves like a starfighter. May attack starfighters, and must attack one if present by attaching to cumulatively reduce power and hyperspeed by 2 (detaches only when both < 1).",
+  "lore": "Silicon-based spaceborne lifeform. Frequently called a 'power sucker.' Feeds on energy such as stellar radiation and electrical discharges. Absorbs minerals from starship hulls."
+ },
+ "4_4": {
+  "_page": "Mynock (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-D-mynock-Decipher-Errata-2002-glossary.png",
+  "gametext": "Habitat: unrestricted. Moves like a starfighter. May attack starfighters, and must attack one if present by attaching to cumulatively reduce power and hyperspeed by 2 (detaches only when both < 1)."
+ },
+ "1_98": {
+  "_page": "Narrow Escape (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-L-narrowescape-Decipher-Errata-2002-glossary.png",
+  "gametext": "If opponent just initiated battle at a site where you have a Rebel of ability > 2 present, move all of your cards with ability there away (using their landspeed at normal use of Force) and cancel battle."
+ },
+ "2_136": {
+  "_page": "Ng'ok (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "ANH-D-ngok-Decipher-Errata-1998-glossary.png",
+  "gametext": "If opponent just deployed four or more characters at same location this turn, prevent all of those characters from battling this turn. OR If opponent just 'reacted' to a battle, cancel the battle.",
+  "lore": "Dejarik of a Ng'ok war beast. Foul temper gives rise to bad feelings. Has razor-sharp retractable claws. Used in many systems to frighten off potential attackers."
+ },
+ "2_100": {
+  "_page": "R3-T6 (Arthree-Teesix) (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "ANH-D-r3t6-Decipher-Errata-2002-glossary.png",
+  "gametext": "While aboard a capital starship, adds 1 to power and 2 to hyperspeed, and that starship is immune to attrition < 4. While at Death Star: Central Core, hyperspeed of Death Star system = 2."
+ },
+ "1_25": {
+  "_page": "R4-E1 (Arfour-Eeone) (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-r4e1-Decipher-Errata-1998-glossary.png",
+  "gametext": "While aboard a non-creature vehicle, adds 1 to power, maneuver and landspeed. May drive transport vehicles."
+ },
+ "1_193": {
+  "_page": "R4-M9 (Arfour-Emmnine) (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-r4m9-Decipher-Errata-1998-glossary.png",
+  "gametext": "While aboard a non-creature vehicle, adds 1 to power, maneuver and landspeed. May drive transport vehicles."
+ },
+ "6_34": {
+  "_page": "Rayc Ryjerd (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "JP-L-raycryjerd-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots (or 4 if trained by Rycar Ryjerd). Any starfighter Rayc pilots is immune to Tallon Roll and is not lost if an asteroid sector is drawn for asteroid destiny."
+ },
+ "1_26": {
+  "_page": "Rebel Guard (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-rebelguard-Decipher-Errata-1998-glossary.png",
+  "gametext": "Power +4 when defending a battle. Cannot move.",
+  "power": "0"
+ },
+ "1_27": {
+  "_page": "Rebel Pilot (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-rebelpilot-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots.",
+  "lore": "Lt. Wenton Chan, from Corulag, is typical of the raw pilots who volunteer for dangerous duty in the Rebellion. Few have Academy training. Most learn piloting on skyhoppers.",
+  "power": "0"
+ },
+ "1_60": {
+  "_page": "Rebel Planners (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-rebelplanners-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 1 Force to deploy at Massassi War Room or any docking bay. Adds X to total power of your starships at the related system and related sectors, where X = the number of your starships present."
+ },
+ "2_18": {
+  "_page": "Rebel Squad Leader (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "ANH-L-rebelsquadleader-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 1 to forfeit of your other troopers and Rebel Guards at same site. When moving with a 'squad' of exactly three other troopers and/or Rebel Guards, all four move for 1 Force. Rebel Guards at same site may move."
+ },
+ "8_78": {
+  "_page": "Rebel Strike Team / Garrison Destroyed (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Endor-L-rebelstriketeam-Decipher-Errata-2002-glossary.png",
+  "gametext": "Rebel Strike Team: Deploy Endor system and Rebel Landing Site. {While} this side up, opponent loses no more than 1 Force from each of your Force drains at Endor locations. Once during each of your deploy phases, may use 2 Force to take one Bunker or Deactivate The Shield Generator into hand from Reserve Deck; reshuffle. {Flip} this card if Bunker “blown away” or if, during your move phase, you control three exterior Endor sites (with two Rebel scouts at each). {Place} out of play if Endor “blown away.” Garrison Destroyed: {While} this side up, at each Endor site where you have a Rebel scout, your Force drains may not be modified or canceled by opponent, except by a 'react.' Rebel scouts are immune to attrition < 4. Once during each of your draw phases, may retrieve one Rebel scout of ability < 3. Your Epic Event destiny draws are each +2. {Flip} this card (unless Bunker “blown away”) if, during opponent's move phase, opponent controls three exterior Endor sites or Endor system. {Place} out of play if Endor is “blown away.”"
+ },
+ "2_19": {
+  "_page": "Rebel Tech (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "ANH-L-rebeltech-Decipher-Errata-1998-glossary.png",
+  "gametext": "When at your war room: Cumulatively adds 1 to total of Attack Run. OR Once during each of your control phases, may send this tech to your Used Pile and take Death Star: Trench into hand from Reserve Deck; reshuffle.",
+  "lore": "Del Goren, typical expert in communications and scanner jamming, served aboard the Rebel privateer corvette _Spiral_ before joing the Alliance High Command."
+ },
+ "1_29": {
+  "_page": "Red Leader (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-redleader-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots. When piloting Red 1, also adds 1 to maneuver and draws one battle destiny if not able to otherwise. Adds 1 to forfeit of each other Red Squadron pilot at same location."
+ },
+ "7_123": {
+  "_page": "Rendezvous Point (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "SE-L-rendezvouspoint-Decipher-Errata-2002-glossary.png",
+  "gametext": "Light: Your starships deploy -2 here and are hyperspeed +2 when moving to or from here. Neither player may Force drain here. Dark: -"
+ },
+ "5_122": {
+  "_page": "Restricted Access (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "CC-D-restrictedaccess-Decipher-Errata-1998-glossary.png",
+  "gametext": "Insert face up in your Reserve Deck. When Effect reaches top it is lost, along with all opponent's 'insert' cards there. Reshuffle. (Immune to Alter.) OR Deploy between two mobile sites. Opponent's characters may pass only if aboard a Lift Tube or opponent uses +1 Force each.",
+  "lore": "In an effort to direct Luke toward Vader, Lieutenant Bewil used his control of hatchways and lift tubes to cut off Luke's support, limiting his options and resources."
+ },
+ "2_76": {
+  "_page": "Rogue Bantha (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "ANH-L-roguebantha-Decipher-Errata-1998-glossary.png",
+  "gametext": "May add 2 'riders' (passengers). Bantha ability = ½. May move as a 'react.' Whenever a battle was just initiated at same site, one Tusken Raider present (your choice) is 'trampled' (immediately lost)."
+ },
+ "7_156": {
+  "_page": "Sandspeeder (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "SE-L-sandspeeder-Decipher-Errata-2002-glossary.png",
+  "gametext": "May add 1 pilot or passenger. Permanent pilot provides ability of 1. May move as a 'react' to Tatooine or desert sites.",
+  "lore": "Incom T-47 airspeeder adapted for use in hot, dry conditions. Maximum speed 600 kilometers per hour. Drive section left exposed for easier maintenance. Enclosed."
+ },
+ "5_152": {
+  "_page": "Shattered Hope (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "CC-D-shatteredhope-Decipher-Errata-2002-glossary.png",
+  "gametext": "If a battle you won just ended at an interior site and you have a character of ability > 3 present there, relocate one opponent's character present to an adjacent site. (If on Cloud City, may relocate that character to Weather Vane instead.)"
+ },
+ "6_173": {
+  "_page": "Skiff (Dark) (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "JP-D-skiff-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy -1 to a Tatooine site. May add 1 driver and 5 passengers. May move as a 'react.' If lost, any characters aboard may \"jump off\" (disembark).",
+  "lore": "Repulsorlift engine. 9.2 meters long. Controlled by two directional steering vanes. Jabba's fleet of skiffs is maintained by Barada."
+ },
+ "6_88": {
+  "_page": "Skiff (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "JP-D-skiff-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy -1 to a Tatooine site. May add 1 driver and 5 passengers. May move as a 'react.' If lost, any characters aboard may \"jump off\" (disembark)."
+ },
+ "3_69": {
+  "_page": "Snowspeeder (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Hoth-L-snowspeeder-Decipher-Errata-2002-glossary.png",
+  "gametext": "May add 1 pilot or passenger. Permanent pilot aboard provides ability of 1. May move as a 'react' to Hoth sites.",
+  "lore": "Modified Incom T-47 airspeeder. Enclosed. Adapted to the cold by installation of repulsor coil heaters. Rebels typically nickname converted speeders after the intended environment."
+ },
+ "1_112": {
+  "_page": "Spaceport Speeders (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-L-spaceportspeeders-Decipher-Errata-2002-glossary.png",
+  "gametext": "Sell one of your vehicles or droids at Mos Eisley or same site as Wioslea. Draw two destiny (three destiny if vehicle is Luke's X-34 Landspeeder). The total is the 'offer,' which you must accept. Activate that much Force; then vehicle or droid is lost.",
+  "lore": "Spaceport Speeders buys, trades and sells floaters. Wioslea is known as a shrewd bargainer. Luke got 2,000 credits for his X-34 speeder.",
+  "title": "•••Spaceport Speeders",
+  "uniqueness": "***"
+ },
+ "1_65": {
+  "_page": "Special Modifications (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-L-specialmodifications-Decipher-Errata-2002-glossary.png",
+  "gametext": "Use 1 Force to deploy on any starship to add 2 to its armor or maneuver. If on Falcon with Han, Lando or Chewie piloting, also adds 2 to power and forfeit."
+ },
+ "1_206": {
+  "_page": "Stormtrooper Backpack (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-stormtrooperbackpack-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy on your trooper. May use any number of weapons and devices. Trooper is immune to attrition < 3 when at a planet site.",
+  "lore": "Standard-issue Imperial equipment with full survival and encampment gear, storage, plus ammunition and food for an extended deployment. Makes each trooper self-sufficient."
+ },
+ "3_80": {
+  "_page": "Surface Defense Cannon (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Hoth-L-surfacedefensecannon-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 1 Force to deploy on your starfighter, free on Falcon. May target a character or creature at same site using 1 Force. Draw destiny. Target hit if destiny +1 > defense value.",
+  "lore": "BlasTech Ax-108 'Ground Buzzer' blaster cannon. Designed to drop from a concealed gun pod on a starship. Targets using proximity motion sensors. Has 360° firing arc."
+ },
+ "2_126": {
+  "_page": "Swilla Corey (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "ANH-D-swillacorey-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy on any non-thief to give that character {thief} skill. Once during each of your control phases, may target one device at same site. Draw destiny. If destiny < target's destiny number, it is stolen. OR Deploy on a weapon to prevent theft. (Immune to Alter.)"
+ },
+ "4_172": {
+  "_page": "TIE Avenger (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Dagobah-D-tieavenger-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy -1 to same system as any Imperial capital starship. May add 1 pilot. Boosted TIE Cannon may deploy aboard."
+ },
+ "1_270": {
+  "_page": "Tallon Roll (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-tallonroll-Decipher-Errata-1998-glossary.png",
+  "gametext": "Target two starfighters (your TIE/ln and any Rebel starfighter) present at same system or sector. Each player draws destiny. Opponent totals destiny and starship's power. You total destiny, TIE's power and TIE's maneuver. Lowest total loses starfighter."
+ },
+ "3_70": {
+  "_page": "Tauntaun (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Hoth-L-tauntaun-Decipher-Errata-1998-glossary.png",
+  "gametext": "May add 1 'rider' (passenger). Deploy only on Hoth. Ability = ¼. May move as a 'react' from a battle. May be 'sacrificed' (lost) to make rider immune to Exposure this turn.",
+  "lore": "First native creatures found on Hoth. Roam the icy plains in herds. Ill-tempered and easily spooked. Smell bad on the outside. Trained as steeds for Rebel patrols."
+ },
+ "6_124": {
+  "_page": "Taym Dren-garen (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "JP-D-taymdrengaren-Decipher-Errata-2002-glossary.png",
+  "gametext": "When on Tatooine, may cancel any result of Krayt Dragon Bones. While at Audience Chamber, all your Tusken Raiders are power = 3 and forfeit +2.",
+  "lore": "Instigator of several Sand People raids on Tatooine. Keeps the Tusken Raiders well supplied so they can keep the local authorities distracted from Jabba's activities."
+ },
+ "1_271": {
+  "_page": "The Circle Is Now Complete (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-D-thecircleisnowcomplete-Decipher-Errata-2002-glossary.png",
+  "gametext": "If Vader and Obi-Wan are present at same site, use 1 Force to initiate a duel between them. Compare their power, and add 2 if that character is armed with a lightsaber. Loser (lowest total) of duel is placed out of play.",
+  "lore": "Vader and Obi-Wan Kenobi fought a final lightsaber duel near Hangar Bay 327 on the Death Star. 'When I left you, I was but the learner; now I am the master.'"
+ },
+ "5_124": {
+  "_page": "The Emperor's Prize (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "CC-D-theemperorsprize-Decipher-Errata-2002-glossary.png",
+  "gametext": "If Luke was just 'frozen,' deploy on Emperor or Detention Block Corridor. Target Luke and Vader. When reached by targets, place Utinni Effect on Luke and opponent must lose half of Life Force (round down). If Luke released, lose Utinni Effect. (Immune to Alter.)"
+ },
+ "11_88": {
+  "_page": "There Is No Conflict (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Tat-D-thereisnoconflict-Decipher-Errata-2002-glossary.png",
+  "gametext": "USED: If your Imperial of ability > 2 just won a battle, randomly take into hand one card stacked on I Feel The Conflict. (Immune to Sense.) LOST: If Vader in battle, subtract 2 from each of opponent's battle destiny draws.",
+  "lore": "'That name no longer has any meaning...'"
+ },
+ "6_125": {
+  "_page": "Thul Fain (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "JP-D-thulfain-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploys free to your [Independent] starship. Adds 2 to power of anything he pilots. When with Lieutenant Tanbris in a battle at a system, adds 2 to each of your battle destiny draws.",
+  "lore": "Gambler who bets on how long the rancor's victims will last. Formerly an Imperial pilot who worked with Lieutenant Tanbris. Now a smuggler for Jabba."
+ },
+ "1_195": {
+  "_page": "Tonnika Sisters (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-D-tonnikasisters-Decipher-Errata-2002-glossary.png",
+  "gametext": "Twice during each of your control phases, may use 2 Force to draw 2 destiny for 2 chances at a destiny = 2. If successful, may steal or destroy up to 2 weapons or 2 devices present."
+ },
+ "2_115": {
+  "_page": "Tractor Beam (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "ANH-D-tractorbeam-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 2 Force to deploy on your Star Destroyer. At the end of a battle at same system or sector, may target an opponent's starship present (except Mon Calamari Star Cruiser) using 2 Force. Draw destiny. Target captured if destiny > defense value."
+ },
+ "5_9": {
+  "_page": "Treva Horme (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "CC-L-trevahorme-Decipher-Errata-2002-glossary.png",
+  "gametext": "During your control phase, may 'sell' one Interrupt card from hand. Opponent must use X Force, where X = destiny of that card or entire Force Pile (opponent's choice). Place sold card on opponent's Used Pile and activate X Force."
+ },
+ "5_103": {
+  "_page": "Trooper Jerrol Blendin (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "CC-D-trooperjerrolblendin-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploys only on Cloud City, but may move elsewhere. Power +2 when participating in a battle you initiate. Opponent may use 2 Force to 'bribe' (exclude) Blendin from battle.",
+  "lore": "Corrupt captain in the Cloud City Wing Guard. Began working during the administration of Baron Raynor. Easily bribed. Keeps the peace through intimidation."
+ },
+ "1_323": {
+  "_page": "Turbolaser Battery (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-turbolaserbattery-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 3 Force to deploy on your Star Destroyer or any mobile system. May target a starship using 2 Force. Draw two destiny. Subtract 2 if targeting a capital starship. Otherwise, subtract 5. Target hit if total destiny > defense value."
+ },
+ "1_196": {
+  "_page": "Tusken Raider (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-D-tuskenraider-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploys only on Tatooine. * Power = 1, +½ for each other non-unique Tusken Raider present (limit three other Tusken Raiders that may add to power).",
+  "lore": "'Sand People.' Ride banthas. Wield gaderffii (gaffi) sticks. Wear eye protectors and breath masks. Violent, nomadic, desert survival experts. 'Urrrg! Ur Ur Uur!'",
+  "power": "*"
+ },
+ "1_310": {
+  "_page": "Ubrikkian 9000 Z001 (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-ubrikkian9000z001-Decipher-Errata-1998-glossary.png",
+  "gametext": "May add 1 driver and 2 passengers. May move as a 'react.'"
+ },
+ "4_113": {
+  "_page": "Vine Snake (Dark) (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-D-vinesnake-Decipher-Errata-2002-glossary.png",
+  "gametext": "Habitat: planet sites (except Hoth). Attacks a character by attaching. X starts at 0. Every move phase, draw destiny; each time destiny > ability, add 1 to X. Character is power -X (eaten if power = 0)."
+ },
+ "4_7": {
+  "_page": "Vine Snake (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-D-vinesnake-Decipher-Errata-2002-glossary.png",
+  "gametext": "Habitat: planet sites (except Hoth). Attacks a character by attaching. X starts at 0. Every move phase, draw destiny; each time destiny > ability, add 1 to X. Character is power -X (eaten if power = 0)."
+ },
+ "6_45": {
+  "_page": "Vul Tazaene (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "JP-L-vultazaene-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots. Twice during battle at same system, may use 2 Force to add 2 to any destiny of 2. If present with Tonnika Sisters, Vul and Tonnika Sisters are lost."
+ },
+ "1_32": {
+  "_page": "WED-9-M1 'Bantha' Droid (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-wed9m1banthadroid-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds immunity to attrition < 2 to all your vehicles and droids at same location. Also, if 'bantha' droid is at a docking bay, adds immunity to attrition < 3 to all your starfighters at the related system and related sectors and may cancel Lateral Damage."
+ },
+ "1_197": {
+  "_page": "WED15-I662 'Treadwell' Droid (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-wed151662treadwelldroid-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds immunity to attrition < 2 to all your vehicles and droids at same location. Also, if 'treadwell' droid is at a docking bay, adds immunity to attrition < 3 to all your starfighters at the related system and related sectors."
+ },
+ "6_132": {
+  "_page": "Weequay Marksman (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "JP-D-weequaymarksman-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploys only on Tatooine. May fire one weapon during your control phase (at double use of Force). May use 2 Force to 'assassinate' any character just 'hit' by Weequay Marksman (victim is immediately lost).",
+  "lore": "Patient and quiet. Jabba uses many of his Weequay henchmen as assassins. Use womp rats for target practice during religious ceremonies."
+ },
+ "4_42": {
+  "_page": "What Is Thy Bidding, My Master? (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-L-whatisthybiddingmymaster-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploy on Emperor or any system. Target one character whose lore uses the word 'Emperor.' Target cannot use ability to draw battle destiny and is excluded from being the \"highest-ability character.\" Utinni Effect canceled when reached by target."
+ },
+ "1_33": {
+  "_page": "Wioslea (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-wioslea-Decipher-Errata-1998-glossary.png",
+  "gametext": "During your control phase, may use 1 Force to target an opponent's unoccupied transport vehicle or droid present. Draw destiny. If destiny > target's destiny number, use Force equal to target's deploy cost to 'purchase' target (use as if stolen)."
+ },
+ "6_136": {
+  "_page": "Wooof (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "JP-D-wooof-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploys only at Tatooine. Power +2 when defending a battle at a Jabba's Palace site. Adds 2 to power of anything he pilots (3 if piloting an [Independent] starship or if Jabba is aboard)."
+ }
+}

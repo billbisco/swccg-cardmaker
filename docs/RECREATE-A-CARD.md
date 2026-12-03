@@ -53,6 +53,20 @@ and checks the art against the printed card:
 python3 legacy_version_image.py --card 1210_124 --version PC-E1 --out VB1-123-Faithful_Service-PC-E1-cardmaker.png
 ```
 
+## Decipher's text-only errata (Decipher Errata versions)
+
+Decipher published some errata only as text (Glossary Version 2.0, November 1998; Glossary Supplement, 29 January
+2002). For those cards the API builds the black-bordered card with Decipher's words, marked "swccg.com 2026" at the end
+of the legal line (Bill 2026-11-22, swccg-guild/work#1306):
+
+```
+GET /api/card/2_136?version=decipher-errata      -> Ng'ok with Decipher's 1998 errata ("DE" also works)
+POST /api/render {"spec": <that spec>, "size": "holotable", "format": "png"}
+```
+
+The words are in `gempdata/decipher_errata.json` (one entry per card, with the wiki page and Glossary entry it was
+checked against). The card's `versions` lists the version when the card has one.
+
 ## Where the pieces come from (Virtual Legacy)
 
 - **Art:** the Decipher card the slip was printed on, from the art library (`gempdata/legacy_art.json`, found by

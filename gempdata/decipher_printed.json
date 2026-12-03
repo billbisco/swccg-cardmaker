@@ -89,7 +89,10 @@
   "gametext": "* Power = 0 when at any site, but adds 2 to power of any starship he pilots.",
   "_page": "Rebel Pilot",
   "_image": "Premiere-L-rebelpilot-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Lt. Wenton Chan, from Corulag, is typical of the raw pilots who volunteer for dangerous duty in the Rebellion. Few have Academy training. Most learn piloting on skyhoppers.",
+  "power": "*",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "1_29": {
   "gametext": "Adds 2 to power of any starship he pilots. On Red 1, also adds 1 to maneuver and draws one battle destiny if not able to otherwise. Forfeit +1 to all other Red Squadron pilots at same location.",
@@ -290,11 +293,12 @@
   "_label": "printed"
  },
  "1_112": {
-  "lore": "Spaceport Speeders buys, trades and sells floaters. Wioslea is known as a shrewd bargainer. Luke got 2,000 credits for his X-24 speeder.",
+  "lore": "Spaceport Speeders buys, trades and sells floaters. Wioslea is known as a shrewd bargainer. Luke got 2,000 credits for his X-34 speeder.",
   "title": "Spaceport Speeders",
   "_page": "Spaceport Speeders",
   "_image": "Premiere-L-spaceportspeeders-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Supplement)"
+  "_label": "Decipher final (Glossary Supplement)",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "1_149": {
   "gametext": "May carry 3 passengers. Moves free if Luke aboard. Also, may move as a 'react' only to a battle or Force drain (if within range).",
@@ -499,10 +503,13 @@
   "_label": "printed"
  },
  "1_196": {
-  "gametext": "POWER *. *Total power of a group of Tusken Raiders depends on how many are present. One has a total power of 1, two = 3, three = 6, four = 10. Limit of four at one site. Deploy only to Tatooine, but may move elsewhere.",
+  "gametext": "*Total power of a group of Tusken Raiders depends on how many are present. One has a total power of 1, two = 3, three = 6, four = 10. Limit of four at one site. Deploy only to Tatooine, but may move elsewhere.",
   "_page": "Tusken Raider",
   "_image": "Premiere-D-tuskenraider-decipher-archive.gif",
-  "_label": "PC final (AR 2023 Appendix A; Supplement Decipher layer)"
+  "_label": "PC final (AR 2023 Appendix A; Supplement Decipher layer)",
+  "lore": "'Sand People.' Ride banthas. Wield gaderffii (gaffi) sticks. Wear eye protectors and breath masks. Violent, nomadic, desert survival experts. 'Urrrg! Ur Ur Uur!'",
+  "power": "*",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "1_197": {
   "gametext": "All your vehicles and droids at same location are immune to attrition < 2. Also, if 'treadwell' droid is at a docking bay, all your starfighters at the related system are immune to attrition < 3.",
@@ -538,7 +545,9 @@
   "gametext": "Deploy on any trooper. May carry and use any number of weapons and devices. Trooper is immune to attrition < 3 when at a planet site.",
   "_page": "Stormtrooper Backpack",
   "_image": "Premiere-D-stormtrooperbackpack-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Standard-issue Imperial equipment with full survival and encampment gear, storage, plus ammunition and food for an extended deployment. Makes each trooper self-sufficient.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "1_208": {
   "gametext": "During your deploy phase, 'insert' (face down) into opponent's Reserve Deck. Shuffle. Opponent cuts deck without looking. When Effect reaches top it is immediately lost, but opponent may not activate any more Force that turn. (Immune to Alter.)",
@@ -666,7 +675,9 @@
   "gametext": "If Vader and Obi-Wan are at same site, use 1 Force to initiate a duel between them. Either Jedi is power +2 if they have a lightsaber. Loser of battle is out of play, and he (the same persona) may not be deployed for the remainder of game.",
   "_page": "The Circle Is Now Complete",
   "_image": "Premiere-D-thecircleisnowcomplete-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Vader and Obi-Wan Kenobi fought a final lightsaber duel near Hangar Bay 327 on the Death Star. 'When I left you, I was but the learner; now I am the master.'",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "1_282": {
   "gametext": "Dark: Your starships may move here as a 'react' (if within range) at any time during the opponent's turn. Light: (none)",
@@ -812,7 +823,9 @@
   "gametext": "When at one of your war rooms: Cumulatively adds 1 to total of Attack Run. OR During your control phase, may send this tech to your Used Pile; search your Reserve Deck and take Death Star: Trench into hand. Shuffle, cut and replace.",
   "_page": "Rebel Tech",
   "_image": "ANH-L-rebeltech-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Del Goren, typical expert in communications and scanner jamming, served aboard the Rebel privateer corvette _Spiral_ before joing the Alliance High Command.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "2_21": {
   "gametext": "Adds 2 to power of any starship he pilots. On Gold 2, also adds 1 to maneuver and (when in Death Star: Trench) adds 1 to total of Attack Run.",
@@ -928,7 +941,9 @@
   "gametext": "If you just lost a battle and after having forfeited all cards from the battle location still have battle damage remaining, cancel all the remaining battle damage. (Immune to Sense.) OR Cancel Sunsdown.",
   "_page": "Houjix",
   "_image": "ANewHope-L-houjix-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Dejarik hologram creature. These ferocious-looking beasts are gentle, loyal, and often domesticated as guard animals or pets on Kinyen, the Gran homeworld.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "2_52": {
   "gametext": "If you have a spy at the Detention Block Corridor, attempt to rescue a captive there. Draw destiny. If destiny + ability of spy > ability of captive, it is released. Otherwise, spy is captured. OR Cancel Spice Mines Of Kessel (releasing targeted captive).",
@@ -1179,10 +1194,11 @@
   "_label": "printed"
  },
  "2_126": {
-  "gametext": "Deploy on any non-thief to give that character thief skill. During your control phase, may target one device at same site. Draw destiny. If destiny < target's destiny number, it is 'stolen.' OR Deploy on a weapon to prevent theft. (Immune to Alter.)",
+  "gametext": "Deploy on any non-thief to give that character {thief} skill. During your control phase, may target one device at same site. Draw destiny. If destiny < target's destiny number, it is 'stolen.' OR Deploy on a weapon to prevent theft. (Immune to Alter.)",
   "_page": "Swilla Corey",
   "_image": "ANH-D-swillacorey-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "2_127": {
   "gametext": "Use 1 Force to deploy on table just after opponent has played any Interrupt. That Interrupt is still played out but is then 'grabbed' (placed here but is out of play). Any new Interrupts of the same name are now unique (•). (Immune to Control.)",
@@ -1464,13 +1480,17 @@
   "gametext": "May add 1 pilot or passenger. Permanent pilot aboard provides ability of 1. May move as a 'react' only to Hoth sites.",
   "_page": "Snowspeeder",
   "_image": "Hoth-L-snowspeeder-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Supplement)"
+  "_label": "Decipher final (Glossary Supplement)",
+  "lore": "Modified Incom T-47 airspeeder. Enclosed. Adapted to the cold by installation of repulsor coil heaters. Rebels typically nickname converted speeders after the intended environment.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "3_70": {
   "gametext": "May carry 1 passenger. Deploy only on Hoth, but may move elsewhere. Ability = 1/4. May move as a 'react' from a battle. May sacrifice (lose) to make passenger immune to Exposure this turn.",
   "_page": "Tauntaun",
   "_image": "Hoth-L-tauntaun-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Version 2.0)"
+  "_label": "Decipher final (Glossary Version 2.0)",
+  "lore": "First native creatures found on Hoth. Roam the icy plains in herds. Ill-tempered and easily spooked. Smell bad on the outside. Trained as steeds for Rebel patrols.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "3_71": {
   "gametext": "Deploy on any Skywalker with ability > 3 (for free), and you may then use as follows: Add 1 to Force drain where present. OR Target a character for free. Draw two destiny. Character hit, and its forfeit = 0, if total destiny > ability.",
@@ -1530,7 +1550,9 @@
   "gametext": "Use 1 Force to deploy on any starfighter, free on Millennium Falcon. May target a character at same site using 1 Force. Draw destiny. Character hit if destiny +1 > ability.",
   "_page": "Surface Defense Cannon",
   "_image": "Hoth-L-surfacedefensecannon-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Version 2.0)"
+  "_label": "Decipher final (Glossary Version 2.0)",
+  "lore": "BlasTech Ax-108 'Ground Buzzer' blaster cannon. Designed to drop from a concealed gun pod on a starship. Targets using proximity motion sensors. Has 360° firing arc.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "3_82": {
   "gametext": "Your capital starships are deploy -1 to same system. Adds 2 to power of any starship he pilots. Immediately lost if Vader is on table and opponent 'reacts' to same location as Ozzel.",
@@ -1656,7 +1678,9 @@
   "gametext": "Sacrifice (forfeit) a droid to cancel all attrition against you at same site this turn. OR Re-target an opponent's weapon to one of your droids at same site. If droid is lost, use original target's forfeit number.",
   "_page": "Self-Destruct Mechanism",
   "_image": "Hoth-D-selfdestructmechanism-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "''Fraid there's not much left...I didn't hit it that hard; it musta had a self-destruct.'",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "3_137": {
   "gametext": "During your control phase, move one of your starships at normal use of the Force (if within range) to a system where you have a Probe Droid at a related site. That starship cannot move again this turn.",
@@ -1982,10 +2006,11 @@
   "_label": "Decipher final (Glossary Supplement)"
  },
  "4_142": {
-  "gametext": "During your control phase, glance at opponent's hand and target one non-Interrupt card you find there that has a deploy cost < total number of [Force] icons on table. Opponent must deploy target by the end of your next turn, or it is lost.",
+  "gametext": "During your control phase, glance at opponent's hand and target one non-Interrupt card you find there that has a deploy cost < total number of [Light Side Force] icons on table. Opponent must deploy target by the end of your next turn, or it is lost.",
   "_page": "Frustration",
   "_image": "Dagobah-D-frustration-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "_1306": "[Light Side Force] icon as printed (swccg-guild/work#1306)"
  },
  "4_143": {
   "gametext": "USED: Cancel Transmission Terminated. LOST: Search your Used Pile and take one Imperial or Visage Of The Emperor into hand. Shuffle, cut and replace.",
@@ -2039,7 +2064,9 @@
   "gametext": "Deploy on Zuckuss, or use 1 Force to deploy on any other bounty hunter. May target using 2 Force. Draw destiny. Character may be immediately captured if destiny -1 > ability. Creature immediately lost if destiny +1 > defense value.",
   "_page": "Zuckuss' Snare Rifle",
   "_image": "Dagobah-D-zuckusssnarerifle-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Version 2.0)"
+  "_label": "Decipher final (Glossary Version 2.0)",
+  "lore": "Merr-Sonn Munitions, Inc. GRS-1 Snare Rifle. Shoots liquefied shockstun mist up to 150 meters. Liquid spraynet hardens into a translucent web, confining the stunned target.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "5_1": {
   "gametext": "Deploys only on Falcon, Hoth or Cloud City, but may move elsewhere. Adds 3 to power of any starship he pilots. On Falcon, adds one battle destiny and 2 to maneuver. During battle, may use 2 Force to cancel one opponent's destiny draw and cause a re-draw.",
@@ -2175,7 +2202,9 @@
   "gametext": "Use 1 Force to deploy on Luke, 3 on any other warrior. May target using 2 Force. (If targeted by Luke, target loses immunity to attrition for remainder of turn.) Draw destiny. Character hit if destiny +1 > ability. Vehicle hit if destiny > armor or maneuver.",
   "_page": "Luke's Blaster Pistol",
   "_image": "CloudCity-L-lukesblasterpistol-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Version 2.0)"
+  "_label": "Decipher final (Glossary Version 2.0)",
+  "lore": "Merr-Sonn Model 57. Part of an arms lot purchased for the Alliance from a black market dealer on Ord Mantell. Carried by Luke as backup for his father's lightsaber.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "5_93": {
   "gametext": "May use 3 Force to 'hide' from (not participate in) a battle. May use 2 Force to target one device or weapon present which deploys on a site. Draw destiny. If destiny > target's deploy cost, target is lost.",
@@ -2211,7 +2240,9 @@
   "gametext": "Deploys only on Cloud City, but may move elsewhere. Power +2 when participating in a battle you initiate. Opponent may use 2 Force to 'bribe' Blendin to not participate in a battle.",
   "_page": "Trooper Jerrol Blendin",
   "_image": "CloudCity-D-trooperjerrolblendin-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Corrupt captain in the Cloud City Wing Guard. Began working during the administration of Baron Raynor. Easily bribed. Keeps the peace through intimidation.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "5_107": {
   "gametext": "Deploy on Carbonite Chamber. Adds 3 to Carbon-Freezing destiny. Also, during your turn, you may use 1 Force to search your Reserve Deck; take one Ugnaught, Prepare The Chamber or Carbon-Freezing into hand and reshuffle.",
@@ -2247,7 +2278,9 @@
   "gametext": "Insert in your Reserve Deck. When Effect reaches top it is lost, along with all opponent's insert cards there. Reshuffle. (Immune to Alter.) OR Deploy between two mobile sites. Opponent's characters may pass only if aboard a Lift Tube or opponent uses +1 Force each.",
   "_page": "Restricted Access",
   "_image": "CloudCity-D-restrictedaccess-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "In an effort to direct Luke toward Vader, Lieutenant Bewil used his control of hatchways and lift tubes to cut off Luke's support, limiting his options and resources.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "5_123": {
   "gametext": "Deploy on a prison. When one of your troopers delivers a captive here, you may search your Lost Pile, take any one card into hand and then lose Effect.",
@@ -2463,17 +2496,20 @@
   "_label": "printed"
  },
  "6_125": {
-  "gametext": "Deploys free to your [Independent Starship] starship. Adds 2 to power of any starship he pilots. When with Lieutenant Tanbris in a battle at a system, adds 2 to each of your battle destiny draws.",
+  "gametext": "Deploys free to your [Independent] starship. Adds 2 to power of any starship he pilots. When with Lieutenant Tanbris in a battle at a system, adds 2 to each of your battle destiny draws.",
   "lore": "Gambler who bets on how long the rancor's victims will last. Formerly an Imperial pilot who worked with Lieutenant Tanbris. Now a smuggler for Jabba.",
   "_page": "Thul Fain",
   "_image": "JP-D-thulfain-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "_1306": "Decipher prints its own [Independent] icon (swccg-guild/work#1306)"
  },
  "6_132": {
   "gametext": "Deploys only on Tatooine. May fire one weapon during your control phase (at double use of the Force). May use 2 Force to 'assassinate' any character 'hit' by Weequay Marksman (victim is immediately lost).",
   "_page": "Weequay Marksman",
   "_image": "JabbasPalace-D-weequaymarksman-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Patient and quiet. Jabba uses many of his Weequay henchmen as assassins. Use womp rats for target practice during religious ceremonies.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "6_136": {
   "gametext": "Deploys only at Tatooine. Power +2 when defending a battle at a Jabba's Palace site. Adds 2 to power of any starship he pilots (3 if piloting an [Independent] starship or if Jabba is aboard).",
@@ -2590,7 +2626,9 @@
   "gametext": "May add 1 pilot or passenger. Permanent pilot provides ability of 1. May move as a 'react' only to Tatooine or desert sites.",
   "_page": "Sandspeeder",
   "_image": "SpecialEdition-L-sandspeeder-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Supplement)"
+  "_label": "Decipher final (Glossary Supplement)",
+  "lore": "Incom T-47 airspeeder adapted for use in hot, dry conditions. Maximum speed 600 kilometers per hour. Drive section left exposed for easier maintenance. Enclosed.",
+  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "7_159": {
   "gametext": "Deploy on your B-wing, Z-95, YT-class freighter or Falcon. May target a capital starship for free. Draw destiny. Add 3 if that capital starship was targeted by another weapon this turn. Target hit if total destiny > defense value. After firing, place Missile in Used Pile.",
@@ -3011,7 +3049,8 @@
  "11_88": {
   "gametext": "USED: If your Imperial of ability > 2 just won a battle, randomly take into hand one card stacked on I Can Feel The Conflict. (Immune to Sense.) LOST: If Vader in battle, subtract 2 from each of opponent's battle destiny draws.",
   "_label": "read off the printed face (PRINTED_SEEN)",
-  "_page": "There Is No Conflict"
+  "_page": "There Is No Conflict",
+  "lore": "'That name no longer has any meaning...'"
  },
  "12_79": {
   "gametext": "Light: Once per game may take Gungan Energy Shield into hand from Reserve Deck; reshuffle. Dark: Your tanks deploy +1 here.",
@@ -3118,5 +3157,12 @@
   "gametext": "Light: Your characters aboard vehicles here are each power +1. Dark: Unless you control Hutt Trade Route, your game text on Tatooine: Jabba's Palace is canceled.",
   "_label": "read off the printed face (PRINTED_SEEN)",
   "_page": "Tatooine: Hutt Trade Route (Desert)"
+ },
+ "5_87": {
+  "gametext": "May add 4 pilots and 4 passengers. Has ship-docking capability. Permanent pilot aboard provides ability of 1. Your medical droids and Bacta Tank 'patients' may deploy here for free.",
+  "_page": "Redemption",
+  "_image": "CC-L-redemption-decipher-archive.gif",
+  "_label": "printed",
+  "_1306": "read off the printed face (swccg-guild/work#1306)"
  }
 }

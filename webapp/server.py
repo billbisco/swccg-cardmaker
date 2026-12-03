@@ -118,7 +118,7 @@ for _c in CARDS.values():   # Force icons per location title, for Virtual Block 
     if _f.get("type") == "Location" and not _c.get("legacy") and (_f.get("lightSideIcons") is not None or _f.get("darkSideIcons") is not None):
         adapter.BASE_LOC.setdefault(re.sub(r"[^a-z0-9]", "", adapter.strip_printing(_f.get("title") or "").lower()), (_f.get("lightSideIcons") or 0, _f.get("darkSideIcons") or 0))
 for _c in CARDS.values():   # starship names Decipher prints in italics (titles, lore, game text)
-    if (_c["front"].get("type") in ("Starship", "Vehicle")):
+    if (_c["front"].get("type") in ("Starship", "Vehicle")) and "Creature" not in (_c["front"].get("subType") or ""):
         _t = adapter.ship_italics(adapter.strip_printing(_c["front"].get("title") or "").split(" / ")[0])
         adapter.SHIP_NAMES.update(re.findall(r"_(.+?)_", _t))
 ART_MANIFEST = {}
@@ -132,6 +132,31 @@ if _pc_ids.exists():
 for _g in _RG_IDS:   # every Reflections Gold card has its art cut from the Remastered render (swccg-card-art reflections-gold/)
     ART_MANIFEST.setdefault(_g, {"status": "ok", "library": "reflections-gold"})
 SETS = {s["id"]: s["name"] for s in json.load(open(ROOT / "gempdata/sets.json", encoding="utf-8"))}
+# Decipher's own errata of a Decipher card, published as text only (Glossary Version 2.0, November 1998; Glossary
+# Supplement, 29 January 2002): GEMP id -> the GEMP front fields that errata sets (gametext, and lore / title / power where
+# it changes them). The card is Decipher's black-bordered printing with those words, marked "swccg.com 2026" (Bill
+# 2026-11-22, swccg-guild/work#1306). Everything the errata leaves alone stays as Decipher printed it.
+DC_ERRATA = {}
+_dep = ROOT / "gempdata/decipher_errata.json"
+if _dep.exists():
+    DC_ERRATA = json.load(open(_dep, encoding="utf-8"))
+DC_ERRATA_IDS = ("decipher-errata", "DE")
+
+
+def decipher_errata_spec(gid: str) -> dict:
+    """Rev 89: the spec of a Decipher card with Decipher's errata words (GET /api/card/<id>?version=decipher-errata)."""
+    import copy
+    e = DC_ERRATA[gid]
+    c = copy.deepcopy(CARDS[gid])
+    pr = adapter.dc_printed_data().get(gid) or {}
+    c["front"].update({k: v for k, v in pr.items() if not k.startswith("_")})   # the printed card ...
+    c["front"].update({k: v for k, v in e.items() if not k.startswith("_")})    # ... with the errata's words
+    c["front"].pop("errataSymbol", None)
+    spec = adapter.gemp_to_spec(c)
+    spec.pop("dc_printed", None); spec.pop("dc_errata", None)
+    spec["decipher_print"] = True
+    spec["maker_mark"] = True
+    return spec
 
 
 
@@ -441,7 +466,7 @@ threading.Thread(target=worker, daemon=True).start()
 
 
 # render cache entries are only valid for the code that made them: a deploy changes this and old entries are ignored
-CODE_VERSION = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in ("render.py", "build_vs.py", "lang_ja.py", "webapp/adapter.py", "webapp/server.py", "gempdata/legacy_typeset.json", "assets/fonts/HolotableText/HolotableTextPC-Regular.ttf", "assets/frames/decipher-tone.npz"))).hexdigest()[:12]
+CODE_VERSION = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in ("render.py", "build_vs.py", "lang_ja.py", "webapp/adapter.py", "webapp/server.py", "gempdata/legacy_typeset.json", "gempdata/decipher_errata.json", "assets/fonts/HolotableText/HolotableTextPC-Regular.ttf", "assets/frames/decipher-tone.npz"))).hexdigest()[:12]
 
 
 LAST_BOXES: dict = {}
@@ -569,8 +594,18 @@ class H(BaseHTTPRequestHandler):
                     gid = LEGACY_ALIAS[gid]
                 if gid not in CARDS:
                     return self._json({"error": "unknown card"}, 404)
-                spec = adapter.gemp_to_spec(CARDS[gid])
+                want_v = q.get("version", [""])[0]
+                if gid in DC_ERRATA and (want_v in DC_ERRATA_IDS or want_v.lower() == f"decipher errata {DC_ERRATA[gid]['_year']}"):
+                    spec = decipher_errata_spec(gid)
+                else:
+                    spec = adapter.gemp_to_spec(CARDS[gid])
                 extra = {}
+                if gid in DC_ERRATA:
+                    _e = DC_ERRATA[gid]
+                    extra["versions"] = [{"id": "decipher-errata", "code": "DE", "label": f"Decipher Errata {_e['_year']}",
+                                          "source": _e["_source"], "page": _e["_page"]}]
+                    if want_v in DC_ERRATA_IDS or want_v.lower() == f"decipher errata {_e['_year']}":
+                        extra["version"] = extra["versions"][0]
                 lib_gid = gid
                 if CARDS[gid].get("legacy") and gid in LEGACY_ART:
                     lib_gid = LEGACY_ART[gid]["gempId"]   # rev 71: the printed art = the Decipher card's library art

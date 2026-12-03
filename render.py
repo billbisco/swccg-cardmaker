@@ -2844,6 +2844,9 @@ def build_html(card: dict) -> str:
         stat_min = f' data-gmin="{t["stat_min"][0]}" data-mmin="{t["stat_min"][1]}"' if t.get("stat_min") else ""
         gap_style = f' style="margin-left:{t["stat_val_gap"]}px"' if "stat_val_gap" in t else ""   # rev 84: printed creatures (FLIGHT 2)
         for i, ((x, w), (label, value)) in enumerate(zip(boxes, stats)):
+            # rev 89 (#1306): a starred stat on Decipher's own printing (Rebel Guard, Rebel Pilot, Tusken Raider: POWER ✱)
+            # prints a heavy asterisk the size of the digits, not the font's small raised "*"
+            star_val = card.get("decipher_print") and value in ("*", "✶") and card["template"] != "creature-dc"
             # Decipher sets the value at the right end of its box (ARMOR      5, LANDSPEED    2 on starships and
             # vehicles; POWER 5 / ABILITY 6 fill theirs) — except a character's wide third box (ARMOR 5 follows the
             # label, Boba Fett). Bill 2026-10-13 (Jabba's Space Cruiser (V)).
@@ -2855,7 +2858,7 @@ def build_html(card: dict) -> str:
                 # full height, squeezed horizontally to the well (as the slips print MAINTENANCE DROID) — fitlab JS
                 lab_style = f' class="lab fitlab" data-avail="{w - 2 * t.get("stat_pl", 16)}" style="white-space:nowrap;display:inline-block;transform-origin:left center"'
             parts.append(f'<div class="stat"{stat_min} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:68px">'
-                         f'<span{lab_style if lab_style else " class=lab"}>{esc(label)}</span>{f'<span class="{vcls}"{gap_style if vcls == "val" else ""}>' + esc(value) + "</span>" if value and not (value == "✶" and card["template"] == "creature-dc") else ""}'
+                         f'<span{lab_style if lab_style else " class=lab"}>{esc(label)}</span>{f'<span class="{vcls}"{gap_style if vcls == "val" else ""}>' + (f'<span style="font-family:DejaVu Sans;font-weight:bold;font-size:0.9em;position:relative;top:4px">✱</span>' if star_val else esc(value)) + "</span>" if value and not (value == "✶" and card["template"] == "creature-dc") else ""}'
                          f'{f'<span class="{vcls}" style="transform:none;margin-right:{t.get("stat_pl", 16) + 10}px;padding-bottom:2px">' + dc_star_img(47) + "</span>" if value == "✶" and card["template"] == "creature-dc" else ""}</div>')
     if card.get("stat_icon") and t.get("stats_y"):   # a round icon left of the stat row (Mon Mothma (V): the Republic crest)
         sx0 = (stat_boxes(t, 3) or t["stats"])[0][0]

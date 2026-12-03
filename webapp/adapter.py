@@ -257,11 +257,19 @@ def pc_shorthand(t: str) -> str:
     return t
 
 
-def quotes(t: str) -> str:
+def quotes(t: str, dset: int | None = None) -> str:
     """The PC JSON writes printed double quotes as single ones: 'Vehicle with armor' -> “Vehicle with armor”. Lore
     (rev 84): every quoted run prints in double curly quotes, Premiere to the PC's Virtual Sets ("What was that?" …
-    "affect mind", Affect Mind; "It’s a good bet …", Perimeter Scan (V))."""
-    return re.sub(r"(?<![\w])'(.+?)'(?![\w])", "\u201c\\1\u201d", t)
+    "affect mind", Affect Mind; "It’s a good bet …", Perimeter Scan (V)). Rev 89 (#1306): on Decipher's own printings a
+    quoted single WORD prints in single quotes, as in game text (WED-9-M1 'Bantha' Droid ‘bantha’, WED15-I662
+    'Treadwell' Droid ‘Eyesixsixtoo’, Rayc Ryjerd ‘honest’, Bowcaster ‘quarrels’, Dr. Evazan ‘doctor.’, Physical Choke ‘persuasion’);
+    a phrase, or a lore that is one spoken word, stays double (“Sand People.”, “power sucker.”, “Rrraaaarrr!”)."""
+    if dset is None:
+        return re.sub(r"(?<![\w])'(.+?)'(?![\w])", "\u201c\\1\u201d", t)
+    t = re.sub(r"[\u201c\u2018](.+?)[\u201d\u2019](?![\w])", r"'\1'", t)
+    whole = lambda m: m.start() == 0 and m.end() == len(t.rstrip())   # the whole lore is one spoken line ("Rrraaaarrr!")
+    return re.sub(r"(?<![\w])'(.+?)'(?![\w])",
+                  lambda m: ("\u201c%s\u201d" if re.search(r"\s", m.group(1).strip()) or whole(m) else "\u2018%s\u2019") % m.group(1), t)
 
 
 # rev 84: a quoted run of game text that names words a card carries ("with 'Death Star' in title") prints in double
@@ -416,7 +424,7 @@ def _gemp_to_spec(c: dict) -> dict:
         a, _, b = title.partition(" / ") if " / " in title else title.partition("/")
         if " / " in title or a.replace("•", "").strip().lower() == b.replace("•", "").strip().lower():
             title = a.strip()
-    if typ in ("Starship", "Vehicle"):
+    if typ in ("Starship", "Vehicle") and "Creature" not in (f.get("subType") or ""):   # rev 89: a creature vehicle is an animal (•Rogue Bantha prints upright)
         title = ship_italics(title)
     exp = SETS.get(str(c.get("set")))
     # the black caption strip is blank by default (Bill 2026-10-15): only some PC virtual cards print text there
@@ -499,7 +507,7 @@ def _gemp_to_spec(c: dict) -> dict:
         spec["expansion"] = SETS[str(c["_print_base_set"])]   # rev 71: the sphere of the Decipher card it was printed on (Baktoid Armor Workshop: Coruscant)
     if not spec.get("expansion") and pc_era:   # (V) cards keep the original card's sphere (Overseeing It Personally (V): DS2)
         spec["expansion"] = BASE_EXP.get(re.sub(r"[^a-z0-9]", "", title.lower().replace("•", "")))
-    spec["lore"] = quotes(spec["lore"])
+    spec["lore"] = quotes(spec["lore"], _dset(c))
     if typ != "Objective" and "/" in (f.get("title") or "") and title != strip_printing(f.get("title") or ""):   # flip card text joined to the other side's: "…unpiloted).May not…"
         spec["game_text"] = re.split(r"(?<=[.)!])(?=[A-Z•])", spec["game_text"], maxsplit=1)[0]
     spec["game_text"] = ship_text(maintenance(gt_quotes(spec["game_text"], _dset(c))))
@@ -714,6 +722,8 @@ def _gemp_to_spec(c: dict) -> dict:
         # the printed steps start with the Jedi Test icon and a bold verb: "[icon] Deploy … [icon] Target … [icon] Attempt"
         # rev 84: also after "test completed:" (Size Matters Not, Great Warrior: "[icon] Place"; You Must Confront Vader: "[icon] Leave")
         spec["game_text"] = re.sub(r"(^|(?<=[.):] ))(Deploy|Target|Attempt|Place|Leave|Required|Reward)\b", r"{ga:jedi-test}*\2*", spec["game_text"])
+        if _dset(c):   # rev 89 (#1306): Decipher sets the Mentor / Apprentice definitions as their own italic paragraph (Great Warrior)
+            spec["game_text"] = re.sub(r" (Mentor: .*)$", lambda m: "\n_" + m.group(1).replace("_", "") + "_", spec["game_text"], flags=re.S)
     elif typ == "Mission":   # Virtual Block Missions (Rebel Aces) / Critical Missions (Spice Mine Operations)
         spec["slip_type"] = "Critical Mission" if sub == "Critical" else "Mission"
         spec["card_type"] = spec["slip_type"].upper()
