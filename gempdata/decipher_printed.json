@@ -2279,8 +2279,8 @@
   "_page": "Restricted Access",
   "_image": "CloudCity-D-restrictedaccess-decipher-archive.gif",
   "_label": "printed",
-  "lore": "In an effort to direct Luke toward Vader, Lieutenant Bewil used his control of hatchways and lift tubes to cut off Luke's support, limiting his options and resources.",
-  "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
+  "lore": "In an effort to direct Luke toward Vader, Captain Bewil used his control of hatchways and lift tubes to cut off Luke's support, limiting his options and resources.",
+  "_note": "lore as the physical 600 dpi scan prints it: Captain Bewil (Decipher's website face says Lieutenant; rev 84 rule, swccg-guild/work#1306)"
  },
  "5_123": {
   "gametext": "Deploy on a prison. When one of your troopers delivers a captive here, you may search your Lost Pile, take any one card into hand and then lose Effect.",
