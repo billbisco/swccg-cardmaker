@@ -36,7 +36,8 @@
    "title": "•After Her! (V)",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Dark/large/afterher.gif",
    "original_title": "•After Her! (V)",
-   "slip_mark": "D2"
+   "slip_mark": "D2",
+   "lore": "“This one’s a decoy!”"
   },
   "1200_3": {
    "title": "•Imperial Detention",
@@ -630,7 +631,8 @@
    "title": "•Imperial Detainment",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock1-Dark/large/imperialdetainment.gif",
    "original_title": "•First Strike (V)",
-   "slip_mark": "38E"
+   "slip_mark": "38E",
+   "lore": "“There’ll be no escape for the princess this time.”"
   },
   "1210_44": {
    "title": "•Luke? Luuuuke! (V)",
@@ -697,7 +699,8 @@
    "title": "•Tarkin Doctrine",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock1-Dark/large/tarkindoctrine.gif",
    "original_title": "Fear Will Keep Them In Line (V)",
-   "slip_mark": "52E"
+   "slip_mark": "52E",
+   "lore": "“The regional governors now have direct control over their territories. Fear will keep the local systems in line. Fear of this battle station.”"
   },
   "1210_54": {
    "title": "Undercover (V)",
@@ -852,7 +855,8 @@
    "title": "•Cyclone 1",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock1-Dark/large/cyclone1.gif",
    "original_title": "•••Dune Walker (V)",
-   "slip_mark": "79"
+   "slip_mark": "79",
+   "lore": "Enclosed armored transport adapted for hot climates by replacing tertiary weapons systems with additional Sienar _z23_ heat dissipation units."
   },
   "1210_79": {
    "title": "Bantha (V)",
@@ -1484,7 +1488,8 @@
    "title": "•Hoth Blockade",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock2-Dark/large/hothblockade.gif",
    "original_title": "•Death Squadron (V)",
-   "slip_mark": "28E"
+   "slip_mark": "28E",
+   "lore": "“Make ready to land our troops beyond their energy field and deploy the fleet so that nothing gets off the system.”"
   },
   "1220_32": {
    "title": "•Flagship (V)",
@@ -1595,7 +1600,8 @@
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock2-Dark/large/thequickandeasypath.gif",
    "original_title": "•Bad Feeling Have I (V)",
    "slip_mark": "51E",
-   "concept_credit": "Original concept by Steve Marshall, DeckTech Classic Deck 2003"
+   "concept_credit": "Original concept by Steve Marshall, DeckTech Classic Deck 2003",
+   "lore": "“Ready are you? What know you of ready?”"
   },
   "1220_5": {
    "title": "•Captain Lennox (V)",
@@ -2346,7 +2352,8 @@
    "title": "•Luke's Ultimatum",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock3-Light/large/lukesultimatum.gif",
    "original_title": "•Ultimatum (V)",
-   "slip_mark": "92E"
+   "slip_mark": "92E",
+   "lore": "“Jabba! This is your last chance. Free us or die.”"
   },
   "1240_102": {
    "title": "<>Rebel Cell - Hidden Landing Site",
@@ -2551,7 +2558,8 @@
    "title": "•Tarfful, Wookiee Insurgent",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/tarffulwookieeinsurgent.gif",
    "original_title": "•Wookiee Roar (V)",
-   "concept_credit": "Original concept by Aaron Nelson, Player of the Year 2009"
+   "concept_credit": "Original concept by Aaron Nelson, Player of the Year 2009",
+   "lore": "*Leader*."
   },
   "1272_19": {
    "title": "•Planetary Defenses (V)",
@@ -2577,7 +2585,8 @@
   "1274_15": {
    "title": "•Mace Windu, Master Of The Order",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/macewindumasteroftheorder.gif",
-   "original_title": "•Mace Windu (V)"
+   "original_title": "•Mace Windu (V)",
+   "lore": "Senior *Jedi Council member* who maintains rigorous adherence to the Code. Sent Qui-Gon to Naboo to accompany the Queen and learn more about the mysterious “dark warrior.”"
   },
   "1274_4": {
    "title": "•Tibanna Floating Refinery",
@@ -2589,32 +2598,38 @@
   "1281_27": {
    "title": "•Han Solo, Innocent Scoundrel",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/hansoloinnocentscoundrel.gif",
-   "original_title": "•Innocent Scoundrel (V)"
+   "original_title": "•Innocent Scoundrel (V)",
+   "lore": "“Well, that was a long time ago. I’m sure he’s forgotten about that.” Since he needed Calrissian’s help, Han regretted having introduced Lando to the Tonnika sisters."
   },
   "1281_28": {
    "title": "•Kyle Katarn",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/kylekatarn.gif",
-   "original_title": "Ralltiir Operative (V)"
+   "original_title": "Ralltiir Operative (V)",
+   "lore": "*Scoundrel*."
   },
   "1281_32": {
    "title": "•Imperial Navigation Charts",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/imperialnavigationcharts.gif",
-   "original_title": "Revolution (V)"
+   "original_title": "Revolution (V)",
+   "lore": "Spies and informants gave Rebels vital data to plan strategic turnabouts, create local insurgencies, and hamper Imperial activities."
   },
   "1281_33": {
    "title": "•Redeemed Apprentice",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/redeemedapprentice.gif",
-   "original_title": "•I Feel The Conflict (V)"
+   "original_title": "•I Feel The Conflict (V)",
+   "lore": "“I know there is good in you. The Emperor hasn’t driven it from you fully.”"
   },
   "1281_34": {
    "title": "•Scoundrel's Bravado",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/scoundrelsbravado.gif",
-   "original_title": "Surprise Assault (V)"
+   "original_title": "Surprise Assault (V)",
+   "lore": "Imperial troops with strict orders are often caught off-guard by innovative Rebel ambushes, sneak attacks, or sabotage efforts."
   },
   "1281_35": {
    "title": "•Scoundrel's Charm",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/scoundrelscharm.gif",
-   "original_title": "•You Do Have Your Moments (V)"
+   "original_title": "•You Do Have Your Moments (V)",
+   "lore": "Sarcastic. Sardonic. Irreverent. Impertinent. Exasperating. Disrespectful. Outrageous and charming. Han was a scoundrel but Leia began to realize that she loved him."
   },
   "1281_36": {
    "title": "•Scoundrel's Ingenuity",
@@ -12195,7 +12210,8 @@
   "601_13": {
    "title": "•Jango Fett, The Assassin",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/jangofetttheassassin.gif",
-   "original_title": "Lando System? (V)"
+   "original_title": "Lando System? (V)",
+   "lore": "Trade Federation. *Scout*."
   },
   "601_134": {
    "title": "•Antilles Maneuver (V)",
@@ -12367,7 +12383,8 @@
    "title": "Elegant Lightsaber",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock5-Light/large/elegantlightsaber.gif",
    "original_title": "•Inconsequential Barriers (V)",
-   "slip_mark": "86"
+   "slip_mark": "86",
+   "lore": "The lightsaber is an extremely versatile weapon, making a Jedi a rather difficult opponent to slow down. “This is impossible!”"
   },
   "601_165": {
    "title": "•Ki-Adi-Mundi (V)",
@@ -12404,7 +12421,8 @@
   "601_17": {
    "title": "•Ket Maliss, Shadow Killer",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/ketmalissshadowkiller.gif",
-   "original_title": "Ket Maliss (V)"
+   "original_title": "Ket Maliss (V)",
+   "lore": "Highly valued by Jabba the Hutt and other gangsters. Ket Maliss, Prince Xizor’s “shadow killer,” has unknown but undoubtedly lethal business in Mos Eisley. *Assassin*."
   },
   "601_170": {
    "title": "••Jedi Starfighter",
@@ -12450,7 +12468,8 @@
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock5-Light/large/welltakethelongway.gif",
    "original_title": "•Security Control (V)",
    "slip_mark": "63E",
-   "concept_credit": "Original concept by Scott Lingrell, Playtest Contest Winner 2003"
+   "concept_credit": "Original concept by Scott Lingrell, Playtest Contest Winner 2003",
+   "lore": "Actions borne of the love for one’s planet can heavily outweigh those generated from simple battle orders."
   },
   "601_177": {
    "title": "•4-LOM With Concussion Rifle (V)",
@@ -12485,7 +12504,8 @@
    "title": "•Count Dooku",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock9-Dark/large/countdooku.gif",
    "original_title": "Dark Maneuvers (V)",
-   "copyright": "Artwork not affiliated or endorsed by Lucasfilm Ltd."
+   "copyright": "Artwork not affiliated or endorsed by Lucasfilm Ltd.",
+   "lore": "Serennoian *leader*. Trade Federation."
   },
   "601_182": {
    "title": "•DS-61-5",
@@ -12605,7 +12625,8 @@
   "601_2": {
    "title": "•Boba Fett, Prepared Hunter",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/bobafettpreparedhunter.gif",
-   "original_title": "•Hidden Weapons (V)"
+   "original_title": "•Hidden Weapons (V)",
+   "lore": "Boba Fett’s Mandalorian armor was so versatile that his opponents never knew what to expect. *Bounty hunter*. *Assassin*."
   },
   "601_20": {
    "title": "•Mercenary Slavers",
@@ -12641,7 +12662,8 @@
    "title": "•Blockade Support Ship",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/blockadesupportship.gif",
    "original_title": "◊Trade Federation Droid Control Ship (V)",
-   "slip_mark": "2 • 15"
+   "slip_mark": "2 • 15",
+   "lore": "These heavily modified battleships are used to control and direct the Trade Federation automated army. Easily identified by its array of sensors and antennae."
   },
   "601_205": {
    "title": "•Boba Fett In Slave I (V)",
@@ -12766,7 +12788,8 @@
   "601_221": {
    "title": "•Commander Narra",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/commandernarra.gif",
-   "original_title": "•Ryle Torsyn (V)"
+   "original_title": "•Ryle Torsyn (V)",
+   "lore": "Rogue Squadron *leader*."
   },
   "601_222": {
    "title": "•Derek 'Hobbie' Klivian (V)",
@@ -12833,7 +12856,8 @@
   "601_232": {
    "title": "•A Good Blaster At Your Side",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/agoodblasteratyourside.gif",
-   "original_title": "•Sorry About The Mess (V)"
+   "original_title": "•Sorry About The Mess (V)",
+   "lore": "“I’ve been looking forward to this for a long time.” “Yes, I’ll bet you have.” Han abruptly ended his conversation with Greedo and flipped Wuher a credit to pay for the cleanup."
   },
   "601_233": {
    "title": "•Beldon's Eye (V)",
@@ -13095,7 +13119,8 @@
   "601_30": {
    "title": "•Wookiee Subjugation",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/wookieesubjugation.gif",
-   "original_title": "•Frustration (V)"
+   "original_title": "•Frustration (V)",
+   "lore": "“Rrraaaarrr!”"
   },
   "601_31": {
    "title": "•A Useless Gesture (V)",
@@ -13124,7 +13149,8 @@
    "title": "•Firepower (V)",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Dark/large/firepower.gif",
    "original_title": "•Firepower (V)",
-   "slip_mark": "D13"
+   "slip_mark": "D13",
+   "lore": "“About twenty guns. Some on the surface, some on the towers.”"
   },
   "601_37": {
    "title": "I Find Your Lack Of Faith Disturbing (V)",
@@ -13186,7 +13212,8 @@
    "title": "•Jaina Solo",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock9-Light/large/jainasolo.gif",
    "original_title": "•Karie Neth (V)",
-   "concept_credit": "Original concept by The Advocate Team, PC Volunteer Award 2011"
+   "concept_credit": "Original concept by The Advocate Team, PC Volunteer Award 2011",
+   "lore": "Female Rogue Squadron pilot. *Padawan*."
   },
   "601_47": {
    "title": "Jedi Levitation (V)",
@@ -13213,7 +13240,8 @@
   "601_50": {
    "title": "•Lando Calrissian, Unlikely Hero",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/landocalrissianunlikelyhero.gif",
-   "original_title": "•Punch It! (V)"
+   "original_title": "•Punch It! (V)",
+   "lore": "Ever since Lando’s ‘little’ maneuver at the Battle of Taanab, his piloting skills had become legendary. *Scoundrel* and *gambler*."
   },
   "601_51": {
    "title": "•Let The Wookiee Win (V)",
@@ -13238,7 +13266,8 @@
    "title": "•Master Kenobi",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/masterkenobi.gif",
    "original_title": "Alter (Premiere) (Light) (V)",
-   "errata_mark": "E"
+   "errata_mark": "E",
+   "lore": "A user of the Force can alter the environment to affect the minds of others. “The Force can have a strong influence on the weak-minded.”"
   },
   "601_55": {
    "title": "•Padme Naberrie (V)",
@@ -13295,7 +13324,8 @@
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock5-Light/large/yodagreatwarrior.gif",
    "original_title": "•Yoda’s Hope (V)",
    "slip_mark": "56E",
-   "concept_credit": "Original concept by Steven Lewis, Tennessee States 2006"
+   "concept_credit": "Original concept by Steven Lewis, Tennessee States 2006",
+   "lore": "“You must feel the Force around you. Here, between you, me, the tree, the rock, everywhere! Yes, even between the land and the ship.”"
   },
   "601_63": {
    "title": "•Yub Yub, Commander",
@@ -13306,13 +13336,15 @@
    "title": "•Affect Mind (V)",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Light/large/affectmind.gif",
    "original_title": "•Affect Mind (V)",
-   "slip_mark": "D35"
+   "slip_mark": "D35",
+   "lore": "“What was that?” The Jedi power known as “affect mind” is often used to create minor distractions, allowing Jedi to elude enemies rather than engage them in battle."
   },
   "601_67": {
    "title": "•Simple Tricks And Nonsense",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Light/large/simpletricksandnonsense.gif",
    "original_title": "•You Will Take Me To Jabba Now (V)",
-   "slip_mark": "D51"
+   "slip_mark": "D51",
+   "lore": "“Et tu taka bu Jabba now.”"
   },
   "601_69": {
    "title": "•Weapons Display (V)",
@@ -13422,7 +13454,8 @@
    "title": "•Gift Of The Master",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock4-Dark/large/giftofthemaster.gif",
    "original_title": "•You Cannot Hide Forever (V)",
-   "slip_mark": "24"
+   "slip_mark": "24",
+   "lore": "“Give yourself to the dark side. It is the only way you can save your friends.”"
   },
   "601_86": {
    "title": "•Grand Moff Tarkin (V)",
@@ -13479,7 +13512,8 @@
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/onebeautifulthing.gif",
    "original_title": "Those Rebels Won’t Escape Us (V)",
    "art_credit": "Image courtesy of Julia",
-   "art_credit_position": "bottom bar"
+   "art_credit_position": "bottom bar",
+   "lore": "“I don’t know how we’re gonna get out of this one.”"
   },
   "601_93": {
    "title": "•Prepared Defenses (V)",
@@ -13688,12 +13722,14 @@
    "title": "•Biggs, Rogue Legend",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/biggsroguelegend.gif",
    "original_title": "•Biggs Darklighter (V)",
-   "slip_mark": "31"
+   "slip_mark": "31",
+   "lore": "Piloted Red 3 at Battle of Yavin. Childhood friend of Luke. Led mutiny on _Rand Ecliptic_ and theft of _Ecliptic_ from shipyards on Bestine. _Ecliptic_ Evaders emblem on helmet."
   },
   "pc-legacy:5383": {
    "title": "•Black Market Blaster",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/blackmarketblaster.gif",
-   "original_title": "Disruptor Pistol (V)"
+   "original_title": "Disruptor Pistol (V)",
+   "lore": "Illegal weapon easily purchased by Rebel suppliers on the black market. Rechargeable energy packs make it a cost-effective weapon."
   },
   "pc-legacy:5385": {
    "title": "•Blockade Flagship: Prison",
@@ -13705,7 +13741,8 @@
    "title": "•Booster Terrik",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/boosterterrik.gif",
    "original_title": "Merc Sunlet (V)",
-   "concept_credit": "Original concept by Kevin Jaap, UK Year Starter 2011"
+   "concept_credit": "Original concept by Kevin Jaap, UK Year Starter 2011",
+   "lore": "Corellian *information broker*."
   },
   "pc-legacy:5392": {
    "title": "•BoShek, Brash Smuggler",
@@ -13767,7 +13804,8 @@
   "pc-legacy:5415": {
    "title": "•Chewbacca, Walking Carpet",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/chewbaccawalkingcarpet.gif",
-   "original_title": "•Captive Fury (V)"
+   "original_title": "•Captive Fury (V)",
+   "lore": "Wookiee *scoundrel*."
   },
   "pc-legacy:5419": {
    "title": "•Chewie's AT-ST (V)",
@@ -13833,7 +13871,8 @@
    "title": "•Commander Adar Tallon",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock9-Light/large/commanderadartallon.gif",
    "original_title": "•••Green Squadron Pilot (V)",
-   "concept_credit": "Original concept by Darren Pilbeam, 2012 EuroWorlds Qualifier"
+   "concept_credit": "Original concept by Darren Pilbeam, 2012 EuroWorlds Qualifier",
+   "lore": "*Leader*."
   },
   "pc-legacy:5444": {
    "title": "•Commander Wedge Antilles (V)",
@@ -13968,7 +14007,8 @@
    "title": "•Emperor's Sinister Plans",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/emperorssinisterplans.gif",
    "original_title": "•Critical Error Revealed (V)",
-   "slip_mark": "37"
+   "slip_mark": "37",
+   "lore": "*Hologram* technology allows efficient communication of complex intelligence during war room briefings."
   },
   "pc-legacy:5511": {
    "title": "•Endor Celebration (V)",
@@ -14075,7 +14115,8 @@
    "title": "•Grrrghrrrgh!",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock5-Light/large/grrrghrrrgh.gif",
    "original_title": "•Let The Wookiee Win (V)",
-   "slip_mark": "61E"
+   "slip_mark": "61E",
+   "lore": "“It’s not wise to upset a Wookiee.” “But sir, nobody worries about upsetting a droid.” “That’s ‘cause a droid don’t pull people’s arms out of their sockets when they lose.”"
   },
   "pc-legacy:5557": {
    "title": "•Guardian's Lightsaber",
@@ -14309,7 +14350,8 @@
    "original_title": "Ralltiir Operative (V)",
    "art_credit": "Image courtesy of Koda Vonnor (Vonnor Design)",
    "art_credit_position": "bottom bar",
-   "copyright": "Artwork not affiliated or endorsed by Lucasfilm Ltd."
+   "copyright": "Artwork not affiliated or endorsed by Lucasfilm Ltd.",
+   "lore": "*Scoundrel*."
   },
   "pc-legacy:5662": {
    "title": "•Lando Calrissian, Scoundrel (V)",
@@ -14340,7 +14382,8 @@
    "title": "•Leia, Optimistic Leader",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Light/large/leiaoptimisticleader.gif",
    "original_title": "It Could Be Worse (V)",
-   "slip_mark": "67"
+   "slip_mark": "67",
+   "lore": "*Spy*. After escaping Detention Block AA-23, Rebels found themselves in the trash compactor. Leia pointed out, “It could be worse.” It soon was."
   },
   "pc-legacy:5680": {
    "title": "•Let's Go Left (V)",
@@ -14397,7 +14440,8 @@
   "pc-legacy:5700": {
    "title": "•Luke Skywalker, Rebel Hero",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/lukeskywalkerrebelhero.gif",
-   "original_title": "Captive Pursuit (V)"
+   "original_title": "Captive Pursuit (V)",
+   "lore": "Rogue Squadron pilot."
   },
   "pc-legacy:5704": {
    "title": "•Luke, Trust Me",
@@ -14415,7 +14459,8 @@
   "pc-legacy:5716": {
    "title": "•Mace Windu, Master Of The Order (AI)",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/macewindumasteroftheorderai.gif",
-   "original_title": "•Mace Windu (V)"
+   "original_title": "•Mace Windu (V)",
+   "lore": "Senior *Jedi Council member* who maintains rigorous adherence to the Code. Sent Qui-Gon to Naboo to accompany the Queen and learn more about the mysterious “dark warrior.”"
   },
   "pc-legacy:5717": {
    "title": "•Major Haash'n (V)",
@@ -14542,7 +14587,8 @@
    "title": "•Nien Nunb, Sullustan Smuggler",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock9-Light/large/niennunbsullustansmuggler.gif",
    "original_title": "•Nien Nunb (V)",
-   "concept_credit": "Original concept by Matthew Harrison-Trainor, Online League 2013"
+   "concept_credit": "Original concept by Matthew Harrison-Trainor, Online League 2013",
+   "lore": "Brilliant navigator. Former SoroSuub employee. Turned to pirating when that corporation backed the Empire. Tall for a Sullustan."
   },
   "pc-legacy:5768": {
    "title": "•Obi-Wan Kenobi, Padawan Learner (V) (AI)",
@@ -14554,7 +14600,8 @@
    "title": "•Obi-Wan, Crazy Wizard",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Light/large/obiwancrazywizard.gif",
    "original_title": "Old Ben (V)",
-   "slip_mark": "68"
+   "slip_mark": "68",
+   "lore": "“That old man’s just a crazy wizard.” Obi-Wan lived in Tatooine’s deserts for years... ready for the right moment to act."
   },
   "pc-legacy:5773": {
    "title": "•Odin Nesloor & •First Aid",
@@ -14566,7 +14613,8 @@
    "title": "•Oh, He's Not Dead, Not Yet",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/ohhesnotdeadnotyet.gif",
    "original_title": "•Return Of A Jedi (V)",
-   "slip_mark": "41"
+   "slip_mark": "41",
+   "lore": "“Where did you dig up that old fossil?” “I don’t think he exists anymore.” “Surely he must be dead by now.” “I can’t believe he’s gone.” “Oh, he’s not dead, not yet.” Obi’s back!"
   },
   "pc-legacy:5778": {
    "title": "•Ounee Ta (Premium) (V)",
@@ -14630,7 +14678,8 @@
   "pc-legacy:5800": {
    "title": "•Planetary Shiel",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/planetaryshield.gif",
-   "original_title": "•Planetary Defenses (V)"
+   "original_title": "•Planetary Defenses (V)",
+   "lore": "Key installations are protected from bombardment by a complex network of early warning sensors, emergency shields and fast response fighters."
   },
   "pc-legacy:5803": {
    "title": "•Plo Koon (V)",
@@ -14685,7 +14734,8 @@
   "pc-legacy:5835": {
    "title": "•Rebel Sacrifice",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/rebelsacrifice.gif",
-   "original_title": "Noble Sacrifice (V)"
+   "original_title": "Noble Sacrifice (V)",
+   "lore": "“You can’t win Darth. If you strike me down I shall become more powerful than you can possibly imagine.” Obi-Wan’s sacrifice gave the Rebels time to escape."
   },
   "pc-legacy:5839": {
    "title": "Rebel Strike Team / Garrison Destroyed (V)",
@@ -14762,7 +14812,8 @@
    "title": "Return Of The Jedi",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Light/large/returnofthejedi.gif",
    "original_title": "•Our Only Hope (V)",
-   "slip_mark": "86"
+   "slip_mark": "86",
+   "lore": "“The Emperor knew, as I did, if Anakin were to have any offspring, they would be a threat to him.”"
   },
   "pc-legacy:5872": {
    "title": "•Roche (V)",
@@ -14778,7 +14829,8 @@
    "title": "•Rogue Squadron Tactics",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/roguesquadrontactics.gif",
    "original_title": "•Draw Their Fire (V)",
-   "concept_credit": "Original concept by Matt Sokol, Yavin 4 Regionals 2009"
+   "concept_credit": "Original concept by Matt Sokol, Yavin 4 Regionals 2009",
+   "lore": "“I’m going to cut across the axis and try and draw their fire.”"
   },
   "pc-legacy:5875": {
    "title": "Rogue Squadron X-wing",
@@ -14827,7 +14879,8 @@
    "title": "•Senator Leia Organa",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock4-Light/large/senatorleiaorgana.gif",
    "original_title": "•Princess Organa (V)",
-   "slip_mark": "72"
+   "slip_mark": "72",
+   "lore": "Adopted by Bail Organa. Former senator of Alderaan. Natural *leader*. Helped steal the Death Star Plans. A key figure in the Rebel Alliance."
   },
   "pc-legacy:5905": {
    "title": "•Senator Mon Mothma",
@@ -14863,13 +14916,15 @@
    "title": "•Snowspeeder Garrison",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Light/large/snowspeedergarrison.gif",
    "original_title": "Attack Pattern Delta (V)",
-   "slip_mark": "114"
+   "slip_mark": "114",
+   "lore": "*Enclosed*."
   },
   "pc-legacy:5916": {
    "title": "•So This Is How Liberty Dies",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock5-Light/large/sothisishowlibertydies.gif",
    "original_title": "•Vote Now! (Light) (V)",
-   "slip_mark": "62"
+   "slip_mark": "62",
+   "lore": "“Vote now! Vote now! Vote now!”"
   },
   "pc-legacy:5917": {
    "title": "•Solo Han (V)",
@@ -14937,7 +14992,8 @@
   "pc-legacy:5954": {
    "title": "•Temporary Foothold",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/temporaryfoothold.gif",
-   "original_title": "•Suppressive Fire (V)"
+   "original_title": "•Suppressive Fire (V)",
+   "lore": "Echo Base heavy weapons units provided covering fire, allowing Alliance personnel to escape Hoth."
   },
   "pc-legacy:5955": {
    "title": "•Ten Numb (V)",
@@ -15031,7 +15087,8 @@
   "pc-legacy:5992": {
    "title": "•Use The Force",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Light/large/usetheforce.gif",
-   "original_title": "••Stone Pile (V)"
+   "original_title": "••Stone Pile (V)",
+   "lore": "“Use the Force. Yes... Now, the stone. Feel it.”"
   },
   "pc-legacy:5994": {
    "title": "•Uutkik (V)",
@@ -15112,7 +15169,8 @@
    "title": "•What About That Blue One?",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock9-Light/large/whataboutthatblueone.gif",
    "original_title": "•Artoo, Come Back At Once! (V)",
-   "concept_credit": "Original concept by Darren Pilbeam, UK Championship 2013"
+   "concept_credit": "Original concept by Darren Pilbeam, UK Championship 2013",
+   "lore": "“You haven’t finished with me yet!”"
   },
   "pc-legacy:6024": {
    "title": "Wookiee (V)",
@@ -15215,7 +15273,8 @@
    "title": "•A Sith's Weapon",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/asithsweapon.gif",
    "original_title": "•The Ebb Of Battle (V)",
-   "slip_mark": "08"
+   "slip_mark": "08",
+   "lore": "Lightsaber confrontations are a complex dance of feints, strikes, parries, and footwork. Mistakes are rarely forgiven."
   },
   "pc-legacy:6063": {
    "title": "A Stunning Move / A Valuable Hostage",
@@ -15236,7 +15295,8 @@
    "title": "•According To My Design",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/accordingtomydesign.gif",
    "original_title": "•Insignificant Rebellion (V)",
-   "slip_mark": "20"
+   "slip_mark": "20",
+   "lore": "“Your fleet is lost. And your friends on the Endor moon will not survive. There is no escape, my young apprentice.”"
   },
   "pc-legacy:6075": {
    "title": "•Admiral Pellaeon",
@@ -15285,7 +15345,8 @@
    "title": "•AT-AT Commander",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/atatcommander.gif",
    "original_title": "•••Snowtrooper Officer (V)",
-   "concept_credit": "Original concept by Matthew Harrison-Trainor, Ontario Provincials 2011"
+   "concept_credit": "Original concept by Matthew Harrison-Trainor, Ontario Provincials 2011",
+   "lore": "*Leader*."
   },
   "pc-legacy:6102": {
    "title": "AT-AT Driver (V)",
@@ -15328,12 +15389,14 @@
    "title": "•Bane Malar, Spice Addict",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/banemalarspiceaddict.gif",
    "original_title": "Kessel Operative (V)",
-   "concept_credit": "Original concept by Caleb Foth, South Carolina States 2011"
+   "concept_credit": "Original concept by Caleb Foth, South Carolina States 2011",
+   "lore": "*Black Sun agent*, *assassin* and *bounty hunter*."
   },
   "pc-legacy:6117": {
    "title": "•Battle Droid Squad",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/battledroidsquad.gif",
-   "original_title": "•Drop Your Weapons (V)"
+   "original_title": "•Drop Your Weapons (V)",
+   "lore": "In situations of confrontation, a command high on a battle droid’s priority queue is to neutralize any kind of armament an opponent has."
   },
   "pc-legacy:6118": {
    "title": "•Begin Landing Your Troops & The Dark Path",
@@ -15357,7 +15420,8 @@
    "title": "•Blizzard 4 (V)",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/blizzard4.gif",
    "original_title": "•Blizzard 4 (V)",
-   "slip_mark": "115"
+   "slip_mark": "115",
+   "lore": "Staffed by an experienced crew. Blizzard 4’s role in all engagements is to seek out new terrain uncovered by the initial offensive thrust and unload troops to hold it. *Enclosed*."
   },
   "pc-legacy:6133": {
    "title": "•Blockade Flagship (V)",
@@ -15408,7 +15472,8 @@
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/cadbane.gif",
    "original_title": "Baniss Keeg (V)",
    "slip_mark": "3•01",
-   "concept_credit": "Original concept by Brad Eier, Coruscant Regionals Weekend 2006"
+   "concept_credit": "Original concept by Brad Eier, Coruscant Regionals Weekend 2006",
+   "lore": "*Bounty hunter*."
   },
   "pc-legacy:6156": {
    "title": "•Captain Khurgee (V)",
@@ -15545,13 +15610,15 @@
    "title": "•Darth Vader, Betrayer Of The Jedi",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/darthvaderbetrayerofthejedi.gif",
    "original_title": "•Leave Them To Me (Death Star II) (V)",
-   "slip_mark": "10"
+   "slip_mark": "10",
+   "lore": "“I will deal with them myself.”"
   },
   "pc-legacy:6225": {
    "title": "•Darth Vader, More Machine Than Man",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/darthvadermoremachinethanman.gif",
    "original_title": "•Darth Vader (V)",
-   "errata_mark": "E"
+   "errata_mark": "E",
+   "lore": "Dark Lord of the Sith. Servant of Emperor. Encased in armor with cybernetic life support. Student of Obi-Wan Kenobi. Was the best starpilot in the galaxy. Cunning warrior."
   },
   "pc-legacy:6227": {
    "title": "•••Dathomir Witch",
@@ -15596,7 +15663,8 @@
    "title": "•Deployment Orders",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/deploymentorders.gif",
    "original_title": "•Cease Fire! (V)",
-   "slip_mark": "2 • 06"
+   "slip_mark": "2 • 06",
+   "lore": "The amount of time it takes for a sub-command to transfer to an officer battle droid, and then to the rest of his regiment, is .396 of a second."
   },
   "pc-legacy:6251": {
    "title": "•Desperate Counter (v)",
@@ -15789,7 +15857,8 @@
    "title": "•Greedo with Blaster Pistol",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/greedowithblasterpistol.gif",
    "original_title": "•Jabba’s Through With You (V)",
-   "concept_credit": "Original concept by Brad Eier, Michigan States 2009"
+   "concept_credit": "Original concept by Brad Eier, Michigan States 2009",
+   "lore": "Rodian *assassin* and *bounty hunter*."
   },
   "pc-legacy:6338": {
    "title": "•Grievous' Lightsabers",
@@ -15837,7 +15906,8 @@
    "title": "•He's No Jedi",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/hesnojedi.gif",
    "original_title": "•Twi’lek Advisor (V)",
-   "slip_mark": "35"
+   "slip_mark": "35",
+   "lore": "“He’s no Jedi.”"
   },
   "pc-legacy:6355": {
    "title": "•Hoth: Ice Plains (5th Marker) (V)",
@@ -15881,13 +15951,15 @@
    "title": "IG-227 'Hailfire' Droid Tank",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock9-Dark/large/ig227hailfiredroidtank.gif",
    "original_title": "Ubrikkian 9000 Z001 (V)",
-   "copyright": "Artwork not affiliated or endorsed by Lucasfilm Ltd."
+   "copyright": "Artwork not affiliated or endorsed by Lucasfilm Ltd.",
+   "lore": "*Enclosed*."
   },
   "pc-legacy:6383": {
    "title": "•I'll Take Them Myself",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/illtakethemmyself.gif",
    "original_title": "I Have You Now (V)",
-   "slip_mark": "11"
+   "slip_mark": "11",
+   "lore": "“Several fighters have broken off from the main group. Come with me.” Darth Vader targets his TIE fighter’s fire-linked blaster cannons at the Rebel pilots in the trench."
   },
   "pc-legacy:6390": {
    "title": "Imperial Code Cylinder (V)",
@@ -15924,7 +15996,8 @@
    "title": "Imperial Stormtrooper",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock4-Dark/large/imperialstormtrooper.gif",
    "original_title": "Stormtrooper (V)",
-   "slip_mark": "07"
+   "slip_mark": "07",
+   "lore": "One of countless elite shock troops totally loyal to the Emperor. Unquestioningly follow orders. Willing to sacrifice their lives to accomplish a mission. First-strike forces."
   },
   "pc-legacy:6415": {
    "title": "•Insidious Prisoner",
@@ -15940,7 +16013,8 @@
   "pc-legacy:6427": {
    "title": "•ISB Sector Commander",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/isbsectorcommander.gif",
-   "original_title": "•Lieutenant Tanbris (V)"
+   "original_title": "•Lieutenant Tanbris (V)",
+   "lore": "ISB *leader*."
   },
   "pc-legacy:6430": {
    "title": "It's Worse (V)",
@@ -15960,7 +16034,8 @@
    "original_title": "Lando System? (V)",
    "art_credit": "Image courtesy of Photographer Andrew Kolstad",
    "art_credit_position": "bottom bar",
-   "copyright": "Artwork not affiliated or endorsed by Lucasfilm Ltd."
+   "copyright": "Artwork not affiliated or endorsed by Lucasfilm Ltd.",
+   "lore": "Trade Federation. *Scout*."
   },
   "pc-legacy:6445": {
    "title": "•••Jet Pack (V)",
@@ -16015,7 +16090,8 @@
    "original_title": "Dreadnaught-Class Heavy Cruiser (V)",
    "original_title_italic": "Dreadnaught",
    "slip_mark": "59",
-   "concept_credit": "Original concept by Thomas Caspersen, Sandville V-Lite 2005"
+   "concept_credit": "Original concept by Thomas Caspersen, Sandville V-Lite 2005",
+   "lore": "Introduced during the Clone Wars. 600 meters long. Some have cargo spaces converted to TIE hanger bays. Still used to maintain an Imperial presence in the Outer Rim."
   },
   "pc-legacy:6458": {
    "title": "•Keder The Black (V)",
@@ -16068,7 +16144,8 @@
   "pc-legacy:6476": {
    "title": "•Lady Valarian",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/ladyvalarian.gif",
-   "original_title": "Whiphid (V)"
+   "original_title": "Whiphid (V)",
+   "lore": "Whiphid female *gangster* and *leader*."
   },
   "pc-legacy:6477": {
    "title": "•Lana Dobreed & •Sacrifice",
@@ -16086,7 +16163,8 @@
    "title": "•Leave Them To Me (Death Star II) (V)",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Dark/large/leavethemtomev.gif",
    "original_title": "•Leave Them To Me (Death Star II) (V)",
-   "slip_mark": "D17"
+   "slip_mark": "D17",
+   "lore": "“I will deal with them myself.”"
   },
   "pc-legacy:6483": {
    "title": "•Leave Them To Me (V)",
@@ -16098,7 +16176,8 @@
    "title": "Let's Pass On That",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock4-Dark/large/letspassonthat.gif",
    "original_title": "•Bantha Fodder (V)",
-   "slip_mark": "44"
+   "slip_mark": "44",
+   "lore": "“Uu a‘kingsa riika pagh bagla bis kachata weenow con bantha poodoo.”"
   },
   "pc-legacy:6488": {
    "title": "•Lieutenant Cecius (V)",
@@ -16122,7 +16201,8 @@
    "title": "•Luuke",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/luuke.gif",
    "original_title": "•Release Your Anger (V)",
-   "concept_credit": "Original concept by Darren Pilbeam, UK Champion 2009"
+   "concept_credit": "Original concept by Darren Pilbeam, UK Champion 2009",
+   "lore": "*Assassin* and *clone*."
   },
   "pc-legacy:6508": {
    "title": "•Mandalorian Armor (V)",
@@ -16138,7 +16218,8 @@
    "title": "•Marquand In Blizzard 6",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/marquandinblizzard6.gif",
    "original_title": "•Prepare For A Surface Attack (V)",
-   "slip_mark": "58"
+   "slip_mark": "58",
+   "lore": "Ruthless and well-equipped for both air and ground assault, Vader’s feared Death Squadron came to the icy Rebel Base with total domination in mind. *Enclosed*."
   },
   "pc-legacy:6514": {
    "title": "Massassi Warrior",
@@ -16223,12 +16304,14 @@
    "title": "•Nute Gunray's Bounty",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock5-Dark/large/nutegunraysbounty.gif",
    "original_title": "•Accepting Trade Federation Control (V)",
-   "slip_mark": "19"
+   "slip_mark": "19",
+   "lore": "Palpatine suggested to the Queen that she acquiesce to the Trade Federation, just for the time being."
   },
   "pc-legacy:6551": {
    "title": "•Occupied Territory",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/occupiedterritory.gif",
-   "original_title": "•Cloud City Occupation (V)"
+   "original_title": "•Cloud City Occupation (V)",
+   "lore": "“I advise everyone to leave before more Imperial troops arrive.”"
   },
   "pc-legacy:6554": {
    "title": "•On The Hunt",
@@ -16288,7 +16371,8 @@
    "title": "Protocol Failure",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/protocolfailure.gif",
    "original_title": "•Blasted Droid (V)",
-   "slip_mark": "37"
+   "slip_mark": "37",
+   "lore": "“Oh my! Oh, uh, I’m, I’m terribly sorry. I. . . I didn’t mean to intrude. No, no, no, please don’t get up. No!”"
   },
   "pc-legacy:6584": {
    "title": "•Quietly Observing (V)",
@@ -16335,7 +16419,8 @@
    "title": "•R'tic H'weei",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/rtichweei.gif",
    "original_title": "•Daroe (V)",
-   "dedication": "In memory of Eric White, 1983 - 2011"
+   "dedication": "In memory of Eric White, 1983 - 2011",
+   "lore": "Jawa."
   },
   "pc-legacy:6612": {
    "title": "•Salacious Crumb (V)",
@@ -16416,7 +16501,8 @@
    "title": "•So Be It, Jedi",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock6-Dark/large/sobeitjedi.gif",
    "original_title": "•Young Fool (V)",
-   "slip_mark": "2 • 11"
+   "slip_mark": "2 • 11",
+   "lore": "“Now, young Skywalker . . . you will die.”"
   },
   "pc-legacy:6655": {
    "title": "<>Spaceport Docking Bay (V)",
@@ -16495,7 +16581,8 @@
   "pc-legacy:6693": {
    "title": "•The Inner Circle",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Dark/large/theinnercircle.gif",
-   "original_title": "•A Useless Gesture (V)"
+   "original_title": "•A Useless Gesture (V)",
+   "lore": "Imperial officers aboard the Death Star considered the Rebellion a minor threat."
   },
   "pc-legacy:6694": {
    "title": "•The Modal Nodes' Ommni Box",
@@ -16559,7 +16646,8 @@
    "title": "•Trophy Of A Bounty Hunter",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/trophyofabountyhunter.gif",
    "original_title": "•Abyssin Ornament (V)",
-   "concept_credit": "Original concept by Volunteer Team, PC Volunteer Award 2010"
+   "concept_credit": "Original concept by Volunteer Team, PC Volunteer Award 2010",
+   "lore": "The Abyssins are known for their regenerative abilities. Jabba keeps several statue heads of Abyssin creatures on his repulsorsled."
   },
   "pc-legacy:6718": {
    "title": "•Unexpected Interruption (V)",
@@ -16595,7 +16683,8 @@
    "title": "•Vader's Helmet",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/vadershelmet.gif",
    "original_title": "•The Dark Path (V)",
-   "slip_mark": "16"
+   "slip_mark": "16",
+   "lore": "“If once you start down the dark path, forever will it dominate your destiny. Consume you it will, as it did Obi-Wan’s apprentice.”"
   },
   "pc-legacy:6731": {
    "title": "•Vader's Mask",
@@ -16652,7 +16741,8 @@
    "title": "•Where Are You Taking Them?",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock7-Dark/large/whereareyoutakingthem.gif",
    "original_title": "•Halt! (V)",
-   "concept_credit": "Original concept by Kevin Shannon, MPC Champion 2010"
+   "concept_credit": "Original concept by Kevin Shannon, MPC Champion 2010",
+   "lore": "“Coruscant?”"
   },
   "pc-legacy:6761": {
    "title": "•Where Are You Taking This ... Thing?",
@@ -16689,7 +16779,8 @@
    "title": "•You Cannot Hide Forever (V)",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Dark/large/youcannothideforever.gif",
    "original_title": "•You Cannot Hide Forever (Ref III) (V)",
-   "slip_mark": "D33"
+   "slip_mark": "D33",
+   "lore": "“Give yourself to the dark side. It is the only way you can save your friends.”"
   },
   "pc-legacy:6773": {
    "title": "•You May Start Your Landing (V)",

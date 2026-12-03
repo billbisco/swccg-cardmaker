@@ -1916,3 +1916,20 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     *slaver*." (PC image and master list), not "Trandoshan Assassin and Slaver. Modified his mortar gun …".
   - Bossk With Mortar Gun (V) prints the 1999 copyright line "© LUCASFILM LTD. & TM. TM, ® & © 1999 DECIPHER INC." (PC
     image); the Jabba's Palace 1998 form it got from its base set was wrong.
+- Rev 88 (2026-12-03, swccg-guild/work#1383 follow-up: printed lore for the Virtual Legacy full cards):
+  - 92 Virtual Legacy cards that the master list prints as full cards (`legacy_typeset.json` has their lore lines) had
+    a lore in the PC card data that differs from the printed card. Each now has `card_labels.json` `"lore"` (the rev 87
+    field) with the lore as printed, read from the vector text of `Virtual_Legacy_Final_Master_LS.pdf` /
+    `_DS.pdf` (bold and italic from the PDF's fonts) and checked by eye against the PC card images; typos kept as
+    printed. Bossk With Mortar Gun (V) already had it (rev 87), so 91 entries are new.
+  - Kinds of difference: the data's straight single quotes for printed double quotes; characteristics the card sets in
+    bold (*Leader*., Rogue Squadron *leader*., *Black Sun agent*, *assassin* and *bounty hunter*.); missing or extra
+    words (Nien Nunb, Sullustan Smuggler: no "Smuggler."; Jango Fett, The Assassin: no "Assassin."); words in another
+    order (Chewbacca, Walking Carpet: "Wookiee *scoundrel*." only; Boba Fett, Prepared Hunter; Lando Calrissian,
+    Unlikely Hero); data typos the card does not print ("effecient", "llegal", "Sienar t23", "offense thrust",
+    "Servant of Emperor's"); lore of another card or "Blank" where the card prints a lore (Snowspeeder Garrison
+    "*Enclosed*.", Temporary Foothold, According To My Design, The Inner Circle, Imperial Navigation Charts,
+    Scoundrel's Bravado).
+  - Katana: the PC card image prints "cargo space converted to TIE hangar bays"; the later master list (the current
+    printing) prints "cargo spaces converted to TIE hanger bays", which is what CardMaker renders.
+  - With the printed words, the master list's own line breaks (`legacy_typeset.json` "lines") apply to the lore too.
