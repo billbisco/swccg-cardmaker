@@ -8,7 +8,7 @@ COPY render.py build_vs.py early_slip.py lang_ja.py ./
 COPY assets ./assets
 # rev 77: Japanese printings (lang_ja.py) set in Noto Sans JP (SIL OFL), registered with fontconfig so Chromium finds it by name
 RUN mkdir -p /usr/local/share/fonts/noto-jp && cp /app/assets/fonts/NotoSansJP/*.ttf /usr/local/share/fonts/noto-jp/ && fc-cache -f >/dev/null
-COPY gempdata/Light.json gempdata/Dark.json gempdata/sets.json gempdata/corrections.json gempdata/fill.json gempdata/LightLegacy.json gempdata/DarkLegacy.json gempdata/card_labels.json gempdata/ReflectionsGold.json gempdata/legacy_art.json gempdata/legacy_versions.json gempdata/legacy_typeset.json ./gempdata/
+COPY gempdata/Light.json gempdata/Dark.json gempdata/sets.json gempdata/corrections.json gempdata/fill.json gempdata/LightLegacy.json gempdata/DarkLegacy.json gempdata/card_labels.json gempdata/ReflectionsGold.json gempdata/legacy_art.json gempdata/legacy_versions.json gempdata/legacy_typeset.json gempdata/decipher_printed.json gempdata/decipher_lines.json gempdata/decipher_errata.json ./gempdata/
 COPY cards ./cards
 COPY webapp ./webapp
 RUN mkdir -p /app/out /data && useradd -m -u 10010 cm && chown -R cm /app/out /data

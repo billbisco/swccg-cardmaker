@@ -1933,3 +1933,31 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - Katana: the PC card image prints "cargo space converted to TIE hangar bays"; the later master list (the current
     printing) prints "cargo spaces converted to TIE hanger bays", which is what CardMaker renders.
   - With the printed words, the master list's own line breaks (`legacy_typeset.json` "lines") apply to the lore too.
+- Rev 89 (2026-12-03, swccg-guild/work#1306: black-bordered cards for Decipher's text-only errata):
+  - **Decipher errata version.** `gempdata/decipher_errata.json` (GEMP id -> the GEMP front fields Decipher's errata sets:
+    `gametext`, and `lore` / `title` / `uniqueness` / `power` where it changes them; `_page`, `_year`, `_source`, `_image`
+    name the wiki's Decipher Errata page and Glossary entry). `GET /api/card/<id>?version=decipher-errata` (also `DE` or
+    "Decipher Errata 1998") returns the printed card (`decipher_printed.json` over the GEMP data) with those fields,
+    `decipher_print` on, no errata mark and `maker_mark` on ("swccg.com 2026", Bill 2026-11-22). The response lists it
+    under `versions`. 85 cards (the #1306 set: Decipher's Glossary Version 2.0 / Glossary Supplement words that no
+    printed card carries), each checked word for word against its Glossary entry. Partial errata (Attack Run, Great
+    Warrior, There Is No Conflict, Rebel Strike Team, Rendezvous Point, Spaceport Speeders, Floating Refinery) change
+    only what the Glossary names; the rest is the printed text. Glossary typos stay (Han's Toolkit "1 force", "you
+    characters"). Tusken Raider: the Supplement's "W Power = 1" is its dingbat star; the card keeps POWER ✱ and sets
+    "✱ Power = 1, +½ for each …".
+  - **Starred stats** on Decipher's printings (Rebel Guard, Rebel Pilot, Tusken Raider: POWER ✱) print a heavy ✱ the
+    size of the digits, not the font's small raised asterisk (`render.py` stat boxes; creatures keep the rev 84 star).
+  - **Lore quotes** on Decipher's printings (`adapter.quotes`): a quoted single word prints in single quotes (‘bantha’,
+    ‘Eyesixsixtoo’, ‘honest’, ‘quarrels’, ‘doctor.’, ‘persuasion’, read on the printed faces); a phrase, or a lore that
+    is one spoken word (“Rrraaaarrr!”), stays double. 38 Decipher lores change. PC / Virtual cards keep the rev 84 rule.
+  - **Jedi Tests** on Decipher's printings set "Mentor: … Apprentice: … Each time you complete …" as their own italic
+    paragraph (Great Warrior).
+  - **Creature vehicles** keep an upright title (•Rogue Bantha): `ship_italics` and the ship-name list skip subtype
+    Creature.
+  - `decipher_printed.json`: lore / stats / text read off the printed faces for 23 cards (Tauntaun, Sandspeeder,
+    Snowspeeder "repulsor coil heaters", Surface Defense Cannon "360°", Spaceport Speeders "X-34", Houjix "Dejarik
+    hologram creature", Rebel Pilot / Tusken Raider POWER ✱, Redemption's printed game text, Frustration's
+    [Light Side Force] icon, Thul Fain's Decipher [Independent] icon, Swilla Corey's bold *thief* …; entries marked
+    `_1306`). Printed typos stay (Rebel Tech "joing").
+  - `webapp/Dockerfile` now copies `decipher_printed.json`, `decipher_lines.json` and `decipher_errata.json` (the
+    rev 84 printed-text data was not in the image).
