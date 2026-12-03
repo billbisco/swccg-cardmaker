@@ -479,6 +479,8 @@ def _gemp_to_spec(c: dict) -> dict:
             spec["number"] = str(lab["slip_mark"])
         if not lab.get("copyright") and c.get("_print_base_set"):
             spec["copyright"] = copyright_for(c["_print_base_set"], decipher=False)   # rev 84: the PC slip's form
+        if lab.get("lore"):   # rev 87: the lore the slip prints, where the PC card data carries the Decipher card's longer lore
+            spec["lore"] = lab["lore"]
     if c.get("legacy") and not lab.get("original_title"):   # 2009-2014 Virtual Blocks print "•Title (V)" in the bottom strip (Holotable faces)
         spec["caption"] = (f.get("title") or "").replace("<>", "◊")
     if c.get("legacy"):
@@ -1055,7 +1057,7 @@ def polish_text(t: str, pc_era: bool = True, legacy_version: bool = False) -> st
     return t
 
 
-def apply_version(spec: dict, v: dict, text: bool = True) -> dict:
+def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = None) -> dict:
     """Put one published version's text (gempdata/legacy_versions.json, from legacy-versions-v4) on a Virtual Legacy spec
     (STANDARD rev 71). Everything else (art, frame, title, lore, icons, slip number) stays the printed card's.
     Rev 73: the version's recorded stats (`stats`: destiny …; stat-only versions such as Jedi Survivor (V) PC-E1) go on
@@ -1072,6 +1074,13 @@ def apply_version(spec: dict, v: dict, text: bool = True) -> dict:
                 if row and row[0] == lab:
                     row[1] = str(val)
     spec["version_id"] = v.get("id")
+    # rev 87: a version whose source prints the title differently (the PC card list's "Dash in Rogue 10", "Bossk with
+    # Mortar Gun (V)"): card_labels.json "versions" -> {code or id: {"title": ..., "caption": ...}} (swccg-guild/work#1383)
+    vl = ((labels or {}).get("versions") or {})
+    vl = vl.get(v.get("code") or "") or vl.get(v.get("id") or "") or {}
+    for k in ("title", "caption"):
+        if vl.get(k):
+            spec[k] = vl[k]
     if not text:
         return spec
     t = polish_text(v.get("text") or "", legacy_version=True)
