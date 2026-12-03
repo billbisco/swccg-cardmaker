@@ -871,6 +871,12 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         for k in ("game_text", "dark_text", "game_text_back"):
             if isinstance(c.get(k), str):
                 c[k] = dc_bold(c[k], (spec.get("source") or {}).get("set"), spec.get("slip_type") or "")
+        if isinstance(c.get("lore"), str) and "vehicle" in (spec.get("slip_type") or "").lower():
+            # rev 89e (swccg-guild/work#1306): Decipher set the vehicle characteristic "enclosed" bold in every vehicle
+            # lore, wherever it falls ("**Enclosed** repulsorlift landspeeder", Ubrikkian 9000 Z001; "Modified Incom
+            # T-47 airspeeder. **Enclosed.**", Snowspeeder; "Small, lightly armed, **enclosed** vehicle", Patrol Craft;
+            # 41 printed vehicles checked on the 600 dpi scans, Premiere to Theed Palace)
+            c["lore"] = re.sub(r"(?<![*\w])([Ee]nclosed)(?![*\w])", r"*\1*", c["lore"])
     c.setdefault("number", "")
     ovs = spec.get("style") == "ovs"   # Original Virtual Set remaster look (2002-08 slips) instead of Decipher's printing
     if not ovs:
