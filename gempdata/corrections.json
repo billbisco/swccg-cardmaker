@@ -358,6 +358,42 @@
       "Industrial Automaton"
     ]
   },
+  "1_148": {
+    "lore": [
+      "System of enclosed high-speed vertical and horizontal transport cylinders. Used in space stations, large starships, Death Stars, etc.",
+      "System of enclosed, high-speed vertical and horizontal transport cylinders. Main transportation in space stations and large starships. Uses repulsor field technology."
+    ]
+  },
+  "1_308": {
+    "lore": [
+      "System of enclosed high-speed",
+      "System of enclosed, high-speed"
+    ]
+  },
+  "1_150": {
+    "lore": [
+      "Warren-like enclosed",
+      "Warren-like, enclosed"
+    ]
+  },
+  "1_309": {
+    "lore": [
+      [
+        "Warren-like enclosed",
+        "Warren-like, enclosed"
+      ],
+      [
+        "36 meters longs, 17 meters tall.",
+        "36 meters long. 17 meters tall."
+      ]
+    ]
+  },
+  "5_88": {
+    "lore": [
+      "Enclosed high altitude vehicle",
+      "Enclosed high-altitude vehicle"
+    ]
+  },
   "1001_L5309": {
     "lore": [
       "'Stand By...'",
