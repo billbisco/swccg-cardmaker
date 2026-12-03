@@ -346,6 +346,12 @@
       "'Stand by . . .'"
     ]
   },
+  "1_25": {
+    "lore": [
+      "Industrial Automation",
+      "Industrial Automaton"
+    ]
+  },
   "1001_L5309": {
     "lore": [
       "'Stand By...'",
