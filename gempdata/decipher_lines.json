@@ -1,5 +1,5 @@
 {
- "_comment": "Rev 84 (2): Decipher's printed line breaks, read (OCR, aligned word for word with the card text) from the printed faces on wiki.swccg.com (hires 1497 px scans, Decipher archive 350-367 px). Objective faces 7_135, 7_137, 7_139, 9_61, 10_29, 7_296 (back) read by eye at zoom (rev 84 text setting 6). Keys: lore, game_text, game_text_back (an Objective's back face). Used for decipher_print renders only (render.dc_hint).",
+ "_comment": "Rev 84 (2): Decipher's printed line breaks, read (OCR, aligned word for word with the card text) from the printed faces on wiki.swccg.com (hires 1497 px scans, Decipher archive 350-367 px). Objective faces 7_135, 7_137, 7_139, 9_61, 10_29, 7_296 (back) read by eye at zoom (rev 84 text setting 6). Keys: lore, game_text, game_text_back (an Objective's back face). Used for decipher_print renders only (render.dc_hint). Rev 89c (swccg-guild/work#1306): the printed lore lines of 78 of the 85 Decipher errata cards (and the game text of 5_122, 2_136, 1_112), read from the wiki's 600 dpi scans (OCR, each card checked by eye).",
  "1_7": {
   "game_text": [
    "If present where an opponent’s character just",
@@ -1261,6 +1261,564 @@
    "battle you may place that card out of play.",
    "Flip this card if opponent controls Naboo system or",
    "Theed Palace Throne Room."
+  ]
+ },
+ "7_4": {
+  "lore": [
+   "Served Bail Organa during the Clone Wars. Saved",
+   "Anakin’s lightsaber until he was able to give it to Luke. Hasn’t",
+   "gone by the name Obi-Wan for a long time."
+  ]
+ },
+ "1_19": {
+  "lore": [
+   "Son of Anakin Skywalker. Student of Obi-Wan Kenobi.",
+   "Honed piloting skills while bullseyeing womp rats in Beggar’s",
+   "Canyon aboard T-16 skyhopper."
+  ]
+ },
+ "106_7": {
+  "lore": [
+   "Most Red Squadron pilots trained under Garven Dreis.",
+   "Flew top cover during the Battle of Yavin. Became famous for",
+   "Red 5’s historic attack run."
+  ]
+ },
+ "5_87": {
+  "lore": [
+   "Nebulon-B frigate used as a mobile medical facility.",
+   "Extra cargo space and weapon batteries have been modified",
+   "to allow for more armor and more recovery areas."
+  ]
+ },
+ "4_1": {
+  "lore": [
+   "Luke Skywalker. Son of Anakin. Seeker of Yoda.",
+   "Levitator of rocks. Ignorer of advice. Incapable of impossible.",
+   "Reckless is he."
+  ]
+ },
+ "6_42": {
+  "lore": [
+   "Gambler. Lando Calrissian posed as a guard for",
+   "Jabba in order to spy on the Hutt. Feared that he would be",
+   "recognized by some of Jabba’s companions."
+  ]
+ },
+ "3_138": {
+  "lore": [
+   "The enormous feet of a walker are designed for",
+   "mobility on many types of terrain. They also can be used by",
+   "merciless pilots to crush the Rebellion."
+  ]
+ },
+ "1_324": {
+  "lore": [
+   "Custom-built by Darth Vader. After the Clone Wars, he",
+   "wielded this weapon while hunting down the last of the Jedi.",
+   "Cuts through almost anything except another lightsaber blade."
+  ]
+ },
+ "4_107": {
+  "lore": [
+   "Male Gand. Practitioner of ancient religious findsman",
+   "vocation. Bounty hunter and scout. Gains surprisingly accurate",
+   "information through mystical visions during meditation."
+  ]
+ },
+ "4_93": {
+  "lore": [
+   "Able leader and captain of the Avenger. Was given his",
+   "command by Admiral Ozzel. Treated with suspicion by Darth",
+   "Vader and the Emperor, who distrust Ozzel’s close advisors."
+  ]
+ },
+ "4_100": {
+  "lore": [
+   "Corellian bounty hunter. Assassin trained by the Empire.",
+   "Has reflex-enhancing cyber-implants. Gravely injured during a",
+   "swoop race in the crystal swamp of Agrilat. Blames Han Solo."
+  ]
+ },
+ "3_77": {
+  "lore": [
+   "Merr-Sonn Mark II repeating blaster. Accepts power",
+   "cells from a very wide variety of sources, a benefit for Rebels",
+   "accustomed to scavenging for supplies."
+  ]
+ },
+ "4_14": {
+  "lore": [
+   "Pilot fatigues feature digital technology which can be",
+   "customized for particular starfighters. Increases interface",
+   "efficiency with a newly assigned craft."
+  ]
+ },
+ "3_134": {
+  "lore": [
+   "’‘Fraid there’s not much left. . . I didn’t hit it that hard;",
+   "it musta had a self-destruct.’"
+  ]
+ },
+ "4_131": {
+  "lore": [
+   "To test his theory that he was not in a cave, Han",
+   "blasted the floor. He was right."
+  ]
+ },
+ "4_106": {
+  "lore": [
+   "Hard-working Avenger signal officer. Coordinates and",
+   "tests tractor beam operations. Apprises Executor of his ship’s",
+   "activities and relays orders from the flagship to his captain."
+  ]
+ },
+ "3_25": {
+  "lore": [
+   "Served for many years as a gunner with friend Jek",
+   "Porkins in the Tierfon Yellow Aces. Expert marksmanship",
+   "helped the Alliance earn some of its earliest victories."
+  ]
+ },
+ "4_180": {
+  "lore": [
+   "Merr-Sonn Munitions, Inc. GRS-1 Snare Rifle. Shoots",
+   "liquefied shockstun mist up to 150 meters. Liquid spraynet",
+   "hardens into a translucent web, confining the stunned target."
+  ]
+ },
+ "6_174": {
+  "lore": [
+   "Rapid-fire weapon. Requires three power cells to",
+   "operate. Has no stun setting. Lightweight enough to be stored",
+   "and then quickly mounted when the need arises."
+  ]
+ },
+ "4_108": {
+  "lore": [
+   "Avian jungle-dweller. Fiercely territorial. Uses powerful talons to",
+   "pick up and bear off victims. Carries up to nine times its own",
+   "body weight. Feeds primarily on root lizards and vine snakes."
+  ]
+ },
+ "4_3": {
+  "lore": [
+   "Large, flying jungle predator. One to five meters long, including",
+   "tail. Swoops down and grasps victims in its claws. Young are",
+   "born in mid-flight, as the mother drops from extreme altitude."
+  ]
+ },
+ "1_75": {
+  "lore": [
+   "Efficient cooperation allowed the Rebels to coordinate",
+   "the attack of their small starfighters effectively at the Battle",
+   "of Yavin."
+  ]
+ },
+ "1_168": {
+  "lore": [
+   "Dark Lord of the Sith. Servant of Emperor. Encased",
+   "in armor with cybernetic life support. Student of Obi-Wan",
+   "Kenobi. Was the best starpilot in the galaxy. Cunning warrior."
+  ]
+ },
+ "6_176": {
+  "lore": [
+   "Similar power output to the Atgar P-tower. Equipped",
+   "with a hydraulic coolant system. Effective in dealing with",
+   "raiding swoop gangs."
+  ]
+ },
+ "7_216": {
+  "lore": [
+   "Refines Tibanna gas at mines like those at Cloud City.",
+   "Also used for moisture collection on dry planets."
+  ]
+ },
+ "4_10": {
+  "lore": [
+   "Experienced pilots keep a well equipped toolkit.",
+   "Horizontal boosters, alluvial dampers and hydrospanners aid",
+   "in performing high-tech repairs aboard starships."
+  ]
+ },
+ "2_50": {
+  "lore": [
+   "Dejarik hologram creature. These ferocious-looking",
+   "beasts are gentle, loyal, and often domesticated as guard",
+   "animals or pets on Kinyen, the Gran homeworld."
+  ]
+ },
+ "1_253": {
+  "lore": [
+   "Debris fragments damaged Jek Porkins’ X-wing,",
+   "causing a cascade of computer and flight control failures."
+  ]
+ },
+ "5_90": {
+  "lore": [
+   "Merr-Sonn Model 57. Part of an arms lot purchased",
+   "for the Alliance from a black market dealer on Ord Mantell.",
+   "Carried by Luke as backup for his father’s lightsaber."
+  ]
+ },
+ "4_110": {
+  "lore": [
+   "Silicon-based spaceborne lifeform. Frequently called a ‘power",
+   "sucker.’ Feeds on energy such as stellar radiation and",
+   "electrical discharges. Absorbs minerals from starship hulls."
+  ]
+ },
+ "4_4": {
+  "lore": [
+   "Starship parasite. Flourishes in vacuum of space. Consumes",
+   "radiation and other forms of energy. Chews on power cables.",
+   "Adults have one-meter wingspan. Reproduces by macromiosis."
+  ]
+ },
+ "1_98": {
+  "lore": [
+   "Blast doors seal off compartments during battles,",
+   "hull ruptures or as security measures. Thick doors repel",
+   "blaster rifle shots."
+  ]
+ },
+ "2_136": {
+  "lore": [
+   "Dejarik hologram of a Ng’ok war beast. Foul temper",
+   "gives rise to bad feelings. Has razor-sharp retractable claws.",
+   "Used in many systems to frighten off potential attackers."
+  ],
+  "game_text": [
+   "If opponent just deployed four or more characters",
+   "at same location this turn, prevent all of those",
+   "characters from battling this turn. OR If opponent",
+   "just ‘reacted’ to a battle, cancel the battle."
+  ]
+ },
+ "2_100": {
+  "lore": [
+   "R3 units have larger memory and more advanced",
+   "circuitry than their R1 predecessors, allowing for more",
+   "efficient astrogation plots. R3-T6 served on the Death Star."
+  ]
+ },
+ "1_25": {
+  "lore": [
+   "One of numerous vehicle computer operation droids,",
+   "manufactured by Industrial Automation. This unit, R4-E1, is a",
+   "companion of BoShek. Rambunctious. Fiercely independent."
+  ]
+ },
+ "1_193": {
+  "lore": [
+   "Typical multiple-use droid. Controls and repairs",
+   "vehicles and computers. R4-M9 was once used by the Empire",
+   "to pull data from Tantive IV’s computer banks."
+  ]
+ },
+ "6_34": {
+  "lore": [
+   "An ‘honest’ smuggler. Working for Jabba to pay off",
+   "debts for his ship. Rycar’s son. Even more of an idiot."
+  ]
+ },
+ "1_26": {
+  "lore": [
+   "Galen Torg was selected for honor guard duty during",
+   "ceremony following the Battle of Yavin. He is typical of the",
+   "hard-working, unsung heroes in the Rebel Alliance."
+  ]
+ },
+ "1_27": {
+  "lore": [
+   "Lt. Wenton Chan, from Corulag, is typical of the raw",
+   "pilots who volunteer for dangerous duty in the Rebellion. Few",
+   "have Academy training. Most learn piloting on skyhoppers."
+  ]
+ },
+ "1_60": {
+  "lore": [
+   "Rebel strategists worked under master tactician",
+   "General Dodonna. They devised an unorthodox battle plan to",
+   "destroy the Death Star at the Battle of Yavin."
+  ]
+ },
+ "2_18": {
+  "lore": [
+   "Lt. Pello Scrambas is a typical veteran officer in the",
+   "Rebel forces. Loyally served the Organa family for nearly two",
+   "decades as a guard for the Royal House of Alderaan."
+  ]
+ },
+ "2_19": {
+  "lore": [
+   "Del Goren, typical expert in communications and",
+   "scanner jamming, served aboard the Rebel privateer corvette",
+   "_Spiral_ before joing the Alliance High Command."
+  ]
+ },
+ "1_29": {
+  "lore": [
+   "X-wing pilot Garven Dreis. Led Red Squadron at the",
+   "Battle of Yavin, and fired an unsuccessful shot at the Death",
+   "Star thermal exhaust port. Served at Dantooine Rebel base."
+  ]
+ },
+ "5_122": {
+  "lore": [
+   "In an effort to direct Luke toward Vader, Captain",
+   "Bewil used his control of hatchways and lift tubes to cut off",
+   "Luke’s support, limiting his options and resources."
+  ],
+  "game_text": [
+   "Insert in your Reserve Deck. When Effect reaches top",
+   "it is lost, along with all opponent’s insert cards there.",
+   "Reshuffle. (Immune to Alter.) OR Deploy between two",
+   "mobile sites. Opponent’s characters may pass only if",
+   "aboard a Lift Tube or opponent uses +1 Force each."
+  ]
+ },
+ "2_76": {
+  "lore": [
+   "Fled into the wilderness after mistreatment by a",
+   "young Tusken Raider. Raised by moisture farmer. Friendly",
+   "toward strangers, but attacks Tusken Raiders on sight."
+  ]
+ },
+ "7_156": {
+  "lore": [
+   "Incom T-47 airspeeder adapted for use in hot, dry",
+   "conditions. Maximum speed 600 kilometers per hour. Drive",
+   "section left exposed for easier maintenance. Enclosed."
+  ]
+ },
+ "5_152": {
+  "lore": [
+   "Using the power of the dark side, Vader caused Luke",
+   "to lose his confidence and question his sense of direction."
+  ]
+ },
+ "6_173": {
+  "lore": [
+   "Repulsorlift engine. 9.2 meters long. Controlled by",
+   "two directional steering vanes. Jabba’s fleet of skiffs is",
+   "maintained by Barada."
+  ]
+ },
+ "6_88": {
+  "lore": [
+   "Top speed of 250 kph. Repulsorlift engine. Equipped",
+   "with two electromagnetic load lifters. Frequently used by",
+   "shipping companies to transfer cargo between freighters."
+  ]
+ },
+ "3_69": {
+  "lore": [
+   "Modified Incom T-47 airspeeder. Enclosed. Adapted to",
+   "the cold by installation of repulsor coil heaters. Rebels typically",
+   "nickname converted speeders after the intended environment."
+  ]
+ },
+ "1_112": {
+  "lore": [
+   "Spaceport Speeders buys, trades and sells floaters.",
+   "Wioslea is known as a shrewd bargainer. Luke got 2,000",
+   "credits for his X-34 speeder."
+  ],
+  "game_text": [
+   "Sell one of your vehicles or droids at Mos Eisley or",
+   "same site as Wioslea. Draw two destiny (three",
+   "destiny if vehicle is Luke’s X-34 Landspeeder). The",
+   "total is the ‘offer,’ which you must accept. Activate",
+   "that much Force; then vehicle or droid is lost."
+  ]
+ },
+ "1_65": {
+  "lore": [
+   "Han’s ‘special modifications’ for Millennium Falcon",
+   "included security mechanisms, deflector shields, hull plating,",
+   "faster hyperdrive and enhanced weapons."
+  ]
+ },
+ "1_206": {
+  "lore": [
+   "Standard-issue Imperial equipment with full survival",
+   "and encampment gear, storage, plus ammunition and food for",
+   "an extended deployment. Makes each trooper self-sufficient."
+  ]
+ },
+ "3_80": {
+  "lore": [
+   "BlasTech Ax-108 ‘Ground Buzzer’ blaster cannon.",
+   "Designed to drop from a concealed gun pod on a starship.",
+   "Targets using proximity motion sensors. Has 360° firing arc."
+  ]
+ },
+ "2_126": {
+  "lore": [
+   "Petty criminals throughout the galaxy often earn extra",
+   "money by teaching their trade to initiates. Thievery has",
+   "become more popular as the Empire tightens its grip."
+  ]
+ },
+ "4_172": {
+  "lore": [
+   "Design based on Lord Vader’s prototype Advanced x1.",
+   "Manufactured until replaced by the more economical TIE",
+   "Interceptor. Equipped with deflector shields and a hyperdrive."
+  ]
+ },
+ "1_270": {
+  "lore": [
+   "Maneuver named after Adar Tallon, tactician of the",
+   "Old Republic who revolutionized starfighter combat. Pursuing",
+   "fighter rolls and turns, maintaining speed and target lock."
+  ]
+ },
+ "3_70": {
+  "lore": [
+   "First native creatures found on Hoth. Roam the icy",
+   "plains in herds. Ill-tempered and easily spooked. Smell bad",
+   "on the outside. Trained as steeds for Rebel patrols."
+  ]
+ },
+ "6_124": {
+  "lore": [
+   "Instigator of several Sand People raids on Tatooine.",
+   "Keeps the Tusken Raiders well supplied so they can keep the",
+   "local authorities distracted from Jabba’s activities."
+  ]
+ },
+ "1_271": {
+  "lore": [
+   "Vader and Obi-Wan Kenobi fought a final lightsaber",
+   "duel near Hangar Bay 327 on the Death Star. ‘When I left",
+   "you, I was but the learner; now I am the master.’"
+  ]
+ },
+ "5_124": {
+  "lore": [
+   "Vader thought that by capturing Luke, he would crush",
+   "the Alliance’s last hope. But, there was another..."
+  ]
+ },
+ "6_125": {
+  "lore": [
+   "Gambler who bets on how long the rancor’s victims",
+   "will last. Formerly an Imperial pilot who worked with",
+   "Lieutenant Tanbris. Now a smuggler for Jabba."
+  ]
+ },
+ "1_195": {
+  "lore": [
+   "Twins. Thieves. Con artists. Spies. Swindlers.",
+   "Double agents. Brea and Senni use their natural charm to",
+   "sway the unwary on the fringe of society."
+  ]
+ },
+ "2_115": {
+  "lore": [
+   "Captures enemy vessels for boarding. When used in",
+   "conjunction with an ion cannon, tractor beams can ensnare",
+   "even the most maneuverable starships."
+  ]
+ },
+ "5_9": {
+  "lore": [
+   "Lutrillian. Primary saleswoman and executive planner",
+   "for Planet Dreams, Inc. Monitors production schedules",
+   "and accounting. Really enjoys making a sales pitch."
+  ]
+ },
+ "5_103": {
+  "lore": [
+   "Corrupt captain in the Cloud City Wing Guard. Began",
+   "working during the administration of Baron Raynor. Easily",
+   "bribed. Keeps the peace through intimidation."
+  ]
+ },
+ "1_323": {
+  "lore": [
+   "High-powered blasters. Require power generators,",
+   "cryogenic cooling units and large crews. More effective",
+   "against capital starships than starfighters."
+  ]
+ },
+ "1_196": {
+  "lore": [
+   "‘Sand People.’ Ride banthas. Wield gaderffii (gaffi)",
+   "sticks. Wear eye protectors and breath masks. Violent,",
+   "nomadic, desert survival experts. ‘Urrrg! Ur Ur Uur!’"
+  ]
+ },
+ "1_310": {
+  "lore": [
+   "Enclosed repulsorlift landspeeder. Micro-thrusters",
+   "placed around spherical hull. Seats three. Extremely",
+   "maneuverable. Top speed of 160 km per hour."
+  ]
+ },
+ "4_113": {
+  "lore": [
+   "Found on various planets throughout the galaxy. Hides among",
+   "hanging vines, dropping on unsuspecting travelers that pass",
+   "beneath. Kills its victims through gradual constriction."
+  ]
+ },
+ "4_7": {
+  "lore": [
+   "Constricts hapless victims. Prey usually struggles at first, then",
+   "weakens as strength diminishes. Difficult to spot. Common",
+   "hazard on less-developed worlds."
+  ]
+ },
+ "6_45": {
+  "lore": [
+   "Security officer from Kiffex searching for the Tonnika",
+   "sisters. In love with one of them, he’s not sure which."
+  ]
+ },
+ "1_32": {
+  "lore": [
+   "Unique treadwell droid cobbled together by Jawas.",
+   "Now owned by the DeMaals, proprietors of Docking Bay 94.",
+   "Nicknamed ‘bantha’ for its slow and stubborn personality."
+  ]
+ },
+ "1_197": {
+  "lore": [
+   "Standard treadwell droid. This one, also known as",
+   "‘Eyesixsixtoo’, is typical of the thousands of droids which",
+   "repair and maintain heavy machinery and starfighters."
+  ]
+ },
+ "6_132": {
+  "lore": [
+   "Patient and quiet. Jabba uses many of his Weequay",
+   "henchmen as assassins. Use womp rats for target practice",
+   "during religious ceremonies."
+  ]
+ },
+ "4_42": {
+  "lore": [
+   "Reaching across the galaxy, the Emperor uses his",
+   "vast powers to require immediate submission and obedience.",
+   "His minions frequently find this inconvenient."
+  ]
+ },
+ "1_33": {
+  "lore": [
+   "Bought Luke’s landspeeder for Spaceport Speeders.",
+   "A Vuvrian female. Gambler who owes Jabba 1,000 credits in",
+   "wagering debts. Speaks many languages."
+  ]
+ },
+ "6_136": {
+  "lore": [
+   "Kadas’sa’Nikto. One of Jabba’s best pilots. Often",
+   "pilots Jabba’s space yacht. Smuggler. Prefers to be flying",
+   "combat starfighters."
   ]
  }
 }
