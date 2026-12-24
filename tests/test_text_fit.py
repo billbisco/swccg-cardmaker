@@ -1,0 +1,129 @@
+"""Rev 90 (swccg-guild/work#49): game text and lore fit on every frame family.
+
+    python3 -m unittest tests.test_text_fit -v        (Pillow, numpy, playwright + Chromium, as render.py)
+
+Lays the cards out without their art and reads the fitted boxes from the page: nothing leaves its box or reaches the set
+mark, the type starts at the Players Committee's size, and first lines sit where the PC's own faces have them.
+"""
+import os, re, sys, tempfile, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+os.environ.setdefault("CARDMAKER_OUT", tempfile.mkdtemp()); os.environ.setdefault("CARDMAKER_DATA", tempfile.mkdtemp())
+sys.path[:0] = [str(ROOT), str(ROOT / "webapp")]
+import adapter, build_vs, render, server   # noqa: E402
+
+READ = """() => [...document.querySelectorAll('.fit')].map(el => {
+  const cs = getComputedStyle(el), L = [], tw = document.createTreeWalker(el, 4), g = document.createRange(); let n;
+  while (n = tw.nextNode()) { g.selectNodeContents(n);
+    for (const q of g.getClientRects()) { if (q.width < 2) continue; const m = (q.top + q.bottom) / 2, h = L.find(a => Math.abs(a.mid - m) < 20);
+      if (h) { h.left = Math.min(h.left, q.left); h.right = Math.max(h.right, q.right); } else L.push({mid: m, left: q.left, right: q.right}); } }
+  const b = el.getBoundingClientRect();
+  return {lore: el.classList.contains('lore'), size: parseFloat(cs.fontSize), pitch: parseFloat(cs.lineHeight), lines: L.sort((a, b) => a.mid - b.mid),
+          top: b.top, right: b.right, bottom: b.bottom, over: el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1}; })"""
+
+# family -> shortest, typical and longest game text (GEMP id, "b" = the back face)
+FAMILIES = {
+    "Jedi Test": ["225_48", "4_76", "9_55"], "tall Dark Effect": ["15_199", "217_3", "15_206"],
+    "Dark Objective": ["213_31b", "211_26", "213_32"], "Light Objective": ["208_26", "204_32", "225_53"],
+    "Dark Epic Event": ["222_13", "225_34", "215_25"], "Light Epic Event": ["225_47", "215_2", "216_24"],
+    "Decipher Epic Event": ["11_25", "9_135", "2_42"],
+    "RG wide Interrupt": ["15_300", "15_281", "15_296o", "15_87", "15_148o", "15_123"],
+    "RG wide Effect": ["15_181", "15_202o", "15_205o", "15_55", "15_27o", "15_43o"],
+    "PC landscape Effect": ["204_47^ALT", "200_41^ALT"],
+}
+
+
+class TextFit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from playwright.sync_api import sync_playwright
+        cls.pw = sync_playwright().start(); cls.browser = cls.pw.chromium.launch(args=["--disable-dev-shm-usage"])
+        cls.page, cls.used = None, 0
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close(); cls.pw.stop()
+
+    def fit(self, gid, want_lore=False, **spec):
+        back = gid.endswith("b"); gid = gid.rstrip("b")
+        s = dict(adapter.gemp_to_spec(server.CARDS[gid]), _art=None, **spec)
+        card = adapter.spec_to_card(s, build_vs); card.pop("art", None)
+        if back:
+            card = {**card, **card["back"]}; card.pop("back"); card.pop("art", None)
+        cls = type(self)
+        if cls.used % 15 == 0:   # a fresh page now and then: Chromium keeps the embedded fonts and frames of old ones
+            if cls.page: cls.page.close()
+            cls.page = cls.browser.new_page(viewport={"width": 2220, "height": 2220})
+        cls.used += 1
+        self.page.set_content(render.build_html(card)); self.page.wait_for_function("document.body.dataset.ready==='1'")
+        self.boxes = self.page.evaluate("JSON.parse(document.body.dataset.boxes)")
+        return next(f for f in self.page.evaluate(READ) if f["lore"] == want_lore)
+
+    def check_inside(self, f, gid):
+        self.assertFalse(f["over"], gid)
+        self.assertLessEqual(max(l["right"] for l in f["lines"]), f["right"] + 2, gid)
+        self.assertLess(f["lines"][-1]["mid"] + 0.3 * f["size"], f["bottom"] + 4, gid)
+
+    def test_families_stay_in_their_box_and_clear_of_the_marks(self):
+        for fam, gids in FAMILIES.items():
+            for gid in gids:
+                with self.subTest(fam, card=gid):
+                    f = self.fit(gid); self.check_inside(f, gid)
+                    self.assertGreaterEqual(f["size"], 53, "legible")
+                    for name in ("set_mark", "expansion", "banner", "icons"):
+                        if name not in self.boxes:
+                            continue
+                        x, y, w, h = self.boxes[name]
+                        for l in f["lines"]:
+                            hit = l["right"] > x + 20 and l["left"] < x + w and l["mid"] + 20 > y and l["mid"] - 20 < y + h
+                            self.assertFalse(hit, f"{gid}: line {l} runs into {name} {self.boxes[name]}")
+
+    def test_pc_size_and_pitch(self):
+        for gid in ("211_26", "213_31b", "208_26", "204_32b", "225_34", "225_47", "215_2", "217_3", "204_47^ALT", "200_41^ALT"):
+            with self.subTest(gid):
+                f = self.fit(gid)
+                self.assertEqual((f["size"], f["pitch"]), (62, 64))
+                steps = [b["mid"] - a["mid"] for a, b in zip(f["lines"], f["lines"][1:])]
+                self.assertLess(max(abs(d - 64) for d in steps), 5 if "ALT" not in gid else 12)   # an icon never pushes its line down
+
+    def test_epic_events_rise_one_line_for_each_over_ten(self):
+        # lines each PC face prints over ten (Virtual Sets 8-26)
+        for gid, over in {"208_17": 0, "217_29": 0, "217_50": 0, "225_47": 0, "215_2": 1, "221_66": 1, "225_57": 1, "226_14": 1,
+                          "216_24": 2, "225_34": 0, "211_11": 0, "209_45": 1, "11_24": 0}.items():
+            with self.subTest(gid):
+                top = render.TEMPLATES["ls-epic-event" if server.CARDS[gid]["side"] == "Light" else "epic-event"]["fit"]["box"][1]
+                self.assertEqual(top - round(self.fit(gid)["top"]), 64 * over)
+
+    def test_three_line_lore_keeps_the_pitch(self):
+        # Light and Dark characters, starship, vehicle, Interrupt, Device, Weapon, Shield
+        for gid in ("200_13", "201_3", "203_11", "200_73", "200_83", "200_136", "200_67", "202_15", "201_20", "200_49", "205_4", "200_141", "203_13"):
+            with self.subTest(gid):
+                f = self.fit(gid, want_lore=True); self.check_inside(f, gid)
+                self.assertEqual((f["size"], f["pitch"], len(f["lines"])), (58, 60, 3))
+
+    def test_long_lore_shrinks_to_fit(self):
+        f = self.fit("200_13", want_lore=True, lore="A scout of the Rebel fleet who has flown with every squadron. " * 6)
+        self.check_inside(f, "long lore"); self.assertLess(f["size"], 58); self.assertGreater(f["size"], 30)
+
+    def test_rg_lost_runs_on_only_when_it_must(self):
+        self.assertGreaterEqual(self.fit("15_146o")["size"], 65)
+        self.assertEqual(len(self.fit("15_253")["lines"]), 2)   # Imperial Supply: USED and LOST on a line each
+
+    def test_manual_adjustment(self):
+        for gid in ("225_48", "217_3", "211_26", "208_26", "225_47", "225_34", "15_300", "15_181"):
+            with self.subTest(gid):
+                self.assertAlmostEqual(self.fit(gid, text_adjust=-6)["size"], self.fit(gid)["size"] - 6, delta=0.6)
+        self.assertAlmostEqual(self.fit("200_13", want_lore=True, lore_adjust=-5)["size"], 53, delta=0.6)
+
+    def test_text_never_leaves_the_card(self):
+        for gid in ("1004_L6345", "1001_L5370"):   # Virtual Legacy texts longer than the PC's own size range holds
+            with self.subTest(gid):
+                self.check_inside(self.fit(gid), gid)
+
+    def test_wrong_recorded_breaks_are_rewrapped(self):
+        self.assertGreaterEqual(self.fit("12_89b")["size"], 61)
+
+
+if __name__ == "__main__":
+    unittest.main()
