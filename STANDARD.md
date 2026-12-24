@@ -1964,7 +1964,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
 - Rev 90 (2026-12-24, swccg-guild/work#49): **game text and lore as large as fits on the last frame families** (Objective
   fronts and backs, Epic Events, Jedi Test, tall Dark Effect, the PC's landscape Effects) and lore on every template.
   Measured on the PC's own 745 px faces: 26 Dark and 28 Light Objective faces, 11 Light and 7 Dark Epic Events, It Is The
-  Future You See (V), Begin Landing Your Troops & Fighters Straight Ahead, the two (ALT) Effects, 37 lore boxes.
+  Future You See (V), Begin Landing Your Troops & Fighters Straight Ahead, the two (ALT) Effects, 35 lore boxes.
   - **One size, one start** (`render.TEXT_FIT`): the PC sets these cards at 62 px on 64 px lines like every other card
     (Jedi Tests 60 on 57.6), the first line's capitals at 745-px y 640 (Dark Objectives and Epic Events), 647 (Light), 624
     (Jedi Test), 663 (tall Dark Effect). We grew them to 63 px in wider boxes 3-6 px lower, so lines broke elsewhere and a
@@ -1978,7 +1978,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     the bottom of A Power Loss, Communing and others).
   - **Steps of an Epic Event** also break before "We're Not Going To Attack?:", "...As Will Your Friends:" (Emperor's Orders)
     and after a closing single quote ("The Cosmic Force:", Communing).
-  - **Lore keeps its pitch:** the PC prints three lines at the full 60 px pitch on all 37 faces. Our boxes on Light
+  - **Lore keeps its pitch:** the PC prints three lines at the full 60 px pitch on all 35 faces. Our boxes on Light
     characters, starships, vehicles and Interrupts, Dark starships and vehicles were 10-17 px too short, so the fitter
     squeezed the leading to 54-57 px and the type to 56-57. Every lore box is now at least 187 px (`LORE_MIN_H`), and
     `lore_pc` puts the first line at the PC's height (745 px: Light, Dark Weapons and Devices 156; other Dark 158; we were

@@ -609,7 +609,7 @@ for _k in ("rg-ls-effect-pc", "rg-ls-interrupt-pc", "rg-ds-effect-pc", "rg-ds-in
     # the PC's landscape (ALT) Effects: 62 px on 64 px lines, 10 px further in (200_41, 204_47 ALT); the Reflections Gold
     # cards themselves keep the 66 px of their published faces
     TEMPLATES[_k] = dict(TEMPLATES[_k], game_text=(340, 1170, 1575, 214), gt_size=62)
-# Rev 90: lore as the PC sets it, measured on 37 faces (Virtual Sets 0-10: characters, starships, vehicles, Weapons,
+# Rev 90: lore as the PC sets it, measured on 35 faces (Virtual Sets 0-10: characters, starships, vehicles, Weapons,
 # Devices, Effects, Interrupts, a Shield). Three lines always print at the full 60 px pitch (4 px padding + 180): boxes of
 # 170-178 px made the fitter squeeze the leading to 54 px and then the type to 56-57 px. The first line's capitals start
 # at the same height on every template (745 px: Light and Dark Weapons / Devices y 156, Dark 158), and Dark lore indents its first line 80 px.
