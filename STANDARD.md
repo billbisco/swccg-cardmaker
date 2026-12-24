@@ -1961,3 +1961,43 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     `_1306`). Printed typos stay (Rebel Tech "joing").
   - `webapp/Dockerfile` now copies `decipher_printed.json`, `decipher_lines.json` and `decipher_errata.json` (the
     rev 84 printed-text data was not in the image).
+- Rev 90 (2026-12-24, swccg-guild/work#49): **game text and lore as large as fits on the last frame families** (Objective
+  fronts and backs, Epic Events, Jedi Test, tall Dark Effect, the PC's landscape Effects) and lore on every template.
+  Measured on the PC's own 745 px faces: 26 Dark and 28 Light Objective faces, 11 Light and 7 Dark Epic Events, It Is The
+  Future You See (V), Begin Landing Your Troops & Fighters Straight Ahead, the two (ALT) Effects, 35 lore boxes.
+  - **One size, one start** (`render.TEXT_FIT`): the PC sets these cards at 62 px on 64 px lines like every other card
+    (Jedi Tests 60 on 57.6), the first line's capitals at 745-px y 640 (Dark Objectives and Epic Events), 647 (Light), 624
+    (Jedi Test), 663 (tall Dark Effect). We grew them to 63 px in wider boxes 3-6 px lower, so lines broke elsewhere and a
+    ten-line text was squeezed. The fitter starts at the PC's size and tightens tracking, then leading, before it
+    shrinks, now in half-pixel steps.
+  - **Epic Events rise by the line** (spec `text_grow: "auto"`, set by the adapter): the box holds ten lines; for each line
+    more the PC raises the box and the foot of the art one line (Light up to Attack Run's 230 px, Dark up to 78 px: twelve
+    lines on a 61 px pitch). Lines are counted with the font's own widths (`fit_count_lines`), not guessed from the number
+    of characters. All 13 Light and Dark cards tested get the PC's count. A number in `text_grow` still sets it by hand.
+    The printed picture keeps its top and loses its foot (it was cut at both ends, and the PC's own window edge showed at
+    the bottom of A Power Loss, Communing and others).
+  - **Steps of an Epic Event** also break before "We're Not Going To Attack?:", "...As Will Your Friends:" (Emperor's Orders)
+    and after a closing single quote ("The Cosmic Force:", Communing).
+  - **Lore keeps its pitch:** the PC prints three lines at the full 60 px pitch on all 35 faces. Our boxes on Light
+    characters, starships, vehicles and Interrupts, Dark starships and vehicles were 10-17 px too short, so the fitter
+    squeezed the leading to 54-57 px and the type to 56-57. Every lore box is now at least 187 px (`LORE_MIN_H`), and
+    `lore_pc` puts the first line at the PC's height (745 px: Light, Dark Weapons and Devices 156; other Dark 158; we were
+    up to 6 px off) with the 80 px first-line indent #63 measured.
+  - **An inline icon no longer pushes its line down** in these families (`.gt.steady`): the pitch stays even.
+  - **Nothing leaves the box:** a Virtual Legacy text longer than the PC's own size range holds now goes on shrinking (He Is
+    Not Ready ran off the card). Recorded line breaks that only fit at a much smaller size are treated as misread and the text
+    wraps normally (backs of 10_26 and 12_89: 56 and 52 px, now 62).
+  - **Reflections Gold USED / LOST Interrupts:** "LOST:" keeps its own line when that fits the three-line box, else it runs on,
+    as the playtest cards print it (We Don't Need Their Scum, Podracer Collision, Eventually You'll Lose, Blaster Deflection,
+    Losing Track, We Can Still Outmaneuver Them): 53-64 px before, now 64-66.
+  - **Kept:** the Reflections Gold wide cards at the 66 px of their published faces (rev 70); Decipher's own setting, Japanese
+    cards; game text of the 2002-08 remasters, set on their slips' lines. Lore
+    under a 2002-08 or Virtual Legacy slip is the printed card's: it keeps its position and takes the taller box only.
+  - **Differs from the PC, explained:** words where our card text is GEMP's and the PC prints shorthand (▼ for "deploy from
+    Reserve Deck; reshuffle"), so those lines break elsewhere; Target The Main Generator (V), eight lines, where the PC lowers
+    the box two lines; Emperor's Orders, whose first line the PC squeezed onto one line by hand (ours takes 13 lines at 59 px); lore starts 2 px (745) right of the PC's on Light cards, as before.
+  - **Tests:** `python3 -m unittest tests.test_text_fit`.
+  - **Regression** (5,801 faces and 712 faces of the 2002-08 remasters laid out before and after; the 32 Japanese samples are
+    pixel-identical): 69 boxes overflowed before,
+    none now. Decipher's own cards change only on Epic Events and the backs of 10_26 and 12_89; every other text change is in
+    the families above or a Virtual Legacy text that overflowed.

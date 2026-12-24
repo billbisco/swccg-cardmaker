@@ -729,10 +729,11 @@ def _gemp_to_spec(c: dict) -> dict:
         spec["card_type"] = spec["slip_type"].upper()
     elif typ == "Epic Event":
         spec["slip_type"] = "Epic Event"
-        if side == "Light" and not c.get("legacy"):
-            spec["text_grow"] = 230 if len(spec["game_text"]) > 600 else (110 if len(spec["game_text"]) > 480 else 0)   # Light Epic Events print a shorter art window over a tall text box (Attack Run, Communing)
-        # the printed Epic Events set each step on its own line with a bold run-in label (Communing: "The Living Force:")
-        spec["game_text"] = re.sub(r"(?<=[.):'”\"]) ((?:[A-Z][\w'’!-]*,? ){0,6}[A-Z][\w'’!-]*!?):(?= )", r"\n*\1:*", spec["game_text"])
+        if not c.get("legacy") and (side == "Light" or pc_era):
+            spec["text_grow"] = "auto"   # a shorter art window over a tall text box (Attack Run, Communing); rev 90: render.py counts the lines (the PC raises the box one line for each over ten, on both sides)
+        # the printed Epic Events set each step on its own line with a bold run-in label (Communing: "The Living Force:";
+        # rev 90: also "We're Not Going To Attack?:", "...As Will Your Friends:", Emperor's Orders)
+        spec["game_text"] = re.sub(r"(?<=[.):'’”\"]) ((?:…|\.\.\.)?(?:[A-Z][\w'’!-]*,? ){0,6}[A-Z][\w'’!-]*(?:[!?…]|\.\.\.)?):(?= )", r"\n*\1:*", spec["game_text"])
     elif "Admiral" in typ:
         spec["slip_type"] = "Admiral's Order"
     else:
@@ -976,6 +977,8 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         card["set_icon_file"] = spec["_set_icon_file"]
     if spec.get("_art"):
         card["art"] = spec["_art"]
+        if card.get("text_grow") == "auto" and spec.get("_art_kind") != "upload":
+            card["art_keep_top"] = True   # rev 90: a raised Epic Event box covers the foot of the printed picture, not both ends
         card.pop("art_trim", None)
         if spec.get("_art_kind") == "scan" and str((spec.get("source") or {}).get("set") or "").startswith("100") and os.environ.get("CM_LEGACY_TRIM"):
             card["art_trim"] = True

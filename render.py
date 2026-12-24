@@ -585,6 +585,43 @@ TEMPLATES["ds-effect-tall"] = dict(TEMPLATES["ds-effect"], nolore_grow=NOLORE_GR
 for _k, _c in (("ls-effect", "light"), ("ls-interrupt", "light"), ("ds-effect", "dark"), ("ds-interrupt", "dark"), ("ds-effect-tall", "dark")):
     TEMPLATES[_k] = dict(TEMPLATES[_k], combo_corners=_c)
 
+# Rev 90 (swccg-guild/work#49): the text fit of the last frame families (Objective fronts and backs, Epic Events, Jedi
+# Test, tall Dark Effect), measured on the PC's own faces (hires PNGs of Virtual Sets 0-27: 26 Dark and 28 Light Objective
+# faces, 11 Light and 7 Dark Epic Events, It Is The Future You See (V), Begin Landing Your Troops & Fighters Straight Ahead).
+# "fit" applies to every setting but Decipher's own (dc_text), the Japanese and Virtual Legacy ones and the 2002-08
+# remasters (set on their slips' lines), which keep theirs:
+#   box   the text box, in place of "game_text" (which those settings keep reading)
+#   size, lh   the size the fitter starts from and its line pitch: the PC sets 62 px on 64 px lines, Jedi Tests 60 on 57.6
+#   grow_max   Epic Events: the box holds ten lines; for each line more the PC raises it (and the art's foot) one line,
+#         up to this many px (card "text_grow": "auto")
+# The lines keep one pitch: an inline icon no longer pushes its line down (.gt.steady).
+TEXT_FIT = {
+    "objective": {"box": (300, 1339, 1066, 663)},
+    "objective-ls": {"box": (303, 1353, 1054, 651)},
+    "ls-epic-event": {"box": (303, 1353, 1054, 651), "grow_max": 230},   # 230: Attack Run, the tallest printed box
+    "epic-event": {"box": (304, 1339, 1060, 661), "grow_max": 78},   # twelve lines (Emperor's Orders, Revenge Of The Sith): 78 px, on a 61 px pitch
+    "ls-jeditest-olive": {"box": (304, 1307, 1044, 683), "size": 60, "lh": 57.6},
+    "ds-effect-tall": {"box": (314, 1664, 1000, 335)},
+}
+for _k, _f in TEXT_FIT.items():
+    TEMPLATES[_k] = dict(TEMPLATES[_k], fit=_f)
+for _k in ("rg-ls-effect-pc", "rg-ls-interrupt-pc", "rg-ds-effect-pc", "rg-ds-interrupt-pc"):
+    # the PC's landscape (ALT) Effects: 62 px on 64 px lines, 10 px further in (200_41, 204_47 ALT); the Reflections Gold
+    # cards themselves keep the 66 px of their published faces
+    TEMPLATES[_k] = dict(TEMPLATES[_k], game_text=(340, 1170, 1575, 214), gt_size=62)
+# Rev 90: lore as the PC sets it, measured on 35 faces (Virtual Sets 0-10: characters, starships, vehicles, Weapons,
+# Devices, Effects, Interrupts, a Shield). Three lines always print at the full 60 px pitch (4 px padding + 180): boxes of
+# 170-178 px made the fitter squeeze the leading to 54 px and then the type to 56-57 px. The first line's capitals start
+# at the same height on every template (745 px: Light and Dark Weapons / Devices y 156, Dark 158), and Dark lore indents its first line 80 px.
+# "lore_pc" = (y, first-line indent, None = the side's own). Decipher's own setting (dc_text) and
+# Japanese lore keep theirs; under a 2002-08 or Virtual Legacy slip the lore is the printed card's, so it keeps its position
+# and takes only the height.
+LORE_MIN_H = 187
+for _k, _t in list(TEMPLATES.items()):
+    # Effects and Interrupts were set on the PC's lines in #62 / #63; creatures and landscape cards have boxes of their own
+    if "lore" in _t and not _t.get("wide") and not _k.startswith("creature") and not _k.endswith(("-effect", "-effect-tall", "-interrupt")):
+        TEMPLATES[_k] = dict(_t, lore_pc=(373, None) if _t.get("dark_text") else (373 if _k in ("ds-weapon", "ds-device") else 377, 80))
+
 ICON_FILES = {
     # column icons: the PC's own Game Aid icons, frame included (COL_ prefix = drawn without the Bardez icon box)
     "pilot": "icons/col-pilot-dark.png", "warrior": "icons/col-warrior.png", "pilot-light": "icons/col-pilot-light.png", "warrior-light": "icons/col-warrior.png",
@@ -949,7 +986,7 @@ def game_text_html(text: str) -> str:
                        for x in re.split(r"(<[^>]*>)", html))
     html = html.replace("▲", "<span class=tri>▲</span>").replace("▼", "<span class=tri>▼</span>")
     html = html.replace("◇", "<span class=dia>◇</span>")   # Decipher's non-unique-location mark (Defensive Shields: "opponent’s ◇ site")
-    return html.replace("\n", "<br>").replace("¶", "<br>").replace("\u2029", "<br>")   # ¶ = a paragraph break that keeps normal wrapping (card maker)
+    return html.replace("\n", "<br>").replace("¶", "<br>").replace("\u2029", '<br class="pb">')   # ¶ = a paragraph break that keeps normal wrapping (card maker)
 
 
 def esc(s: str) -> str:
@@ -2350,6 +2387,33 @@ def podracer_flag_file(card: dict):
     return p if slug and p.exists() else None
 
 
+_FIT_FONTS: dict = {}
+
+
+def fit_count_lines(text: str, width: float, size: float, track: float = -0.4) -> int:
+    """Rev 90: lines a game text takes at this size in Holotable Text (greedy wrap, as the browser breaks it)."""
+    from PIL import ImageFont
+    if not _FIT_FONTS:
+        for k, f in (("r", "Regular"), ("b", "Bold")):
+            _FIT_FONTS[k] = ImageFont.truetype(str(ASSETS / f"fonts/HolotableText/HolotableText-{f}.ttf"), 200)
+    def wlen(w, bold):
+        w = w.replace("▲", "▼"); tri = w.count("▼"); w = w.replace("▼", "")
+        return _FIT_FONTS["b" if bold else "r"].getlength(w) * size / 200 + track * len(w) + tri * 0.68 * size
+    space = wlen(" ", False); lines = 0
+    for para in re.split(r"[¶\n]", text):
+        x, bold = None, False
+        for tok in re.sub(r"\{pilot:([^}]*)\}", r"{pilot} \1", para).split():
+            w = 0.0
+            for part in re.split(r"(\{[^}]*\}|\*)", tok):
+                if part == "*": bold = not bold
+                elif part.startswith("{"): w += size + 4
+                elif part: w += wlen(re.sub(r"(?<!\w)_|_(?!\w)", "", part), bold)
+            if x is not None and x + space + w <= width: x += space + w
+            else: x = w; lines += 1
+        lines += x is None
+    return lines
+
+
 def pc_count_lines(text: str, p: dict) -> int:
     """Lines the PC frame p needs for this game text: greedy wrap with the PC font's advance widths (the browser wraps
     the same way: no kerning, fixed tracking), inline icons at PC_ICON_W."""
@@ -2534,6 +2598,10 @@ def build_html(card: dict) -> str:
         n_ = pc_count_lines(card.get("game_text") or "", pcg0)
         if n_ == 6 or pcg0.get("raised"):   # or the PC's own card has its text box raised (Return Of The Jedi (V))
             card = dict(card, text_grow=int(round((pcg0["y"] - 181.4) * PT)), _pc_raised=True)
+    if card.get("text_grow") == "auto":   # rev 90: Epic Events: the box rises one line for every line over ten
+        f_ = t.get("fit") or {}
+        n_ = fit_count_lines(card.get("game_text") or "", f_["box"][2], t.get("gt_size", 62)) if f_.get("grow_max") else 0
+        card = dict(card, text_grow=min(f_["grow_max"], 64 * max(0, n_ - 10)) if n_ else 0)
     fonts = {
         "HoloTitle": "fonts/HolotableTitle/HolotableTitle-Regular.otf",   # titles, deploy / forfeit, caption bullet: our OFL face drawn from the PC titles (#118)
         "AGLightCn": "fonts/HolotableText/HolotableText-Light.ttf",   # lore; text faces: our OFL Holotable Text, from Barlow Condensed (swccg-guild/work#123)
@@ -2642,7 +2710,7 @@ def build_html(card: dict) -> str:
             parts.append(f'<img src="{art_crop(card_, t["_artwin"], "-nolore")}" style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px">')
         else:
             parts.append(f'<div style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px;overflow:hidden">'
-                         f'<img src="{art}" style="position:absolute;left:0;top:{0 if card.get("pc_type") else (wh - ah) // 2}px;width:{aw}px;height:{ah}px"></div>')
+                         f'<img src="{art}" style="position:absolute;left:0;top:{0 if card.get("pc_type") or card.get("art_keep_top") else (wh - ah) // 2}px;width:{aw}px;height:{ah}px"></div>')
             # rev 74: a Virtual Legacy slip with a raised text box was pasted over the printed card: the art keeps its top
             # and loses its foot (and a scan of the PC card never shows its own banner inside the window: Protocol Failure (V))
     elif art and card.get("art") and card.get("art_cover_hole") and not t.get("landscape") and not t.get("system") and not t.get("wide"):
@@ -2790,7 +2858,7 @@ def build_html(card: dict) -> str:
         parts.append(lang_ja.lore_html(card, t, game_text_html, fit_attrs(card, "lore")))
     elif card.get("lore") and "lore" in t and pcl:   # rev 74: Virtual Legacy lore as the PC set it (frame, size, first-line indent)
         lx_, ly_, lw_, lh_ = t["lore"]
-        l_, tp_, w_, h_, st_ = pc_box(pcl, ly_ + lh_ + 8)
+        l_, tp_, w_, h_, st_ = pc_box(pcl, ly_ + max(lh_, LORE_MIN_H) + 8)
         lrx_ = pc_hint_breaks(card["lore"], pcl.get("lines") or card.get("lore_lines"))
         if "\u2029" in lrx_:
             w_ += 2 * PT
@@ -2814,6 +2882,10 @@ def build_html(card: dict) -> str:
                          f'text-indent:{card.get("lore_indent", p["indent"]) / k:.2f}px;letter-spacing:0px;{dc_stroke(card, t, "lore")}{nw_}">'
                          f'<span style="float:right;width:{cut / k:.2f}px;height:58px"></span>{dc_nobreak(game_text_html(lore_))}</div>')
         else:
+            if not t.get("wide"):
+                lh_ = max(lh_, LORE_MIN_H)   # rev 90: three lines at the full pitch
+            if t.get("lore_pc") and not card.get("virtual_set") and not card.get("pc_type"):   # rev 90: on the PC's lines
+                ly_, i_ = t["lore_pc"]; ind = i_ or ind
             parts.append(f'<div class="lore fit"{fit_attrs(card, "lore")} style="position:absolute;left:{tx0}px;top:{ly_}px;width:{rgt - tx0}px;height:{lh_}px;'
                          f'text-indent:{card.get("lore_indent", ind)}px;letter-spacing:{lsp}px">'
                          f'<span style="float:right;width:{cut}px;height:58px"></span>{game_text_html(lore_)}</div>')
@@ -2915,7 +2987,14 @@ def build_html(card: dict) -> str:
             obj_ = " objhead" if card["template"].startswith("objective") else ""
             parts.append(f'<div class="gt fit dct{obj_}" data-fit-step="1"{fit_attrs(card, "game_text")} style="position:absolute;{dc_gt_box(card, t)}{nw_}">{dc_nobreak(game_text_html(gtx_))}</div>')
         else:
-            parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}">{game_text_html(card["game_text"])}</div>')
+            f_ = None if card.get("virtual_set") else t.get("fit")
+            if f_:   # rev 90: the last frame families (TEXT_FIT); a raised box (text_grow) carries its text with it
+                x_, y_, w_, h_ = f_["box"]; up_ = int(card.get("text_grow") or 0)
+                st_ = f"left:{x_}px;top:{y_ - up_}px;width:{w_}px;height:{h_ + up_}px"
+                if f_.get("size"): st_ += f";font-size:{f_['size']}px;line-height:{f_['lh']}px"
+                parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}">{game_text_html(card["game_text"])}</div>')
+            else:
+                parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}">{game_text_html(card["game_text"])}</div>')
     # deploy / forfeit
     if card.get("deploy") not in (None, "") and "deploy" not in t and "game_text" in t and not t.get("wide"):
         # a card type whose frame has no deploy/forfeit boxes but the printing has them (artillery: Ewok Catapult):
@@ -3378,6 +3457,8 @@ def build_html(card: dict) -> str:
     .pcic{{display:inline-flex;justify-content:center;width:{PC_ICON_W - 6}px;margin:0 3px;overflow:visible;white-space:nowrap}}
     .pcic > *{{flex:none;margin-left:0!important;margin-right:0!important}}
     .gt-icon{{vertical-align:-9px;margin:0 3px}}
+    .steady img, .steady svg, .steady .noicon{{margin-top:-20px!important;margin-bottom:-20px!important;position:relative;top:-20px}}
+    .steady b, .steady .dot, .steady .dia{{line-height:0}}   /* the bold face's other ascent made its lines a pixel taller */
     .dct .gt-icon{{transform:scaleX({1 / DC_TEXT["gt"]["k"]:.4f})}}
     .noicon{{display:inline-block;position:relative;width:62px;height:62px;border:6px solid #e3000f;border-radius:50%;box-sizing:border-box;vertical-align:-16px;margin:0 0 0 4px;overflow:hidden}}
     .noicon::after{{content:"";position:absolute;left:-8px;top:22px;width:70px;height:6px;background:#e3000f;transform:rotate(-45deg)}}
@@ -3449,7 +3530,7 @@ def build_html(card: dict) -> str:
         const wr = document.createElement('div'); wr.style.overflow = 'hidden'; wr.style.width = W + 'px';   // the wider layout box never counts as overflow
         h.parentNode.insertBefore(wr, h); wr.appendChild(h);
       }
-      for (const el of document.querySelectorAll('.fit')) {
+      const fitBox = (el) => {
         const cs = getComputedStyle(el);
         let size = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight);
         if (el.classList.contains('grow')) {   // Objectives: the slip's lines fill the box width — grow until a line would overflow
@@ -3479,7 +3560,26 @@ def build_html(card: dict) -> str:
           }
         }
         if (!done) set(minS, Math.round(minS * lhRatio * lhMin), lsMin);
+        if (!done && el.classList.contains('pctext')) {   // rev 90: a text the PC's own size range cannot hold still never leaves its box
+          el.classList.add('steady');   // first stop its icons from pushing their lines down
+          for (let s = maxS; s >= 20; s -= 0.5) { set(s, s * lhRatio, s > minS ? ls0 : lsMin); if (!overflows(el)) break; }
+        }
         const fc = getComputedStyle(el); el.dataset.fit = [fc.fontSize, fc.lineHeight, fc.letterSpacing].join(' ');
+        return parseFloat(fc.fontSize) / maxS;
+      };
+      for (const el of document.querySelectorAll('.fit')) {
+        const st0 = el.getAttribute('style');
+        const k = fitBox(el), rw = k < 0.92 && el.classList.contains('dct') && el.style.whiteSpace == 'nowrap', run = k < 1 && el.classList.contains('runon');
+        if (rw || run) {
+          // rev 90: recorded line breaks that only fit at a much smaller size are not the printed ones: wrap normally.
+          // Reflections Gold's three-line box: LOST: opens its own line when the text fits that way and runs on when it
+          // would cost type size, as the playtest cards print it (We Don't Need Their Scum, Podracer Collision)
+          const html0 = el.innerHTML, nw = [el.style.fontSize, el.style.lineHeight, el.style.letterSpacing], f0 = parseFloat(getComputedStyle(el).fontSize);
+          el.setAttribute('style', st0); el.style.whiteSpace = 'normal';
+          for (const br of el.querySelectorAll(rw ? 'br.pb' : 'br')) br.replaceWith(' ');
+          fitBox(el);
+          if (parseFloat(getComputedStyle(el).fontSize) <= f0) { el.setAttribute('style', st0); el.innerHTML = html0; [el.style.fontSize, el.style.lineHeight, el.style.letterSpacing] = nw; }
+        }
       }
       let creditFs = 46;   // rotated credits: unrotated width = run length; both share one size, as the slips print them
       for (const el of document.querySelectorAll('.fitcredit')) {

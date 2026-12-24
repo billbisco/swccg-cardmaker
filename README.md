@@ -61,6 +61,11 @@ recreations of real printings stay as printed.
   `CM_MAKER_MARK_LANG`). A card that says `"maker_mark": false` (a stand-in for a real printing) stays unmarked.
 - Web editor: *Set & caption* → "Maker's mark at the end of the copyright line", with the text and language code.
 
+## Tests
+
+`python3 -m unittest tests.test_text_fit` lays out the shortest, a typical and the longest card of each text-fit family
+and checks that nothing leaves its box, that the size is the PC's, and that the manual size fields still work.
+
 ## Compare with a PC card
 
 `compare_pc.py` builds a PC Virtual card through the CardMaker API (`/api/card`, `/api/render`) and compares it with the
