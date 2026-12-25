@@ -2158,3 +2158,8 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - Virtual Set and Virtual Premium **Objectives** take the shorthand on both faces, as every other card does (23 Objectives).
     "always immune to Alter" stays in words on Virtual Set cards, as they print it.
   - Center Of Tyranny, A Stunning Move, Separatist Uprising and Republic At War: both faces have the text of their PC pictures.
+- Rev 105 (2026-12-25, swccg-guild/work#49): **no bracketed word where the card prints an icon.** The last four cards, each read
+  on its published picture: Do, Or Do Not & Wise Advice (V) (Set 27) Immune to Sense; Trade Federation Tactics & We're Hit Artoo,
+  the Trade Federation; Presence Of The Force & Dark Waters, a Dark and a Light Force; Eyes In The Dark (V), the Virtual Block 5
+  diamond. A test now reads every card and version. Kept as printed: the Navigation Charts' [0]-[13], and [Ship-docking] on
+  2002-08 slips.
