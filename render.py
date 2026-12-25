@@ -44,7 +44,7 @@ TEMPLATES = {
     },
     "ds-effect": {   # #62: frame and boxes fitted to the PC and printed Decipher effects
         "frame": ("frames/ds-effect.png", 141, 141),
-        "lore_x": (319, 1270, 80, 0, 0.0), "nolore_disc": (207, 404), "title_stroke": 0.6, "ctype_size": 62, "ctype_spacing": 11.3, "set_ring": (106, 80, -26), "set_ring_w": 24, "set_digit_size": 160, "title_size": 83.4, "title_ls": 0.55, "decipher_title": (0, 1274, 1248, 140), "decipher_tone": ("dark", "effect", (125.75, 108.54, 68.6)),
+        "lore_x": (319, 1270, 80, 0, 0.0), "nolore_disc": (207, 404), "title_stroke": 0.6, "ctype_size": 62, "ctype_spacing": 11.3, "set_ring": (106, 80, -26), "set_ring_w": 24, "set_digit_size": 134, "title_size": 83.4, "title_ls": 0.55, "decipher_title": (0, 1274, 1248, 140), "decipher_tone": ("dark", "effect", (125.75, 108.54, 68.6)),
         "art": (254, 663, 1118, 765),
         "title": (403, 196, 871, 100), "title_long_left": 366,   # #62: the PC's bar runs to x 1274; long titles start at 366
         "destiny": (1312, 196, 104, 104),
@@ -57,7 +57,7 @@ TEMPLATES = {
         "copyright_x": 1420, "copy_size": 25.9, "copy_ls": 0.8,
     },
     "ls-interrupt": {
-        "nolore_disc": (200, 415), "margin_disc_dx": 6, "margin_disc_dy": 2, "margin_disc_hole": True, "ctype_size": 62, "ctype_spacing": 11.3, "set_ring": (106, 80, -26), "set_ring_w": 24, "set_digit_size": 160, "title_size": 83.4, "title_ls": 0.6, "frame": ("frames/ls-interrupt.png", 140, 139), "decipher_title": (-8, 1274, 1248, 140), "decipher_tone": ("light", "interrupt", (119.8, 113.53, 70.9)),
+        "nolore_disc": (200, 415), "margin_disc_dx": 6, "margin_disc_dy": 2, "margin_disc_hole": True, "ctype_size": 62, "ctype_spacing": 11.3, "set_ring": (106, 80, -26), "set_ring_w": 24, "set_digit_size": 134, "title_size": 83.4, "title_ls": 0.6, "frame": ("frames/ls-interrupt.png", 140, 139), "decipher_title": (-8, 1274, 1248, 140), "decipher_tone": ("light", "interrupt", (119.8, 113.53, 70.9)),
         "art": (254, 663, 1122, 754),
         "title": (408, 194, 880, 90),
         "destiny": (1316, 196, 100, 104),
@@ -125,7 +125,7 @@ TEMPLATES = {
         "expansion_ring": (1380, 405), "copyright_x": 1404,
     },
     "ds-interrupt": {
-        "lore_x": (319, 1270, 80, 0, 0.0), "nolore_disc": (207, 404), "expansion_size": 59, "title_stroke": 0.6, "margin_disc_dx": 6, "margin_disc_dy": 2, "margin_disc_hole": True, "ctype_size": 62, "ctype_spacing": 11.3, "set_ring": (106, 80, -26), "set_ring_w": 24, "set_digit_size": 160, "title_size": 83.4, "title_ls": 0.55, "frame": ("frames/ds-interrupt.png", 141, 141), "decipher_title": (0, 1274, 1248, 140), "decipher_tone": ("dark", "interrupt", (125.75, 108.54, 68.6)),
+        "lore_x": (319, 1270, 80, 0, 0.0), "nolore_disc": (207, 404), "expansion_size": 59, "title_stroke": 0.6, "margin_disc_dx": 6, "margin_disc_dy": 2, "margin_disc_hole": True, "ctype_size": 62, "ctype_spacing": 11.3, "set_ring": (106, 80, -26), "set_ring_w": 24, "set_digit_size": 134, "title_size": 83.4, "title_ls": 0.55, "frame": ("frames/ds-interrupt.png", 141, 141), "decipher_title": (0, 1274, 1248, 140), "decipher_tone": ("dark", "interrupt", (125.75, 108.54, 68.6)),
         "art": (245, 661, 1134, 765), "title": (404, 196, 779, 100), "destiny": (1312, 197, 102, 99),
         "lore": (316, 374, 989, 193), "card_type": (272, 1507, 1091, 61), "game_text": (316, 1666, 997, 328),
         "banner_icon": (1292, 1495), "set_icon_abs": (1397, 1954), "set_icon_size": 68, "expansion_ring": (1382, 406), "copyright_x": 1420, "copy_size": 25.9, "copy_ls": 0.8,
@@ -170,7 +170,7 @@ TEMPLATES = {
     },
     "ls-effect": {   # #62: frame and boxes fitted to the PC and printed Decipher effects
         "frame": ("frames/ls-effect.png", 140, 139),
-        "ctype_size": 62, "ctype_spacing": 11.3, "set_ring": (106, 80, -26), "set_ring_w": 24, "set_digit_size": 160, "title_size": 83.4, "title_ls": 0.6, "decipher_title": (-8, 1274, 1248, 140), "decipher_tone": ("light", "effect", (118.8, 113.5, 70.9)),
+        "ctype_size": 62, "ctype_spacing": 11.3, "set_ring": (106, 80, -26), "set_ring_w": 24, "set_digit_size": 134, "title_size": 83.4, "title_ls": 0.6, "decipher_title": (-8, 1274, 1248, 140), "decipher_tone": ("light", "effect", (118.8, 113.5, 70.9)),
         "margin_disc_dx": 9, "margin_disc_dy": 6, "margin_disc_hole": "#b04244", "margin_disc_hole_pad": 8, "ring_disc_dy": 6, "nolore_disc": (201, 415),
         "art": (244, 661, 1143, 755), "title": (407, 194, 867, 100), "title_long_left": 366, "destiny": (1313, 197, 104, 104),
         "lore": (320, 372, 1019, 193), "card_type": (267, 1505, 1109, 61), "game_text": (320, 1658, 997, 328),
@@ -715,6 +715,10 @@ DC_WIDE = {"Reflections II": 32}
 DCT_BOLD = " .lore.dct b{-webkit-text-stroke:0;letter-spacing:-1.2px}"
 
 
+# rev 109: the PC's italic is narrower than our upright face slanted (tools/make_pc_italic.py)
+PC_ITALIC = " .gt i{font-family:PCItalic;font-style:normal}"
+
+
 def dc_stroke(card: dict, t: dict, box: str) -> str:
     white = (t.get("gt_ink") or ("#000" if t.get("dark_text") else "#fff")).lower() in ("#fff", "#ffffff") if box == "gt" else not t.get("dark_text")
     s = DC_TEXT[box]["stroke"]["Dark" if white else "Light"]
@@ -861,6 +865,14 @@ def data_uri(path: Path) -> str:
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
 
 
+def pc_episode_img(n: int) -> str:
+    """rev 109: the PC's inline Episode I / VII disc: 27 px across at 745 on the capitals' middle, black; in a black text box it
+    has a thin white ring (Captain Rex, Ben Solo; Darth Plagueis, Sidious' Lightsaber). It does not push its line down."""
+    ring = "" if card_ctx.get("_dark_text") else "box-shadow:0 0 0 2px #e8e8e8;"
+    d = 54 if card_ctx.get("_dark_text") else 50
+    return f'<img class="gt-icon" src="{data_uri(ASSETS / f"icons/inline-episode{n}-pc.png")}" style="height:{d}px;border-radius:50%;{ring}vertical-align:{-6 if d == 54 else -4}px;margin:0 5px">'
+
+
 def icon_img(name: str, h: int = 64) -> str:
     f = (dc_inline(name) or ICON_FILES[name])
     if name == "episode1" and not card_ctx.get("lang") == "ja":
@@ -879,7 +891,9 @@ def icon_img(name: str, h: int = 64) -> str:
         # rev 84 (inline icons): the PC's Virtual Sets print these inline icons 28 px tall at 745 (Light / Dark Side Force,
         # Independent, Maintenance, Republic, pilot power; 211_31, 202_3, 200_50, 207_3, 210_12, 200_59, 200_2) and the
         # Episode I circle 36 px (Captain Rex, 501st Legion): ours were 32
-        h = 72 if name == "episode1" else 56
+        if name == "episode1":
+            return pc_episode_img(1)
+        h = 56
         if name.startswith("pilotpower"):   # rev 108: the number after the pilot icon stands 8-9 px closer (11 PC characters, Light and Dark)
             return f'<img class="gt-icon" src="{data_uri(ASSETS / f)}" style="height:{h}px;margin-right:-5.5px">'
     return f'<img class="gt-icon" src="{data_uri(ASSETS / f)}" style="height:{h}px">'
@@ -970,6 +984,8 @@ def game_text_html(text: str) -> str:
             # rev 97: Virtual Block cards print [Virtual] as the block's own diamond with a V (Tarkin's Bounty, Breached
             # Defenses & Molator, Strong Is Vader ...); the ring is the Virtual Sets' icon
             out.append(inline_set_mark("vb:V"))
+        elif name == "ga" and arg == "episode-vii-sequel-era" and str(card_ctx.get("set_mark") or "").startswith("pc:") and card_ctx.get("lang") != "ja":
+            out.append(pc_episode_img(7))
         elif name == "ga":   # a Players Committee Game Aid icon (Feb 2024 reference sheet), e.g. {ga:separatist}
             gf = ASSETS / (dc_inline(arg) or f"icons/pc-gameaid-x4/{arg}.png")
             if not gf.exists() and str(arg).startswith("disc-"):   # rev 73: a printed disc of our own ({ga:disc-vader}, Virtual Block 7)
@@ -1923,6 +1939,19 @@ def inline_set_mark(mark: str) -> str:
     return re.sub(r"left:-?\d+px;top:-?\d+px;", "", html)
 
 
+# rev 109: how far the PC prints its set mark from the frame's slot (master px, right / down; 1-4 cards a frame, within 2 px of each other)
+PC_MARK_PLACE: dict = {
+    "ls-shield-dc": (13, 17), "ds-shield-dc": (11, 25),
+    "creature-dc-pc": (5, 24), "ds-character-alien": (0, -2), "ds-character-droid-dc": (2, -1), "ds-device": (6, 24),
+    "ds-effect": (1, 7), "ds-effect-tall": (1, 7), "ds-interrupt": (1, 8), "ds-starship-starfighter": (2, 6),
+    "ds-vehicle": (7, 24), "ds-weapon": (11, 24), "epic-event": (5, 16), "ls-character-alien": (2, 0),
+    "ls-character-droid-dc": (2, 0), "ls-device": (8, 16), "ls-effect": (4, 12), "ls-epic-event": (1, -13),
+    "ls-interrupt": (2, 12), "ls-jeditest-olive": (-1, 7), "ls-starship-starfighter": (1, 4), "ls-vehicle": (6, 23),
+    "ls-weapon": (8, 17), "objective": (24, -1), "objective-ls": (1, -11), "rg-ds-effect-pc": (4, 5),
+    "rg-ls-effect-pc": (12, 3),
+}
+
+
 def set_mark_html(mark: str, cx: float, cy: float, ss: float, slot: bool = True) -> str:
     """Inline SVG (uses the page's fonts) centred on the template's set-icon slot. mark = "pc:<n>" or "vb:<n>".
     Sizes/placement measured on Holotable faces (Captain Lando Calrissian VS13, Admiral Raddus VS9, A Good Blaster
@@ -1941,26 +1970,29 @@ def set_mark_html(mark: str, cx: float, cy: float, ss: float, slot: bool = True)
                f'<text x="50" y="56" text-anchor="middle" font-family="AGMedExt" font-size="{50 if len(num) < 2 else 38}" fill="#fff" '
                f'stroke="#111" stroke-width="2" paint-order="stroke">{esc(num)}</text></svg>')
         return f'<div style="position:absolute;left:{cx - w / 2 + ss * .25 - (16 if slot else 0):.0f}px;top:{cy - h / 2 + ss * .85 - (36 if slot else 0):.0f}px;line-height:0">{svg}</div>'
+    if not card_ctx.get("_set_digit_own"):   # rev 109: one size on every frame (ours went with the frame's slot, 60-76 px)
+        ss = 76
     gold = num in ("0", "D", "P")   # Set 0 and the Virtual Defensive Shields: gold ring (PC Game Aid sheet)
-    ring_a, ring_b = ("#8a6a1c", "#e6c766") if gold else ("#0b3a74", "#5a9bd2")
+    ring_a, ring_b = ("#a87c12", "#c99a2a") if gold else ("#06486b", "#4c94b8")
     edge = "#c97a12" if gold else "#1d4aa0"
     w, h = ss * 2.0, ss * 1.5
     fs_ = card_ctx.get("_set_digit_fs", 142)
     ecx_, ecy_, erot_ = card_ctx.get("_set_ring", (100, 80, -28))
     # rev 108: the PC's gold ring (Set 0, Defensive Shields, Premium) leans the other way than the blue one: 33 degrees down to
     # the right on all 26 gold marks looked at, on every frame (outer 53 x 33 px at 745, as the blue one's)
-    tilt = 33 if gold else -38
+    tilt = 33 if gold else -34
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="{w:.0f}" height="{h:.0f}">'
-           f'<defs><linearGradient id="rg{num}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{ring_b}"/>'
-           f'<stop offset=".55" stop-color="{ring_a}"/><stop offset="1" stop-color="{ring_b}"/></linearGradient></defs>'
-           # rev 84 (sites 2): the printed ring is a shorter, rounder band tilted 38 degrees, centred on the digit, with a dark
-           # navy edge (Ghost, Bright Hope, Azure Angel, Finalizer: outer extent 46.5 x 42 px at 745 for a 35 px digit; ours
-           # was 57 x 39, thin and pale): rx 62, ry 36 (centre line), the template's band width, a dark edge 4 units wider
-           f'<ellipse cx="{ecx_}" cy="{ecy_}" rx="62" ry="36" transform="rotate({tilt} {ecx_} {ecy_})" fill="none" stroke="{"#5a420c" if gold else "#0a2152"}" stroke-width="{card_ctx.get('_set_ring_w', 16) + 4}"/>'
-           f'<ellipse cx="{ecx_}" cy="{ecy_}" rx="62" ry="36" transform="rotate({tilt} {ecx_} {ecy_})" fill="none" stroke="url(#rg{num})" stroke-width="{card_ctx.get('_set_ring_w', 16)}"/>'
-           f'<text x="100" y="{124 + (fs_ - 142) * .6:.0f}" text-anchor="middle" font-family="AGBoldCnA" font-size="{fs_}" letter-spacing="-3" '
-           f'transform="translate(100 0) scale(1.18 1) translate(-100 0)" '
-           f'fill="#fff" stroke="{edge}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">{esc(num)}</text></svg>')
+           f'<defs><linearGradient id="rg{num}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{ring_a}"/>'
+           f'<stop offset=".18" stop-color="{ring_a}"/><stop offset=".72" stop-color="{ring_a}"/><stop offset=".86" stop-color="{ring_b}"/><stop offset="1" stop-color="{ring_a}"/></linearGradient></defs>'
+           # rev 84 (sites 2), rev 109: the printed ring is a flat band seen at an angle, wider at its two ends than along its
+           # sides, in one dark colour with a light glint; 53 x 33 px outside at 745
+           f'<g transform="translate({ecx_} {ecy_}) rotate({tilt})"><path fill-rule="evenodd" fill="url(#rg{num})" stroke="{"#7a5a10" if gold else "#052f49"}" stroke-width="3" '
+           f'd="M-74 0A74 41 0 1 0 74 0A74 41 0 1 0 -74 0ZM-54 0A54 30 0 1 0 54 0A54 30 0 1 0 -54 0Z"/></g>'
+           + (f'<g font-family="PCSetNum" font-size="{fs_ * .96:.1f}" letter-spacing="-2" text-anchor="middle" stroke-linejoin="round" '
+              f'transform="translate({104 if gold else 99} {121 + (fs_ - 142) * .6:.1f}) scale({.86 if num in ("D", "P") else .97} 1)"><text fill="{edge}" stroke="{edge}" stroke-width="11">{esc(num)}</text>'
+              f'<text fill="#fff" stroke="#fff" stroke-width="4">{esc(num)}</text></g></svg>' if num.isdigit() or num in ("D", "P") else f'<text x="100" y="{124 + (fs_ - 142) * .6:.0f}" text-anchor="middle" font-family="AGBoldCnA" font-size="{fs_}" letter-spacing="-3" '
+              f'transform="translate(100 0) scale(1.18 1) translate(-100 0)" '
+              f'fill="#fff" stroke="{edge}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">{esc(num)}</text></svg>'))
     return f'<div style="position:absolute;left:{cx - w / 2 - ss * .1:.0f}px;top:{cy - h / 2 + ss * .2:.0f}px;line-height:0">{svg}</div>'
 
 
@@ -2753,14 +2785,14 @@ def decipher_toned(fr: Path, side: str, disc, circle) -> Path:
 OWN_PLACES: dict = {
     ("pc", "ls-character-rebel"): {
         "deploy": (202, 1830, 45, 78), "forfeit": (202, 1932, 45, 84),
-        "pc_set_digit_size": 120, "set_ring": (101, 68, -28), "set_icon_abs": (1368, 1947),
+        "pc_set_digit_size": 120, "set_ring": (101, 68, -28), "set_icon_abs": (1368, 1950), "game_text": (354, 1659, 953, 336),
         "icon_slots": [(1353, 1649), (1353, 1753), (1353, 1857)], "copyright": (1415, 659, 36, 763),
         "stat_adj": {"POWER": (-2, 1.007, -2.5, 0), "ABILITY": (-8, 1.064, -2, 1), "JEDI MASTER": (-1, 1.073, -2, 0), "POLITICS": (-2, 0.915, -1.5, 0),
                      "*": (-1, 1.006, -1, 0), "v1": (-6.5, 1, -1.5, -2), "v2": (-4, 0.98, -1, -1), "v3": (-7, 0.98, -1.5, -1)}},
     ("pc", "ds-character-imperial"): {
         "forfeit": (203, 1933, 47, 85), "copyright_x": 1380, "icon_slots": [(1354, 1649), (1354, 1753), (1354, 1859)],
         "pc_set_digit_size": 120, "set_ring": (101, 68, -28), "set_icon_abs": (1371, 1951),
-        "disc2_own": {"first-order": ("disc-pc-first-order", 336, 166)}, "disc2_title_dx": -4,
+        "disc2_title_dx": -4,
         "disc3_own": {"republic": ("disc-pc-republic-dark", 493, 165, 157)},   # file, left, top, the title moves right
         "stat_adj": {"POWER": (0, 1.014, 0, 2), "ABILITY": (2, 0.987, 1, 2), "DARK JEDI MASTER": (-5, 1.038, 0, 3),
                      "DARK JEDI": (1, 1.02, 1, 3), "POLITICS": (2, 0.915, 0, 3), "*": (3, 1.009, 0, 3), "v1": (0.5, 0.98, 1, 1), "v2": (0.5, 0.98, 0.5, 1),
@@ -2778,13 +2810,49 @@ OWN_PLACES: dict = {
         "stat_adj": {"POWER": (6, 1, 3, 4), "ABILITY": (9, 0.993, 4, 3.5), "DARK JEDI": (4, 1.05, 2.5, 3.5), "DARK JEDI MASTER": (2, 0.995, 3.5, 5), "POLITICS": (4, 0.925, 3.5, 4),
                      "*": (4, 1.03, 3.5, 4), "v1": (2, 0.85, 5, 1.7), "v2": (5, 0.92, 4.5, 2), "v3": (-18, 0.92, 4.5, 2)}},
 }
+# rev 109 (#53, #54, #56): the PC and Decipher print Aliens and Droids on the same plate as their faction characters. Ours
+# (Bardez) were 0.5 % too large (Light) / 0.35 % too small (Dark): refitted copies (tools/pc_characters/refit_frame.py), every
+# box where the Rebel / Imperial frame has it. The remasters and the Virtual Legacy slips keep the frame they were approved in.
+for _a, _b in (("ls-character-alien", "ls-character-rebel"), ("ds-character-alien", "ds-character-imperial"),
+               ("ls-character-droid-dc", "ls-character-rebel"), ("ds-character-droid-dc", "ds-character-imperial")):
+    for _k in ("pc", "print"):
+        _g = {k: v for k, v in TEMPLATES[_b].items() if k not in ("frame", "stats_wide")}
+        if _a.startswith("ls-"):
+            _g.update(stat_wells=[(309, 267), (627, 261), (939, 401)], stats_wide=(627, 713))
+            if "droid" in _a:
+                _g.update(stats_row3=("frames/ls-stats-row3-fit.png", 285, 1487), stats_row3_boxes=_g["stat_wells"])
+        else:
+            _g.update(stat_wells=[(302, 256), (611, 262), (924, 401)], stats_wide=(611, 714), stats_wide_png=("frames/ds-stats-wide.png", 864, 1488))
+        if _k == "print":   # the sphere and the copyright line too
+            _g = dc_template(_g, DC_PRINT[_b])
+        OWN_PLACES[(_k, _a)] = dict(_g, **OWN_PLACES[(_k, _b)], frame=({"ls-character-alien": (f"frames/{_a}-fit.png", 69, 139),
+                                    "ds-character-alien": (f"frames/{_a}-fit.png", 142, 142), "ls-character-droid-dc": (f"frames/{_a}-fit.png", 145, 138),
+                                    "ds-character-droid-dc": (f"frames/{_a}-fit.png", 142, 143)}[_a]))
+        if _a.startswith("ls-"):
+            OWN_PLACES[(_k, _a)].update(deploy=(203, 1830, 45, 78))
+            if _k == "pc":
+                OWN_PLACES[(_k, _a)].update(game_text=(356, 1660, 951, 336))
+        if "droid" in _a and _k == "print":
+            OWN_PLACES[(_k, _a)]["stat_adj"] = dict(OWN_PLACES[(_k, _a)]["stat_adj"], **(
+                {"*": (3, 1.07, 0, 1), "ASTROMECH DROID": (3, 1.095, 0, 1), "SECURITY PATROL DROID": (3, 1.055, 0, 1), "ARMOR": (1, 1.034, 0, 1)}
+                if _a.startswith("ls-") else {"*": (11, 1.08, 3, 4), "ASTROMECH DROID": (11, 1.095, 3, 4), "MESSENGER DROID": (11, 1.11, 3, 4), "BATTLE DROID": (4, 1.02, 3, 4),
+                                              "ASSASSIN DROID": (4, 1.05, 3, 4), "DESTROYER DROID": (2, 1.03, 3, 4), "ARMOR": (10, 1.035, 3, 4), "v2": (14, 0.92, 4.5, 2)}))
+        if "droid" in _a and _k == "pc":
+            OWN_PLACES[(_k, _a)]["stat_adj"] = dict(OWN_PLACES[(_k, _a)]["stat_adj"], **(
+                {"ARMOR": (-6, 1.065, -2, 1), "ASTROMECH DROID": (-7, 1.055, -1, 0), "PROTOCOL DROID": (-7, 1.025, -1, 0), "SECURITY DROID": (-1, 1.018, -1, 0)}
+                if _a.startswith("ls-") else {"ARMOR": (1, 1.03, 1, 2), "ASTROMECH DROID": (4, 1.055, 0, 3), "ASSASSIN DROID": (2, 1.05, 0, 3),
+                                              "BATTLE DROID": (3, 1.005, 0, 3), "DESTROYER DROID": (-2, 1.02, 0, 3), "v2": (6, 0.98, 0.5, 1), "✶": (-9, 0.9, 1, -1)}))
+
+
 # rev 108: a character with two affiliation discs stands on a frame of its own, printed (Emperor Palpatine, The Emperor) and on
 # the PC's (13 cards): a straight title bar and a plain rectangular lore box 15 px (745) lower, the lore without an indent
 # (tools/pc_characters/make_two_disc_frames.py)
 TWO_DISC: dict = {
     "ls-character-rebel": {"frame": ("frames/ls-character-rebel-2disc.png", 133, 139), "lore": (300, 406, 1040, 184), "lore_x": (309, 1300, 0, 0, 0.0), "lore_pc": (402, 0), "lore_indent": 0, "destiny": (1318, 205, 108, 108),
-                           "disc2_own": {"republic": ("disc-pc-republic-light", 328, 161)}},
-    "ds-character-imperial": {"frame": ("frames/ds-character-imperial-2disc.png", 142, 143), "lore": (321, 405, 989, 190), "lore_x": (319, 1305, 0, 0, 0.0), "lore_pc": (402, 0), "lore_indent": 0},
+                           "disc_at": (183, 178), "disc2_own": {"republic": ("disc-pc-republic-light", 328, 161), "rebel": ("disc-pc-rebel-light", 328, 161),
+                                                                    "resistance": ("disc-pc-resistance-light", 328, 161)}},
+    "ds-character-imperial": {"frame": ("frames/ds-character-imperial-2disc.png", 142, 143), "lore": (321, 405, 989, 190), "lore_x": (319, 1305, 0, 0, 0.0), "lore_pc": (409, 0), "lore_indent": 0, "disc_at": (198, 184),
+                              "disc2_own": {"ds-imperial-ring": ("disc-ds-imperial-ring", 346, 173), "first-order": ("disc-pc-first-order", 336, 166)}},
 }
 # rev 108: the PC's characters stack their icon boxes on one grid (13 pictures: Ahsoka Tano, General Grievous, Alien Mob, BT-1 &
 # Triple Zero, IG-88 ...). Up to three boxes hang from the first slot; more stand on a foot at 954 px (745) with the set
@@ -2828,6 +2896,11 @@ DC_TOP = {"creature": "creature-dc", "ds-character-droid": "ds-character-droid-d
 
 
 def build_html(card: dict) -> str:
+    two = {"ls-character-alien": "ls-character-rebel", "ls-character-alien-rebel": "ls-character-rebel", "ds-character-alien": "ds-character-imperial"}.get(card["template"])
+    if two and not card.get("pc_type") and (card.get("disc2") or card["template"] == "ls-character-alien-rebel"):
+        # rev 109: an Alien with a second disc is printed on the one two-disc frame of its side (TWO_DISC), whatever the discs:
+        # print (Chewbacca, Arica) and PC (Solo, Fenn Rau, Mitth'raw'nuruodo) alike
+        card = dict(card, template=two, disc="alien-light", disc2=card.get("disc2") or "rebel")
     t = TEMPLATES[card["template"]]
     if card.get("dc_top") and DC_TOP.get(card["template"], card["template"]) in DC_PRINT:
         # rev 100: a 2002-08 slip covers only the lower half of a printed Decipher card, so our remasters carry the sphere in its
@@ -2894,6 +2967,9 @@ def build_html(card: dict) -> str:
         "PCText": "fonts/HolotableText/HolotableTextPC-Regular.ttf",   # rev 74: Virtual Legacy text with the PC slips' advance widths (Akzidenz-Grotesk BE Condensed)
         "PCTextBold": "fonts/HolotableText/HolotableTextPC-Bold.ttf",   # bottom-strip number (the PC's DefensiveShields.pdf sets it in Akzidenz-Grotesk BE Bold Italic)
     }
+    if str(card.get("set_mark") or "").startswith("pc:"):
+        fonts["PCItalic"] = "fonts/HolotableText/HolotableText-PCItalic.ttf"   # rev 109
+        fonts["PCSetNum"] = "fonts/LiberationSans-Digits.ttf"   # rev 109: Arial's digits, as in the PC's set marks (same license as the Narrow)
     font_css = "\n".join(f'@font-face{{font-family:"{k}";src:url("{data_uri(ASSETS / v)}");}}' for k, v in fonts.items())
     global W, H
     W, H = (2220, 1632) if is_wide(t) else (1632, 2220)
@@ -3197,11 +3273,19 @@ def build_html(card: dict) -> str:
         elif len(stats) == 2 and stats[1][0] not in ("ABILITY", "ARMOR", "MANEUVER") and "stats_wide" in t:
             # droids: one wide box (e.g. ASTROMECH DROID) spans the ability + third slots
             wx, ww = t["stats_wide"]
-            parts.append(f'<div style="position:absolute;left:{wx}px;top:{y}px;width:{ww}px;height:69px;background:{t.get("stats_wide_fill", "#000")};border-radius:6px"></div>')
+            if t.get("stats_wide_png"):   # rev 109: the wall between the second and third box away, the well's own rims run through
+                png, sx, sy = t["stats_wide_png"]
+                parts.append(f'<img src="{data_uri(ASSETS / png)}" style="position:absolute;left:{sx}px;top:{sy}px">')
+            else: parts.append(f'<div style="position:absolute;left:{wx}px;top:{y}px;width:{ww}px;height:69px;background:{t.get("stats_wide_fill", "#000")};border-radius:6px"></div>')
             boxes = [t["stats"][0], (wx, ww)]
         else:
             boxes = t["stats"]
-        if boxes is t["stats"]:
+        if t.get("stat_wells"):   # rev 109: measured once, the same on the fitted Alien and Droid frames
+            if len(stats) == 2 and boxes is not t["stats"]:
+                boxes = [t["stat_wells"][0], t["stats_wide"]]
+            else:
+                boxes = t["stat_wells"]
+        elif boxes is t["stats"]:
             boxes = stat_boxes(t, len(boxes)) or boxes   # the wells as painted in the frame
         is_char = "character" in card["template"]
         # #52: the tightest label-value gap and right margin the box squeeze may reach (PC Dark characters: 26 / 16 master px)
@@ -3226,7 +3310,7 @@ def build_html(card: dict) -> str:
                 sa = t["stat_adj"]; plain_ = re.sub(r"<[^>]+>", "", str(label)).strip().upper()
                 adj = " data-la=\"%g %g %g %g\"" % (sa.get(plain_) or sa["*"]) + " data-va=\"%g %g %g %g\"" % sa[f"v{min(i, 2) + 1}"]
             parts.append(f'<div class="stat"{stat_min}{adj} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:68px">'
-                         f'<span{lab_style if lab_style else " class=lab"}>{esc(label)}</span>{f'<span class="{vcls}"{gap_style if vcls == "val" else ""}>' + (f'<span style="font-family:DejaVu Sans;font-weight:bold;font-size:0.9em;position:relative;top:4px">✱</span>' if star_val else esc(value)) + "</span>" if value and not (value == "✶" and card["template"] == "creature-dc") else ""}'
+                         f'<span{lab_style if lab_style else " class=lab"}>{dc_star_img(48) if label == "✶" else esc(label)}</span>{f'<span class="{vcls}"{gap_style if vcls == "val" else ""}>' + (f'<span style="font-family:DejaVu Sans;font-weight:bold;font-size:0.9em;position:relative;top:4px">✱</span>' if star_val else esc(value)) + "</span>" if value and not (value == "✶" and card["template"] == "creature-dc") else ""}'
                          f'{f'<span class="{vcls}" style="transform:none;margin-right:{t.get("stat_pl", 16) + 10}px;padding-bottom:2px">' + dc_star_img(47) + "</span>" if value == "✶" and card["template"] == "creature-dc" else ""}</div>')
     if card.get("stat_icon") and t.get("stats_y"):   # a round icon left of the stat row (Mon Mothma (V): the Republic crest)
         sx0 = (stat_boxes(t, 3) or t["stats"])[0][0]
@@ -3399,6 +3483,12 @@ def build_html(card: dict) -> str:
         if t.get("pc_set_icon_abs"):   # rev 84 (sites 2): where the PC prints it (below a 3-4 box stack: pc_stack["mark"])
             x, y = t["pc_stack"]["mark"] if card.get("_pc_mark_stacked") else t["pc_set_icon_abs"]
         card_ctx["_set_digit_fs"] = t.get("pc_set_digit_size") or t.get("set_digit_size", 142); card_ctx["_set_ring"] = t.get("set_ring", (100, 80, -28)); card_ctx["_set_ring_w"] = t.get("set_ring_w", 16)
+        card_ctx["_set_digit_own"] = bool(t.get("pc_set_digit_size"))
+        if str(card["set_mark"]).startswith("pc:"):
+            if not card_ctx["_set_digit_own"]:
+                card_ctx["_set_digit_fs"] = 120; card_ctx["_set_ring"] = (101, 68, -28); card_ctx["_set_ring_w"] = 16
+            mdx, mdy = PC_MARK_PLACE.get(card["template"], (0, 0))
+            x += mdx; y += mdy
         _sm = set_mark_html(card["set_mark"], x + ss / 2, y + ss / 2, ss)
         if card.get("side") == "Dark" and card["template"] in ("loc-site", "loc-system"):
             # the whole card (or its frame layers) is turned for the Dark seat: keep the set number upright
@@ -3758,7 +3848,7 @@ def build_html(card: dict) -> str:
     .title{{font-family:HoloTitle;font-size:{t.get("title_size", 81.4)}px;color:{t.get("title_ink", ink)};letter-spacing:{t.get("title_ls", 1)}px;{title_stroke_css}line-height:90px;white-space:nowrap}}
     .destiny{{font-family:AGMedExt;font-size:80px;color:#fff;display:flex;align-items:center;justify-content:center;padding-top:2px;box-sizing:border-box}}
     .lore{{font-family:{LP["ff"]};font-size:{LP["fs"]}px;color:{ink};letter-spacing:{LP["ls"]}px;line-height:{LP["lh"]}px;padding:{LP["pt"]}px 0 0 0;box-sizing:border-box;text-align:{card.get("lore_align", "left")};overflow-wrap:anywhere;text-indent:{card.get("lore_indent", LP["ind"])}px}}
-    .lore b{{font-family:AGCn;font-weight:bold}}{DCT_BOLD if card.get("decipher_print") and not t.get("dark_text") else ""}
+    .lore b{{font-family:AGCn;font-weight:bold}}{DCT_BOLD if card.get("decipher_print") and not t.get("dark_text") else PC_ITALIC if str(card.get("set_mark") or "").startswith("pc:") and not card.get("decipher_print") else ""}
     .gt{{font-family:AGCn;font-size:{t.get("gt_size", 62)}px;color:{t.get("gt_ink", ink)};letter-spacing:0.5px;line-height:{t.get("gt_size", 62) + t.get("gt_lh_add", 2)}px;box-sizing:border-box;padding:6px 0 0 0;letter-spacing:{t.get("gt_ls", -0.4)}px;white-space:{"pre" if "\n" in card.get("game_text", "") else "normal"}}}
     .glyph{{font-family:"DejaVu Sans",sans-serif;font-size:1.0em;line-height:0;vertical-align:0.02em}}
     .tri{{font-family:"DejaVu Sans",sans-serif;font-size:0.88em;vertical-align:0.14em;line-height:0}}

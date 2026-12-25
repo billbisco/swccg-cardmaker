@@ -1208,5 +1208,25 @@
   "_note": "rev 92: Strong Is Vader is drawn with an EPIC EVENT banner",
   "epicBanner": true
  },
- "224_12": {"maneuver": "6", "hyperspeed": "4"}
+ "224_12": {
+  "maneuver": "6",
+  "hyperspeed": "4"
+ },
+ "224_3": {
+  "printedStats": [
+   [
+    "POWER",
+    "5"
+   ],
+   [
+    "ARMOR",
+    "5"
+   ],
+   [
+    "✶",
+    ""
+   ]
+  ],
+  "gametext": "✶ Astromech & Protocol Droid.\nIf with Aphra, may add one destiny to attrition. If opponent's character of ability < 4 here is about to leave table, may use 1 Force; opponent loses 1 Force."
+ }
 }

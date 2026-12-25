@@ -1,4 +1,4 @@
-"""Rev 108 (swccg-guild/work#52, #55): the two character frames print each kind of card where its own cards have it.
+"""Rev 108, 109 (swccg-guild/work#52-#56): the character frames print each kind of card where its own cards have it.
 
     python3 -m unittest tests.test_character_places -v
 """
@@ -60,8 +60,23 @@ class CharacterPlaces(unittest.TestCase):
             self.assertIn(w, render.build_html(card(g)), g)
         self.assertNotIn(render.data_uri(render.ASSETS / "frames/ds-character-imperial-2disc.png"), render.build_html(card("1_179")))
 
+    def test_aliens_and_droids_share_the_places(self):
+        """Rev 109 (#53, #54, #56): same plate and places as the faction characters; a second disc brings the two-disc frame."""
+        for g, f in (("225_10", "ls-character-alien-fit"), ("205_13", "ds-character-alien-fit"), ("217_45", "ls-character-droid-dc-fit"), ("217_2", "ds-character-droid-dc-fit"),
+                     ("211_1", "ds-character-imperial-2disc"), ("204_4", "ls-character-rebel-2disc"), ("222_25", "ls-character-rebel-2disc"), ("2_3", "ls-character-rebel-2disc")):
+            self.assertIn(render.data_uri(render.ASSETS / f"frames/{f}.png"), render.build_html(card(g)), g)
+        self.assertEqual(box(render.build_html(card("225_10")), "title"), box(render.build_html(card("226_24")), "title"))
+
+    def test_italic_sentences(self):
+        self.assertTrue(card("224_4")["game_text"].startswith("_Once per game, if drawn for destiny,"))
+        self.assertIn("{pilot:2}. _If drawn for destiny,", card("200_21")["game_text"])
+        d = json.loads((ROOT / "gempdata/pc_italics.json").read_text())
+        for g in d:
+            if g[0] != "_":
+                self.assertRegex(card(g)["game_text"].replace("\n", " "), "_" + re.escape(d[g][0]), g)
+
     def test_gold_ring_leans_the_other_way(self):
-        self.assertIn("rotate(33 ", render.set_mark_html("pc:0", 0, 0, 76)); self.assertIn("rotate(-38 ", render.set_mark_html("pc:12", 0, 0, 76))
+        self.assertIn("rotate(33)", render.set_mark_html("pc:0", 0, 0, 76)); self.assertIn("rotate(-34)", render.set_mark_html("pc:12", 0, 0, 76))
 
 
 if __name__ == "__main__":

@@ -49,7 +49,13 @@ def build(name: str, ref: Path) -> Image.Image:
     w[inside] = 1
     w = cv2.GaussianBlur(w, (0, 0), 2.5)[..., None]
     A[..., :3] = F * (1 - w) + M * w
+    dx, dy, cx, cy = (-6, -6, 249, 256) if light else (3, 1, 256, 261)   # the first disc stands a little further left (Light) / right (Dark)
+    ring = np.hypot(xx - cx, yy - cy) < 84
+    plate = (np.hypot(xx - (cx - dx), yy - (cy - dy)) < 90) & ~ring; A[plate, :3] = M[plate]
+    k = cv2.GaussianBlur(ring.astype(np.float32), (0, 0), 1.2)[..., None]
+    A = A * (1 - k) + np.roll(np.dstack([F, A[..., 3]]), (dy, dx), axis=(0, 1)) * k
     if light:   # the destiny circle stands 8 px further right and down
+        plate = (np.hypot(xx - 1363, yy - 258) < 90) & (np.hypot(xx - 1371, yy - 266) >= 83); A[plate, :3] = M[plate]
         k = cv2.GaussianBlur((np.hypot(xx - 1371, yy - 266) < 83).astype(np.float32), (0, 0), 1.5)[..., None]
         A = A * (1 - k) + np.roll(np.roll(np.dstack([F, A[..., 3]]), 8, axis=0), 8, axis=1) * k
     A[366:610, 250:1400, 3] = 255   # the Dark frame leaves its lore window open

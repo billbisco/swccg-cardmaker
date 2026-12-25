@@ -1,0 +1,148 @@
+{
+ "_doc": "Italic sentences the Players Committee's Virtual Set cards print and the card data leaves out: card id -> [first words, last words, 1 = the rest starts on a new line]. Found by measuring the slant of every line of game text on 1,106 PC pictures (rev 109), each then read by eye. adapter.pc_italics",
+ "200_21": [
+  "If drawn",
+  "that destiny.",
+  0
+ ],
+ "200_24": [
+  "Destiny +1",
+  "battle destiny.",
+  1
+ ],
+ "201_33": [
+  "If opponent’s starting",
+  "this Interrupt.",
+  1
+ ],
+ "205_19": [
+  "To play this",
+  "owner’s Lost Pile.",
+  1
+ ],
+ "205_3": [
+  "May reveal",
+  "both simultaneously.",
+  0
+ ],
+ "206_11": [
+  "Once per turn, may reveal",
+  "to Hoth.",
+  0
+ ],
+ "208_21": [
+  "Once per turn",
+  "activate 1 Force.",
+  1
+ ],
+ "213_42": [
+  "If Vos",
+  "drawn for destiny.",
+  0
+ ],
+ "216_12": [
+  "If drawn",
+  "into hand.",
+  1
+ ],
+ "216_20": [
+  "This card has",
+  "species.",
+  0
+ ],
+ "216_2": [
+  "This card has",
+  "species.",
+  1
+ ],
+ "216_47": [
+  "When drawn",
+  "remainder of turn.",
+  1
+ ],
+ "216_49": [
+  "If drawn",
+  "remainder of turn.",
+  1
+ ],
+ "217_22": [
+  "When drawn",
+  "Jedi on table.",
+  0
+ ],
+ "218_29": [
+  "If drawn",
+  "remainder of turn.",
+  1
+ ],
+ "219_20": [
+  "(These stacked",
+  "artwork cards.)",
+  0
+ ],
+ "221_38": [
+  "Once per game",
+  "both simultaneously.",
+  0
+ ],
+ "223_14": [
+  "When drawn",
+  "(limit +4).",
+  1
+ ],
+ "223_45": [
+  "When drawn",
+  "(limit +4).",
+  1
+ ],
+ "223_21": [
+  "If Systems",
+  "‘probe’ there.",
+  1
+ ],
+ "223_23": [
+  "If Send",
+  "drawn for destiny.",
+  1
+ ],
+ "223_40": [
+  "When drawn",
+  "destiny +2.",
+  1
+ ],
+ "224_11": [
+  "If drawn",
+  "a lightsaber.",
+  1
+ ],
+ "224_4": [
+  "Once per game",
+  "draw +6.",
+  1
+ ],
+ "301_7": [
+  "When choosing",
+  "choose 7.",
+  1
+ ],
+ "200_82": [
+  "Destiny +2",
+  "drawn for destiny.",
+  0
+ ],
+ "203_26": [
+  "If drawn",
+  "that destiny.",
+  0
+ ],
+ "205_15": [
+  "If Emperor",
+  "drawn for destiny.",
+  0
+ ],
+ "200_16": [
+  "Plays only",
+  "Starting Effect.",
+  1
+ ]
+}
