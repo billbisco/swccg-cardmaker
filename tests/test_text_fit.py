@@ -124,6 +124,12 @@ class TextFit(unittest.TestCase):
         html = render.build_html(adapter.spec_to_card(dict(s, _art=None), build_vs))
         self.assertIn('>V</text></svg>', html); self.assertNotIn("[virtual]", html)
 
+    def test_remaster_art_fills_the_window(self):
+        # rev 98: no black strip between picture and frame on the 2002-08 remasters
+        import json
+        c = json.load(open(ROOT / "cards/vs12/14.json", encoding="utf-8"))
+        self.assertTrue(build_vs.convert(c, 12).get("art_cover_hole"))
+
     def test_manual_adjustment(self):
         for gid in ("225_48", "217_3", "211_26", "208_26", "225_47", "225_34", "15_300", "15_181"):
             with self.subTest(gid):

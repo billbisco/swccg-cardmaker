@@ -154,6 +154,8 @@ def convert(c: dict, vs) -> dict:
         "copyright": c.get("copyright") or "", "expansion_icon": (expansion_icon(exp, c.get("expansion_style") or "decipher") if exp and not c.get("no_expansion_ring") else None),
         "expansion_icon_in_hole": False,
     }
+    if src:
+        card["art_cover_hole"] = True   # rev 98: the picture fills the frame's whole window, as on the web card maker (a black strip showed at the left and foot)
     if c.get("alt_image") and c.get("id"):   # AI (alternate image) slip: same card, its own art and file (VS17 Black Leader AI)
         card["id"] = c["id"]
     if c.get("card_type"):
