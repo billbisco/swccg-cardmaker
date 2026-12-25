@@ -2077,7 +2077,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Both faces in one text:** Hidden Base and four recorded Objective versions held front and back together; split.
   - **Icons sit on the capitals' middle line** and cost no type size (`.pctext.steady .pcic`); the raised stat bar keeps its
     text inset and the picture reaches the frame.
-  - **Regression** (Virtual Legacy against Rev 92, the rest against Rev 91): 4,526 faces of Decipher, Reflections and modern cards build the same page, and the 712
+  - **Regression** against Rev 94: 4,526 faces of Decipher, Reflections and modern cards build the same page, and the 712
     faces of the 2002-08 remasters lay out the same. Of 1,220 Virtual Legacy faces, 317 change: 154 set larger, none
     smaller, the rest take the PC's line breaks or box (four lose a lore box the card never printed). None overflows; the smallest is
     58.9 px.
