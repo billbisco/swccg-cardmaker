@@ -1,0 +1,787 @@
+{
+ "_doc": "Icons the Players Committee's cards print and the card data writes out in words, or leaves out: ▲ (take into hand from Reserve Deck; reshuffle), ▼ (deploy from Reserve Deck; reshuffle), Immune to Alter / Sense / Control. \"words\": card id -> [[our text, as printed], ...], on the card's own text and on each of its versions. \"text\": a card's whole text as its Players Committee picture prints it, where the data has other words. Read by program off the vector text of the Master List PDFs (2014) and by eye off the PC's card pictures (STANDARD rev 103). See webapp/adapter.py printed_icons.",
+ "text": {
+  "1007_L5409": {
+   "game_text": "_Deploy {vb:7} Coruscant, Main Power Plant, Lower Levels, Planetary Shield, and Rogue Insertion._\n*For* remainder of game, Rogue Squadron pilots are Insurgents and may fire blasters for free. Your destiny draws for {vb:1} Sabotage are -1 and may not be further reduced. Your characters of ability > 4 are deploy +4.\n*While* this side up, during your deploy phase, may use 1 Force to ▼ a Coruscant battleground site.\n*Flip* this card if Planetary Shield ‘disabled.’",
+   "game_text_back": "*Immediately* retrieve into hand (or ▲) any one card.\n*While* this side up, “1” on Declaration of Rebellion is treated as “2”. Your Force generation at Coruscant system is +2. While you occupy a system, your Force drains are +1 at each related battleground site you control with a Rogue Squadron pilot. Once per turn, if opponent just lost a starship from a system, you may lose 1 Force to steal it into hand. Once during your turn, if you just forfeited a Rogue Squadron pilot, may use 1 Force to ▲ any one card."
+  },
+  "1009_L6629": {
+   "game_text": "_Deploy Separatist Council Room and War Has Begun._\n*For* remainder of game, Galen, Imperials, and Imperial starships are lost. Your Republic characters and {episode1} vehicles gain {ga:separatist}. You may forfeit non-lightsaber weapons (using forfeit value = 3); place your just forfeited weapon in Used Pile.\n*While* this side up, once per turn, may use 1 Force to ▼ an {episode1} battleground.\n*Flip* this card if a complete {ga:separatist} Mission on table.",
+   "game_text_back": "*Immediately*, may retrieve up to 3 Force (Force retrieved this way may be taken into hand) once per game.\n*While* this side up, opponent’s battle destiny draws are -1. Once during your control phase, may use 2 Force to ▲ a {ga:separatist} character, vehicle, or starship. Your total power in battles is +X, and whenever you win a battle, opponent loses X Force, where X = the number of complete {ga:separatist} Missions on table.\n*Flip* this card if no complete {ga:separatist} Missions on table."
+  },
+  "1009_L5858": {
+   "game_text": "_Deploy Forward Command Center and Begun, The Clone War Has._\n*For* remainder of game, Rebels and Rebel starships are lost. You may forfeit non-lightsaber weapons (using forfeit value = 3); place your just forfeited weapon in Used Pile. Your Destiny is suspended. You lose no Force to Vengeance Of The Dark Prince.\n*While* this side up, once per turn, may ▼ an {episode1} battleground.\n*Flip* this card if a complete {ga:clone-army} Mission on table.",
+   "game_text_back": "*Immediately*, may place X cards from hand on bottom of Force Pile to draw up to X+1 cards from Reserve Deck once per game.\n*While* this side up, opponent’s battle destiny draws are -1. During your control phase, may use 2 Force to ▲ a {ga:clone-army} character, starship or vehicle. Your total power in battles is +Y, and whenever you win a battle, retrieve up to Y Force, where Y = the number of complete {ga:clone-army} Missions on table.\n*Flip* this card if no complete {ga:clone-army} Missions on table."
+  },
+  "1007_L6063": {
+   "game_text": "_Deploy Palpatine’s Quarters, Private Platform, and Insidious Prisoner._\n*For* remainder of game, Sidious and Imperials are lost. Once per turn, may ▼ a Blockade Flagship site. Blockade Flagship may not be ‘blown away.’\n*While* this side up, Insidious Prisoner only follows opponent’s characters when moving to Palpatine’s Quarters. Once per game, may ▼ (for -2 Force) Dooku or Grievous to a site you occupy.\n*Flip* this card if Insidious Prisoner is on Blockade Flagship.",
+   "game_text_back": "*Immediately* ▲ (or retrieve into hand) a {presence} droid.\n*While* this side up, immunity to attrition of opponent’s Jedi, starships, and vehicles is limited to < 5. During your control phase, opponent loses 1 Force for each battleground you control. Once during your turn, may reveal any one card from your Force Pile; reshuffle. Opponent may lose 2 Force to place that card on bottom of your Used Pile; otherwise, take it into hand.\n*Flip* this card if Insidious Prisoner not at a Blockade Flagship site."
+  }
+ },
+ "words": {
+  "1000d_L6292": [
+   [
+    "Once per game, may take an Immediate Effect in to hand from Reserve Deck; reshuffle.",
+    "Once per game, may ▲ an Immediate Effect."
+   ]
+  ],
+  "1001_L5317": [
+   [
+    "STARTING: If Massassi Base Operations on table, deploy from Reserve Deck Death Star Schematics, Massassi War Room, and up to two Effects that deploy for free and are {alter}.",
+    "STARTING: If Massassi Base Operations on table, ▼ Death Star Schematics, Massassi War Room, and up to two Effects that deploy for free and are {alter}."
+   ]
+  ],
+  "1001_L5347": [
+   [
+    "OR During opponent’s deploy phase, deploy a Rebel of ability < 3 (except an admiral) from Reserve Deck aboard your starship; reshuffle.",
+    "OR During opponent’s deploy phase, ▼ a Rebel of ability < 3 (except an admiral) aboard your starship."
+   ]
+  ],
+  "1001_L5370": [
+   [
+    "OR Deploy a frigate (deploys -2) from Reserve Deck to same system as your corvette and cruiser; reshuffle.",
+    "OR ▼ a frigate (deploys -2) to same system as your corvette and cruiser."
+   ],
+   [
+    "OR Deploy a cruiser (deploys -3) from Reserve Deck to same system as your corvette and frigate; reshuffle.",
+    "OR ▼ a cruiser (deploys -3) to same system as your corvette and frigate."
+   ]
+  ],
+  "1001_L5401": [
+   [
+    "Once per game, may place all your non-Immune to Alter Effects on table in Used Pile.",
+    "Once per game, may place all your non-{alter} Effects on table in Used Pile."
+   ],
+   [
+    "Once per game, may place all your non-{alter} Immune to Alter Effects on table in Used Pile.",
+    "Once per game, may place all your non-{alter} Effects on table in Used Pile."
+   ]
+  ],
+  "1001_L5495": [
+   [
+    "USED: Use 1 Force to ▼ an Effect that deploys for free on table (or on your side of table) and is always Immune to Alter.",
+    "USED: Use 1 Force to ▼ an Effect that deploys for free on table (or on your side of table) and is always {alter}."
+   ]
+  ],
+  "1001_L5526": [
+   [
+    "Immune to Alter.",
+    "{alter}"
+   ]
+  ],
+  "1001_L5570": [
+   [
+    "STARTING: If your starting location was a Tatooine location, deploy from Reserve Deck a farm, two devices, and two Effects that are always {alter}.",
+    "STARTING: If your starting location was a Tatooine location, ▼ a farm, two devices, and two Effects that are always {alter}."
+   ]
+  ],
+  "1001_L5666": [
+   [
+    "Whenever you are about to activate Force from Beru Stew or Blue Milk, you may first take into hand from Reserve Deck Biggs, Camie, Crell, Fixer, Moisture Farmer, a Lars, or a {set:se} Tatooine site.",
+    "Whenever you are about to activate Force from Beru Stew or Blue Milk, you may first ▲ Biggs, Camie, Crell, Fixer, Moisture Farmer, a Lars, or a {set:se} Tatooine site."
+   ]
+  ],
+  "1001_L5705": [
+   [
+    "Use 1 Force to deploy from Reserve Deck (or retrieve) Luke’s Blaster Pistol, Luke’s Lightsaber, or non-Jedi Luke; reshuffle.",
+    "Use 1 Force to ▼ (or retrieve) Luke’s Blaster Pistol, Luke’s Lightsaber, or non-Jedi Luke."
+   ]
+  ],
+  "1001_L6072": [
+   [
+    "Kuat Drive Yards is immune to Alter.",
+    "Kuat Drive Yards is {alter}."
+   ]
+  ],
+  "1001_L6392": [
+   [
+    "During your deploy phase, may deploy from Reserve Deck (or retrieve) one Besieged or a Launch Bay; reshuffle.",
+    "During your deploy phase, may ▼ (or retrieve) one Besieged or a Launch Bay."
+   ]
+  ],
+  "1001_L6396": [
+   [
+    "*While* this side up, once per turn, may deploy from Reserve Deck a Tatooine battleground site; reshuffle.",
+    "*While* this side up, once per turn, may ▼ a Tatooine battleground site."
+   ]
+  ],
+  "1001_L6497": [
+   [
+    "USED: Take into hand from Reserve Deck a non-{presence}, non-{permanent-weapon} droid.",
+    "USED: ▲ a non-{presence}, non-{permanent-weapon} droid."
+   ],
+   [
+    "STARTING: Deploy from Reserve Deck two Effects which are always immune to Alter.",
+    "STARTING: ▼ two Effects which are always {alter}."
+   ],
+   [
+    "If you have only one location (with < 3 {dark-force}) on table, may deploy from Reserve Deck Central Office or Mos Eisley.",
+    "If you have only one location (with < 3 {dark-force}) on table, may ▼ Central Office or Mos Eisley."
+   ]
+  ],
+  "1001_L6670": [
+   [
+    "USED: Use 1 Force to ▼ an Effect that deploys for free on table (or your side of the table) and is always Immune to Alter.",
+    "USED: Use 1 Force to ▼ an Effect that deploys for free on table (or your side of the table) and is always {alter}."
+   ]
+  ],
+  "1002_L5489": [
+   [
+    "may only take into hand or ▼ on table (except",
+    "may only ▲ or ▼ (except"
+   ]
+  ],
+  "1002_L5531": [
+   [
+    "While you occupy 1st marker, immune to Alter.",
+    "While you occupy 1st marker, {alter}"
+   ],
+   [
+    "While you occupy 1st marker, {alter} immune to Alter.",
+    "While you occupy 1st marker, {alter}"
+   ]
+  ],
+  "1002_L5568": [
+   [
+    "While Han piloting _Falcon_ at a battleground, non-immune to Alter Effects (except Emperor’s Power, Presence of the Force, and Search And Destroy) are suspended.",
+    "While Han piloting _Falcon_ at a battleground, non-{alter} Effects (except Emperor’s Power, Presence of the Force, and Search And Destroy) are suspended."
+   ]
+  ],
+  "1002_L5581": [
+   [
+    "If C-3PO present at a battleground, Savrip is immune to Alter.",
+    "If C-3PO present at a battleground, Savrip is {alter}."
+   ]
+  ],
+  "1002_L5910": [
+   [
+    "if opponent just took a character into hand from Reserve Deck, deployed a character from Reserve Deck (except with an Effect with “matching” in game text), or just drew",
+    "if opponent just ▲ a character, ▼ a character (except with an Effect with “matching” in game text), or just drew"
+   ]
+  ],
+  "1002_L6080": [
+   [
+    "During your deploy phase, you may reveal a capital starship from hand to take its matching pilot character (or vice versa) from Reserve Deck, and deploy both simultaneously; reshuffle.",
+    "During your deploy phase, you may reveal a capital starship from hand to ▲ its matching pilot character (or vice versa) and deploy both simultaneously."
+   ]
+  ],
+  "1002_L6306": [
+   [
+    "may only take into hand or ▼ on table (except",
+    "may only ▲ or ▼ (except"
+   ]
+  ],
+  "1002_L6574": [
+   [
+    "Bombing Run is Immune to Control.",
+    "Bombing Run is {control}."
+   ]
+  ],
+  "1002_L6639": [
+   [
+    "if opponent just took into hand or deployed character (except with an Effect with “matching” in game text) from Reserve Deck or just drew",
+    "if opponent just ▲ or ▼ character (except with an Effect with “matching” in game text) or just drew"
+   ]
+  ],
+  "1003_L5380": [
+   [
+    "Grimtaash is immune to Sense.",
+    "Grimtaash is {sense}."
+   ]
+  ],
+  "1003_L5926": [
+   [
+    "Immune to Alter.",
+    "{alter}"
+   ]
+  ],
+  "1003_L5968": [
+   [
+    "STARTING: Take into hand and/or deploy from Reserve Deck up to three Effects of any kind with “Jedi” in lore or game text.",
+    "STARTING: ▲ and/or ▼ up to three Effects of any kind with “Jedi” in lore or game text."
+   ]
+  ],
+  "1003_L5969": [
+   [
+    "If you just deployed or moved a second Rebel starfighter to a system, deploy from Reserve Deck (reshuffle) (or deploy from Lost Pile) a {set:ds2} starship there; deploy on that starship: it is power and hyperspeed +2 and immune to attrition < 5.",
+    "If you just deployed or moved a second Rebel starfighter to a system, ▼ (or deploy from Lost Pile) a {set:ds2} starship there; deploy on that starship: it is power and hyperspeed +2 and immune to attrition < 5."
+   ]
+  ],
+  "1003_L6068": [
+   [
+    "STARTING: If Great Pit Of Carkoon on table, deploy from Reserve Deck an Effect that is always {alter} and choose to deploy from Reserve Deck: Rancor Pit and a rancor there, OR Power Of The Hutt and Sarlacc.",
+    "STARTING: If Great Pit Of Carkoon on table, ▼ an Effect that is always {alter} and choose to ▼: Rancor Pit and a rancor there, OR Power Of The Hutt and Sarlacc."
+   ]
+  ],
+  "1003_L6611": [
+   [
+    "If opponent just initiated a battle, target your non-immune to Alter Effect on table.",
+    "If opponent just initiated a battle, target your non-{alter} Effect on table."
+   ]
+  ],
+  "1003_L6653": [
+   [
+    "Immune to Alter.",
+    "{alter}"
+   ]
+  ],
+  "1003_L6714": [
+   [
+    "Take into hand and/or ▼ from Reserve Deck up to three Effects of any kind with “Jabba” in lore or game text on table.",
+    "▲ and/or ▼ up to three Effects of any kind with “Jabba” in lore or game text on table."
+   ]
+  ],
+  "1004_L5407": [
+   [
+    "If your starting location was a system, deploy from Reserve Deck a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {light-force} icons and up to three Effects that are always {alter}.",
+    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {light-force} icons and up to three Effects that are always {alter}."
+   ]
+  ],
+  "1004_L5519": [
+   [
+    "[Virtual Block] Wipe",
+    "{vb:5} Wipe"
+   ]
+  ],
+  "1004_L5577": [
+   [
+    "*While* this side up, once per turn, may deploy from Reserve Deck a Rebel Cell site and/or a character of ability 2 or 3 to a Rebel Cell site; reshuffle.",
+    "*While* this side up, once per turn, may ▼ a Rebel Cell site and/or a character of ability 2 or 3 to a Rebel Cell site."
+   ]
+  ],
+  "1004_L5939": [
+   [
+    "If your {vb:4} objective on table: aliens are forfeit +2 at Rebel Cell sites; Yerka Mig may deploy on a Rebel Cell site, ignores Jedi, is immune to Alter, and for remainder of game, you retrieve Force with it only once per turn.",
+    "If your {vb:4} objective on table: aliens are forfeit +2 at Rebel Cell sites; Yerka Mig may deploy on a Rebel Cell site, ignores Jedi, is {alter}, and for remainder of game, you retrieve Force with it only once per turn."
+   ]
+  ],
+  "1004_L6176": [
+   [
+    "If your starting location was a system, deploy from Reserve Deck a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {dark-force} and up to three Effects that are always {alter}.",
+    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {dark-force} and up to three Effects that are always {alter}."
+   ],
+   [
+    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {dark-force} icons and up to three Effects that are always immune to Alter.",
+    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {dark-force} icons and up to three Effects that are always {alter}."
+   ]
+  ],
+  "1004_L6390": [
+   [
+    "STARTING: If Conference Room on table, deploy from Reserve Deck Ord Mantell, Death Star: War Room, There Is No Try, and two always {alter} Effects.",
+    "STARTING: If Conference Room on table, ▼ Ord Mantell, Death Star: War Room, There Is No Try, and two always {alter} Effects."
+   ]
+  ],
+  "1005_L5655": [
+   [
+    "STARTING: If Credits Will Do Fine on table, deploy from Reserve Deck Queen’s Landing Site (with {set:tatooine} Obi-Wan, his matching weapon, and {vb:1} Obi-wan’s Cape there).",
+    "STARTING: If Credits Will Do Fine on table, ▼ Queen’s Landing Site (with {set:tatooine} Obi-Wan, his matching weapon, and {vb:1} Obi-wan’s Cape there)."
+   ],
+   [
+    "STARTING: If Credits Will Do Fine on table, deploy from Reserve Deck Queen’s Landing Site (with {set:tatooine} Obi-Wan, his matching weapon, and {vb:1} Obi-Wan’s Cape there).",
+    "STARTING: If Credits Will Do Fine on table, ▼ Queen’s Landing Site (with {set:tatooine} Obi-Wan, his matching weapon, and {vb:1} Obi-Wan’s Cape there)."
+   ]
+  ],
+  "1005_L6708": [
+   [
+    "OR deploy Sil Unch.",
+    "OR ▼ Sil Unch."
+   ]
+  ],
+  "1006_L5496": [
+   [
+    "STARTING: If Dantooine Operations on table, deploy from Reserve Deck Operations Center, Dantooine Engineering Corps, and up to two Effects which deploy on table (or your side of table), are always {alter}, and have no deploy cost.",
+    "STARTING: If Dantooine Operations on table, ▼ Operations Center, Dantooine Engineering Corps, and up to two Effects which deploy on table (or your side of table), are always {alter}, and have no deploy cost."
+   ]
+  ],
+  "1006_L5561": [
+   [
+    "may deploy non-{maintenance} Chewie to same site",
+    "may ▼ non-{maintenance} Chewie to same site"
+   ]
+  ],
+  "1006_L5602": [
+   [
+    "{sense}  STARTING: Deploy from Reserve Deck Cell 2187 and one always-{alter} Effect.",
+    "{sense}  STARTING: ▼ Cell 2187 and one always-{alter} Effect."
+   ]
+  ],
+  "1006_L5679": [
+   [
+    "STARTING: If your starting location was a non-{set:se} location, deploy from Reserve Deck an always {alter} Effect and two ◊ sites with < 3 total {light-force}.",
+    "STARTING: If your starting location was a non-{set:se} location, ▼ an always {alter} Effect and two ◊ sites with < 3 total {light-force}."
+   ]
+  ],
+  "1006_L5721": [
+   [
+    "to take its matching pilot character (or vice versa) from Reserve Deck and deploy both simultaneously; reshuffle.",
+    "to ▲ its matching pilot character (or vice versa) and deploy both simultaneously."
+   ]
+  ],
+  "1006_L5810": [
+   [
+    "STARTING: If Kashyyyk was your starting location, deploy from Reserve Deck Forest Depths, Grrrghrrrgh!, and up to two Effects that are always {alter}.",
+    "STARTING: If Kashyyyk was your starting location, ▼ Forest Depths, Grrrghrrrgh!, and up to two Effects that are always {alter}."
+   ],
+   [
+    "STARTING: If Kashyyyk was your starting location, ▼ Forest Depths, Grrrghrrrgh!, and up to two Effects that are always immune to Alter.",
+    "STARTING: If Kashyyyk was your starting location, ▼ Forest Depths, Grrrghrrrgh!, and up to two Effects that are always {alter}."
+   ]
+  ],
+  "1006_L5892": [
+   [
+    "STARTING: Deploy from Reserve Deck two always {alter} Effects.",
+    "STARTING: ▼ two always {alter} Effects."
+   ],
+   [
+    "on table, may deploy a {set:cloudcity} site",
+    "on table, may ▼ a {set:cloudcity} site"
+   ]
+  ],
+  "1006_L6002": [
+   [
+    "Use 1 Force to deploy from Reserve Deck (or retrieve) Leia; reshuffle.",
+    "Use 1 Force to ▼ (or retrieve) Leia."
+   ]
+  ],
+  "1006_L6218": [
+   [
+    "May deploy a non-{ga:selective-creature}",
+    "May ▼ a non-{ga:selective-creature}"
+   ]
+  ],
+  "1006_L6248": [
+   [
+    "to deploy a {presence} droid or Neimoidian aboard",
+    "to ▼ a {presence} droid or Neimoidian aboard"
+   ],
+   [
+    "deploy both simultaneously; reshuffle.",
+    "deploy both simultaneously."
+   ]
+  ],
+  "1006_L6496": [
+   [
+    "STARTING: Take into hand from Reserve Deck Bossk, Dengar, DS-61-2, Guri or Juno Eclipse (may also take into hand from Reserve Deck a matching starship, a system with exactly 1 {dark-force}, and an always {alter} Effect).",
+    "STARTING: ▲ Bossk, Dengar, DS-61-2, Guri or Juno Eclipse (may also ▲ a matching starship, a system with exactly 1 {dark-force}, and an always {alter} Effect)."
+   ]
+  ],
+  "1006_L6774": [
+   [
+    "STARTING: If Ralltiir Operations on table, deploy from Reserve Deck Supply Route, {ga:virtual} Insignificant Rebellion, and up to two Effects that are always {alter}, have no deploy cost, and do not deploy on locations.",
+    "STARTING: If Ralltiir Operations on table, ▼ Supply Route, {ga:virtual} Insignificant Rebellion, and up to two Effects that are always {alter}, have no deploy cost, and do not deploy on locations."
+   ]
+  ],
+  "1007_L5444": [
+   [
+    "may take into hand One More Pass; from Reserve Deck.",
+    "may ▲ One More Pass."
+   ]
+  ],
+  "1007_L5447": [
+   [
+    "deploy from Reserve Deck two always {alter} Effects; reshuffle.",
+    "▼ two always {alter} Effects."
+   ],
+   [
+    "take into hand and stack a Jedi here from Reserve Deck (that Jedi is ‘communing’); reshuffle.",
+    "▲ and stack a Jedi here (that Jedi is ‘communing’)."
+   ]
+  ],
+  "1007_L5573": [
+   [
+    "STARTING: Deploy from Reserve Deck up to three cards that have the {ga:setup} icon or are Effects that deploy for free, are always {alter}, and deploy on table.",
+    "STARTING: ▼ up to three cards that have the {ga:setup} icon or are Effects that deploy for free, are always {alter}, and deploy on table."
+   ]
+  ],
+  "1007_L5580": [
+   [
+    "Unless Imperial Atrocity on table, if you are about to lose Force during opponent’s control phase, deploy on table to reduce loss by 6 (ignore other modifiers); opponent may take into hand any one card from reserve deck; reshuffle.",
+    "Unless Imperial Atrocity on table, if you are about to lose Force during opponent’s control phase, deploy on table to reduce loss by 6 (ignore other modifiers); opponent may ▲ any one card."
+   ]
+  ],
+  "1007_L5595": [
+   [
+    "Once per turn, may use 2 Force to take into hand an {set:endor} battleground site, an {set:endor} weapon, or a card with “Ewok” in lore from Reserve Deck; reshuffle.",
+    "Once per turn, may use 2 Force to ▲ an {set:endor} battleground site, an {set:endor} weapon, or a card with “Ewok” in lore."
+   ]
+  ],
+  "1007_L5700": [
+   [
+    "When deployed may deploy from Reserve Deck (or lose 1 force to deploy from lost pile) a blaster on Luke; reshuffle.",
+    "When deployed may ▼ (or lose 1 force to deploy from lost pile) a blaster on Luke."
+   ],
+   [
+    "When deployed, may deploy from Reserve Deck (or lose 1 Force to deploy from Lost Pile) a blaster on Luke; reshuffle.",
+    "When deployed, may ▼ (or lose 1 Force to deploy from Lost Pile) a blaster on Luke."
+   ]
+  ],
+  "1007_L5727": [
+   [
+    "While ‘communing’: you may not deploy {maintenance} cards or {episode1} Jedi; Rebels of ability < 5 draw one battle destiny if unable to otherwise and, once per turn, may lose 1 Force (or use 2 Force) to place one just forfeited in Used Pile; once per turn, may deploy from Reserve Deck a Tatooine battleground (or Obi-Wan’s Hut); reshuffle.",
+    "While ‘communing’: you may not deploy {maintenance} cards or {episode1} Jedi; Rebels of ability < 5 draw one battle destiny if unable to otherwise and, once per turn, may lose 1 Force (or use 2 Force) to place one just forfeited in Used Pile; once per turn, may ▼ a Tatooine battleground (or Obi-Wan’s Hut)."
+   ]
+  ],
+  "1007_L5744": [
+   [
+    "During any move phase, may place this device in Lost Pile to take into hand from reserve deck one What’re You Tryin’ To Push On Us? or one R2-D2; reshuffle.",
+    "During any move phase, may place this device in Lost Pile to ▲ one What’re You Tryin’ To Push On Us? or one R2-D2."
+   ]
+  ],
+  "1007_L5775": [
+   [
+    "attempted to take into hand or ▼ a card",
+    "attempted to ▲ or ▼ a card"
+   ]
+  ],
+  "1007_L5831": [
+   [
+    "Deploy on table; and stack a non-lightsaber weapon (without “lost” in game text) here from Reserve Deck; reshuffle.",
+    "Deploy on table; ▲ and stack a non-lightsaber weapon (without “lost” in game text) here."
+   ]
+  ],
+  "1007_L5839": [
+   [
+    "Once per game, may deploy from Reserve Deck (or deploy from hand) a Rebel Starship for half it’s printed deploy cost (round down); reshuffle.",
+    "Once per game, may ▼ (or deploy from hand) a Rebel Starship for half it’s printed deploy cost (round down)."
+   ]
+  ],
+  "1007_L5874": [
+   [
+    "Once per game, may take into hand one non-{vb:1} Alderaan or Dressel, and/or a {set:ds2} Rogue Squadron pilot (except Tycho) from Reserve Deck; reshuffle.",
+    "Once per game, may ▲ one non-{vb:1} Alderaan or Dressel, and/or a {set:ds2} Rogue Squadron pilot (except Tycho)."
+   ],
+   [
+    "Immune to Alter.",
+    "{alter}"
+   ]
+  ],
+  "1007_L5881": [
+   [
+    "Each time you ▼ a Rebel starfighter simultaneously with a pilot character, may retrieve 1 Force and/or draw top card.",
+    "Each time you deploy a Rebel starfighter simultaneously with a pilot character, may retrieve 1 Force and/or draw top card from Reserve Deck."
+   ]
+  ],
+  "1007_L5949": [
+   [
+    "Once per turn, if Obi-Wan ‘communing’ may deploy from Reserve Deck an effect with “Rebel” in title; reshuffle.",
+    "Once per turn, if Obi-Wan ‘communing’ may ▼ an effect with “Rebel” in title."
+   ],
+   [
+    "Light: Once per turn, if Obi-Wan ‘communing’ may deploy from Reserve Deck an effect with “Rebel” in title; reshuffle.",
+    "Light: Once per turn, if Obi-Wan ‘communing’ may ▼ an effect with “Rebel” in title."
+   ]
+  ],
+  "1007_L6018": [
+   [
+    "Once per turn may deploy from Reserve Deck (or deploy from hand) Disrupter Pistol for free on Wes; reshuffle.",
+    "Once per turn may ▼ (or deploy from hand) Disrupter Pistol for free on Wes."
+   ]
+  ],
+  "1007_L6031": [
+   [
+    "Once per game, if a Critical Mission is deployed here may deploy from reserve deck an Effect on Yavin 4; reshuffle.",
+    "Once per game, if a Critical Mission is deployed here may ▼ an Effect on Yavin 4."
+   ]
+  ],
+  "1007_L6070": [
+   [
+    "STARTING: Unless your 1st marker, Death Star, starship, or starship site on table, deploy from Reserve Deck Emperor to your site (even if converted), and deploy from Reserve Deck up to three Effects that deploy on table for free and are {alter}.",
+    "STARTING: Unless your 1st marker, Death Star, starship, or starship site on table, ▼ Emperor to your site (even if converted), and ▼ up to three Effects that deploy on table for free and are {alter}."
+   ]
+  ],
+  "1007_L6133": [
+   [
+    "may deploy a Neimoidian pilot aboard",
+    "may ▼ a Neimoidian pilot aboard"
+   ]
+  ],
+  "1007_L6213": [
+   [
+    "to take into hand an Imperial Council Member",
+    "to ▲ an Imperial Council Member"
+   ]
+  ],
+  "1007_L6323": [
+   [
+    "may deploy a marker site",
+    "may ▼ a marker site"
+   ]
+  ],
+  "1007_L6372": [
+   [
+    "attempted to take a card into hand or ▼ a card",
+    "attempted to ▲ a card or ▼ a card"
+   ]
+  ],
+  "1007_L6405": [
+   [
+    "Deploy on table; take into hand from Reserve Deck and stack a non-lightsaber weapon (without “lost” in game text) here; reshuffle.",
+    "Deploy on table; ▲ and stack a non-lightsaber weapon (without “lost” in game text) here."
+   ]
+  ],
+  "1007_L6427": [
+   [
+    "to deploy a trooper.",
+    "to ▼ a trooper."
+   ]
+  ],
+  "1007_L6460": [
+   [
+    "If opponent just used this site’s game text, may take into hand any card from reserve deck; reshuffle (or retrieve into hand) any one card.",
+    "If opponent just used this site’s game text, may ▲ (or retrieve into hand) any one card."
+   ]
+  ],
+  "1007_L6561": [
+   [
+    "Once per game, may take into hand any a card with “fire” in title from reserve deck; reshuffle.",
+    "Once per game, may ▲ any a card with “fire” in title."
+   ]
+  ],
+  "1007_L6573": [
+   [
+    "STARTING: Deploy from Reserve Deck up to three cards that have the {ga:setup} icon or are Effects that deploy for free, are always {alter}, and deploy on table.",
+    "STARTING: ▼ up to three cards that have the {ga:setup} icon or are Effects that deploy for free, are always {alter}, and deploy on table."
+   ]
+  ],
+  "1007_L6637": [
+   [
+    "Once per game may take Secret Plans from Reserve Deck; reshuffle.",
+    "Once per game may ▲ Secret Plans."
+   ]
+  ],
+  "1007_L6712": [
+   [
+    "may deploy Desilijic Tattoo",
+    "may ▼ Desilijic Tattoo"
+   ]
+  ],
+  "1008_L5303": [
+   [
+    "Immune to Alter.",
+    "{alter}"
+   ]
+  ],
+  "1008_L5308": [
+   [
+    "Once per game, may deploy Qui-Gon or Obi-Wan (an/or their matching weapon_ from Reserve Deck; reshuffle.",
+    "Once per game, may ▼ Qui-Gon or Obi-Wan (an/or their matching weapon_."
+   ]
+  ],
+  "1008_L5452": [
+   [
+    "Use 2 Force to take an Interrupt from your Reserve Deck; reshuffle.",
+    "Use 2 Force to ▲ an Interrupt."
+   ]
+  ],
+  "1008_L5609": [
+   [
+    "a (v) Kessel Run",
+    "a {ga:virtual} Kessel Run"
+   ]
+  ],
+  "1008_L5659": [
+   [
+    "May reveal from hand to take into hand {set:cloudcity} Lando from Reserve Deck; reshuffle; and deploy both simultaneously.",
+    "May reveal from hand to ▲ {set:cloudcity} Lando and deploy both simultaneously."
+   ]
+  ],
+  "1008_L5931": [
+   [
+    "During your turn, may use 1 Force to take into hand a card with ‘Valorum’, ‘governor’ or “political” in lore from Reserve Deck; reshuffle.",
+    "During your turn, may use 1 Force to ▲ a card with ‘Valorum’, ‘governor’ or “political” in lore."
+   ]
+  ],
+  "1008_L5932": [
+   [
+    "During your turn, may use 1 Force to take into hand a card with ‘Valorum’, ‘governor’ or “political” in lore from Reserve Deck; reshuffle.",
+    "During your turn, may use 1 Force to ▲ a card with ‘Valorum’, ‘governor’ or “political” in lore."
+   ]
+  ],
+  "1008_L6036": [
+   [
+    "Once per game, may take into hand Rebel Aces from Reserve Deck; reshuffle and/or exchange a card in hand with top card of Force Pile.",
+    "Once per game, may ▼ Rebel Aces and/or exchange a card in hand with top card of Force Pile."
+   ]
+  ],
+  "1008_L6141": [
+   [
+    "May be revealed from hand to take _Slave I_ from Reserve Deck; reshuffle;  and deploy both simultaneously.",
+    "May be revealed from hand to ▲ _Slave I_ and deploy both simultaneously."
+   ],
+   [
+    "May be revealed from hand to take _Slave 1_ from Reserve Deck; reshuffle; and deploy both simultaneously.",
+    "May be revealed from hand to ▲ _Slave 1_ and deploy both simultaneously."
+   ]
+  ],
+  "1008_L6162": [
+   [
+    "While Jabba’s Prize on Tatooine, you may add 1 to your destiny draws in battle anywhere, and once per game may take into hand Audience Chamber from Reserve Deck; reshuffle.",
+    "While Jabba’s Prize on Tatooine, you may add 1 to your destiny draws in battle anywhere, and once per game may ▲ Audience Chamber."
+   ],
+   [
+    "Force to to ▲",
+    "Force to ▲"
+   ]
+  ],
+  "1008_L6332": [
+   [
+    "Deploy on table; may take and stack Son of Vader here from Reserve Deck; reshuffle.",
+    "Deploy on table; may ▲ and stack Son of Vader here."
+   ]
+  ],
+  "1008_L6648": [
+   [
+    "May reveal from hand to take a {vb:8} Fett from Reserve Deck; reshuffle; and deploy both simultaneously.",
+    "May reveal from hand to ▲ a {vb:8} Fett and deploy both simultaneously."
+   ]
+  ],
+  "1008_L6654": [
+   [
+    "Once per game, may take into hand a prison from Reserve Deck; reshuffle.",
+    "Once per game, may ▲ a prison."
+   ],
+   [
+    "OR Use 1 Force to take into hand a non-droid assassin or slaver of ability < 5 from Reserve Deck; reshuffle.",
+    "OR Use 1 Force to ▲ a non-droid assassin or slaver of ability < 5."
+   ]
+  ],
+  "1008_L6679": [
+   [
+    "Once per game, may use 1 Force to take a device that deploys on a starship from Reserve Deck into hand; reshuffle.",
+    "Once per game, may use 1 Force to ▲ a device that deploys on a starship."
+   ]
+  ],
+  "1008_L6766": [
+   [
+    "STARTING: If Slaving Camp Headquarters on table, deploy from Reserve Deck Mercenary Slavers and up to two Effects that deploy on table for free and are always {alter}.",
+    "STARTING: If Slaving Camp Headquarters on table, ▼ Mercenary Slavers and up to two Effects that deploy on table for free and are always {alter}."
+   ]
+  ],
+  "1008_L6775": [
+   [
+    "OR take into hand Alter from Reserve Deck; reshuffle.",
+    "OR ▲ Alter."
+   ]
+  ],
+  "1008_L6777": [
+   [
+    "Immune to Alter.",
+    "{alter}"
+   ]
+  ],
+  "1009_L5304": [
+   [
+    "During your deploy phase, may use 1 Force and reveal one {ga:clone-army} vehicle from hand to take into hand a clone pilot of ability < 3 (or vice versa) from Reserve Deck; reshuffle and deploy both simultaneously.",
+    "During your deploy phase, may use 1 Force and reveal one {ga:clone-army} vehicle from hand to ▲ a clone pilot of ability < 3 (or vice versa) and deploy both simultaneously."
+   ]
+  ],
+  "1009_L5359": [
+   [
+    "may Dual Laser Cannon aboard from Reserve Deck; reshuffle.",
+    "may ▼ Dual Laser Cannon aboard."
+   ]
+  ],
+  "1009_L6745": [
+   [
+    "may ▲ a {ga:separatist} Mission.",
+    "may ▲ a {ga:separatist} Mission. {alter}"
+   ]
+  ],
+  "200_117": [
+   [
+    "If your starting location was a system, deploy from Reserve Deck a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {dark-force} and up to three Effects that are always {alter}.",
+    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {dark-force} and up to three Effects that are always {alter}."
+   ]
+  ],
+  "200_49": [
+   [
+    "OR During opponent’s deploy phase, deploy a Rebel of ability < 3 (except an admiral) from Reserve Deck aboard your starship; reshuffle.",
+    "OR During opponent’s deploy phase, ▼ a Rebel of ability < 3 (except an admiral) aboard your starship."
+   ]
+  ],
+  "200_50": [
+   [
+    "If your starting location was a system, deploy from Reserve Deck a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {light-force} icons and up to three Effects that are always {alter}.",
+    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {light-force} icons and up to three Effects that are always {alter}."
+   ]
+  ],
+  "201_9": [
+   [
+    "Once per turn, may deploy from Reserve Deck (reshuffle) C-3PO, R2-D2, {set:jabbaspalace} Lando, or {set:jabbaspalace} Leia to a Jabba’s Palace site.",
+    "Once per turn, may ▼ C-3PO, R2-D2, {set:jabbaspalace} Lando, or {set:jabbaspalace} Leia to a Jabba’s Palace site."
+   ]
+  ],
+  "206_13": [
+   [
+    "OR take into hand from Reserve Deck; reshuffle (or deploy from Reserve Deck; reshuffle, as a ‘react’): Binders, Jet Pack, Mandalorian Armor, or a blaster rifle.",
+    "OR ▲ (or ▼ as a ‘react’): Binders, Jet Pack, Mandalorian Armor, or a blaster rifle."
+   ]
+  ],
+  "207_11": [
+   [
+    "Once per game, may take into hand one Dantooine, Mon Calamari or Yavin 4 system or Profundity from reserve deck; reshuffle.",
+    "Once per game, may ▲ one Dantooine, Mon Calamari or Yavin 4 system or Profundity."
+   ]
+  ],
+  "207_2": [
+   [
+    "If just lost, may take into hand from reserve deck; reshuffle or retrieve Baze.",
+    "If just lost, may ▲ or retrieve Baze."
+   ]
+  ],
+  "207_2^AI": [
+   [
+    "If just lost, may take into hand from reserve deck; reshuffle or retrieve Baze.",
+    "If just lost, may ▲ or retrieve Baze."
+   ]
+  ],
+  "210_30": [
+   [
+    "During your turn, may take into hand one launch bay or non-unique TIE from Reserve Deck; reshuffle.",
+    "During your turn, may ▲ one launch bay or non-unique TIE."
+   ]
+  ],
+  "210_43": [
+   [
+    "Once during your turn, may peek at the top X cards of your Force Pile and take one into hand, or deploy from Reserve Deck (reshuffle) (or deploy from Lost Pile) a device (except Restraining Bolt or Tractor Beam).",
+    "Once during your turn, may peek at the top X cards of your Force Pile and take one into hand, or ▼ (or deploy from Lost Pile) a device (except Restraining Bolt or Tractor Beam)."
+   ]
+  ],
+  "212_2": [
+   [
+    "When deployed, may deploy an E-web blaster (or an Imperial stormtrooper) here from Reserve Deck for -2 Force; reshuffle.",
+    "When deployed, may ▼ an E-web blaster (or an Imperial stormtrooper) here for -2 Force."
+   ]
+  ],
+  "223_20": [
+   [
+    "USED: Take into hand from Reserve Deck and reshuffle (or place in owner’s Used Pile) Deactivated Hyperdrive or an Admiral’s Order.",
+    "USED: ▲ (or place in owner’s Used Pile) Deactivated Hyperdrive or an Admiral’s Order."
+   ]
+  ],
+  "226_16": [
+   [
+    "Once per game, may deploy from Reserve Deck (reshuffle) (or deploy from Lost Pile) Grand Inquisitor here.",
+    "Once per game, may ▼ (or deploy from Lost Pile) Grand Inquisitor here."
+   ]
+  ],
+  "226_24": [
+   [
+    "Once per game, may take into hand from Reserve Deck (reshuffle) (or retrieve into hand) Glancing Blow or Help Me Obi-Wan Kenobi.",
+    "Once per game, may ▲ (or retrieve into hand) Glancing Blow or Help Me Obi-Wan Kenobi."
+   ]
+  ],
+  "227_19": [
+   [
+    "non-[Sense] Interrupt",
+    "non-{sense} Interrupt"
+   ]
+  ],
+  "227_26": [
+   [
+    "Once per game, may take into hand from Reserve Deck (reshuffle) or retrieve Beskar Deflection.",
+    "Once per game, may ▲ (or retrieve) Beskar Deflection."
+   ]
+  ]
+ }
+}

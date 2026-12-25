@@ -2141,3 +2141,12 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     `card_labels.json`): eight new Objectives, among them Aggressive Negotiations "•Thrown Back (V)", Indentured To The Empire
     "•Death Star II (V)". We printed the back's own title.
   - Republic At War / Aggressive Negotiations prints no Episode I disc. "leader" (Bel Iblis) and "Padawan" (Anakin Solo) are bold.
+- Rev 103 (2026-12-25): **Icons the print has and the card data writes out.** The PC card data spells the ▲ / ▼ icons and Immune to
+  Alter / Sense / Control out in many ways the shorthand rules did not know ("deploy from Reserve Deck a farm", "take into hand …
+  from reserve deck"), and leaves some out. Only the icons change: other words of the data stay.
+  - Virtual Block cards: the icons of all cards in the Master List PDFs (Wingdings 3 arrows, Wingdings 2 circles) counted against
+    ours; cards not in the PDFs, and later Virtual Set cards, read off their PC pictures. 120 cards, on their own text and on their
+    versions: `gempdata/printed_icons.json`, `adapter.printed_icons`. S-foils had a ▼ the card does not print.
+  - Virtual Set and Virtual Premium **Objectives** take the shorthand on both faces, as every other card does (23 Objectives).
+    "always immune to Alter" stays in words on Virtual Set cards, as they print it.
+  - Center Of Tyranny, A Stunning Move, Separatist Uprising and Republic At War: both faces have the text of their PC pictures.
