@@ -163,7 +163,6 @@ SITE_ICONS = {
     "1004_L6164": ("planet", "exterior", "grabber"),              # Carida: ISB Training Academy: its grabber box
     "207_16": ("scomp", "planet", "exterior"),                    # Jakku: Docking Bay: no interior icon
     "1009_L6531": ("planet", "exterior"),                         # Muunilinst: City Of Harnaidan (Dark): no interior icon
-    "1009_L5550": ("planet", "interior"),                         # Geonosis: Rocky Plains (Light): interior, not exterior
 }
 LOC_ICON = {"Planet": "planet", "Interior": "interior", "Exterior": "exterior", "Mobile": "mobile",
             "Underground": "underground", "Underwater": "underwater", "Starship": "starship", "Vehicle": "vehicle",
