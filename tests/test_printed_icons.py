@@ -1,4 +1,4 @@
-"""Rev 103: ▲ / ▼ and Immune icons the print has and the card data writes out (gempdata/printed_icons.json).
+"""Rev 104: ▲ / ▼ and Immune icons the print has and the card data writes out (gempdata/printed_icons.json).
 
     python3 -m unittest tests.test_printed_icons
 """

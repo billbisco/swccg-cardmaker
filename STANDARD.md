@@ -2141,7 +2141,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     `card_labels.json`): eight new Objectives, among them Aggressive Negotiations "•Thrown Back (V)", Indentured To The Empire
     "•Death Star II (V)". We printed the back's own title.
   - Republic At War / Aggressive Negotiations prints no Episode I disc. "leader" (Bel Iblis) and "Padawan" (Anakin Solo) are bold.
-- Rev 103 (2026-12-25): **Icons the print has and the card data writes out.** The PC card data spells the ▲ / ▼ icons and Immune to
+- Rev 104 (2026-12-25): **Icons the print has and the card data writes out.** The PC card data spells the ▲ / ▼ icons and Immune to
   Alter / Sense / Control out in many ways the shorthand rules did not know ("deploy from Reserve Deck a farm", "take into hand …
   from reserve deck"), and leaves some out. Only the icons change: other words of the data stay.
   - Virtual Block cards: the icons of all cards in the Master List PDFs (Wingdings 3 arrows, Wingdings 2 circles) counted against

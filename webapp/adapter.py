@@ -734,7 +734,7 @@ def _gemp_to_spec(c: dict) -> dict:
             if i > 0:
                 spec["game_text"] = gt_quotes(game_text(gt[:i].strip().removeprefix(ft.replace("•", "").strip() + ":").strip()), _dset(c))
                 spec["game_text_back"] = gt_quotes(game_text(gt[i + len(bt.replace("•", "").strip()) + 1:].strip()), _dset(c))
-            if pc_era:   # rev 103: the Virtual Sets' Objectives too (Rescue The Princess: "may ▼ a Death Star site")
+            if pc_era:   # rev 104: the Virtual Sets' Objectives too (Rescue The Princess: "may ▼ a Death Star site")
                 for k in ("game_text", "game_text_back"):
                     spec[k] = pc_shorthand(spec.get(k) or "")
             spec["title_back"] = bt
@@ -1101,7 +1101,7 @@ _PRINTED_ICONS = None
 
 
 def printed_icons(spec: dict, own: bool = False) -> dict:
-    """Rev 103: icons the PC's card prints and the data writes out ("deploy from Reserve Deck a farm; reshuffle" -> "▼ a
+    """Rev 104: icons the PC's card prints and the data writes out ("deploy from Reserve Deck a farm; reshuffle" -> "▼ a
     farm"), gempdata/printed_icons.json: "words" on the card's own text and its versions, "text" (own=True) for the few
     cards whose data has other words than their PC picture."""
     global _PRINTED_ICONS
