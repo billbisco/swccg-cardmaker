@@ -45,6 +45,12 @@ UNIQUENESS_SEEN = {
 # read off the printed faces (Decipher archive scans on the wiki) where the wiki's printed page has no separate text:
 # (wrong, right) replacements over GEMP's raw text, on Decipher printings only
 PRINTED_SEEN = {
+    # rev 99: lore read on the 600 dpi scans; GEMP keeps the later words (dejarik cards lost "hologram")
+    "1_18": {"lore": [("Sets and defuses", "Sets and diffuses")]},
+    "1_55": {"lore": [("uses mythological", "uses holograms of mythological")]},
+    "1_254": {"lore": [("A dejarik of a", "A dejarik hologram of a")]},
+    "2_132": {"lore": [("Dejarik of creature", "Dejarik hologram of creature")]},
+    "8_133": {"lore": [("battles with games", "battles with hologram games")]},
     # Dantooine Base Operations / More Dangerous Than You Realize: “blown away.” in double quotes on both faces, "site"
     # set italic on the front (SE-L-dantooinebaseoperations / -moredangerousthanyourealize-decipher-archive.gif)
     "7_135": {"gametext": [("is 'blown away.'", "is “blown away.”"), ("is 'blown away.'", "is “blown away.”"), ("one site or", "one _site_ or")]},
@@ -140,6 +146,7 @@ PRINTED_SEEN = {
 REJECT = {}
 # corrections to the wiki's printed text where the printed face differs (checked by eye)
 WIKI_FIX = {
+    "3_16": {"lore": [("A Rebel Scout", "A Rebel scout")]},
     "3_124": {"gametext": [("or Missing)", "or missing)")]},          # Exposure: lower case on the print
     "1_65": {"gametext": [("Millenium Falcon", "_Millenium Falcon_")]},  # Special Modifications: misspelt, italic
     # Decipher's double quotes where the faces show them (the GEMP convention would set them single)
