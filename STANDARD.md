@@ -2163,6 +2163,13 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   the Trade Federation; Presence Of The Force & Dark Waters, a Dark and a Light Force; Eyes In The Dark (V), the Virtual Block 5
   diamond. A test now reads every card and version. Kept as printed: the Navigation Charts' [0]-[13], and [Ship-docking] on
   2002-08 slips.
+- Rev 106 (2026-12-25, swccg-guild/work#48, #57, #58): **starships and vehicles print their own stats and class names.**
+  - **No made-up 0:** a speed the card data lacks was printed as "HYPERSPEED 0". Four cards had it, each now as on the card: Bo-Katan's
+    Gauntlet Starfighter MANEUVER 6, HYPERSPEED 4 (the PC's data has neither: `gempdata/fill.json`); OS-72-1 In Obsidian 1 and
+    OS-72-2 In Obsidian 2 NO HYPERDRIVE (the data says "NO HYPERSPPED"); Star Destroyer Executor, 2001 playtest print, LANDSPEED 2.
+    `tests/test_starship_stats.py` checks every starship and vehicle.
+  - **Class names in italics** on the Virtual Sets too (_IMPERIAL_-CLASS, _KOM'RK_-CLASS, _MANDATOR IV_-CLASS): all 34 PC pictures
+    print them so. Decipher's YV-CLASS FREIGHTER stays upright, as printed. Apostrophes in banners are curly.
 - Rev 107 (2026-12-25): **Icon boxes of virtual sites in the printed order.** The rules of rev 84 (exterior outside interior,
   mobile outside starship) held for Decipher's sets only; the Players Committee prints the same order. All virtual sites were
   compared with their pictures: ten had exterior and interior swapped, eleven mobile and starship (Invisible Hand: Docking Bay
