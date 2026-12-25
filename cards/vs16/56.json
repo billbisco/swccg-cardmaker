@@ -34,7 +34,7 @@
  "base_page": "Dreadnaught-Class Heavy Cruiser",
  "art": {
   "src": "src/vs16/56-OTSD-D-dreadnaughtclassheavycruiser.gif",
-  "modern": "src/vs16/modern/56-VB4-D-katana-pre.gif"
+  "modern_unused": "src/vs16/modern/56-VB4-D-katana-pre.gif"
  },
  "id": "vs16-56",
  "virtual_set": 16,

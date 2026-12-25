@@ -21,7 +21,7 @@
  "base_page": "All Wrapped Up",
  "art": {
   "src": "src/vs8/26-JP-D-allwrappedup.gif",
-  "modern": "src/vs8/modern/26-VB3-D-allwrappedup-pre.gif"
+  "modern_unused": "src/vs8/modern/26-VB3-D-allwrappedup-pre.gif"
  },
  "notes": "Unique. Banner EFFECT, no grabber box. Slip prints ▲ where the stub expands 'Take into hand from Reserve Deck; reshuffle'; red circle-slash A at the end → {alter}. Slip text otherwise matches the stub. Lore matches the wiki and both scans. Art: the 745 px JP-D-allwrappedup.gif is tagged D-E1 (PC errata face: its game text differs from the printed card) — used for art only; the printed face is JP-D-allwrappedup-decipher-archive.gif (350 px, photo on a white page with drop shadow, also downloaded to src/vs8/), whose lore matches. Copyright 1998 legible. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
  "grabber": false,

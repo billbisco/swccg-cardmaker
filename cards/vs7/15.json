@@ -17,7 +17,7 @@
  "base_page": "Frustration",
  "art": {
   "src": "src/vs7/15-Dagobah-D-frustration.gif",
-  "modern": "src/vs7/modern/15-VB4-D-frustration-pre.gif"
+  "modern_unused": "src/vs7/modern/15-VB4-D-frustration-pre.gif"
  },
  "id": "vs7-15",
  "virtual_set": 7,

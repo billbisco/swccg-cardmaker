@@ -3,3 +3,4 @@ src/
 bardez/
 __pycache__/
 *.card.json
+BUILD_COMMIT

@@ -466,7 +466,17 @@ threading.Thread(target=worker, daemon=True).start()
 
 
 # render cache entries are only valid for the code that made them: a deploy changes this and old entries are ignored
-CODE_VERSION = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in ("render.py", "build_vs.py", "lang_ja.py", "webapp/adapter.py", "webapp/server.py", "gempdata/legacy_typeset.json", "gempdata/decipher_errata.json", "gempdata/decipher_lines.json", "gempdata/decipher_printed.json", "gempdata/corrections.json", "assets/fonts/HolotableText/HolotableTextPC-Regular.ttf", "assets/frames/decipher-tone.npz"))).hexdigest()[:12]
+def _code_version() -> str:
+    """Hash of everything a render depends on besides its spec: code, frames, icons, fonts, text settings."""
+    h = hashlib.sha1()
+    for f in [ROOT / x for x in ("render.py", "build_vs.py", "lang_ja.py", "early_slip.py", "webapp/adapter.py", "webapp/server.py")] + \
+             sorted(p for d in ("assets", "gempdata") for p in (ROOT / d).rglob("*") if p.is_file()):
+        h.update(str(f.relative_to(ROOT)).encode()); h.update(f.read_bytes())
+    return h.hexdigest()[:12]
+
+
+CODE_VERSION = _code_version()
+COMMIT = (ROOT / "BUILD_COMMIT").read_text().strip() if (ROOT / "BUILD_COMMIT").exists() else None   # written by deploy.sh
 
 
 LAST_BOXES: dict = {}
@@ -574,7 +584,7 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path); path = re.sub(r"^/cardmaker", "", u.path); q = parse_qs(u.query)
         try:
             if path == "/api/health":
-                return self._json({"ok": True, "cards": len(CARDS), "library": sum(1 for e in ART_MANIFEST.values() if e.get("status") == "ok"), "queue": JOBS.qsize(), "version": CODE_VERSION})
+                return self._json({"ok": True, "cards": len(CARDS), "library": sum(1 for e in ART_MANIFEST.values() if e.get("status") == "ok"), "queue": JOBS.qsize(), "version": CODE_VERSION, "commit": COMMIT})
             if path == "/api/search":
                 return self._json(search(q.get("q", [""])[0], int(q.get("limit", ["30"])[0])))
             if path == "/api/sets":

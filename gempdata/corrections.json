@@ -38,8 +38,14 @@
   },
   "9_116": {
     "lore": [
-      "Wedge Antillies",
-      "Wedge Antilles"
+      [
+        "Wedge Antillies",
+        "Wedge Antilles"
+      ],
+      [
+        "of the 181st",
+        "of 181st"
+      ]
     ]
   },
   "102_9": {
@@ -74,14 +80,26 @@
   },
   "200_105": {
     "lore": [
-      "second Dearth Star",
-      "second Death Star"
+      [
+        "second Dearth Star",
+        "second Death Star"
+      ],
+      [
+        "Star allows Imperial",
+        "Star allowed Imperial"
+      ]
     ]
   },
   "9_121": {
     "lore": [
-      "second Dearth Star",
-      "second Death Star"
+      [
+        "second Dearth Star",
+        "second Death Star"
+      ],
+      [
+        "Star allows Imperial",
+        "Star allowed Imperial"
+      ]
     ]
   },
   "207_2": {
@@ -100,6 +118,16 @@
     "gametext": [
       "Lieutenat Telsij",
       "Lieutenant Telsij"
+    ],
+    "lore": [
+      [
+        "of gray squadron at the",
+        "of Gray Squadron during the"
+      ],
+      [
+        "the battle of",
+        "the Battle of"
+      ]
     ]
   },
   "14_86": {
@@ -324,8 +352,14 @@
   },
   "7_262": {
     "lore": [
-      "Imperial batlestations",
-      "Imperial battlestations"
+      [
+        "Imperial batlestations",
+        "Imperial battlestations"
+      ],
+      [
+        "of TIE/Ins on",
+        "of TIE/lns on"
+      ]
     ]
   },
   "3_75": {
@@ -752,6 +786,738 @@
     "subType": [
       "Dradnaught",
       "Dreadnaught"
+    ]
+  },
+  "1_73": {
+    "lore": [
+      "cutthroats, criminals and",
+      "cutthroats, criminals, mercenaries and"
+    ]
+  },
+  "1_84": {
+    "lore": [
+      "above Millennium",
+      "above the Millennium"
+    ]
+  },
+  "1_166": {
+    "lore": [
+      "fulfill the Emperor's",
+      "fulfill Emperor's"
+    ]
+  },
+  "1_194": {
+    "lore": [
+      [
+        "of the countless",
+        "of countless"
+      ],
+      [
+        "Unquestioningly follows orders.",
+        "Unquestioningly follow orders."
+      ],
+      [
+        "First-strike force.",
+        "First-strike forces."
+      ]
+    ]
+  },
+  "1_196": {
+    "lore": [
+      "Wield gaderffi (gaffi)",
+      "Wield gaderffii (gaffi)"
+    ]
+  },
+  "1_254": {
+    "lore": [
+      [
+        "on the homeworld",
+        "on their homeworld"
+      ],
+      [
+        "as a guard",
+        "as guard"
+      ]
+    ]
+  },
+  "1_256": {
+    "lore": [
+      "'Look like",
+      "'Looks like"
+    ]
+  },
+  "1_322": {
+    "lore": [
+      "military use.",
+      "military applications."
+    ]
+  },
+  "2_23": {
+    "lore": [
+      "as a weapons",
+      "as weapons"
+    ]
+  },
+  "2_90": {
+    "lore": [
+      "salt, and addiction",
+      "salt, an addiction"
+    ]
+  },
+  "2_116": {
+    "lore": [
+      "target astromech aboard",
+      "target astromechs aboard"
+    ]
+  },
+  "2_129": {
+    "lore": [
+      "or misinform their",
+      "or disinform their"
+    ]
+  },
+  "2_137": {
+    "lore": [
+      "et en anpaw.",
+      "et an anpaw."
+    ]
+  },
+  "2_161": {
+    "lore": [
+      "might the",
+      "might of the"
+    ]
+  },
+  "3_16": {
+    "lore": [
+      [
+        "Rebel Scout such",
+        "Rebel scout such"
+      ],
+      [
+        "as Vidar Blin",
+        "as Vildar Blin"
+      ]
+    ]
+  },
+  "3_40": {
+    "lore": [
+      "Beryl Chifonage. Single-file",
+      "Beryl Chiffonage. Single-file"
+    ]
+  },
+  "3_70": {
+    "lore": [
+      [
+        "native creature found",
+        "native creatures found"
+      ],
+      [
+        "icy plans in",
+        "icy plains in"
+      ],
+      [
+        "herds. Illtempered and",
+        "herds. Ill-tempered and"
+      ]
+    ]
+  },
+  "3_87": {
+    "lore": [
+      "General Maximillian Veers",
+      "General Maximilian Veers"
+    ]
+  },
+  "3_92": {
+    "lore": [
+      "snowtrooper offers, like",
+      "snowtrooper officers, like"
+    ]
+  },
+  "3_101": {
+    "lore": [
+      "do this. C'mon,",
+      "do this, Luke. C'mon,"
+    ]
+  },
+  "3_116": {
+    "lore": [
+      "enables the Imperial",
+      "enables Imperial"
+    ]
+  },
+  "4_52": {
+    "lore": [
+      "'This grounds sure",
+      "'This ground sure"
+    ]
+  },
+  "4_91": {
+    "lore": [
+      [
+        "Information Broker. Thief.",
+        "Information broker. Thief."
+      ],
+      [
+        "the Hut to",
+        "the Hutt to"
+      ]
+    ]
+  },
+  "4_94": {
+    "lore": [
+      "many communication specialists.",
+      "many communications specialists."
+    ]
+  },
+  "4_98": {
+    "lore": [
+      "for physical",
+      "for the physical"
+    ]
+  },
+  "4_119": {
+    "lore": [
+      "interior or a",
+      "interior of a"
+    ]
+  },
+  "4_123": {
+    "lore": [
+      [
+        "his live has",
+        "his life has"
+      ],
+      [
+        "the future, to",
+        "the future; to"
+      ]
+    ]
+  },
+  "4_141": {
+    "lore": [
+      "'Oh. You",
+      "'Oh. You will be. You"
+    ]
+  },
+  "4_177": {
+    "lore": [
+      "Menotor DAS-430",
+      "Mennotor DAS-430"
+    ]
+  },
+  "4_179": {
+    "lore": [
+      [
+        "against ray and",
+        "against ray- and"
+      ],
+      [
+        "particle deflector.",
+        "particle deflectors."
+      ]
+    ]
+  },
+  "5_38": {
+    "lore": [
+      "Weooww - bzzzzt - bzt - weoww - bzzzt - weoww - weow - bzt - bzt - bzt - weow - bzzzzzt!",
+      "Weooww-bzzzzt-bzt-bzzzzt-weoww-bzzzt-weoww-weow-bzt-bzt-bzt-weow-bzzzzzt!"
+    ]
+  },
+  "5_90": {
+    "lore": [
+      "as a backup",
+      "as backup"
+    ]
+  },
+  "5_128": {
+    "lore": [
+      [
+        "called, uh...Skywalker.' 'Luke?'",
+        "called, uh... Skywalker.' 'Luke?'"
+      ],
+      [
+        "we're that bait!'",
+        "we're the bait!'"
+      ]
+    ]
+  },
+  "6_75": {
+    "lore": [
+      "Han's appreciation toward",
+      "Han's apprehension toward"
+    ]
+  },
+  "6_151": {
+    "lore": [
+      "his repulsor sled.",
+      "his repulsorsled."
+    ]
+  },
+  "7_156": {
+    "lore": [
+      [
+        "Enclosed Incom",
+        "Incom"
+      ],
+      [
+        "maintenance.",
+        "maintenance. Enclosed."
+      ]
+    ]
+  },
+  "7_213": {
+    "lore": [
+      "pest. Scavengers in",
+      "pest. Scavenges in"
+    ]
+  },
+  "7_220": {
+    "lore": [
+      "their disposal.",
+      "their personal disposal."
+    ]
+  },
+  "7_232": {
+    "lore": [
+      "Nebulon-B Frigates. Ship",
+      "Nebulon-B Frigate. Ship"
+    ]
+  },
+  "7_241": {
+    "lore": [
+      "advancements o the",
+      "advancements to the"
+    ]
+  },
+  "7_313": {
+    "lore": [
+      "Sienar t23 heat",
+      "Sienar z23 heat"
+    ]
+  },
+  "8_137": {
+    "lore": [
+      "fired when piloting",
+      "fired while piloting"
+    ]
+  },
+  "8_140": {
+    "lore": [
+      "and technologically superiority.",
+      "and technological superiority."
+    ]
+  },
+  "9_22": {
+    "lore": [
+      [
+        "Installs starfighters cannons.",
+        "Installs starfighter cannons."
+      ],
+      [
+        "guard to",
+        "guard in order to"
+      ]
+    ]
+  },
+  "9_88": {
+    "lore": [
+      "by Rebel technicians.",
+      "by Rebellion technicians."
+    ]
+  },
+  "9_104": {
+    "lore": [
+      "for militia dominance,",
+      "for military dominance,"
+    ]
+  },
+  "9_137": {
+    "lore": [
+      "many turn out",
+      "many turned out"
+    ]
+  },
+  "9_157": {
+    "lore": [
+      "Fondor shipyards. Admiral",
+      "Fondor ship yards. Admiral"
+    ]
+  },
+  "9_169": {
+    "lore": [
+      "SFS Pw702 maneuvering",
+      "SFS P-w702 maneuvering"
+    ]
+  },
+  "10_43": {
+    "lore": [
+      "those who risk",
+      "those that risk"
+    ]
+  },
+  "12_27": {
+    "lore": [
+      "administrative aide who",
+      "administrative aid who"
+    ]
+  },
+  "12_32": {
+    "lore": [
+      "Senate, though",
+      "Senate, even though"
+    ]
+  },
+  "12_90": {
+    "lore": [
+      "Naboo Air Security",
+      "Naboo Security"
+    ]
+  },
+  "12_111": {
+    "lore": [
+      "Federation Neimodian pilots",
+      "Federation Neimoidian pilots"
+    ]
+  },
+  "13_53": {
+    "lore": [
+      "Sing can",
+      "Sing herself can"
+    ]
+  },
+  "14_9": {
+    "lore": [
+      "Knowledgable animal",
+      "Knowledgeable animal"
+    ]
+  },
+  "14_69": {
+    "lore": [
+      "Ship order to",
+      "Ship orders to"
+    ]
+  },
+  "106_13": {
+    "lore": [
+      "TIE hanger bays.",
+      "TIE hangar bays."
+    ]
+  },
+  "109_7": {
+    "lore": [
+      "they need any",
+      "they needed any"
+    ]
+  },
+  "2_124": {
+    "lore": [
+      "slicers embed a",
+      "slicers imbed a"
+    ]
+  },
+  "4_6": {
+    "lore": [
+      "Immense spaceborn predator.",
+      "Immense spaceborne predator."
+    ]
+  },
+  "6_11": {
+    "lore": [
+      "living on",
+      "living free on"
+    ]
+  },
+  "6_46": {
+    "lore": [
+      "at counterespionage.",
+      "at counter-espionage."
+    ]
+  },
+  "6_140": {
+    "lore": [
+      "in midflight. Gyro-stabilizer",
+      "in mid-flight. Gyro-stabilizer"
+    ]
+  },
+  "9_180": {
+    "lore": [
+      "Relies in dense",
+      "Relies on dense"
+    ]
+  },
+  "102_2": {
+    "lore": [
+      "and a hot-shot",
+      "and hot-shot"
+    ]
+  },
+  "14_32": {
+    "lore": [
+      "by longrange tank",
+      "by long-range tank"
+    ]
+  },
+  "14_101": {
+    "lore": [
+      "a subcommand to",
+      "a sub-command to"
+    ]
+  },
+  "8_5": {
+    "lore": [
+      "and Scout assigned",
+      "and scout assigned"
+    ]
+  },
+  "6_114": {
+    "lore": [
+      "Information broker. Spy.",
+      "Information Broker. Spy."
+    ]
+  },
+  "1001_L5402": {
+    "lore": [
+      "cutthroats, criminals and",
+      "cutthroats, criminals, mercenaries and"
+    ]
+  },
+  "213_50": {
+    "lore": [
+      "above Millennium",
+      "above the Millennium"
+    ]
+  },
+  "1001_L5566": {
+    "lore": [
+      "above Millennium",
+      "above the Millennium"
+    ]
+  },
+  "201_22": {
+    "lore": [
+      "fulfill the Emperor's",
+      "fulfill Emperor's"
+    ]
+  },
+  "1001_L6664": {
+    "lore": [
+      [
+        "of the countless",
+        "of countless"
+      ],
+      [
+        "Unquestioningly follows orders.",
+        "Unquestioningly follow orders."
+      ],
+      [
+        "First-strike force.",
+        "First-strike forces."
+      ]
+    ]
+  },
+  "202_3": {
+    "lore": [
+      "as a weapons",
+      "as weapons"
+    ]
+  },
+  "1001_L6010": {
+    "lore": [
+      "as a weapons",
+      "as weapons"
+    ]
+  },
+  "1001_L6346": {
+    "lore": [
+      "salt, and addiction",
+      "salt, an addiction"
+    ]
+  },
+  "1001_L6717": {
+    "lore": [
+      "or misinform their",
+      "or disinform their"
+    ]
+  },
+  "210_41": {
+    "lore": [
+      "et en anpaw.",
+      "et an anpaw."
+    ]
+  },
+  "1001_L6559": {
+    "lore": [
+      "et en anpaw.",
+      "et an anpaw."
+    ]
+  },
+  "1007_L5467": {
+    "lore": [
+      "Experienced crackshot gunner.",
+      "Experienced crack-shot gunner."
+    ]
+  },
+  "1002_L5836": {
+    "lore": [
+      [
+        "Rebel Scout such",
+        "Rebel scout such"
+      ],
+      [
+        "as Vidar Blin",
+        "as Vildar Blin"
+      ]
+    ]
+  },
+  "1002_L5361": {
+    "lore": [
+      "Beryl Chifonage. Single-file",
+      "Beryl Chiffonage. Single-file"
+    ]
+  },
+  "200_81": {
+    "lore": [
+      "General Maximillian Veers",
+      "General Maximilian Veers"
+    ]
+  },
+  "1002_L6325": {
+    "lore": [
+      "General Maximillian Veers",
+      "General Maximilian Veers"
+    ]
+  },
+  "201_33": {
+    "lore": [
+      "enables the Imperial",
+      "enables Imperial"
+    ]
+  },
+  "1007_L6058": {
+    "lore": [
+      "enables the Imperial",
+      "enables Imperial"
+    ]
+  },
+  "1002_L6193": {
+    "lore": [
+      "for physical",
+      "for the physical"
+    ]
+  },
+  "1002_L6295": {
+    "lore": [
+      "'Oh. You",
+      "'Oh. You will be. You"
+    ]
+  },
+  "1002_L6382": {
+    "lore": [
+      "Menotor DAS-430",
+      "Mennotor DAS-430"
+    ]
+  },
+  "208_29": {
+    "lore": [
+      "as a backup",
+      "as backup"
+    ]
+  },
+  "1002_L6758": {
+    "lore": [
+      [
+        "called, uh...Skywalker.' 'Luke?'",
+        "called, uh... Skywalker.' 'Luke?'"
+      ],
+      [
+        "we're that bait!'",
+        "we're the bait!'"
+      ]
+    ]
+  },
+  "1008_L6069": {
+    "lore": [
+      "his repulsor sled.",
+      "his repulsorsled."
+    ]
+  },
+  "208_38": {
+    "lore": [
+      "their disposal.",
+      "their personal disposal."
+    ]
+  },
+  "1002_L6080": {
+    "lore": [
+      "their disposal.",
+      "their personal disposal."
+    ]
+  },
+  "200_111": {
+    "lore": [
+      "Nebulon-B Frigates. Ship",
+      "Nebulon-B Frigate. Ship"
+    ]
+  },
+  "1007_L6177": {
+    "lore": [
+      [
+        "second Dearth Star",
+        "second Death Star"
+      ],
+      [
+        "Star allowes Imperial",
+        "Star allowed Imperial"
+      ]
+    ]
+  },
+  "208_32": {
+    "lore": [
+      "those who risk",
+      "those that risk"
+    ]
+  },
+  "1006_L6054": {
+    "lore": [
+      "Ship order to",
+      "Ship orders to"
+    ]
+  },
+  "223_12": {
+    "lore": [
+      "TIE hanger bays.",
+      "TIE hangar bays."
+    ]
+  },
+  "206_13": {
+    "lore": [
+      "they need any",
+      "they needed any"
+    ]
+  },
+  "1008_L6445": {
+    "lore": [
+      "in midflight. Gyro-stabilizer",
+      "in mid-flight. Gyro-stabilizer"
+    ]
+  },
+  "200_14": {
+    "lore": [
+      "and a hot-shot",
+      "and hot-shot"
+    ]
+  },
+  "1003_L5559": {
+    "lore": [
+      "and a hot-shot",
+      "and hot-shot"
+    ]
+  },
+  "208_4": {
+    "lore": [
+      "and Scout assigned",
+      "and scout assigned"
     ]
   }
 }

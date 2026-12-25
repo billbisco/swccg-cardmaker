@@ -66,6 +66,19 @@ recreations of real printings stay as printed.
 `python3 -m unittest tests.test_text_fit` lays out the shortest, a typical and the longest card of each text-fit family
 and checks that nothing leaves its box, that the size is the PC's, and that the manual size fields still work.
 
+## Deploying to swccg.com
+
+On the VPS, `/opt/swccg-cardmaker` is a git checkout. Merge to `main`, then run one command:
+
+```
+/opt/swccg-cardmaker/deploy.sh
+```
+
+It fetches `main`, builds, starts the new version beside the live one, checks card data and renders 13 kinds of card
+(`webapp/smoke.py`), and only then switches over. If anything fails, the old version stays live. `--check` stops before
+the switch; `--ref <commit>` goes back to an older version. `/api/health` shows the live commit. Never copy files into the
+checkout or patch the container by hand: the next deploy would undo it, and it refuses a checkout with local changes.
+
 ## Compare with a PC card
 
 `compare_pc.py` builds a PC Virtual card through the CardMaker API (`/api/card`, `/api/render`) and compares it with the

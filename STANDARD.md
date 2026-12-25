@@ -2082,7 +2082,58 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     smaller, the rest take the PC's line breaks or box (four lose a lore box the card never printed). None overflows; the smallest is
     58.9 px.
   - **Tests:** `python3 -m unittest tests.test_text_fit` (12).
-- Rev 96 (proposal, 2026-12-25, swccg-guild/work#49 AC8; waits for Bill's approval, `docs/design-log/48-deviations.md` D3-D5):
+- Rev 97 (2026-12-25, swccg-guild/work#49; rev 96 was a draft, now rev 102): two Virtual Block errors, against the PC's gifs.
+  - **Dark Effect combos** (There Is No Try & Oppressive Enforcement (V), Breached Defenses & Molator, Dark Waters & Krayt Dragon
+    Bones, Den Of Thieves & Special Delivery, Begin Landing Your Troops & The Dark Path): the text started over the EFFECT banner.
+    The measured first line of `ds-effect-tall` is the raised box's already, and `text_grow` raised it again; it now starts from
+    the ordinary Effect's line.
+  - **[Virtual] in a Virtual Block text** is the block's diamond with a V, as on Tarkin's Bounty, Strong Is Vader, I've Decided To
+    Go Back and Breached Defenses & Molator. We drew the Virtual Sets' blue ring.
+- Rev 98 (2026-12-25, swccg-guild/work#49, #71):
+  - **2002-08 remasters: the picture fills the frame's window.** `build_vs.convert` now sets `art_cover_hole`, as the web card
+    maker does. Before, the art box left a black strip inside the frame: 17 px (of 1632) at the left and 20 px at the foot of
+    Light characters, 9-15 px at the sides of Effects, Interrupts, Dark characters and Dark shields. The printed cards have none.
+- Rev 99 (2026-12-25): **Lore as printed.** 115 cards whose lore differed from the card in a word or a mark: 78 Decipher cards
+  (GEMP's comparison of its classes with the prints, and 20 wiki pages) and 37 Virtual cards that copied the same slip. Each
+  was read on the 600 dpi scan, or on the PC's own picture for a Virtual card. The fixes are in `corrections.json`.
+  - **Printed words the later text dropped** are in `decipher_printed.json`: LIN-V8K "diffuses", Mantellian Savrip "uses holograms
+    of", Kintan Strider / Ghhhk "dejarik hologram", Well-earned Command "hologram games", Rebel Scout "scout".
+  - **Kept, because the PC's picture prints them:** Attack Pattern Delta (V) (Set 22) "Chifonage", Guild Of Assassins "en anpaw",
+    Kir Kanos With Force Pike "those who", Ng'ok War Beast "Dejarik of"; Katana "cargo spaces ... hanger bays" (Master List slip).
+- Rev 100 (2026-12-25, swccg-guild/work#49, #71): **the 2002-08 remasters keep the top half of the printed card** (the rule at the top of
+  this file). 135 remasters, up to five of each frame type, compared at full size with the printed Decipher cards:
+  - **Set sphere and copyright line** (`dc_top`, set by `build_vs.convert` for our remasters): where Decipher printed them, as on
+    Decipher's own cards since rev 84 (`DC_PRINT`, `DC_TOP`): the sphere 56 px in its black hole (was 62-70 px, bare), the line in
+    Decipher's setting; black on creatures and sites (was white); on systems in two halves, with the base card's sphere. Light
+    Objectives and Epic Events print the line in white (was black on purple, hardly legible).
+  - **Whole picture:** on Episode I era bases (`art_trim`) pale scenery was taken for the frame and up to 15 % cut off each side
+    (We'll Handle This lost its feet); on remasters the trim is now at most 3 %.
+  - **Better picture source** for 52 cards: Decipher's 745 px scan instead of the PC's 350 px picture (green and yellow casts: Han
+    Seeker, Laser Gate), or Decipher's 350 px scan where the PC's picture ends above the window's foot (a red, cyan or grey strip:
+    Expand The Empire, Affect Mind). The PC's picture stays in the card file as `modern_unused`.
+  - **Creature titles** black, as Decipher and the PC print them (were white).
+  - **Discs:** Episode I on eleven cards that print it (A Tragedy Has Occurred, Fanfare, seven sites ...); the Imperial disc on Arica
+    and Mara Jade, The Emperor's Hand.
+  - **Admiral's Orders:** the scan mapped to its own card edge, so the old text box and copyright line no longer show beside ours.
+  - **Light droids:** the wide stat box shows the frame's own silver (was flat grey). All Light droid cards.
+  - **Tall text boxes** (`grown_frame`): no step of colour in the side bars. All cards with a raised text box.
+  - **Sites:** the slip's Episode I disc beside the set sphere is whole (half of it was off the card's edge; ten sites).
+  - After Her! prints double quotation marks; _Firespray_ in italics on Slave I.
+- Rev 101 (2026-12-25): **Italics of Virtual Block game text, and Objective versions laid out as Objectives.**
+  - **Italics the data lacked.** The PC sets the sentence that works while a card is not in play in italics ("When drawn for
+    destiny, …", "If opponent went first this game, …"). All 1,050 cards in the Master List PDFs were compared by the slant of their
+    vector text (a sheared matrix, not an italic font). 14 cards get their sentence, Jabba's Prize its paragraph, and 8 their ship
+    names and classes as printed, versions included (_Redemption_, _Victory-class_; upright: TIE Avenger, Dreadnaught, "The" before _Falcon_). Data:
+    `gempdata/legacy_italics.json`, `adapter.legacy_italics`.
+  - **Vengeance Of The Dark Prince** is a card title: its first word is no longer set as the ship.
+  - **Objective versions** whose record holds only the front (We Have A Plan (V), Mind What You Have Learned (V), Wookiee
+    Slaving Operation) or both sides under the card's names (Republic At War) take the Objective's setup line and paragraphs;
+    an opening "Immediately" on the 7 side is bold.
+    Jabba's Prize versions keep the card's three paragraphs.
+  - "[Block 8]", "[Episode 1]" and "[pilot]" in version texts are drawn as icons.
+  - **A recorded lore break that does not fit** is dropped: with `lore_lines` in a spec the first line could run into the
+    cut corner of a Light lore box (our Luke's Blaster Pistol (V) pictures, made again from old saved specs).
+- Rev 102 (2026-12-25, swccg-guild/work#49 AC8; approved by Bill, 2026-12-25, `docs/design-log/48-deviations.md` D3-D5; drafted as rev 96):
   **Reflections Gold landscape Effects and Interrupts follow Decipher's proof scans of 2001** where they differ from Bardez's
   drawing. Measured on ten scans registered to the card's outer frame lines, master px:
   - **Text box** (B4): top edge 5-11 px lower; foot 4-7 px higher on Light, 4-5 px lower on Dark; the Light Interrupt's left

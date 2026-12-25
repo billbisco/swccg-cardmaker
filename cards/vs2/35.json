@@ -17,7 +17,7 @@
  "base_page": "I Find Your Lack Of Faith Disturbing",
  "art": {
   "src": "src/vs2/35-Premiere-D-ifindyourlackoffaithdisturbing.gif",
-  "modern": "src/vs2/modern/35-VSh-D-ifindyourlackoffaithdisturbing-pre.gif"
+  "modern_unused": "src/vs2/modern/35-VSh-D-ifindyourlackoffaithdisturbing-pre.gif"
  },
  "id": "vs2-35",
  "virtual_set": 2,

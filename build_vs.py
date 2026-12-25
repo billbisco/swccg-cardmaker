@@ -154,6 +154,8 @@ def convert(c: dict, vs) -> dict:
         "copyright": c.get("copyright") or "", "expansion_icon": (expansion_icon(exp, c.get("expansion_style") or "decipher") if exp and not c.get("no_expansion_ring") else None),
         "expansion_icon_in_hole": False,
     }
+    if src:
+        card["art_cover_hole"] = True   # rev 98: the picture fills the frame's whole window, as on the web card maker (a black strip showed at the left and foot)
     if c.get("alt_image") and c.get("id"):   # AI (alternate image) slip: same card, its own art and file (VS17 Black Leader AI)
         card["id"] = c["id"]
     if c.get("card_type"):
@@ -188,7 +190,7 @@ def convert(c: dict, vs) -> dict:
         card["disc"] = "dark-jedi"   # Lord Sidious, Count Dooku: the red lightsaber disc
     if (c.get("affiliation") or "").lower() == "republic/imperial":
         card["disc"], card["disc2"] = "republic", "ds-imperial-ring"   # Sate Pestage: Republic + Imperial discs
-    if (c.get("affiliation") or "").lower() in ("alien/imperial", "imperial/alien"):
+    if (c.get("affiliation") or "").lower() in ("alien/imperial", "imperial/alien", "alien + imperial"):
         card["disc2"] = "ds-imperial-ring"   # Arica: Alien frame + the Imperial ring
     if "republic" in (c.get("affiliation") or "").lower() and re.search(r"[+/]", c.get("affiliation") or "") and "imperial" not in (c.get("affiliation") or "").lower():
         card["disc2"] = "republic"       # two affiliations (VS16 Senators: Rebel + Republic, Alien + Republic): frame disc + crest
@@ -214,6 +216,15 @@ def convert(c: dict, vs) -> dict:
         card["back"] = {"title": c.get("title_back") or "", "caption": c.get("caption_back") or f"{c.get('title_back','')} (V)",
                         "destiny": c.get("destiny_back") or "7", "game_text": _token_fix(c.get("game_text_back_lines") or c.get("game_text_back") or ""),
                         "art": {"src": (c.get("art_back") or {}).get("modern") or (c.get("art_back") or {}).get("src")}}
+    if vs:   # rev 100: our remasters of the 2002-08 cards: the printed Decipher card's top half (render.DC_TOP)
+        card["dc_top"] = True
+        if t in ("objective-ls", "ls-epic-event"):
+            card["copyright_ink"] = "#fff"   # printed white on the purple
+        if t.endswith("admirals-order"):
+            card["art_scan"] = True          # the picture is the printed scan, which carries the line and the Episode I disc
+        if t == "loc-system":
+            card["copyright_split"] = True   # Lucasfilm left, Decipher right
+            card["draw_system_ring"] = True
     for k in ("maker_mark", "maker_mark_text", "maker_mark_year", "maker_mark_lang"):   # swccg-guild/work#1306
         if k in c:
             card[k] = c[k]

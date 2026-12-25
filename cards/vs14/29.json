@@ -17,12 +17,7 @@
  "base_page": "Nothing Can Get Through Our Shield",
  "art": {
   "src": "src/vs14/29-Theed-D-nothingcangetthroughourshield.gif",
-  "bbox": [
-   15.8,
-   18.5,
-   330.0,
-   473.7
-  ],
+  "bbox": [17.0, 17.5, 333.6, 472.7],
   "modern_unused": "src/vs14/modern/29-VB5-D-nothingcangetthroughourshield-pre.gif",
   "modern": null
  },

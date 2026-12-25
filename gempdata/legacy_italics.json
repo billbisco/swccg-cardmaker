@@ -1,0 +1,169 @@
+{
+ "_doc": "Italics on Virtual Block cards that the PC card data and the version texts leave out. Card id -> [[words in our text, as printed], ...]; read off the vector text of the PC's Master List PDFs (Virtual_Legacy_Final_Master_LS / _DS.pdf, 2014) and the slips. See webapp/adapter.py legacy_italics (STANDARD rev 101).",
+ "1001_L5566": [
+  [
+   "Once per turn, if just drawn for destiny, may take this Interrupt into hand to cancel and redraw that destiny.",
+   "_Once per turn, if just drawn for destiny, may take this Interrupt into hand to cancel and redraw that destiny._"
+  ]
+ ],
+ "1001_L5841": [
+  [
+   "When drawn for weapon or battle destiny, destiny +2.",
+   "_When drawn for weapon or battle destiny, destiny +2._"
+  ]
+ ],
+ "1001_L6664": [
+  [
+   "When drawn for weapon or battle destiny, destiny +2.",
+   "_When drawn for weapon or battle destiny, destiny +2._"
+  ]
+ ],
+ "1001_L6401": [
+  [
+   "TIE _Avenger_",
+   "TIE Avenger"
+  ]
+ ],
+ "1002_L5331": [
+  [
+   "And _The Falcon_",
+   "And The _Falcon_"
+  ]
+ ],
+ "1002_L6013": [
+  [
+   "And _The Falcon_",
+   "And The _Falcon_"
+  ]
+ ],
+ "1002_L5852": [
+  [
+   "lost if Redemption lost",
+   "lost if _Redemption_ lost"
+  ]
+ ],
+ "1002_L5933": [
+  [
+   "If this card is lost from your Reserve Deck, it satisfies an additional 2 Force loss.",
+   "_If this card is lost from your Reserve Deck, it satisfies an additional 2 Force loss._"
+  ]
+ ],
+ "1002_L6001": [
+  [
+   "While an AT-AT or AT-ST on table, destiny +3.",
+   "_While an AT-AT or AT-ST on table, destiny +3._"
+  ]
+ ],
+ "1002_L6295": [
+  [
+   "When drawn for destiny, may place a non-{alter} Effect on table in owner’s Used Pile.",
+   "_When drawn for destiny, may place a non-{alter} Effect on table in owner’s Used Pile._"
+  ]
+ ],
+ "1002_L6409": [
+  [
+   "Victory-class",
+   "_Victory-class_"
+  ],
+  [
+   "or _Dreadnaught_",
+   "or Dreadnaught"
+  ]
+ ],
+ "1002_L6577": [
+  [
+   "When drawn for destiny, you may peek at opponent’s hand.",
+   "_When drawn for destiny, you may peek at opponent’s hand._"
+  ]
+ ],
+ "1002_L6598": [
+  [
+   "Destiny +2 when drawn for weapon or lightsaber combat destiny.",
+   "_Destiny +2 when drawn for weapon or lightsaber combat destiny._"
+  ],
+  [
+   "Destiny +2 with drawn for lightsaber combat or weapon destiny.",
+   "_Destiny +2 with drawn for lightsaber combat or weapon destiny._"
+  ],
+  [
+   "Destiny +2 when drawn for lightsaber combat or weapon destiny.",
+   "_Destiny +2 when drawn for lightsaber combat or weapon destiny._"
+  ]
+ ],
+ "1006_L5620": [
+  [
+   ". Deploys only at start of game if Jabba’s Prize is at Security Tower (replaces opponent’s Jabba’s Prize imprisoned in Security Tower); otherwise place out of play. May",
+   ".¶¶_Deploys only at start of game if Jabba’s Prize is at Security Tower (replaces opponent’s Jabba’s Prize imprisoned in Security Tower); otherwise place out of play._¶¶May"
+  ],
+  [
+   ". _Deploys only at start of game if Jabba’s Prize is at Security Tower (replaces opponent’s Jabba’s Prize imprisoned in Security Tower); otherwise place out of play._ May",
+   ".¶¶_Deploys only at start of game if Jabba’s Prize is at Security Tower (replaces opponent’s Jabba’s Prize imprisoned in Security Tower); otherwise place out of play._¶¶May"
+  ]
+ ],
+ "1006_L6563": [
+  [
+   "Once per turn, if taken into hand using Protocol Failure, may immediately reveal this Interrupt to return Protocol Failure from Lost Pile to hand.",
+   "_Once per turn, if taken into hand using Protocol Failure, may immediately reveal this Interrupt to return Protocol Failure from Lost Pile to hand._"
+  ]
+ ],
+ "1007_L5573": [
+  [
+   "one Redemption or",
+   "one _Redemption_ or"
+  ]
+ ],
+ "1007_L6058": [
+  [
+   "If opponent went first this game, retrieve 1 Force when you play this Interrupt.",
+   "_If opponent went first this game, retrieve 1 Force when you play this Interrupt._"
+  ],
+  [
+   "If opponent went first this game, retrieve 1 force when you play this Interrupt.",
+   "_If opponent went first this game, retrieve 1 force when you play this Interrupt._"
+  ]
+ ],
+ "1007_L6334": [
+  [
+   "Destiny +2 when drawn for destiny.",
+   "_Destiny +2 when drawn for destiny._"
+  ]
+ ],
+ "1007_L6573": [
+  [
+   "a _Dreadnaught_",
+   "a Dreadnaught"
+  ],
+  [
+   "Victory-class",
+   "_Victory-class_"
+  ]
+ ],
+ "1008_L5818": [
+  [
+   "Destiny +1 when drawn for weapon or battle destiny.",
+   "_Destiny +1 when drawn for weapon or battle destiny._"
+  ]
+ ],
+ "1008_L5988": [
+  [
+   "When you play this Interrupt, may place a Rep on your Objective in Used Pile.",
+   "_When you play this Interrupt, may place a Rep on your Objective in Used Pile._"
+  ],
+  [
+   "When you play this Interrupt, may place a Rep on your objective in Used Pile.",
+   "_When you play this Interrupt, may place a Rep on your objective in Used Pile._"
+  ]
+ ],
+ "1008_L6046": [
+  [
+   "When you play this Interrupt, may place a Rep stacked on your Objective in Used Pile.",
+   "_When you play this Interrupt, may place a Rep stacked on your Objective in Used Pile._"
+  ]
+ ],
+ "1008_L6141": [
+  [
+   " Slave 1",
+   " _Slave 1_"
+  ]
+ ]
+}

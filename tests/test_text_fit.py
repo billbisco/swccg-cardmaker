@@ -111,11 +111,42 @@ class TextFit(unittest.TestCase):
         self.assertEqual(len(self.fit("15_253")["lines"]), 2)   # Imperial Supply: USED and LOST on a line each
 
     def test_rg_text_starts_where_the_proofs_print_it(self):
-        # rev 96: Decipher's 2001 proofs: first letter at master x 346-356, 66 px pitch
+        # rev 102: Decipher's 2001 proofs: first letter at master x 346-356, 66 px pitch
         for gid in ("15_146o", "15_271o", "15_20o", "15_170o"):
             with self.subTest(gid):
                 f = self.fit(gid); self.check_inside(f, gid)
                 self.assertAlmostEqual(f["lines"][0]["left"], 347, delta=3); self.assertAlmostEqual(f["pitch"], f["size"], delta=1)
+
+    def test_dark_legacy_combos_keep_text_under_the_banner(self):
+        # rev 97: Dark Effect combos of the Virtual Blocks: the text box was raised twice, over the EFFECT banner
+        for gid in ("1004_L6697", "1006_L6149", "1006_L6218", "1008_L6244", "1009_L6118"):
+            with self.subTest(gid):
+                f = self.fit(gid); self.check_inside(f, gid)
+                x, y, w, h = self.boxes["banner"]
+                self.assertGreater(f["lines"][0]["mid"] - 0.5 * f["size"], y + h)
+
+    def test_legacy_virtual_icon_is_the_blocks_diamond(self):
+        s = adapter.gemp_to_spec(server.CARDS["1006_L6676"])   # Tarkin's Bounty: "[Virtual] Astromech Shortage"
+        self.assertIn("{ga:virtual}", s["game_text"])
+        html = render.build_html(adapter.spec_to_card(dict(s, _art=None), build_vs))
+        self.assertIn('>V</text></svg>', html); self.assertNotIn("[virtual]", html)
+
+    def test_remaster_art_fills_the_window(self):
+        # rev 98: no black strip between picture and frame on the 2002-08 remasters
+        import json
+        c = json.load(open(ROOT / "cards/vs12/14.json", encoding="utf-8"))
+        self.assertTrue(build_vs.convert(c, 12).get("art_cover_hole"))
+
+    def test_remaster_keeps_the_printed_top_half(self):
+        # rev 100: sphere in its hole, copyright line and creature title as Decipher printed them; whole art; two discs
+        import json
+        def html(k, vs):
+            card = build_vs.convert(json.load(open(ROOT / f"cards/vs{vs}/{k}.json", encoding="utf-8")), vs); card.pop("art", None)
+            return card, render.build_html(card)
+        self.assertIn("dccopy", html("14", 12)[1])
+        card, h = html("42", 4); self.assertTrue(card["dc_top"]); self.assertIn("font-size:81.4px;color:#000", h)   # One-Arm
+        self.assertEqual(html("38", 15)[0].get("disc2"), "ds-imperial-ring")   # Arica
+        self.assertEqual(html("12", 15)[0].get("copyright_ink"), "#fff")   # Hidden Base
 
     def test_manual_adjustment(self):
         for gid in ("225_48", "217_3", "211_26", "208_26", "225_47", "225_34", "15_300", "15_181"):
@@ -156,6 +187,13 @@ class TextFit(unittest.TestCase):
                      "Adds 2 to power of anything he pilots, 3 to power of any combat vehicle. Once": "{pilot:2}, 3: any combat vehicle. Once",
                      "During your deploy phase, may use 1 Force.": "During your deploy phase, may use 1 Force."}.items():
             self.assertEqual(render.pc_abbreviate(a), b)
+
+    def test_recorded_lore_line_stays_out_of_the_corner(self):
+        rest = ["Alliance from a black market dealer on Ord Mantell.", "Carried by Luke as backup for his father's lightsaber."]
+        f = self.fit("1002_L5707", want_lore=True, lore_lines=["Merr-Sonn Model 57. Part of an arms lot purchased for the"] + rest)
+        self.assertLess(f["lines"][0]["right"], 1290)
+        f = self.fit("1002_L5707", want_lore=True, lore_lines=["Merr-Sonn Model 57. Part of an arms lot purchased", "for the " + rest[0], rest[1]])
+        self.assertLess(f["lines"][0]["right"], 1235)   # a break that fits is kept
 
     def test_wrong_recorded_breaks_are_rewrapped(self):
         self.assertGreaterEqual(self.fit("12_89b")["size"], 61)

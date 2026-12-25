@@ -17,7 +17,7 @@
  "base_page": "Hydroponics Station (Original)",
  "art": {
   "src": "src/vs15/16-Premiere-L-hydroponicsstation.gif",
-  "modern": "src/vs15/modern/16-VB1-L-larshydroponicsstation-pre.gif"
+  "modern_unused": "src/vs15/modern/16-VB1-L-larshydroponicsstation-pre.gif"
  },
  "id": "vs15-16",
  "virtual_set": 15,

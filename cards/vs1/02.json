@@ -17,7 +17,7 @@
  "base_page": "Fusion Generator Supply Tanks",
  "art": {
   "src": "src/vs1/02-Premiere-L-fusiongeneratorsupplytanks.gif",
-  "modern": "src/vs1/modern/02-VB1-L-fusiongeneratorsupplytanks-pre.gif"
+  "modern_unused": "src/vs1/modern/02-VB1-L-fusiongeneratorsupplytanks-pre.gif"
  },
  "id": "vs1-02",
  "virtual_set": 1,

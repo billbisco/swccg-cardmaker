@@ -117,7 +117,7 @@ if __name__ == "__main__" and not {"weapon", "proof"} & set(__import__("sys").ar
     round_ds_interrupt_disc()   # rev 84: after a full build too (python3 make_rg_frames.py [round-disc])
 
 
-# Rev 96 (proposal, swccg-guild/work#49 B4): how far Decipher's 2001 proof scans print the game-text box from Bardez's
+# Rev 102 (approved 2026-12-25, swccg-guild/work#49 B4): how far Decipher's 2001 proof scans print the game-text box from Bardez's
 # drawing, master px (+ = down / right), means over 2-3 scans per frame registered to the card's outer frame lines:
 # (top edge, foot, left edge). The panel round the box stays where it is.
 PROOF_BOX = {"rg-ls-interrupt": (10, -4, 8), "rg-ds-interrupt": (11, 5, 0), "rg-ls-effect": (5, -7, 0), "rg-ds-effect": (8, 4, 0)}

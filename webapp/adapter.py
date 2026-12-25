@@ -226,9 +226,9 @@ def ship_text(t: str) -> str:
     global _SHIP_RE
     if not t or not SHIP_NAMES:
         return t
-    if _SHIP_RE is None:
+    if _SHIP_RE is None:   # rev 101: not in the title Vengeance Of The Dark Prince
         names = sorted((SHIP_NAMES | SHIP_EXTRA) - SHIP_AMBIGUOUS, key=len, reverse=True)
-        _SHIP_RE = re.compile(r"(?<![\w_•-])(" + "|".join(re.escape(n) for n in names) + r")(?![\w_-])(?! \d| Squadron)")
+        _SHIP_RE = re.compile(r"(?<![\w_•-])(" + "|".join(re.escape(n) for n in names) + r")(?![\w_-])(?! \d| Squadron| Of The Dark Prince)")
     parts = re.split(r"((?<![A-Za-z0-9])_.+?_(?![A-Za-z0-9]))", t)   # leave already-italic runs alone
     return "".join(p if i % 2 else _SHIP_RE.sub(r"_\1_", p) for i, p in enumerate(parts))
 
@@ -366,6 +366,8 @@ def gemp_to_spec(c: dict) -> dict:
     same pipeline from Decipher's printed fields; spec_to_card puts them on when the card is rendered as Decipher
     printed it (decipher_print, English)."""
     spec = _gemp_to_spec(c)
+    if c.get("legacy") and spec.get("game_text"):
+        spec["game_text"] = legacy_italics(spec["game_text"], c.get("gempId"))
     pr = dc_printed_data().get(str(c.get("gempId") or "")) if not c.get("legacy") else None
     if pr:
         import copy
@@ -783,6 +785,8 @@ def objective_text(t: str, front: bool) -> str:
     # Systems Will Slip Through Your Fingers, Save You It Can, Or Be Destroyed); the 2010s PC text leaves them unmarked
     # rev 84: a keyword after U+2060 (word joiner) stays regular, as printed (Rescue The Princess front "Place out of play")
     t = re.sub(r"(?<![*\w\u2060])(For remainder of game|While this side up|Flip this card|Place out of play|Immediately retrieve)", lambda m: "*" + m.group(1).split()[0] + "*" + m.group(1)[len(m.group(1).split()[0]):], t)
+    if not front:
+        t = re.sub(r"^\s*Immediately\b", "*Immediately*", t)   # rev 101: the word that opens the 7 side (Aggressive Negotiations)
     t = re.sub(r"\s+(\*(?:For|While|Flip|Place|Immediately)\*)", r"\n\1", t).strip()
     if front:
         first, sep, rest = t.partition("\n")
@@ -1068,11 +1072,32 @@ def apply_language(spec: dict, card: dict) -> dict:
     return card
 
 
+_ITALICS = None
+
+
+def legacy_italics(t: str, gid) -> str:
+    """Rev 101: the italics a Virtual Block card prints and the card data leaves out: the sentence that works while the card
+    is not in play ("When drawn for destiny, ..."), a ship's name, a paragraph (gempdata/legacy_italics.json: card id ->
+    [[data's words, as printed], ...], read off the text in the PC's Master List PDFs). Goes on the card's own text and on
+    each of its versions."""
+    global _ITALICS
+    if _ITALICS is None:
+        import json
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", "legacy_italics.json")
+        with open(p, encoding="utf-8") as fh:
+            _ITALICS = {k: v for k, v in json.load(fh).items() if not k.startswith("_")}
+    for wrong, right in _ITALICS.get(str(gid or ""), ()):
+        if right not in t:
+            t = t.replace(wrong, right)
+    return t
+
+
 def legacy_marks(t: str) -> str:
     """The Virtual Legacy version record (legacy-versions-v4) writes the printed Reserve Deck arrows as [S] (▲, take into
     hand) and [T] (▼, deploy), as the slips print them; Immune to Sense is always spelled out there ("(Immune to Sense.)",
     "[Immune to Sense]"). Only for version texts: in GEMP / PC card data [S] stays the Immune to Sense mark (rev 72)."""
     t = (t or "").replace("[S]", "▲").replace("[T]", "▼")
+    t = re.sub(r"\[Block (\d)\]", r"[Virtual Block \1]", t).replace("[Episode 1]", "[Episode I]").replace("[pilot]", "[Pilot]")   # rev 101
     # rev 93: the card list runs its notes on behind the text; the card prints the credit apart and the date nowhere
     t = re.sub(r"(?:\s*\((?:Original concept by|Errata Text)[^()]*\))+\s*$", "", t)
     return re.sub(r"(?<=[.!?:)\"'”’])[ \t]{2,}", " ", t)   # the 2012-13 card list puts two spaces after a sentence
@@ -1132,15 +1157,20 @@ def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = 
             spec[k] = vl[k]
     if not text:
         return spec
-    t = polish_text(v.get("text") or "", legacy_version=True)
+    t = legacy_italics(polish_text(v.get("text") or "", legacy_version=True), spec.get("gempId"))
     if spec.get("slip_type") == "Character":   # sheets / Master List print the pilot icon as "3." (icon lost): "[Pilot] 3"
         t = re.sub(r"^\s*\{icon:pilot\}\s*(\d)\.?\s+|^\s*(\d)\.\s+(?=[A-Z])", lambda m: "{pilot:%s}. " % (m.group(1) or m.group(2)), t)
     part = (v.get("part") or "game_text").lower()
     if spec.get("slip_type") == "Objective" and part == "game_text":   # rev 91: the record keeps both sides of a sheet in one text ("front // back"); rev 95: or "(front) … (back) …"
         two = re.split(r"\s+//\s+|\s*\(back\)\s*", re.sub(r"^\s*\(front\)\s*", "", t))
+        names = [strip_printing(x or "").replace("•", "").strip() for x in (spec.get("title"), spec.get("title_back"))]
+        if len(two) == 1 and all(names) and t.startswith(names[0] + ": "):   # rev 101: "<front title>: … <back title>: …"
+            two = t[len(names[0]) + 2:].split(" " + names[1] + ": ")
+        spec["game_text"] = objective_text(two[0], True)   # rev 101: also a record of the front alone
         if len(two) == 2:
-            spec["game_text"], spec["game_text_back"] = objective_text(two[0], True), objective_text(two[1], False)
-            return spec
+            spec["game_text_back"] = objective_text(two[1], False)
+        spec.pop("game_text_lines", None)
+        return spec
     if spec.get("slip_type") == "Objective" and part in ("front", "back"):
         spec["game_text" if part == "front" else "game_text_back"] = objective_text(t, part == "front")
     elif part in ("ds", "dark"):
@@ -1202,6 +1232,10 @@ def legacy_typeset(gid: str, template: str, side: str) -> dict | None:
             d = dict((fx if "character" not in template else side_tp).get("lore") or {})
         if b == "gt" and "y" not in d and d:
             d["y"] = (side_tp.get("gt") or {}).get("y", 189.5)
+        if b == "gt" and template == "ds-effect-tall":
+            # rev 97: the few combos behind this template's number print their text box raised already, and text_grow
+            # raises it too: start from the ordinary Effect's line (There Is No Try & Oppressive Enforcement (V))
+            d["y"] = (fx.get("gt") or {}).get("y", 189.5)
         for k in ("x", "w", "size", "track", "pitch", "indent", "y"):
             if c.get(k) is not None:
                 if k == "y" and b == "gt" and d.get("y") is not None and abs(c[k] - d["y"]) > 3:

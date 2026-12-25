@@ -21,7 +21,7 @@
  "base_page": "Ellorrs Madak",
  "art": {
   "src": "src/vs8/07-Premiere-L-ellorrsmadak.gif",
-  "modern": "src/vs8/modern/07-VB4-L-ellorrsmadak-pre.gif"
+  "modern_unused": "src/vs8/modern/07-VB4-L-ellorrsmadak-pre.gif"
  },
  "notes": "Non-unique (no dot on slip heading, caption or printed title; wiki Unrestricted). Banner EFFECT, no grabber box. Slip prints ••• (stub '(***)'); 'deploy -1' with a hyphen but 'are –2' with an en dash, as the sheet's text layer has them; curly apostrophe in opponent’s. Red circle-slash A → {alter}. Lore matches the scans; 'scout' is plain on the 745 px face (Premiere, no bold). Base: the 745 px Premiere-L-ellorrsmadak.gif is the D-E1 errata face (bottom half = PC errata text) — used for art only; the printed face is the 350 px decipher-archive scan (07-Premiere-L-ellorrsmadak-decipher-archive.gif, square-on, same art and lore). Copyright 1995 read off the 745 px scan. Modern: Virtual Block 4 only (VB4 -pre, 350 px).",
  "game_text_lines": "Deploy on table. Your ••• aliens are deploy -1. Your\nRep is immune to attrition and may not be captured.\nWhile you have alien characters of five different species\non table, your battle destiny draws and Force drains are\n+2, and opponent’s battle destiny draws are –2. {alter}"

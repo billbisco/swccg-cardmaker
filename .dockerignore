@@ -1,0 +1,14 @@
+# only what the service runs on
+*
+!render.py
+!build_vs.py
+!early_slip.py
+!lang_ja.py
+!assets
+!gempdata
+!cards
+!webapp
+!BUILD_COMMIT
+webapp/Dockerfile*
+webapp/nginx-cardmaker.conf
+**/__pycache__

@@ -17,7 +17,7 @@
  "base_page": "Yavin Sentry",
  "art": {
   "src": "src/vs2/25-Premiere-L-yavinsentry.gif",
-  "modern": "src/vs2/modern/25-VSh-L-yavinsentry-pre.gif"
+  "modern_unused": "src/vs2/modern/25-VSh-L-yavinsentry-pre.gif"
  },
  "id": "vs2-25",
  "virtual_set": 2,

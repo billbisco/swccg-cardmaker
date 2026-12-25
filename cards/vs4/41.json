@@ -17,7 +17,7 @@
  "base_page": "Krayt Dragon Bones",
  "art": {
   "src": "src/vs4/41-ANH-D-kraytdragonbones.gif",
-  "modern": "src/vs4/modern/41-VB4-D-kraytdragonbones-pre.gif"
+  "modern_unused": "src/vs4/modern/41-VB4-D-kraytdragonbones-pre.gif"
  },
  "id": "vs4-41",
  "virtual_set": 4,
