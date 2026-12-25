@@ -110,6 +110,13 @@ class TextFit(unittest.TestCase):
         self.assertGreaterEqual(self.fit("15_146o")["size"], 65)
         self.assertEqual(len(self.fit("15_253")["lines"]), 2)   # Imperial Supply: USED and LOST on a line each
 
+    def test_rg_text_starts_where_the_proofs_print_it(self):
+        # rev 103: Decipher's 2001 proofs: first letter at master x 346-356, 66 px pitch
+        for gid in ("15_146o", "15_271o", "15_20o", "15_170o"):
+            with self.subTest(gid):
+                f = self.fit(gid); self.check_inside(f, gid)
+                self.assertAlmostEqual(f["lines"][0]["left"], 347, delta=3); self.assertAlmostEqual(f["pitch"], f["size"], delta=1)
+
     def test_dark_legacy_combos_keep_text_under_the_banner(self):
         # rev 97: Dark Effect combos of the Virtual Blocks: the text box was raised twice, over the EFFECT banner
         for gid in ("1004_L6697", "1006_L6149", "1006_L6218", "1008_L6244", "1009_L6118"):
