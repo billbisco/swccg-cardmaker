@@ -210,7 +210,7 @@ def ship_italics(title: str) -> str:
 
 LEGACY_SHIELD_FADE = {'1000d_L6077', '1000d_L6595', '1000d_L6369', '1000d_L5981', '1000d_L6008', '1000d_L5319', '1000d_L6047', '1000d_L6299'}
 UNDERCOVER_FRAME = {"7_48", "215_20", "110_1", "1009_L5394", "223_32", "206_4", "2_107"}   # printed on the opponent's frame
-LEGACY_NOLORE = {"1004_L5987"}   # Virtual Block cards printed without a lore box (Uncharted Settlements)
+LEGACY_NOLORE = {"1004_L5987", "1008_L5896", "1004_L5505", "1004_L6345"}   # Virtual Block cards printed without a lore box (Uncharted Settlements; rev 91: Scoundrel's Luck, Eject! Eject!, He Is Not Ready)
 CAPTIVE_ART = {"200_16", "205_14"}
 CAPTIVE_NOART = {"10_42", "1006_L5620"}   # Jabba's Prize: no art window
 SHIP_NAMES: set = set()   # unique starship/vehicle proper names (from the italic titles; filled by the server)
@@ -702,6 +702,8 @@ def _gemp_to_spec(c: dict) -> dict:
         if " / " in title:   # GEMP keeps both sides on the front: "Front / Back", text "Front: ... Back: ..."
             ft, bt = title.split(" / ", 1)
             gt = f.get("gametext") or ""
+            if c.get("legacy"):   # rev 91: "Systems Will Slip Through Your Fingers (V):" (Hidden Base (V))
+                gt = gt.replace(bt.replace("•", "").strip() + " (V):", bt.replace("•", "").strip() + ":")
             i = gt.find(bt.replace("•", "").strip() + ":")
             spec["title"] = ft
             if spec["caption"] and not lab.get("original_title"):   # rev 71: "Local Uprising (V)", not "Local Uprising"; an
@@ -710,6 +712,9 @@ def _gemp_to_spec(c: dict) -> dict:
             if i > 0:
                 spec["game_text"] = gt_quotes(game_text(gt[:i].strip().removeprefix(ft.replace("•", "").strip() + ":").strip()), _dset(c))
                 spec["game_text_back"] = gt_quotes(game_text(gt[i + len(bt.replace("•", "").strip()) + 1:].strip()), _dset(c))
+            if c.get("legacy"):
+                for k in ("game_text", "game_text_back"):
+                    spec[k] = pc_shorthand(spec.get(k) or "")
             spec["title_back"] = bt
             spec["destiny_back"] = "7"
             return finish(spec)
@@ -1106,6 +1111,11 @@ def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = 
     if spec.get("slip_type") == "Character":   # sheets / Master List print the pilot icon as "3." (icon lost): "[Pilot] 3"
         t = re.sub(r"^\s*\{icon:pilot\}\s*(\d)\.?\s+|^\s*(\d)\.\s+(?=[A-Z])", lambda m: "{pilot:%s}. " % (m.group(1) or m.group(2)), t)
     part = (v.get("part") or "game_text").lower()
+    if spec.get("slip_type") == "Objective" and part == "game_text":   # rev 91: some records hold both faces in one text
+        two = re.split(r"\s+//\s+|\s*\(back\)\s*", re.sub(r"^\s*\(front\)\s*", "", t))
+        if len(two) == 2:
+            spec["game_text"], spec["game_text_back"] = objective_text(two[0], True), objective_text(two[1], False)
+            return spec
     if spec.get("slip_type") == "Objective" and part in ("front", "back"):
         spec["game_text" if part == "front" else "game_text_back"] = objective_text(t, part == "front")
     elif part in ("ds", "dark"):
@@ -1168,7 +1178,7 @@ def legacy_typeset(gid: str, template: str, side: str) -> dict | None:
         for k in ("x", "w", "size", "track", "pitch", "indent", "y"):
             if c.get(k) is not None:
                 if k == "y" and b == "gt" and d.get("y") is not None and abs(c[k] - d["y"]) > 3:
-                    if 5 < d["y"] - c[k] < 12:
+                    if 5 < d["y"] - c[k] < 12 or (template in ("ls-effect", "ds-effect") and 25 < d["y"] - c[k]):   # rev 91: or the PC's ten-line slip
                         d["raised"] = round(d["y"] - c[k], 2)   # the PC printed this card with its text box one line up
                     continue   # a raised text box (six lines, no-lore combos): text_grow moves it, from the template's line
                 d[k] = c[k]

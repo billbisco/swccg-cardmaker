@@ -799,13 +799,14 @@ def stat_boxes(t: dict, n: int):
     """The stat boxes' interiors (x, width) as painted in the template's frame, measured on a row through their middle
     (Bill 2026-10-13: the text must sit in the printed boxes as on the Decipher cards). Dark frames: black wells;
     Light frames: grey wells right of a dark bevel. Falls back to the template's own numbers."""
-    key = (t["frame"], t["stats_y"])
+    y0 = t.get("_stats_y0", t["stats_y"])   # rev 91: a raised stat bar is the template's own, moved
+    key = (t["frame"], y0)
     if key not in _EDGE_CACHE:
         fr, fx, fy = t["frame"]
         c = Image.new("RGBA", (1632, 2220), (0, 0, 0, 255)); c.alpha_composite(Image.open(ASSETS / fr).convert("RGBA"), (fx, fy))
         import numpy as np
         a = np.array(c.convert("L")).astype(int)
-        y = t["stats_y"] + 34
+        y = y0 + 34
         row = a[y - 4:y + 5].mean(0)
         boxes = []
         if row[t["stats"][0][0] + 40] < 40:          # dark wells
@@ -1391,7 +1392,7 @@ def captive_frame(card: dict, t: dict, fr: Path, fx: int, fy: int):
     G[gy + 30 - D:gy + 30] = np.concatenate(rows)[:D]
     G[gy + 30:] = F[gy + 30:]
     p = OUT / f"_frame_{card['id']}.png"; Image.fromarray(G).save(p)
-    t = dict(t, game_text=(gx, gy - D, gw, gh + D), stats_y=t["stats_y"] - D, _noart=True)
+    t = dict(t, game_text=(gx, gy - D, gw, gh + D), stats_y=t["stats_y"] - D, _noart=True, _text_up=D)
     return p, t, 0, 0
 
 
@@ -2414,31 +2415,49 @@ def fit_count_lines(text: str, width: float, size: float, track: float = -0.4) -
     return lines
 
 
-def pc_count_lines(text: str, p: dict) -> int:
-    """Lines the PC frame p needs for this game text: greedy wrap with the PC font's advance widths (the browser wraps
-    the same way: no kerning, fixed tracking), inline icons at PC_ICON_W."""
+def _pc_measure(p: dict):
+    """(token width function, space) in the PC face at frame p's size and tracking."""
     if not _PC_ADV:   # Holotable Text PC's advances are the PC face's widths (source/pc_widths.json, 1/1000 em)
         pw = json.load(open(ASSETS / "fonts/HolotableText/source/pc_widths.json", encoding="utf-8"))
         for k, key in (("r", "regular"), ("b", "bold")):
             _PC_ADV[k] = ({ord(c): v / 1000 for c, v in pw[key].items()}, pw[key].get("n", 375) / 1000)
         _PC_ADV["kern"] = pw.get("kern_regular", {})
-    fs = p["size"] * PT; tr = p.get("track", 0) * fs / 1000; avail = p["w"] * PT + 0.2
+    fs = p["size"] * PT; tr = p.get("track", 0) * fs / 1000
     kern = _PC_ADV["kern"]
     def wlen(word, bold):
         adv, dflt = _PC_ADV["b" if bold else "r"]
         k = 0 if bold else sum(kern.get(a + b, 0) for a, b in zip(word, word[1:])) / 1000 * fs
         return sum(adv.get(ord(c), dflt) * fs + tr for c in word) + k
-    sp = _PC_ADV["r"][0].get(32, 0.229) * fs + tr
+    return wlen, _PC_ADV["r"][0].get(32, 0.229) * fs + tr
+
+
+def _pc_tokens(para: str, wlen):
+    """(token, width) of a paragraph: words and inline icons (PC_ICON_W)."""
+    bold = False
+    for tk in re.findall(r"\{[^}]*\}|\S+", re.sub(r"\{pilot:([^}]*)\}", r"{pilot} \1", para)):
+        if tk.startswith("{"):
+            yield tk, PC_ICON_W
+        else:
+            b0 = tk.startswith("*"); w = wlen(tk.replace("*", "").replace("_", ""), bold or b0)
+            if tk.count("*") % 2: bold = not bold
+            yield tk, w
+
+
+def pc_line_width(text: str, p: dict) -> float:
+    """Width of this text on one line of the PC frame p, master px."""
+    wlen, sp = _pc_measure(p)
+    ws = [w for _, w in _pc_tokens(text, wlen)]
+    return sum(ws) + sp * max(0, len(ws) - 1)
+
+
+def pc_count_lines(text: str, p: dict) -> int:
+    """Lines the PC frame p needs for this game text: greedy wrap with the PC font's advance widths (the browser wraps
+    the same way: no kerning, fixed tracking), inline icons at PC_ICON_W."""
+    wlen, sp = _pc_measure(p); avail = p["w"] * PT + 0.2
     lines = 0
     for para in re.split(r"[¶\n]", text):
-        toks = re.findall(r"\{[^}]*\}|\S+", re.sub(r"\{pilot:([^}]*)\}", r"{pilot} \1", para))
-        x = None; bold = False
-        for tk in toks:
-            if tk.startswith("{"):
-                w = PC_ICON_W
-            else:
-                b0 = tk.startswith("*"); w = wlen(tk.replace("*", "").replace("_", ""), bold or b0)
-                if tk.count("*") % 2: bold = not bold
+        x = None
+        for _, w in _pc_tokens(para, wlen):
             if x is None:
                 x = w; lines += 1
             elif x + sp + w <= avail:
@@ -2450,37 +2469,127 @@ def pc_count_lines(text: str, p: dict) -> int:
     return lines
 
 
-
 def _pc_words(s: str) -> list:
     s = re.sub(r"\{pilot:([^}]*)\}", r" \1", s)
     s = re.sub(r"\{[^}]*\}", " ", s).replace("ﬁ", "fi").replace("ﬂ", "fl")
     return [w for w in (re.sub(r"[^A-Za-z0-9]", "", x).lower() for x in s.split()) if w]
 
 
-def pc_hint_breaks(text: str, lines: list) -> str:
+def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
     """The same words as the PC's own card: break where the PC broke (its composer sometimes broke a word early, kept
     "Yavin 4 site" together ...). Returns text with U+2029 at each PC line start, or the text unchanged."""
-    if not lines or len(lines) < 2 or os.environ.get("CM_PC_HINTS") == "0":
+    lines = [l for l in lines or [] if _pc_words(l)]   # an icon alone on its text run came out as an empty line
+    if len(lines) < 2 or os.environ.get("CM_PC_HINTS") == "0":
         return text
-    pcw = [_pc_words(l) for l in lines]
-    if [w for l in pcw for w in l] != _pc_words(text):
-        return text
+    # letters, not words: the PDF text splits a word here and there ("plac e") and carries the no-Alter / no-Control icon's
+    # letter (rev 91)
+    chars = lambda x: len("".join(_pc_words(x)))
+    pcw = ["".join(_pc_words(l)) for l in lines]
+    if "".join(pcw) != "".join(_pc_words(text)):
+        chars = lambda x: len("".join(_pc_words(re.sub(r"\{(alter|control|sense)\}", lambda m: f" {m.group(1)[0]} ", x))))
+        if "".join(pcw) != "".join(_pc_words(re.sub(r"\{(alter|control|sense)\}", lambda m: f" {m.group(1)[0]} ", text))):
+            return text
     text = re.sub(r"\s*[¶\n]\s*", " ", text)   # the PC ran USED: / LOST: on in one paragraph where its lines say so
-    starts, k = set(), 0
-    for l in pcw[:-1]:
-        k += len(l); starts.add(k)
-    out, n = [], 0
-    for tok in re.split(r"(\s+)", text):
-        if tok and not tok.isspace():
-            if n in starts and out and out[-1].isspace():
-                out[-1] = "\u2029"
-            n += len(_pc_words(tok))
-        out.append(tok)
-    return "".join(out)
+    toks = re.split(r"(\s+)", text)
+    word = [i for i, x in enumerate(toks) if x and not x.isspace()]
+    nw = {i: chars(toks[i]) for i in word}
+    brk, k, n = [], 0, 0
+    pos = {}            # letters before a token -> the first token that carries the next letter
+    for i in word:
+        if nw[i]: pos.setdefault(n, i)
+        n += nw[i]
+    start = word[0]
+    for a, l in enumerate(pcw[:-1]):
+        k += len(l); j = pos.get(k)
+        if j is None:
+            continue
+        # rev 91: signs and icons between the last word of one line and the first of the next ("(•)", "<", "▲", an inline
+        # icon). Signs go where the PC's line shows them; the PDF text has no icons, so one stays on the line while it fits.
+        gap = []
+        for i in reversed([x for x in word if start < x < j]):
+            if nw[i]: break
+            gap.insert(0, i)
+        flat = lambda x: re.sub("[‘’“”'\"]", "'", re.sub(r"\s", "", x))   # single or double quotes: the data and the card differ
+        sign = lambda i: flat(re.sub(r"\{[^}]*\}|[\s*_]", "", toks[i]))
+        tail = re.search(r"[^A-Za-z0-9]*$", flat(lines[a])).group(0)
+        got = "".join(sign(i) for i in gap); lead = re.match(r"[^A-Za-z0-9]*", flat(lines[a + 1])).group(0)
+        # the longest run of signs the PC's own line ends with (none matched: all stay, as before)
+        keep = max([i for i in range(len(got) + 1) if tail.endswith(got[:i]) and lead.startswith(got[i:])], default=len(got))
+        cut, c = j, 0
+        for i in gap:
+            c += len(sign(i))
+            icon = "{" in toks[i] and not sign(i)
+            if c > keep or (icon and p and pc_line_width("".join(toks[start:i + 1]), p) > p["w"] * PT + 0.35 * PT):
+                cut = i; break
+        brk.append(cut); start = cut
+    for i in brk:
+        if i and toks[i - 1].isspace():
+            toks[i - 1] = "\u2029"
+    out = "".join(toks)
+    if p and max(pc_line_width(l, p) for l in out.split("\u2029")) > p["w"] * PT + 6 * PT:
+        return text   # a line far wider than the frame (a word the PC broke, "non-" / icon): wrap by the rules
+    return out
 
 
+def pc_card_lines(text: str, p: dict) -> int:
+    """Lines this text takes on the PC's card: as the PC broke it when the words are the same. Otherwise counted, and a
+    seventh line that goes away at the PC's own tightest setting (7.15 pt, tracking -5) does not count: the PC set such a
+    text that much tighter before it went to the tall slip."""
+    hint = pc_hint_breaks(text, p.get("lines"), p)
+    if "\u2029" in hint:
+        return hint.count("\u2029") + 1
+    n = pc_count_lines(text, p)
+    if n == 7:
+        n = max(6, pc_tight_lines(text, p))
+    return n
 
-def pc_box(p: dict, bottom: float, raise_px: float = 0) -> tuple:
+
+def pc_tight_lines(text: str, p: dict) -> int:
+    """Lines at the PC's tightest setting (7.15 pt, tracking -5), or as the PC's own card broke the same words."""
+    hint = pc_hint_breaks(text, p.get("lines"), p)
+    if "\u2029" in hint:
+        return hint.count("\u2029") + 1
+    return pc_count_lines(text, dict(p, size=min(7.15, p["size"]), track=min(-5, p.get("track", 0))))
+
+
+def pc_abbreviate(text: str) -> str:
+    """rev 91: the PC's Reserve Deck arrows in the wordings the card data spells out ("take into hand from Reserve Deck and
+    stack", "deploy from Reserve Deck two Effects", "take into hand Alter from Reserve Deck; reshuffle"): Imperial
+    Stockpile, Lone Pilot, Look Sir, Droids, Combat Response, Master Kenobi print them. The same for the pilot icon with a
+    second number ("(pilot) 2, 3: any combat vehicle.", Commander Igar). Used on over-long texts only."""
+    m = re.match(r"Adds (\d) to (?:the )?power of any(?:thing| starship) (?:he|she|it) pilots(?:,? \((\d) if (?:piloting an? )?([^()]+?)\.?\)|, (\d)(?: to (?:the )?power of|:) ([^.]+))?(?:\.|(?<=\.\)))\s*", text)
+    if m:
+        n, x = (m.group(2) or m.group(4)), (m.group(3) or m.group(5))
+        text = "{pilot:%s}" % m.group(1) + (f", {n}: {x}" if n else "") + ". " + text[m.end():]
+    for verb, arrow in (("take into hand", "▲"), ("deploy", "▼")):
+        text = re.sub(rf"(?i)\b{verb} from (?:your )?Reserve Deck\b", arrow, text)
+    text = re.sub(r"(?i)\btake (?:into hand )?((?:(?!\binto hand\b)[^.;¶\n])+?);? from (?:your )?Reserve Deck\b", r"▲ \1", text)
+    return re.sub(r"([▲▼][^.;¶\n]*); reshuffle\b(?:;(?= +and\b))?", r"\1", text)
+
+
+def pc_fit_text(text: str, p: dict, room: int) -> str:
+    """rev 91: what the PC did to a text of more lines than its box holds, before it touched box or type: the Reserve Deck
+    arrows, then LOST: / STARTING: run on in the same paragraph (You Swindled Me!, Let The Wookiee Win)."""
+    if pc_card_lines(text, p) > room:
+        text = pc_abbreviate(text)
+        if pc_card_lines(text, p) > room:
+            run = re.sub(r"\s*[¶\n]\s*(?=(?:USED|LOST|STARTING):)", " ", text)
+            if pc_card_lines(run, p) < pc_card_lines(text, p):
+                text = run
+    return text
+
+
+def pc_raised_y(n: int, lore: bool = True) -> float:
+    """First baseline (pt) of a raised game text of n lines. Measured on the master lists: 181.4 for six lines, 155.2 for
+    ten (He Is Not Ready, Death Mark & Hutt Bounty, Eject! Eject!); a card without lore box prints seven to ten there.
+    Seven to nine lines under a lore box, which the PC never printed, rise in even steps between the two."""
+    return 181.4 if n <= 6 else 155.2 - 7.5 * (n - 10) if n >= 10 or not lore else 181.4 - (n - 6) * (181.4 - 155.2) / 4
+
+
+PC_LAST_LINE = 223.6   # pt: lowest last baseline on the master lists' full cards
+
+
+def pc_box(p: dict, bottom: float, raise_px: float = 0, lines: int = 0) -> tuple:
     """(left, top, width, height, css) of a PC text frame in master px; bottom = the template box's foot."""
     fs, lh = p["size"] * PT, p["pitch"] * PT
     left = p["x"] * PT + 70
@@ -2489,6 +2598,8 @@ def pc_box(p: dict, bottom: float, raise_px: float = 0) -> tuple:
     width = p["w"] * PT + 0.2
     css = f"font-family:PCText;font-size:{fs:.3f}px;line-height:{lh:.3f}px;letter-spacing:{p.get('track', 0) * fs / 1000:.3f}px;white-space:normal;"
     n = max(1, int((bottom - top) / lh + 0.15))   # whole lines the frame holds: the PC never squeezed the leading
+    if lines > n and base + (lines - 1) * lh <= PC_LAST_LINE * PT + 136:
+        n = lines   # rev 91: the PC's own card holds this many (Missions: twelve lines, the last at 223.4 pt)
     return left, top, width, n * lh + 0.25 * lh, css
 
 
@@ -2592,12 +2703,26 @@ def build_html(card: dict) -> str:
     card_ctx["_pc_icons"] = bool(card.get("pc_type"))
     card_ctx["_dc_text"] = dc_text(card, t)   # rev 84 (inline icons): Decipher's inline icon size on its own printings
     pcg0 = (card.get("pc_type") or {}).get("gt")
-    if pcg0 and not card.get("text_grow") and not card.get("no_lore_box") and card["template"] in PC_GROW_TEMPLATES and not t.get("landscape"):
+    if pcg0 and "game_text" in t and not t.get("landscape"):
+        room = int((t["game_text"][1] + t["game_text"][3] + (card.get("text_grow") or 0) - pc_box(pcg0, 0)[1]) / (pcg0["pitch"] * PT) + 0.15) \
+            if isinstance(card.get("text_grow") or 0, (int, float)) and not card.get("captive_noart") else 99
+        card = dict(card, game_text=pc_fit_text(card.get("game_text") or "", pcg0, room))
+    if pcg0 and not card.get("text_grow") and not card.get("no_lore_box") and not t.get("landscape") and (card["template"] in PC_GROW_TEMPLATES \
+            or "stats_y" in t and pc_tight_lines(card.get("game_text") or "", pcg0) > room):   # Master Kenobi: the one raised character
         # rev 74: a sixth line of game text: the PC raised banner and text box one line (Protocol Failure (V), Palace
         # Raider (V): first baseline 181.4 pt instead of 189.5 pt) rather than shrink the type
-        n_ = pc_count_lines(card.get("game_text") or "", pcg0)
-        if n_ == 6 or pcg0.get("raised"):   # or the PC's own card has its text box raised (Return Of The Jedi (V))
-            card = dict(card, text_grow=int(round((pcg0["y"] - 181.4) * PT)), _pc_raised=True)
+        # rev 91: longer texts the same way (pc_raised_y): the box rises, the type keeps its size
+        # (characters, starships and vehicles: only when the text does not fit at the PC's tightest setting either)
+        n_ = pc_card_lines(card.get("game_text") or "", pcg0)
+        if "stats_y" in t:
+            card = dict(card, text_grow=int(round((n_ - room) * 7.6 * PT)), _pc_raised=True)
+        elif n_ >= 6 or pcg0.get("raised"):   # or the PC's own card has its text box raised (Return Of The Jedi (V))
+            y_ = min(pc_raised_y(max(6, n_)), pcg0["y"] - pcg0["raised"] if pcg0.get("raised", 0) > 12 else 999)
+            card = dict(card, text_grow=int(round((pcg0["y"] - y_) * PT)), _pc_raised=True, _steady=n_ > 6)
+    elif pcg0 and card.get("no_lore_box") and card["template"] in PC_GROW_TEMPLATES and isinstance(card.get("text_grow"), (int, float)) \
+            and pc_card_lines(card.get("game_text") or "", pcg0) >= 10:
+        # rev 91: a card printed without lore box: ten lines need the PC's own tall slip, a few px over the combos' box
+        card = dict(card, text_grow=max(card["text_grow"], int(round((pcg0["y"] - pc_raised_y(pc_card_lines(card["game_text"], pcg0), lore=False)) * PT))), _steady=True)
     if card.get("text_grow") == "auto":   # rev 90: Epic Events: the box rises one line for every line over ten
         f_ = t.get("fit") or {}
         n_ = fit_count_lines(card.get("game_text") or "", f_["box"][2], t.get("gt_size", 62)) if f_.get("grow_max") else 0
@@ -2636,11 +2761,15 @@ def build_html(card: dict) -> str:
         if t.get("nolore_grow") and card.get("no_lore_box") and not card.get("text_grow"):
             card = dict(card, text_grow=t["nolore_grow"], grow_keep_frame=True)   # as the PC cards (adapter): the Effect frame's own window
         if card.get("captive_noart") and "stats_y" in t:
-            fr, t, fx, fy = captive_frame(card, t, fr, fx, fy)
+            y0_ = t["stats_y"]; fr, t, fx, fy = captive_frame(card, t, fr, fx, fy)
+            if pcg0: t["_stats_y0"] = y0_
         elif card.get("text_grow") and card.get("no_lore_box") and not card.get("grow_keep_frame"):
             fr, t, fx, fy = nolore_frame(card, t, fr, fx, fy)
         elif card.get("text_grow"):
-            fr, t, fx, fy = grown_frame(card, t, fr, fx, fy)
+            y0_ = t.get("stats_y"); fr, t, fx, fy = grown_frame(card, t, fr, fx, fy)
+            if card.get("_pc_raised") and y0_:
+                t["_stats_y0"] = y0_
+                t["_artwin"] = t["_artwin"][:3] + (t["_artwin"][3] + 24,)   # the character frames' window runs a little past the art box
     ja = card.get("lang") == "ja"   # rev 77: Takara's Japanese printings (lang_ja.py)
     if ja:
         import lang_ja
@@ -2975,11 +3104,12 @@ def build_html(card: dict) -> str:
         pcg = (card.get("pc_type") or {}).get("gt")
         if pcg:   # rev 74: Virtual Legacy — the PC's own frame, size, tracking and pitch (gempdata/legacy_typeset.json)
             gx_, gy_, gw_, gh_ = t["game_text"]
-            l_, tp_, w_, h_, st_ = pc_box(pcg, gy_ + gh_, float(card.get("text_grow") or 0))
-            gtx_ = pc_hint_breaks(card["game_text"], pcg.get("lines"))
+            gtx_ = pc_hint_breaks(card["game_text"], pcg.get("lines"), pcg)
+            # rev 91: a captive's text starts at the top of its tall box
+            l_, tp_, w_, h_, st_ = pc_box(pcg, gy_ + gh_, float(card.get("text_grow") or t.get("_text_up") or 0), gtx_.count("\u2029") + 1 if "\u2029" in gtx_ else pc_card_lines(card["game_text"], pcg) if card.get("_steady") else 0)
             if "\u2029" in gtx_:
                 w_ += 2 * PT   # the PC's own breaks: a line must never wrap early on our 0.1-0.2 pt wider words
-            parts.append(f'<div class="gt fit pctext"{pc_fit_attrs(pcg)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;{st_}">{game_text_html(gtx_)}</div>')
+            parts.append(f'<div class="gt fit pctext{" steady" if card.get("_steady") or t.get("_text_up") else ""}"{pc_fit_attrs(pcg)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;{st_}">{game_text_html(gtx_)}</div>')
         elif ja:   # rev 77: Takara's text (printed line breaks when given: text_breaks)
             parts.append(lang_ja.gt_html(card, t, game_text_html, fit_attrs(card, "game_text")))
         elif dc_text(card, t):   # rev 84: Decipher's own setting (wider face, pitch 63.5, measured measure)
@@ -3458,6 +3588,8 @@ def build_html(card: dict) -> str:
     .pcic > *{{flex:none;margin-left:0!important;margin-right:0!important}}
     .gt-icon{{vertical-align:-9px;margin:0 3px}}
     .steady img, .steady svg, .steady .noicon{{margin-top:-20px!important;margin-bottom:-20px!important;position:relative;top:-20px}}
+    .pctext.steady .pcic{{height:0;align-items:center;vertical-align:middle;position:relative;top:-0.06em}}   /* rev 91: on the capitals' middle line */
+    .pctext.steady .pcic > *{{margin-top:0!important;margin-bottom:0!important;top:0}}
     .steady b, .steady .dot, .steady .dia{{line-height:0}}   /* the bold face's other ascent made its lines a pixel taller */
     .dct .gt-icon{{transform:scaleX({1 / DC_TEXT["gt"]["k"]:.4f})}}
     .noicon{{display:inline-block;position:relative;width:62px;height:62px;border:6px solid #e3000f;border-radius:50%;box-sizing:border-box;vertical-align:-16px;margin:0 0 0 4px;overflow:hidden}}
@@ -3546,6 +3678,8 @@ def build_html(card: dict) -> str:
         const set = (s, l, t) => { el.style.fontSize = s + 'px'; el.style.lineHeight = l + 'px'; el.style.letterSpacing = t.toFixed(2) + 'px'; };
         let done = false;
         const stepS = parseFloat(d.fitStep || 1);
+        // rev 91: an inline icon must not cost type size: it stops pushing its line down before anything shrinks
+        if (el.classList.contains('pctext') && overflows(el)) el.classList.add('steady');
         for (let s = maxS; s >= minS - 1e-6 && !done; s -= stepS) {
           let l = d.fitStep ? s * lhRatio : Math.round(s * lhRatio), t = ls0;
           set(s, l, t);
@@ -3561,7 +3695,6 @@ def build_html(card: dict) -> str:
         }
         if (!done) set(minS, Math.round(minS * lhRatio * lhMin), lsMin);
         if (!done && el.classList.contains('pctext')) {   // rev 90: a text the PC's own size range cannot hold still never leaves its box
-          el.classList.add('steady');   // first stop its icons from pushing their lines down
           for (let s = maxS; s >= 20; s -= 0.5) { set(s, s * lhRatio, s > minS ? ls0 : lsMin); if (!overflows(el)) break; }
         }
         const fc = getComputedStyle(el); el.dataset.fit = [fc.fontSize, fc.lineHeight, fc.letterSpacing].join(' ');
