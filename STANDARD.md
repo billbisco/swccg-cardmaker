@@ -2082,3 +2082,11 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     smaller, the rest take the PC's line breaks or box (four lose a lore box the card never printed). None overflows; the smallest is
     58.9 px.
   - **Tests:** `python3 -m unittest tests.test_text_fit` (12).
+- Rev 96 (proposal, 2026-12-25, swccg-guild/work#49 AC8; waits for Bill's approval, `docs/design-log/48-deviations.md` D3-D5):
+  **Reflections Gold landscape Effects and Interrupts follow Decipher's proof scans of 2001** where they differ from Bardez's
+  drawing. Measured on ten scans registered to the card's outer frame lines, master px:
+  - **Text box** (B4): top edge 5-11 px lower; foot 4-7 px higher on Light, 4-5 px lower on Dark; the Light Interrupt's left
+    edge 8 px further in. `python3 make_rg_frames.py proof` makes `frames/rg-*-proof.png` from Bardez's frames.
+  - **Game text** (B5): starts at x 347 (was 330), 66 px pitch (was 68).
+  - **Credit coins** (B7): 67 px (were 53), overlapping on a 25 px step, stacked up from the panel's lower right corner.
+  - The PC's landscape (ALT) faces (`rg-*-pc`) keep Bardez's frames and their own setting.

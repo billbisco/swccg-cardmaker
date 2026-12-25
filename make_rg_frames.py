@@ -36,7 +36,7 @@ SPEC = {   # frame name: (xcf, layer indices bottom→top; the black border with
 }
 if __name__ == "__main__" and "weapon" in __import__("sys").argv:
     pass
-elif __name__ == "__main__" and "round-disc" in __import__("sys").argv:
+elif __name__ == "__main__" and {"round-disc", "proof"} & set(__import__("sys").argv):
     pass   # handled at the end of the file (round_ds_interrupt_disc is defined below)
 elif __name__ == "__main__":
     for name, (f, idx) in SPEC.items():
@@ -113,5 +113,30 @@ def round_ds_interrupt_disc(cx=318.5, cy=288.0, r=82.0, ring=5.0):
     Image.fromarray(a, "RGBA").save(p, optimize=True)
 
 
-if __name__ == "__main__" and "weapon" not in __import__("sys").argv:
+if __name__ == "__main__" and not {"weapon", "proof"} & set(__import__("sys").argv):
     round_ds_interrupt_disc()   # rev 84: after a full build too (python3 make_rg_frames.py [round-disc])
+
+
+# Rev 96 (proposal, swccg-guild/work#49 B4): how far Decipher's 2001 proof scans print the game-text box from Bardez's
+# drawing, master px (+ = down / right), means over 2-3 scans per frame registered to the card's outer frame lines:
+# (top edge, foot, left edge). The panel round the box stays where it is.
+PROOF_BOX = {"rg-ls-interrupt": (10, -4, 8), "rg-ds-interrupt": (11, 5, 0), "rg-ls-effect": (5, -7, 0), "rg-ds-effect": (8, 4, 0)}
+
+
+def proof_box(name):
+    """frames/<name>-proof.png: the box's edges moved to the proofs' places. The bevels keep their shape; the painted band
+    between panel and box, and the flat middle of the box, take up the difference."""
+    import numpy as np, cv2
+    a = np.asarray(Image.open(OUT / f"{name}.png").convert("RGBA")).copy()
+    dt, df, dl = PROOF_BOX[name]
+    y0, y1, x0, x1 = 1112, 1440, 200, 2030
+    ys = np.interp(np.arange(y0, y1), [y0, 1130 + dt, 1176 + dt, 1350 + df, 1404 + df, y1], [y0, 1130, 1176, 1350, 1404, y1])
+    xs = np.interp(np.arange(x0, x1), [x0, 268 + dl, 334 + dl, 700, x1], [x0, 268, 334, 700, x1])
+    mx, my = np.meshgrid(xs.astype(np.float32), ys.astype(np.float32))
+    a[y0:y1, x0:x1] = cv2.remap(a, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    Image.fromarray(a).save(OUT / f"{name}-proof.png", optimize=True)
+
+
+if __name__ == "__main__" and "proof" in __import__("sys").argv:
+    for _n in PROOF_BOX:
+        proof_box(_n)

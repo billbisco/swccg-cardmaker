@@ -345,9 +345,14 @@ _RG = {"wide": True, "art": (134, 138, 1952, 1356), "title": (436, 214, 924, 115
        # playtest photos mapped to the card body (Local Trouble 1957 px: left x 114, y 177-508; right x 2116, y 185-521;
        # Strangle right y 197-523; the run is 12 % longer than our Decipher line: 31.5 px); drawn only when the card has a line (original playtest set 15o; Remastered prints none)
        "rg_copy": ((112, 352), (2116, 348)), "rg_copy_size": 31.5}
+# Rev 96 (proposal, #49 B4 / B5 / B7; Decipher's proof scans of 2001 over Bardez): the text box's edges where the proofs print
+# them (frames/*-proof.png, make_rg_frames.py), game text from x 347 on a 66 px pitch, coins 67 px on a 25 px step from the
+# corner. The PC's landscape (ALT) faces keep Bardez's frames (_RG_PC).
+_RG_PROOF = {"game_text": (347, 1164, 1568, 214), "gt_lh_add": 0, "coins": (1942, 1358, 25, 67)}
+_RG_PC = {"gt_lh_add": 2, "coins": _RG["coins"]}
 for _side, _ink in (("ls", True), ("ds", False)):
     for _kind in ("interrupt", "effect"):
-        TEMPLATES[f"rg-{_side}-{_kind}"] = dict(_RG, frame=(f"frames/rg-{_side}-{_kind}.png", 0, 0), dark_text=_ink)
+        TEMPLATES[f"rg-{_side}-{_kind}"] = dict(_RG, frame=(f"frames/rg-{_side}-{_kind}-proof.png", 0, 0), dark_text=_ink, **_RG_PROOF)
 
 
 # rev 84 (sites 2): the PC's portrait starships (Virtual Sets), measured on Ghost, Bright Hope, Azure Angel, Booster In
@@ -368,7 +373,7 @@ for _k, _dx in (("ls-starship-starfighter", 0), ("ds-starship-starfighter", -1))
 # margin as on the Finalizers
 for _side in ("ls", "ds"):
     for _kind in ("interrupt", "effect"):
-        TEMPLATES[f"rg-{_side}-{_kind}-pc"] = dict(TEMPLATES[f"rg-{_side}-{_kind}"], card_type=(1160, 233, 580, 76), ctype_size=55,
+        TEMPLATES[f"rg-{_side}-{_kind}-pc"] = dict(TEMPLATES[f"rg-{_side}-{_kind}"], frame=(f"frames/rg-{_side}-{_kind}.png", 0, 0), **_RG_PC, card_type=(1160, 233, 580, 76), ctype_size=55,
             game_text=(330, 1170, 1585, 214), expansion_ring=(1929, 443), expansion_size=58,
             ring_disc_left=(252, 474, 82), ring_disc_left_files={"episode7": "icons/ep7-disc-red.png"},
             set_icon_abs=(1938, 1340), set_icon_size=70, set_ring=(100, 80, -33), labels_rotated=True,
@@ -3285,9 +3290,11 @@ def build_html(card: dict) -> str:
             parts.append(f'<img src="{data_uri(ASSETS / card["expansion_icon"])}" style="position:absolute;left:{x}px;top:{y}px;width:{sz}px;height:{sz}px">')
     sec('coins')
     if t.get("coins") and card.get("credits"):   # Reflections Gold credit value: gold coins stacked up from the box foot
-        cx_, cy_, step_ = t["coins"]
+        cx_, cy_, step_, csz_ = (*t["coins"], 0)[:4]
+        # the coin itself is 53 of the picture's 57 px (Rev 96: the proofs' size)
+        csz_ = f";width:{csz_ * 57 / 53:.1f}px;margin:{-csz_ * 2 / 53:.1f}px" if csz_ else ""
         for k in range(min(int(card["credits"]), 4)):
-            parts.append(f'<img src="{data_uri(ASSETS / "icons/rg-coin.png")}" style="position:absolute;left:{cx_}px;top:{cy_ - k * step_}px">')
+            parts.append(f'<img src="{data_uri(ASSETS / "icons/rg-coin.png")}" style="position:absolute;left:{cx_}px;top:{cy_ - k * step_}px{csz_}">')
     sec('expansion')
     if card.get("expansion_icon") and t.get("system_ring") and card.get("draw_system_ring"):
         # systems keep the scan whole (its own sphere included): drawn only when asked (card maker: no scan, or a new set)

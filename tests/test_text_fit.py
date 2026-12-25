@@ -110,6 +110,13 @@ class TextFit(unittest.TestCase):
         self.assertGreaterEqual(self.fit("15_146o")["size"], 65)
         self.assertEqual(len(self.fit("15_253")["lines"]), 2)   # Imperial Supply: USED and LOST on a line each
 
+    def test_rg_text_starts_where_the_proofs_print_it(self):
+        # rev 96: Decipher's 2001 proofs: first letter at master x 346-356, 66 px pitch
+        for gid in ("15_146o", "15_271o", "15_20o", "15_170o"):
+            with self.subTest(gid):
+                f = self.fit(gid); self.check_inside(f, gid)
+                self.assertAlmostEqual(f["lines"][0]["left"], 347, delta=3); self.assertAlmostEqual(f["pitch"], f["size"], delta=1)
+
     def test_manual_adjustment(self):
         for gid in ("225_48", "217_3", "211_26", "208_26", "225_47", "225_34", "15_300", "15_181"):
             with self.subTest(gid):
