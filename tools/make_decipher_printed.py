@@ -366,6 +366,10 @@ def main():
             e[k] = v
         e["_label"] = "read off the printed face (PRINTED_SEEN)"
         e.setdefault("_page", re.sub(r"^[•<>]+", "", f.get("title") or ""))
+    if os.path.exists(OUT):   # rev 109: entries with "_scan" were compared word for word with the 1497 px scan of the card: they win
+        for gid, e in json.load(open(OUT, encoding="utf-8")).items():
+            if "_scan" in e:
+                out[gid] = dict(out.get(gid, {}), **e)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=False)
     print(f"{len(out)} cards with printed fields -> {OUT}")
 

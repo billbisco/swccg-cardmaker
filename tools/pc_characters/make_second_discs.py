@@ -11,6 +11,8 @@ OUT = Path(__file__).resolve().parents[2] / "assets" / "icons"
 R = 41.5   # px at 745: outer edge of the ring
 DISCS = {   # name: (cards, circle centre at 745)
     "disc-pc-republic-light": (("204_2", "204_10", "226_18", "215_4"), (172.6, 88.2)),
+    "disc-pc-rebel-light": (("213_36", "219_35", "222_25", "225_49", "227_26"), (172.6, 88.2)),
+    "disc-pc-resistance-light": (("204_4", "204_11"), (172.6, 88.2)),
     "disc-pc-first-order": (("209_39", "209_39^Holo AI", "214_8"), (176.6, 90.4)),
     "disc-pc-republic-dark": (("225_22",), (255.0, 89.8)),
 }

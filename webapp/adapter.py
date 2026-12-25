@@ -408,6 +408,10 @@ def gemp_to_spec(c: dict) -> dict:
     if c.get("legacy") and spec.get("game_text"):
         spec["game_text"] = legacy_italics(spec["game_text"], c.get("gempId"))
     printed_icons(spec, True)
+    if not c.get("legacy") and spec.get("game_text"):
+        spec["game_text"] = pc_italics(spec["game_text"], c.get("gempId"))
+        if str(c.get("set") or "").isdigit() and int(c["set"]) >= 200:   # rev 109: the PC's senators bold it as Decipher's do
+            spec["game_text"] = re.sub(r"(?<![*\w])(Agendas?)(?=:)", r"*\1*", spec["game_text"])
     pr = dc_printed_data().get(str(c.get("gempId") or "")) if not c.get("legacy") else None
     if pr:
         import copy
@@ -1171,6 +1175,34 @@ def legacy_italics(t: str, gid) -> str:
         if right not in t:
             t = t.replace(wrong, right)
     return t
+
+
+_PC_ITALICS = None
+
+
+def pc_italics(t: str, gid) -> str:
+    """Rev 109: the italic sentence a Virtual Set card prints ("If drawn for destiny, ..."), see gempdata/pc_italics.json;
+    another printing of the card (^AI, ^Holo AI) prints it too."""
+    global _PC_ITALICS
+    if _PC_ITALICS is None:
+        import json
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", "pc_italics.json"), encoding="utf-8") as fh:
+            _PC_ITALICS = json.load(fh)
+    e = _PC_ITALICS.get(str(gid or "").split("^")[0])
+    if not isinstance(e, list) or "_" + e[0] in t:
+        return t
+    i = t.find(e[0])
+    j = t.find(e[1], i)
+    if i < 0 or j < 0:
+        return t
+    j += len(e[1])
+    head, it, rest = t[:i], t[i:j], t[j:]
+    if e[2] and head.strip():   # Puck: the italic line comes first, the pilot icon starts the next one
+        if re.fullmatch(r"\s*\{pilot:\d+\}\.\s*", head):
+            head, rest = "", " " + head.strip() + rest
+        else:
+            head = head.rstrip() + "\n"
+    return f"{head}_{it}_" + ("\n" + rest.lstrip() if e[2] and rest.strip() else rest)
 
 
 def legacy_marks(t: str) -> str:

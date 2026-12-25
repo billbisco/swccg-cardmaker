@@ -2196,3 +2196,23 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     an inline pilot icon stands 4 px closer. Bold lore words are bold again on Decipher's Dark cards (the thinning stroke ate them).
   - The 2002-08 remasters and the Virtual Legacy slips keep the places they were approved in: 708 of 712 remasters are the same to
     the pixel. The Emperor (V), Bail Organa, Senator Leia Organa and Senator Padmé Amidala change: they have two discs.
+- Rev 109 (2026-12-25, swccg-guild/work#53, #54, #56, #52, #55, #281): **Aliens and Droids on the characters' plate; Decipher cards
+  print the words, and the line breaks, of the printed card.**
+  - **One plate for all characters.** The PC and Decipher print Aliens and Droids on the plate of their faction characters, every box
+    in the same place. Ours (Bardez) were 0.5 % too large (Light) or 0.35 % too small (Dark). Refitted copies
+    (`frames/*-fit.png`, `tools/pc_characters/refit_frame.py`); places from `OWN_PLACES` of the Rebel / Imperial frame. A droid's
+    wide box on the Dark side is one box, without the wall between two.
+  - **A second disc always brings the two-disc frame** (rev 108), whatever the first: Chewbacca, Arica, Solo, Mitth'raw'nuruodo.
+    The PC's Rebel and Resistance second discs have their own ring; the first disc sits 3 px (745) left (Light) / 1.5 px right (Dark).
+  - **PC cards:** the set number in Arial's digits over a flat dark band, one size on every frame, in its measured place
+    (`set_mark_html`, `PC_MARK_PLACE`; sites and systems keep theirs); inline Episode I / VII disc 27 px, in a thin
+    white ring on black, no longer pushing its line down; 29 cards print an italic sentence ("If drawn for destiny, ...":
+    `gempdata/pc_italics.json`, found by the slant of every line on 1,106 PC pictures) in a narrower italic (`tools/make_pc_italic.py`);
+    "Agenda" is bold. BT-1 & Triple Zero prints a star in its third box and the words in its text.
+  - **Decipher's words:** 2,540 cards compared with the printed text on the wiki and each difference with the scan of the card. 517
+    texts corrected in `gempdata/decipher_printed.json` (`_scan` = the scan read), 50 with wrong spaces, and 22 where GEMP and the wiki share a fault. A Decipher card prints its
+    printed text; an errata version keeps the errata.
+  - **Decipher's line breaks** of nearly all 655 characters read off their scans (`gempdata/decipher_lines.json`). `tests/test_printed_text.py`
+    checks that the lines still fit the words.
+  - 704 of 712 remasters and all Virtual Legacy characters are the same to the pixel. Eight remasters change, all with two discs: Chewbacca
+    (VS3), The Emperor (VS6), Mara Jade (VS12), Arica (VS15), Bail Organa, Senators Jar Jar Binks, Leia Organa and Padmé Amidala (VS16).
