@@ -2234,3 +2234,22 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Decipher's line breaks** of all other card types read off their scans (1,079 lores, 1,280 game texts). 25 more texts corrected where GEMP
     and the wiki shared a fault, and the full texts of eight Objectives. Grotto Werribee prints FORCE SENSITIVE without a hyphen.
   - All 712 remasters and all Virtual Legacy slips are the same to the pixel.
+- Rev 111 (2026-12-25, swccg-guild/work#52, #53, #54, #55, #56, #57, #58, #59, #60, #61): **A Players Committee card has the PC's discs, words
+  and line breaks.** Only modern PC cards change, and the brackets on Decipher's; remasters and Virtual Legacy slips stay as they are.
+  - **Small discs cut into the frame.** The PC sets the expansion sphere and the Episode I / VII discs into a ring of the frame's colour with a
+    highlight at the upper right, the sphere 49 master px wide (ours was 58, flat). Rings for ten tints averaged from 760 PC pictures, the
+    Episode discs drawn anew with the PC's bold EPISODE (`tools/pc_discs/make_pc_discs.py`, `icons/pc-rings`, `PC_DISCS`).
+  - **The icon a Virtual version adds stands lower**, beside the text box or among the icon boxes: Wuher (V) Jabba's Palace, Vader's Lightsaber (V)
+    Episode I, Han Solo (V) A New Hope; 31 cards (`gempdata/pc_discs.json`, "low"). Rev 110 had taken ten of them for missing and dropped them.
+    Both margins of every PC picture were searched. Eight cards had the added expansion in the sphere's place.
+  - **The PC's line breaks** of 956 portrait cards (1,036 of 1,044 game texts), read off the pictures (`gempdata/pc_lines.json`): two readings had to agree.
+  - **The PC's words** on 86 cards where the card data has others (`gempdata/pc_printed.json`): "[Pilot] 2, 3: Falcon" for "Adds 2 to power of
+    anything he pilots (3 if Falcon)", "Death Star system", four whole texts. Raised letters: 1ST Marker, 181ST (`{sup:ST}`).
+  - **A six-line Effect** has the PC's taller text box: banner and box one line higher, 64 px (200_105, 201_31, 204_14).
+  - **Two destiny numbers** ("2 or 5"): R2-D2, Artoo and BB-8, printed and on the PC's, stand on the straight frame of the two-disc characters with
+    an oval destiny hole (`tools/pc_characters/make_double_destiny_frame.py`, `DOUBLE_DESTINY`).
+  - **Round brackets** as light as on the cards (ours were twice as heavy; `tools/make_brackets.py`), on PC and Decipher cards.
+  - Set numbers inside a text ("[Set 13] Maul") have their small size again; rev 109 had blown them up on 38 cards. Arrows, Immune marks and set
+    numbers leave the PC's room round them.
+  - Four odd words are Decipher's own and stay (`_as_printed`): governers (Fear Will Keep Them In Line), accidently (Friendly Fire), baster (Crack
+    Shot), amd (Dark Collaboration).

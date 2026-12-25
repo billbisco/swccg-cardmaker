@@ -716,7 +716,9 @@ DCT_BOLD = " .lore.dct b{-webkit-text-stroke:0;letter-spacing:-1.2px}"
 
 
 # rev 109: the PC's italic is narrower than our upright face slanted (tools/make_pc_italic.py)
-PC_ITALIC = " .gt i{font-family:PCItalic;font-style:normal}"
+PC_ITALIC = (" .gt i{font-family:PCItalic;font-style:normal}"
+             # rev 111: the room the PC leaves round an arrow, an Immune mark and a set number inside the text
+             " .gt .tri{font-size:.96em;margin:0 3.5px} .gt .noicon{margin:0 -2px 0 -1px} .gt .insm{margin:0 -11px 0 -15px}")
 # rev 110: bold words in the lore ("**Enclosed**", "**leader**"): a face as narrow as the light one
 # (tools/make_lore_bold.py); ours was the upright face thickened by the browser
 LORE_BOLD = " .lore b{font-family:LoreBold;font-weight:normal;-webkit-text-stroke:0;letter-spacing:%gpx}"
@@ -738,6 +740,15 @@ def dc_text(card: dict, t: dict) -> bool:
 def _dc_key(tok: str) -> str:
     w = "".join(_pc_words(tok))
     return w if w else (tok if tok in ("+", "=", "<", ">", "–", "-", "−", "&") else "")
+
+
+def pc_line_hint(text: str, lines: list | None) -> tuple:
+    """Rev 111: the text with U+2029 where the PC's own card starts a line (gempdata/pc_lines.json) -> (text, extra CSS). The
+    lines carry the text's own tokens, symbols included, so a line can open with an arrow or a disc."""
+    toks = [x for x in re.split(r"[ \t\n¶]+", text) if x]
+    if not lines or len(lines) < 2 or "".join(toks) != "".join("".join(l.split()) for l in lines):
+        return text, ""
+    return "\u2029".join(lines), ";white-space:nowrap"
 
 
 def dc_hint(text: str, card: dict, key: str, fallback=None) -> tuple:
@@ -873,7 +884,7 @@ def pc_episode_img(n: int) -> str:
     has a thin white ring (Captain Rex, Ben Solo; Darth Plagueis, Sidious' Lightsaber). It does not push its line down."""
     ring = "" if card_ctx.get("_dark_text") else "box-shadow:0 0 0 2px #e8e8e8;"
     d = 54 if card_ctx.get("_dark_text") else 50
-    return f'<img class="gt-icon" src="{data_uri(ASSETS / f"icons/inline-episode{n}-pc.png")}" style="height:{d}px;border-radius:50%;{ring}vertical-align:{-6 if d == 54 else -4}px;margin:0 5px">'
+    return f'<img class="gt-icon" src="{data_uri(ASSETS / f"icons/pc-rings/ep{n}.png")}" style="height:{d}px;border-radius:50%;{ring}vertical-align:{-6 if d == 54 else -4}px;margin:0 5px">'
 
 
 def icon_img(name: str, h: int = 64) -> str:
@@ -955,7 +966,9 @@ def game_text_html(text: str) -> str:
             out.append(esc(seg))
         name, arg = m.group(1), m.group(2)
         n_out = len(out)
-        if name in ("u", "ub"):   # rev 77: an underlined run as Takara printed some terms ({u:密閉型}, Blizzard Walker (Japanese));
+        if name == "sup":   # rev 111: raised small capitals (1ST Marker, 181ST Imperial Fighter Wing)
+            out.append(f'<span style="font-size:.62em;line-height:0;vertical-align:.4em">{esc(arg or "")}</span>')
+        elif name in ("u", "ub"):   # rev 77: an underlined run as Takara printed some terms ({u:密閉型}, Blizzard Walker (Japanese));
             out.append(f'<u>{esc(arg or "")}</u>' if name == "u" else f'<b><u>{esc(arg or "")}</u></b>')   # rev 82 {ub:…} bold too (Attack Run)
         elif name == "pilot":   # Dark Side cards print the DS (TIE pilot) icon, Light Side the Rebel one (Bill 2026-10-12)
             out.append(icon_img("pilotpower-dark" if card_ctx.get("side") == "Dark" else "pilotpower") + f" {esc(arg or '')}")
@@ -1938,7 +1951,10 @@ def loc_text_div(card: dict, light: bool, x, y, w, h, pre: str, ja: bool, system
 
 def inline_set_mark(mark: str) -> str:
     """A set mark sized for a line of game text (wrapped so it sits on the baseline like the other inline icons)."""
-    html = set_mark_html(mark, 0, 0, 40, slot=False).replace("position:absolute;", "position:relative;display:inline-block;vertical-align:-14px;")
+    pc = mark.startswith("pc:")
+    html = set_mark_html(mark, 0, 0, 46 if pc else 40, slot=False).replace("position:absolute;", f"position:relative;display:inline-block;vertical-align:{-17 if pc else -14}px;")
+    if pc:
+        html = html.replace("<div ", '<div class="insm" ', 1)
     return re.sub(r"left:-?\d+px;top:-?\d+px;", "", html)
 
 
@@ -1973,7 +1989,7 @@ def set_mark_html(mark: str, cx: float, cy: float, ss: float, slot: bool = True)
                f'<text x="50" y="56" text-anchor="middle" font-family="AGMedExt" font-size="{50 if len(num) < 2 else 38}" fill="#fff" '
                f'stroke="#111" stroke-width="2" paint-order="stroke">{esc(num)}</text></svg>')
         return f'<div style="position:absolute;left:{cx - w / 2 + ss * .25 - (16 if slot else 0):.0f}px;top:{cy - h / 2 + ss * .85 - (36 if slot else 0):.0f}px;line-height:0">{svg}</div>'
-    if not card_ctx.get("_set_digit_own"):   # rev 109: one size on every frame (ours went with the frame's slot, 60-76 px)
+    if slot and not card_ctx.get("_set_digit_own"):   # rev 109: one size on every frame (ours went with the frame's slot, 60-76 px)
         ss = 76
     gold = num in ("0", "D", "P")   # Set 0 and the Virtual Defensive Shields: gold ring (PC Game Aid sheet)
     ring_a, ring_b = ("#a87c12", "#c99a2a") if gold else ("#06486b", "#4c94b8")
@@ -2919,6 +2935,41 @@ for _a, (_dx, _dy) in {"ls-character-alien": (5, 2), "ls-character-droid-dc": (2
     OWN_PLACES[("print", _a)] = dict(OWN_PLACES[("print", _a)], expansion_ring=(_x + _dx, _y + _dy))
 
 
+# rev 111: the Players Committee cuts each small disc into the frame with a ring of the frame's colour and a highlight at the upper
+# right (tools/pc_discs). Template (or "<template>|combo" = no lore box) -> (tint, centre of the expansion sphere, centre of the
+# Episode disc), in px of the 745 px picture, measured on 760 PC pictures
+_CH, _LO = (670.75, 183.75), (670.75, 181.75); _CE, _LE = (670.75, 231.9), (670.6, 230)
+PC_DISCS: dict = {k: (tint, *(c if hi else l)) for c, l in (((_CH, _CE), (_LO, _LE)),) for k, tint, hi in (
+    *((f"ds-character-{a}", "dark-grey", 1) for a in ("alien", "droid", "droid-dc", "imperial")),
+    *((f"ls-character-{a}", "light-white", 1) for a in ("alien", "alien-rebel", "droid", "droid-dc", "rebel")),
+    ("ds-starship-starfighter", "dark-blue", 1), ("ds-vehicle", "dark-blue", 1), ("ls-starship-starfighter", "light-blue", 1), ("ls-vehicle", "light-blue", 1),
+    ("ds-effect", "dark-red", 0), ("ds-interrupt", "dark-red", 0), ("ls-effect", "light-red", 0), ("ls-interrupt", "light-red", 0),
+    ("ds-weapon", "dark-green", 0), ("ds-device", "dark-green", 0), ("ls-weapon", "light-green", 0), ("ls-device", "light-green", 0))}
+for _k in ("ds-effect", "ds-interrupt", "ds-effect-tall"):
+    PC_DISCS[_k + "|combo"] = ("dark-red", (674.6, 165.75), (67.75, 165.8))
+for _k in ("ls-effect", "ls-interrupt"):
+    PC_DISCS[_k + "|combo"] = ("light-red", (677.75, 169.8), (64.75, 170.7))
+for _k in ("objective", "epic-event"):
+    PC_DISCS[_k] = ("dark-purple", (676.75, 164.8), (63.75, 165))
+for _k in ("objective-ls", "ls-epic-event", "ls-epic-event-banner"):
+    PC_DISCS[_k] = ("light-purple", (678.8, 159), (61, 160))
+
+
+def pc_disc_places(card: dict) -> tuple | None:
+    if not str(card.get("set_mark") or "").startswith("pc:") or card.get("pc_type") or card.get("decipher_print") or card.get("dc_top"):
+        return None
+    return PC_DISCS.get(card["template"] + ("|combo" if card.get("no_lore_box") and not card.get("captive_noart") else ""))
+
+
+def pc_disc_html(tint: str, slot: str, c: tuple, img: str, d: float) -> str:
+    x, y = 2 * c[0] + 71, 2 * c[1] + 73
+    ring = ASSETS / f"icons/pc-rings/{tint}-{slot}.png"
+    if not ring.exists():
+        ring = ASSETS / f"icons/pc-rings/{tint}-sphere.png"
+    return (f'<img src="{data_uri(ring)}" style="position:absolute;left:{x - 40:g}px;top:{y - 40:g}px;width:80px;height:80px">'
+            f'<img src="{data_uri(ASSETS / img)}" style="position:absolute;left:{x - d / 2:g}px;top:{y - d / 2:g}px;width:{d:g}px;height:{d:g}px;border-radius:50%">')
+
+
 # rev 108: a character with two affiliation discs stands on a frame of its own, printed (Emperor Palpatine, The Emperor) and on
 # the PC's (13 cards): a straight title bar and a plain rectangular lore box 15 px (745) lower, the lore without an indent
 # (tools/pc_characters/make_two_disc_frames.py)
@@ -2929,6 +2980,10 @@ TWO_DISC: dict = {
     "ds-character-imperial": {"frame": ("frames/ds-character-imperial-2disc.png", 142, 143), "lore": (321, 405, 989, 190), "lore_x": (319, 1305, 0, 0, 0.0), "lore_pc": (409, 0), "lore_indent": 0, "disc_at": (198, 184),
                               "disc2_own": {"ds-imperial-ring": ("disc-ds-imperial-ring", 346, 173), "first-order": ("disc-pc-first-order", 336, 166)}},
 }
+# rev 111: a Light droid with two destiny numbers ("2 or 5") has the same straight frame with an oval destiny hole
+# (tools/pc_characters/make_double_destiny_frame.py)
+DOUBLE_DESTINY = {"frame": ("frames/ls-character-droid-double.png", 145, 138), "destiny_oval": (1147, 202, 278, 114),
+                  **{k: TWO_DISC["ls-character-rebel"][k] for k in ("lore", "lore_x", "lore_pc", "lore_indent")}}
 # rev 108: the PC's characters stack their icon boxes on one grid (13 pictures: Ahsoka Tano, General Grievous, Alien Mob, BT-1 &
 # Triple Zero, IG-88 ...). Up to three boxes hang from the first slot; more stand on a foot at 954 px (745) with the set
 # mark 12 px lower. Warriors in a row share one tall box; the Tonnika Sisters are two people with a box each.
@@ -2996,6 +3051,8 @@ def build_html(card: dict) -> str:
     # every other card takes the places measured on its own kind of card: the PC's pictures or Decipher's printing
     if not card.get("dc_top") and not card.get("pc_type") and card.get("lang") != "ja":
         t = dict(t, **OWN_PLACES.get(("print" if card.get("decipher_print") else "pc", card["template"]), {}))
+    if " or " in str(card.get("destiny") or "") and card["template"] == "ls-character-droid-dc" and not card.get("pc_type") and not card.get("dc_top"):
+        t = dict(t, **DOUBLE_DESTINY)
     if card.get("disc2") and card["template"] in TWO_DISC and not card.get("pc_type"):
         t = dict(t, **TWO_DISC[card["template"]])
     if card.get("decipher_print") and card["template"] in ("ls-podracer", "ds-podracer"):
@@ -3049,6 +3106,8 @@ def build_html(card: dict) -> str:
         fonts["PCItalic"] = "fonts/HolotableText/HolotableText-PCItalic.ttf"   # rev 109
         fonts["PCSetNum"] = "fonts/LiberationSans-Digits.ttf"   # rev 109: Arial's digits, as in the PC's set marks (same license as the Narrow)
     font_css = "\n".join(f'@font-face{{font-family:"{k}";src:url("{data_uri(ASSETS / v)}");}}' for k, v in fonts.items())
+    if "(" in str(card.get("game_text")) + str(card.get("game_text_back")) and not card.get("pc_type") and ("PCItalic" in fonts or card.get("decipher_print")):   # rev 111
+        font_css += f'\n@font-face{{font-family:"AGCn";src:url("{data_uri(ASSETS / "fonts/HolotableText/HolotableText-Brackets.ttf")}");unicode-range:U+28-29;}}'
     global W, H
     W, H = (2220, 1632) if is_wide(t) else (1632, 2220)
     if t.get("landscape"):
@@ -3285,7 +3344,11 @@ def build_html(card: dict) -> str:
     if card.get("destiny") and "destiny" in t:
         dv = esc(card["destiny"])
         plain = re.sub(r"<[^>]+>", "", dv)
-        if " or " in dv or len(plain) > 2:   # multi-value destiny (R2-D2 "2 or 5"), or a long value: the pill widens left (card maker: capped, then condensed)
+        if " or " in dv and t.get("destiny_oval"):   # rev 111: the frame has the hole
+            x, y, w, h = t["destiny_oval"]
+            parts.append(f'<div class="destiny" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;font-size:79px;white-space:nowrap;padding-top:1px;letter-spacing:0">'
+                         f'<span class="fitnum" data-avail="{w - 56}">{dv.replace(" or ", '<span style="font-size:66px;margin:0 8px">or</span>')}</span></div>')
+        elif " or " in dv or len(plain) > 2:   # multi-value destiny (R2-D2 "2 or 5"), or a long value: the pill widens left (card maker: capped, then condensed)
             x, y, w, h = t["destiny"]
             ext = 150 if " or " in dv else min(190, 52 * (len(plain) - 2))
             parts.append(f'<div style="position:absolute;left:{x - ext - 6}px;top:{y - 6}px;width:{w + ext + 12}px;height:{h + 12}px;background:#000;border:6px solid #d0d0d2;border-radius:{h // 2 + 6}px;box-sizing:border-box"></div>')
@@ -3312,7 +3375,10 @@ def build_html(card: dict) -> str:
         lx_, ly_, lw_, lh_ = t["lore"]
         tx0, rgt, ind, cut, lsp = t.get("lore_x") or LORE_X["Light" if t.get("dark_text") else "Dark"]
         lore_ = pc_hint_breaks(card["lore"], card.get("lore_lines"))   # rev 74: the printed card's own lore line breaks
-        if "\u2029" in lore_ and cut and lore_line_width(lore_.split("\u2029")[0]) + ind > rgt - tx0:
+        pcl_nw = ""
+        if card.get("pc_lines"):   # rev 111
+            lore_, pcl_nw = pc_line_hint(card["lore"], card["pc_lines"].get("lore"))
+        if "\u2029" in lore_ and cut and not pcl_nw and lore_line_width(lore_.split("\u2029")[0]) + ind > rgt - tx0:
             lore_ = card["lore"]   # rev 101: a recorded first line that would run into the cut corner (Luke's Blaster Pistol (V)): wrap it ourselves
         if "\u2029" in lore_:
             rgt += 40; cut = 0
@@ -3325,7 +3391,7 @@ def build_html(card: dict) -> str:
             w_ = (rgt - p["x"] + p["dw"][side]) / k
             parts.append(f'<div class="lore fit dct" data-fit-step="1"{fit_attrs(card, "lore")} style="position:absolute;left:{p["x"]}px;top:{ly_}px;width:{w_:.2f}px;height:{max(lh_, p["min_h"])}px;'
                          f'transform:scaleX({k});transform-origin:left top;line-height:{p["lh"]}px;'
-                         f'text-indent:{card.get("lore_indent", t.get("lore_indent", p["indent"]) if t.get("disc2_own") else p["indent"]) / k:.2f}px;letter-spacing:0px;{dc_stroke(card, t, "lore")}{nw_}">'
+                         f'text-indent:{card.get("lore_indent", t.get("lore_indent", p["indent"]) if t.get("disc2_own") or t.get("destiny_oval") else p["indent"]) / k:.2f}px;letter-spacing:0px;{dc_stroke(card, t, "lore")}{nw_}">'
                          f'<span style="float:right;width:{cut / k:.2f}px;height:58px"></span>{dc_nobreak(game_text_html(lore_))}</div>')
         else:
             if not t.get("wide"):
@@ -3333,7 +3399,7 @@ def build_html(card: dict) -> str:
             if t.get("lore_pc") and not card.get("virtual_set") and not card.get("pc_type"):   # rev 90: on the PC's lines
                 ly_, i_ = t["lore_pc"]; ind = ind if i_ is None else i_
             parts.append(f'<div class="lore fit"{fit_attrs(card, "lore")} style="position:absolute;left:{tx0}px;top:{ly_}px;width:{rgt - tx0}px;height:{lh_}px;'
-                         f'text-indent:{card.get("lore_indent", ind)}px;letter-spacing:{lsp}px">'
+                         f'text-indent:{card.get("lore_indent", ind)}px;letter-spacing:{lsp}px{pcl_nw}">'
                          f'<span style="float:right;width:{cut}px;height:58px"></span>{game_text_html(lore_)}</div>')
     sec('stats')
     # stats (character)
@@ -3447,13 +3513,14 @@ def build_html(card: dict) -> str:
             parts.append(f'<div class="gt fit dct{obj_}" data-fit-step="1"{fit_attrs(card, "game_text")} style="position:absolute;{dc_gt_box(card, t)}{nw_}">{dc_nobreak(game_text_html(gtx_))}</div>')
         else:
             f_ = None if card.get("virtual_set") else t.get("fit")
+            gtx_, nw_ = pc_line_hint(card["game_text"], card["pc_lines"].get("game_text")) if card.get("pc_lines") else (card["game_text"], "")   # rev 111
             if f_:   # rev 90: the last frame families (TEXT_FIT); a raised box (text_grow) carries its text with it
                 x_, y_, w_, h_ = f_["box"]; up_ = int(card.get("text_grow") or 0)
                 st_ = f"left:{x_}px;top:{y_ - up_}px;width:{w_}px;height:{h_ + up_}px"
                 if f_.get("size"): st_ += f";font-size:{f_['size']}px;line-height:{f_['lh']}px"
-                parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}">{game_text_html(card["game_text"])}</div>')
+                parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}{nw_}">{game_text_html(gtx_)}</div>')
             else:
-                parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}">{game_text_html(card["game_text"])}</div>')
+                parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}{nw_}">{game_text_html(gtx_)}</div>')
     # deploy / forfeit
     if card.get("deploy") not in (None, "") and "deploy" not in t and "game_text" in t and not t.get("wide"):
         # a card type whose frame has no deploy/forfeit boxes but the printing has them (artillery: Ewok Catapult):
@@ -3581,7 +3648,12 @@ def build_html(card: dict) -> str:
         parts.append(f'<img src="{data_uri(sym)}" style="position:absolute;left:{x}px;top:{y}px;width:{ss}px;height:{ss}px">')
     sec('expansion')
     # expansion-set icon of the base Decipher card, in the ring right of the lore box (a slip never changes the top half)
-    if card.get("expansion_icon") and "expansion_ring" in t:
+    pcd = pc_disc_places(card)
+    for img_, lx_, ly_ in card.get("low_discs") or [] if pcd else []:   # beside the text box or in the icon column: what a Virtual version adds (Wuher (V))
+        parts.append(pc_disc_html(pcd[0], "ep", (lx_, ly_), img_, 56 if "/ep" in img_ else 49))
+    if pcd and card.get("expansion_icon"):
+        parts.append(pc_disc_html(pcd[0], "sphere", pcd[1], card["expansion_icon"], 49))
+    elif card.get("expansion_icon") and "expansion_ring" in t:
         x, y = t["expansion_ring"]
         sz = t.get("expansion_size", 62)
         if t.get("expansion_halo"):   # rev 84: the frame's ring round the combo sphere (Light: red paint; Dark: lighter rim)
@@ -3649,7 +3721,11 @@ def build_html(card: dict) -> str:
         sz = t.get("expansion_size", 62)
         k = 0 if (card.get("ring_fill") and not card.get("expansion_icon")) else 1   # card maker: no sphere -> the first disc takes its place (Aayla Secura)
         mk = 0; nd_used = False
+        pcn = 0
         for nm in card["ring_icons"]:
+            if pcd and nm in ("episode1", "episode7"):
+                parts.append(pc_disc_html(pcd[0], "ep", (pcd[2][0], pcd[2][1] + 48.2 * pcn), f"icons/pc-rings/ep{nm[-1]}.png", 56)); pcn += 1
+                continue
             if nm in MARGIN_DISCS and "game_text" in t:   # printed in the right margin at the text box top (Unlimited Power!; Skywalker: My Sister Has It, #63; Personal Force: Commando Training, #62)
                 ds_ = t.get("margin_disc_size", sz - 6)
                 mx_, my_ = x + 3 + t.get("margin_disc_dx", 0), t["game_text"][1] - 70 + t.get("margin_disc_dy", 0) + mk * t.get("margin_disc_pitch", 84)
