@@ -147,6 +147,23 @@ FACTION = {"independent", "independent-starship", "trade-federation", "clone-arm
 MISSION_DISC = {"5825": "objective", "6389": "objective"}
 NO_EP1_DISC = {"5858"}   # rev 102: Republic At War / Aggressive Negotiations (V) prints no Episode I disc on either face
 RING = {"Episode I": "episode1", "Episode VII": "episode7", "Sidious": "sidious", "Skywalker": "skywalker", "Personal Force": "personal-force"}
+# rev 107: virtual sites that print their icon boxes in another order than the rule, or other icons than the card data has;
+# from the outside in, read off the Players Committee's pictures
+SITE_ICONS = {
+    "1003_L5512": ("planet", "interior", "exterior"),             # Endor: Ewok Village (V), Virtual Block 3
+    "1005_L5385": ("scomp", "starship", "mobile", "interior"),    # Blockade Flagship: Prison
+    "1001_L5948": ("scomp", "exterior", "planet"),                # Tatooine: Lars' Moisture Farm (V)
+    "1004_L5471": ("scomp", "interior", "planet"),                # Dantooine: Base - Operations Center
+    "1004_L5784": ("exterior", "planet"),                         # Outpost
+    "1004_L5826": ("exterior", "planet"),                         # Rebel Cell - Hidden Landing Site
+    "1004_L6288": ("exterior", "planet"),                         # Execution Arena (Pit)
+    "1004_L6592": ("exterior", "planet"),                         # Ralltiir: Supply Route
+    "1005_L5645": ("exterior", "planet"),                         # Kashyyyk: Sacred Forest
+    "1005_L6199": ("interior", "planet"),                         # Coruscant: Chancellor's Office
+    "1004_L6164": ("planet", "exterior", "grabber"),              # Carida: ISB Training Academy: its grabber box
+    "207_16": ("scomp", "planet", "exterior"),                    # Jakku: Docking Bay: no interior icon
+    "1009_L6531": ("planet", "exterior"),                         # Muunilinst: City Of Harnaidan (Dark): no interior icon
+}
 LOC_ICON = {"Planet": "planet", "Interior": "interior", "Exterior": "exterior", "Mobile": "mobile",
             "Underground": "underground", "Underwater": "underwater", "Starship": "starship", "Vehicle": "vehicle",
             "Scomp Link": "scomp", "Space": "space",
@@ -665,14 +682,15 @@ def _gemp_to_spec(c: dict) -> dict:
         # icon boxes are drawn right to left from the list: scomp outermost, then planet, then the rest (Docking Bay 94)
         li = [LOC_ICON[i] for i in reversed(icons) if i in LOC_ICON]
         li.sort(key=lambda k: {"scomp": 0, "planet": 1}.get(k, 2))
-        if "mobile" in li and "starship" in li and str(c.get("gempId") or "").split("_")[0] in DECIPHER_SETS:
+        if "mobile" in li and "starship" in li:   # every set since rev 107
             # rev 84: Decipher prints the mobile icon outside the starship icon (Executor: Comm Station, Home One: War
             # Room, Star Destroyer: Launch Bay, Blockade Flagship: Bridge); GEMP lists them either way round
             li.remove("mobile"); li.insert(li.index("starship"), "mobile")
-        if "exterior" in li and "interior" in li and str(c.get("gempId") or "").split("_")[0] in DECIPHER_SETS:
+        if "exterior" in li and "interior" in li:   # every set since rev 107
             # rev 84 (sites 2): Decipher prints the exterior icon outside the interior one (Hoth: Echo Docking Bay,
             # Death Star: Docking Bay 327, Executor: Docking Bay, Star Destroyer: Launch Bay); GEMP lists them either way
             li.remove("exterior"); li.insert(li.index("interior"), "exterior")
+        li = list(SITE_ICONS.get(str(c.get("gempId") or ""), li))
         spec["light_icons"] = spec["dark_icons"] = li
         if c.get("legacy") and f.get("lightSideIcons") is None and f.get("darkSideIcons") is None:
             # the Virtual Block data carries no Force icons: take the original printing's (Lars' Moisture Farm (V))

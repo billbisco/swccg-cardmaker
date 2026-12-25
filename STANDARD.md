@@ -2170,3 +2170,10 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     `tests/test_starship_stats.py` checks every starship and vehicle.
   - **Class names in italics** on the Virtual Sets too (_IMPERIAL_-CLASS, _KOM'RK_-CLASS, _MANDATOR IV_-CLASS): all 34 PC pictures
     print them so. Decipher's YV-CLASS FREIGHTER stays upright, as printed. Apostrophes in banners are curly.
+- Rev 107 (2026-12-25): **Icon boxes of virtual sites in the printed order.** The rules of rev 84 (exterior outside interior,
+  mobile outside starship) held for Decipher's sets only; the Players Committee prints the same order. All virtual sites were
+  compared with their pictures: ten had exterior and interior swapped, eleven mobile and starship (Invisible Hand: Docking Bay
+  both). Thirteen sites print otherwise and are listed in `adapter.SITE_ICONS`: Endor: Ewok Village (V) of Virtual Block 3 and
+  Blockade Flagship: Prison (the other way round), eight with the planet inside, Carida: ISB Training Academy with its grabber box, and two whose card data has an
+  interior icon no print shows (Jakku: Docking Bay, Dark Muunilinst: City Of Harnaidan). Light Geonosis: Rocky Plains keeps its
+  exterior icon, as on the release sheet; only the PC's picture shows an interior one.
