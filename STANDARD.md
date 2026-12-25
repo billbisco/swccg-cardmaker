@@ -2082,3 +2082,10 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     smaller, the rest take the PC's line breaks or box (four lose a lore box the card never printed). None overflows; the smallest is
     58.9 px.
   - **Tests:** `python3 -m unittest tests.test_text_fit` (12).
+- Rev 97 (2026-12-25, swccg-guild/work#49; Rev 96 is the Reflections Gold proposal): two Virtual Block errors, against the PC's gifs.
+  - **Dark Effect combos** (There Is No Try & Oppressive Enforcement (V), Breached Defenses & Molator, Dark Waters & Krayt Dragon
+    Bones, Den Of Thieves & Special Delivery, Begin Landing Your Troops & The Dark Path): the text started over the EFFECT banner.
+    The measured first line of `ds-effect-tall` is the raised box's already, and `text_grow` raised it again; it now starts from
+    the ordinary Effect's line.
+  - **[Virtual] in a Virtual Block text** is the block's diamond with a V, as on Tarkin's Bounty, Strong Is Vader, I've Decided To
+    Go Back and Breached Defenses & Molator. We drew the Virtual Sets' blue ring.

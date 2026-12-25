@@ -110,6 +110,20 @@ class TextFit(unittest.TestCase):
         self.assertGreaterEqual(self.fit("15_146o")["size"], 65)
         self.assertEqual(len(self.fit("15_253")["lines"]), 2)   # Imperial Supply: USED and LOST on a line each
 
+    def test_dark_legacy_combos_keep_text_under_the_banner(self):
+        # rev 97: Dark Effect combos of the Virtual Blocks: the text box was raised twice, over the EFFECT banner
+        for gid in ("1004_L6697", "1006_L6149", "1006_L6218", "1008_L6244", "1009_L6118"):
+            with self.subTest(gid):
+                f = self.fit(gid); self.check_inside(f, gid)
+                x, y, w, h = self.boxes["banner"]
+                self.assertGreater(f["lines"][0]["mid"] - 0.5 * f["size"], y + h)
+
+    def test_legacy_virtual_icon_is_the_blocks_diamond(self):
+        s = adapter.gemp_to_spec(server.CARDS["1006_L6676"])   # Tarkin's Bounty: "[Virtual] Astromech Shortage"
+        self.assertIn("{ga:virtual}", s["game_text"])
+        html = render.build_html(adapter.spec_to_card(dict(s, _art=None), build_vs))
+        self.assertIn('>V</text></svg>', html); self.assertNotIn("[virtual]", html)
+
     def test_manual_adjustment(self):
         for gid in ("225_48", "217_3", "211_26", "208_26", "225_47", "225_34", "15_300", "15_181"):
             with self.subTest(gid):
