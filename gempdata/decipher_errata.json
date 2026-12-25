@@ -625,5 +625,156 @@
   "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
   "_image": "JP-D-wooof-Decipher-Errata-1998-glossary.png",
   "gametext": "Deploys only at Tatooine. Power +2 when defending a battle at a Jabba's Palace site. Adds 2 to power of anything he pilots (3 if piloting an [Independent] starship or if Jabba is aboard)."
+ },
+ "1_311": {
+  "_page": "Assault Rifle (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-assaultrifle-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 3 Force to deploy on your warrior. May target a character, creature or vehicle at same or adjacent site using 2 Force. Draw destiny. Target hit if destiny +1 > defense value."
+ },
+ "6_1": {
+  "_page": "8D8 (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "JP-L-8d8-Decipher-Errata-2002-glossary.png",
+  "gametext": "May cancel Torture, Aiiii! Aaa! Agggggggggggg! or Sonic Bombardment targeting a character at same site. Once during each of your turns, if with any imprisoned captive, may draw destiny: if destiny > 3, randomly select one captive there to be released."
+ },
+ "1_208": {
+  "_page": "A Disturbance In The Force (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-D-adisturbanceintheforce-Decipher-Errata-2002-glossary.png",
+  "gametext": "Once per game, during your deploy phase, 'insert' (face down) into opponent's Reserve Deck; reshuffle. When effect reaches top it is immediately lost, but opponent may not activate any more Force that turn. (Immune to Alter.)"
+ },
+ "1_199": {
+  "_page": "Blaster Scope (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-blasterscope-Decipher-Errata-1998-glossary.png",
+  "gametext": "Deploy on your Imperial Blaster or Blaster Rifle. Scope allows that weapon to target at an adjacent site."
+ },
+ "1_165": {
+  "_page": "Chief Bast (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-chiefbast-Decipher-Errata-1998-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots. Power +1 if at same site as Tarkin. If a battle was just initiated where Bast is aboard a starship, he may 'evacuate' (relocate) with one other non-droid character present to a related site."
+ },
+ "1_47": {
+  "_page": "Demotion (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-L-demotion-Decipher-Errata-2002-glossary.png",
+  "gametext": "Use 2 force to deploy on any Imperial except Vader, Emperor or a stormtrooper. That Imperial is power -2 and its game text is canceled."
+ },
+ "1_123": {
+  "_page": "Death Star: Detention Block Control Room (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-L-deathstardetentionblockcontrolroom-Decipher-Errata-2002-glossary.png",
+  "gametext": "Light: If you control, Force Drain +1 here and all imprisoned characters on Death Star are released. Dark: -"
+ },
+ "110_7": {
+  "_page": "Dengar With Blaster Carbine (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "EJP-D-dengarwithblastercarbine-Decipher-Errata-2002-glossary.png",
+  "gametext": "Adds 2 to power of anything he pilots. Permanent weapon is •Dengar's Blaster Carbine (may target a character, creature or vehicle for free; draw destiny; target hit, and its forfeit = 0, if destiny +1 > defense value; may be fired twice per battle)."
+ },
+ "4_121": {
+  "_page": "Field Promotion (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Dagobah-D-fieldpromotion-Decipher-Errata-2002-glossary.png",
+  "gametext": "Deploy on an Imperial of ability < 5 present with Vader, Emperor or one of your admirals, generals, or moffs. Imperial gains {leader} skill, is power +1, and is immune to Demotion, Report to Lord Vader, and What is Thy Bidding, My Master?. (Immune to Alter)."
+ },
+ "1_176": {
+  "_page": "Feltipern Trevagg (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-D-feltiperntrevagg-Decipher-Errata-2002-glossary.png",
+  "gametext": "While no droid present with Trevagg, to initiate battles at same location as Trevagg, player must use X Force, where X = total number of [Dark Side Force] and [Light Side Force] present."
+ },
+ "7_136": {
+  "_page": "Hidden Base / Systems Will Slip Through Your Fingers (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "SE-L-hiddenbase-Decipher-Errata-2002-glossary.png",
+  "gametext": "Hidden Base: Deploy Rendezvous Point. Place a planet system (with a parsec number from 1 to 8) from Reserve Deck face down on your side of table (not in play); that card indicates the planet where your “Hidden Base” is located. {While} this side up, once during each of your deploy phases, may deploy one system from Reserve Deck; reshuffle. Opponent loses no more than 1 Force from each of your Force drains at systems and sectors. {Flip} this card any time after you have deployed five battleground systems and your “Hidden Base” system. Systems Will Slip Through Your Fingers: {While} this side up, to draw a card from Force Pile, opponent must first use 1 Force. For each battleground system you control, you may cancel one opponent's Force drain (limit twice per turn). You may not deploy any systems. At each system opponent occupies during any deploy phase, opponent may 'probe' there by placing one card from hand face down beneath that system. {Place} out of play if “Hidden Base” system is 'probed;' Dark Side places 'probe' cards in Used Pile (and may retrieve 1 Force for each Probe Droid used to 'probe')."
+ },
+ "1_218": {
+  "_page": "I've Lost Artoo! (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-D-ivelostartoo-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 1 Force to target a starship's [Nav Computer] or astromech. Draw destiny. If destiny > 1, [Nav Computer] or astromech is lost. If starship's [Nav Computer] icon is lost, place Effect on starship (may add 1 astromech); otherwise, Effect lost."
+ },
+ "1_88": {
+  "_page": "Hyper Escape (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-hyperescape-Decipher-Errata-1998-glossary.png",
+  "gametext": "Cancel a battle just initiated at any system or sector by moving all your starships and vehicles there away."
+ },
+ "1_156": {
+  "_page": "Leia's Sporting Blaster (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-leiassportingblaster-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 1 Force to deploy on Leia, or 2 on your warrior. May target a character, creature or vehicle for free. Draw destiny. Target hit if destiny -1 > defense value. If hit by Leia, target's forfeit = 0."
+ },
+ "7_68": {
+  "_page": "Legendary Starfighter (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "SE-L-legendarystarfighter-Decipher-Errata-2002-glossary.png",
+  "gametext": "If opponent just lost a starship in a battle you won, deploy on your participating starfighter. Once during each of opponent's move phases, opponent loses 1 Force (2 if starfighter is Falcon or Red 5). Also, that starfighter is power +2 (Immune to Control.)",
+  "title": "•Legendary Starfighter",
+  "lore": "The _Millennium Falcon's_ well-known reputation is favorable not only for its captain and first mate, but for the Alliance as well."
+ },
+ "1_321": {
+  "_page": "Luke Seeker (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "Premiere-D-lukeseeker-Decipher-Errata-2002-glossary.png",
+  "gametext": "Use 1 Force to deploy on opponent's side at any unoccupied site. Moves during your control phase, like a character, at normal use of the Force. When at same location as Luke of ability < 4 or pilot of ability <3, choose one to be immediately lost. Seeker also lost."
+ },
+ "1_15": {
+  "_page": "Kal'Falnl C'ndros (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-kalfalnlcndros-Decipher-Errata-1998-glossary.png",
+  "gametext": "When in a battle, if both players draw only one battle destiny and yours is higher, reduces opponent's destiny to zero. Landspeed = 3. Adds 2 to power of anything she pilots. May not deploy to or board starfighters or enclosed vehicles."
+ },
+ "1_57": {
+  "_page": "Obi-Wan's Cape (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-obiwanscape-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 2 Force to deploy on your Rebel or alien. Character is immune to attrition < 5. Also, When a battle was just initiated where present, may use 1 Force to choose one opponent's character of ability = 1 present to move away (for free), or that character is lost."
+ },
+ "7_236": {
+  "_page": "Pride Of The Empire (Decipher Errata 2002)",
+  "_year": 2002,
+  "_source": "Decipher, Star Wars CCG Glossary Supplement (29 January 2002)",
+  "_image": "SE-D-prideoftheempire-Decipher-Errata-2002-glossary.png",
+  "gametext": "If opponent just lost a starship in a battle you won, deploy on your participating starfighter. Once during each of opponent's move phases, opponent loses 1 Force (2 if starfighter is a TIE/ln). Also, that starfighter is power +2 (Immune to Control.)",
+  "title": "•Pride Of The Empire"
+ },
+ "1_55": {
+  "_page": "Mantellian Savrip (Decipher Errata 1996)",
+  "_year": 1996,
+  "_source": "Decipher, Star Wars CCG FAQ (November 1996)",
+  "_image": "Premiere-L-mantelliansavrip-Decipher-Errata-1996-FAQ.png",
+  "gametext": "Use 3 Force to deploy on your side of table (free if C-3PO on table). After losing any battle: characters, starships and vehicles may be forfeited directly from your hand (for forfeit value) to reduce attrition and battle damage.",
+  "lore": "Dejarik game uses holograms of mythological and real creatures from across the galaxy. The hulking Mantellian savrip is a nasty predator from Ord Mantell."
+ },
+ "1_100": {
+  "_page": "Old Ben (Decipher Errata 1998)",
+  "_year": 1998,
+  "_source": "Decipher, Star Wars CCG Glossary Version 2.0 (November 1998)",
+  "_image": "Premiere-L-oldben-Decipher-Errata-1998-glossary.png",
+  "gametext": "Use 1 Force if any of your characters (except Obi-Wan) was just forfeited from a Tatooine site. Mysterious “crazy wizard” steps in and revives (relocates) that character back to same site."
  }
 }

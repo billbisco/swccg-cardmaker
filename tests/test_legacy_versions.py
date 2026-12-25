@@ -43,6 +43,12 @@ class LegacyVersions(unittest.TestCase):
             self.assertEqual((num, []), (spec(vid)["number"], errata(spec(vid))))
         self.assertEqual(["E"], errata(spec("1210_38@rev1-2012-08-27")))   # the later printing keeps its mark
 
+    def test_card_list_notes_are_not_game_text(self):
+        for vid in VERSIONS:
+            self.assertNotRegex(spec(vid)["game_text"], r"\((Errata Text|Original concept)", vid)
+        t = spec("1220_138@cardlist-strict-2012-07-21")["game_text"]
+        self.assertIn("Choose one:\n*Jedi:* Deploy on table.", t); self.assertIn("\n*Agent of Evil:* ▲ Luke", t); self.assertTrue(t.endswith("is +2."))
+
     def test_objective_sides(self):
         s = spec("1220_163@printed-2009-12-07")
         self.assertNotIn("//", s["game_text"]); self.assertTrue(s["game_text_back"].startswith("*While* this side up, Wedge"))
