@@ -2093,3 +2093,10 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **2002-08 remasters: the picture fills the frame's window.** `build_vs.convert` now sets `art_cover_hole`, as the web card
     maker does. Before, the art box left a black strip inside the frame: 17 px (of 1632) at the left and 20 px at the foot of
     Light characters, 9-15 px at the sides of Effects, Interrupts, Dark characters and Dark shields. The printed cards have none.
+- Rev 99 (2026-12-25): **Lore as printed.** 115 cards whose lore differed from the card in a word or a mark: 78 Decipher cards
+  (GEMP's comparison of its classes with the prints, and 20 wiki pages) and 37 Virtual cards that copied the same slip. Each
+  was read on the 600 dpi scan, or on the PC's own picture for a Virtual card. The fixes are in `corrections.json`.
+  - **Printed words the later text dropped** are in `decipher_printed.json`: LIN-V8K "diffuses", Mantellian Savrip "uses holograms
+    of", Kintan Strider / Ghhhk "dejarik hologram", Well-earned Command "hologram games", Rebel Scout "scout".
+  - **Kept, because the PC's picture prints them:** Attack Pattern Delta (V) (Set 22) "Chifonage", Guild Of Assassins "en anpaw",
+    Kir Kanos With Force Pike "those who", Ng'ok War Beast "Dejarik of"; Katana "cargo spaces ... hanger bays" (Master List slip).

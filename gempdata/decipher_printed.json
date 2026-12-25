@@ -45,7 +45,8 @@
   "gametext": "Lays mines. OR At any time during your turn, may use 1 Force to 'defuse' (lose) any one mine at same site.",
   "_page": "LIN-V8K (Elleyein-Veeatekay)",
   "_image": "Premiere-L-linv8k-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Representative of armored mining/demolition droids. Converted for military duty. Sets and diffuses mines and explosives. LIN-V8K was refurbished by Jawas."
  },
  "1_19": {
   "gametext": "You may activate 1 extra Force each turn if Luke is present at any non-Tatooine location. Adds 3 to power of any starship he pilots. On Red 5, also adds 2 to maneuver. Immune to attrition < 3.",
@@ -1223,7 +1224,8 @@
   "gametext": "If you just lost a battle and after having forfeited all cards from the battle location still have battle damage remaining, cancel all the remaining battle damage. (Immune to Sense.) OR Cancel Nightfall.",
   "_page": "Ghhhk",
   "_image": "ANH-D-ghhhk-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Dejarik hologram of creature from Clak'dor VII. Ghhhk rise with the dawn, screeching their mating calls across the jungle. Locals use their skin oils as a healing salve."
  },
  "2_133": {
   "gametext": "Target any starfighter making an Attack Run. Draw destiny and add 1 for each TIE you have in the Death Star: Trench. If total > maneuver, starfighter is lost. OR Add 1 to weapon destiny draws of any starfighter for remainder of this turn.",
@@ -1375,7 +1377,7 @@
  },
  "3_16": {
   "gametext": "May 'react' (for free) to a battle at an adjacent site where you have a Rebel with ability > 2 or a leader.",
-  "lore": "A Rebel Scout such as Vildar Blin is usually assigned to recon missions. Trained in first-response tactics, many come to the Alliance with prior special forces experience.",
+  "lore": "A Rebel scout such as Vildar Blin is usually assigned to recon missions. Trained in first-response tactics, many come to the Alliance with prior special forces experience.",
   "_page": "Rebel Scout",
   "_image": "Hoth-L-rebelscout-decipher-archive.gif",
   "_label": "Decipher final (Glossary Version 2.0)"
@@ -3164,5 +3166,20 @@
   "_image": "CC-L-redemption-decipher-archive.gif",
   "_label": "printed",
   "_1306": "read off the printed face (swccg-guild/work#1306)"
+ },
+ "1_55": {
+  "lore": "Dejarik game uses holograms of mythological and real creatures from across the galaxy. The hulking Mantellian savrip is a nasty predator from Ord Mantell.",
+  "_label": "read off the printed face (PRINTED_SEEN)",
+  "_page": "Mantellian Savrip"
+ },
+ "1_254": {
+  "lore": "A dejarik hologram of a ferocious creature with incredible healing abilities. Extinct on their homeworld of Kintan, but used as guard beasts by many Hutt gangsters.",
+  "_label": "read off the printed face (PRINTED_SEEN)",
+  "_page": "Kintan Strider"
+ },
+ "8_133": {
+  "lore": "Imperial officers often simulate large-scale battles with hologram games to improve their tactical ability. Those who excel at these games often mark themselves for advancement.",
+  "_label": "read off the printed face (PRINTED_SEEN)",
+  "_page": "Well-earned Command"
  }
 }
