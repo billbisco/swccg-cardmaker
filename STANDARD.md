@@ -2163,3 +2163,9 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   the Trade Federation; Presence Of The Force & Dark Waters, a Dark and a Light Force; Eyes In The Dark (V), the Virtual Block 5
   diamond. A test now reads every card and version. Kept as printed: the Navigation Charts' [0]-[13], and [Ship-docking] on
   2002-08 slips.
+- Rev 105 (2026-12-25): **Icon boxes of virtual sites in the printed order.** The rules of rev 84 (exterior outside interior,
+  mobile outside starship) held for Decipher's sets only; the Players Committee prints the same order. All virtual sites were
+  compared with their pictures: ten had exterior and interior swapped, eleven mobile and starship (Invisible Hand: Docking Bay
+  both). Fourteen sites print otherwise and are listed in `adapter.SITE_ICONS`: Endor: Ewok Village (V) of Virtual Block 3 and
+  Blockade Flagship: Prison (the other way round), eight with the planet inside, Carida: ISB Training Academy with its grabber box, and three whose card data has a wrong icon
+  (Jakku: Docking Bay, Dark Muunilinst: City Of Harnaidan, Light Geonosis: Rocky Plains).
