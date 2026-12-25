@@ -37,6 +37,12 @@ class LegacyVersions(unittest.TestCase):
         self.assertIn(["MANEUVER", "4"], spec("1210_80@printed-2009-12-07")["stats"])
         self.assertEqual("all", spec("1220_156@printed-2009-12-07")["invert_text"])
 
+    def test_slip_numbers(self):
+        errata = lambda s: [x["text"] for x in s.get("labels") or [] if x.get("preset") == "errata"]
+        for vid, num in {"1210_38@printed-2009-12-07": "39", "1220_139@printed-2009-12-07": "139E", "1230_55@printed-2009-12-07": "55E"}.items():
+            self.assertEqual((num, []), (spec(vid)["number"], errata(spec(vid))))
+        self.assertEqual(["E"], errata(spec("1210_38@rev1-2012-08-27")))   # the later printing keeps its mark
+
     def test_objective_sides(self):
         s = spec("1220_163@printed-2009-12-07")
         self.assertNotIn("//", s["game_text"]); self.assertTrue(s["game_text_back"].startswith("*While* this side up, Wedge"))

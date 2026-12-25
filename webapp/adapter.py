@@ -1097,6 +1097,12 @@ def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = 
     pr = v.get("print") or {}   # rev 91: what only this version printed: its banner, a stat box with another label
     if pr.get("card_type"):
         spec["card_type"] = pr["card_type"]
+    if "number" in pr:   # rev 92: the release sheet's own slip number; the card's labels are read off the later PC image
+        spec["number"] = pr["number"]
+    if "errata_mark" in pr:
+        spec["labels"] = [x for x in spec.get("labels") or [] if x.get("preset") != "errata"]
+        if pr["errata_mark"]:
+            spec["labels"].append({"preset": "errata", "text": pr["errata_mark"]})
     for row in spec.get("stats") or []:
         if row and row[0] in (pr.get("stats") or {}):
             row[:] = pr["stats"][row[0]]

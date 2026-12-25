@@ -2030,3 +2030,9 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     NOOOOOOOOOOOO!, Deep Hatred and Rebel Leadership; "Debris Zone (V)" in the margin strip; 15 lores; Katana's banner
     "DREADNAUGHT". Kept, because the PC's image prints it: "Leave Them To Me (Ref III)" without "(V)".
   - **Tests:** `python3 -m unittest tests.test_legacy_versions`.
+- Rev 92 (2026-12-24): **An older Virtual Legacy version prints its own slip's number.** `card_labels.json` holds the number and
+  errata mark of the PC's card image, which is often a later printing ("E", or a sheet renumbered by one), so an original
+  version came out as "E" instead of "39" (Imperial Justice (V)) or "140E" instead of "139E" (Away Put Your Weapon (V)).
+  `print` in `tools/legacy/version_fixes.json` takes `number` and `errata_mark` ("" = none): 70 versions, each read off its
+  release-sheet slip. Only versions that are not the card's latest; the latest keep the PC image's mark. Alternate-image
+  printings without a slip of their own on hand (Galen Marek, Maris Brood, Master Qui-Gon) are left as they were.
