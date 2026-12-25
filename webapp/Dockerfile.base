@@ -1,0 +1,17 @@
+# Everything the card maker needs that rarely changes: browser, Python packages, system fonts, user, settings.
+# deploy.sh tags it swccg-cardmaker-base:<hash of this file and the fonts> and rebuilds it only when that hash changes.
+# Kept apart because Docker's classic builder re-saves the whole 3 GB image after every step (swccg-guild/work#1809):
+# a code change must cost one step (webapp/Dockerfile), not fifteen.
+FROM mcr.microsoft.com/playwright/python:v1.56.0-noble
+WORKDIR /app
+# Japanese printings (lang_ja.py) are set in Noto Sans JP (SIL OFL), registered with fontconfig so Chromium finds it by name
+COPY assets/fonts/NotoSansJP/ /usr/local/share/fonts/noto-jp/
+# fonts-dejavu-core: the up / down triangle glyphs as the remasters were set
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/* \
+ && pip install --no-cache-dir pillow==12.3.0 numpy==2.5.3 playwright==1.56.0 \
+ && fc-cache -f >/dev/null \
+ && mkdir -p /app/out /data && useradd -m -u 10010 cm && chown -R cm /app/out /data
+USER cm
+ENV CARDMAKER_DATA=/data HOLOTABLE=/holotable/Images-HT/starwars
+EXPOSE 8790
+CMD ["python3", "webapp/server.py", "--port", "8790"]
