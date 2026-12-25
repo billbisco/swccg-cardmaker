@@ -2089,3 +2089,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     the ordinary Effect's line.
   - **[Virtual] in a Virtual Block text** is the block's diamond with a V, as on Tarkin's Bounty, Strong Is Vader, I've Decided To
     Go Back and Breached Defenses & Molator. We drew the Virtual Sets' blue ring.
+- Rev 98 (2026-12-25, swccg-guild/work#49, #71):
+  - **2002-08 remasters: the picture fills the frame's window.** `build_vs.convert` now sets `art_cover_hole`, as the web card
+    maker does. Before, the art box left a black strip inside the frame: 17 px (of 1632) at the left and 20 px at the foot of
+    Light characters, 9-15 px at the sides of Effects, Interrupts, Dark characters and Dark shields. The printed cards have none.
