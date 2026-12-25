@@ -8132,7 +8132,11 @@
 "gemp": "2210_38",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table; shuffle your Reserve Deck, peek at top three cards, and stack them face-up here. During battle, may take a card here into hand to prevent players from drawing more than one battle destiny (those battle destiny draws may not be modified or canceled). (Immune to Alter.)"
+"text": "Deploy on table; shuffle your Reserve Deck, peek at top three cards, and stack them face-up here. During battle, may take a card here into hand to prevent players from drawing more than one battle destiny (those battle destiny draws may not be modified or canceled). (Immune to Alter.)",
+"print": {
+"number": "39",
+"errata_mark": ""
+}
 },
 {
 "id": "1210_38@rev1-2012-08-27",
@@ -9325,7 +9329,11 @@
 "gemp": "2220_111",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on your battleground. During battle, whenever opponent’s card is hit by a non-[Permanent Weapon] weapon (once per card targeted), opponent’s total power is cumulatively -4 (-2 if hit by a lightsaber)."
+"text": "Deploy on your battleground. During battle, whenever opponent’s card is hit by a non-[Permanent Weapon] weapon (once per card targeted), opponent’s total power is cumulatively -4 (-2 if hit by a lightsaber).",
+"print": {
+"number": "112",
+"errata_mark": ""
+}
 },
 {
 "id": "1220_111@rev1-2013-04-27",
@@ -9449,7 +9457,10 @@
 "gemp": "2220_139",
 "wiki": "Away Put Your Weapon (V) (Errata 2)",
 "icons_missing": false,
-"text": "USED: An opponent’s just drawn [Permanent Weapon] weapon destiny is -3. (Immune to Sense.) LOST: Once per game, retrieve up to five weapons (may take one retrieved card into hand)."
+"text": "USED: An opponent’s just drawn [Permanent Weapon] weapon destiny is -3. (Immune to Sense.) LOST: Once per game, retrieve up to five weapons (may take one retrieved card into hand).",
+"print": {
+"number": "139E"
+}
 },
 {
 "id": "1220_139@data-error-undated",
@@ -9703,7 +9714,11 @@
 "gemp": "2220_121",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table; shuffle your Reserve Deck, peek at top three cards, and stack them face-up here. During battle, may take a stacked card into hand to prevent players from drawing more than one battle destiny (those battle destiny draws may not be modified or canceled). (Immune to Alter.)"
+"text": "Deploy on table; shuffle your Reserve Deck, peek at top three cards, and stack them face-up here. During battle, may take a stacked card into hand to prevent players from drawing more than one battle destiny (those battle destiny draws may not be modified or canceled). (Immune to Alter.)",
+"print": {
+"number": "121",
+"errata_mark": ""
+}
 },
 {
 "id": "1220_121@rev1-2012-08-27",
@@ -10089,7 +10104,10 @@
 "gemp": null,
 "wiki": "It Is The Future You See (V) (Virtual Block 2)",
 "icons_missing": false,
-"text": "If you deployed only 1 location (unless it is [Coruscant], [Reflections III], or [Special Edition]), play instead of a Starting Interrupt. [T] Battle Plan, Do, Or Do Not, and an [Immune to Alter] Effect. Revolution, insert cards, and your [Maintenance] and [Permanent Weapon] cards are lost. You go first. Choose one: Jedi: Deploy on table. At start of your turn, turn all cards here face up. During your turn, may use 1 Force for each card stacked here to stack a card from hand face up here. Instead of using X Force, may turn X cards here face down. Agent of Evil: [S] Luke and a site. Deploy on opponent’s side of table; their total battle and duel destiny is +2."
+"text": "If you deployed only 1 location (unless it is [Coruscant], [Reflections III], or [Special Edition]), play instead of a Starting Interrupt. [T] Battle Plan, Do, Or Do Not, and an [Immune to Alter] Effect. Revolution, insert cards, and your [Maintenance] and [Permanent Weapon] cards are lost. You go first. Choose one: Jedi: Deploy on table. At start of your turn, turn all cards here face up. During your turn, may use 1 Force for each card stacked here to stack a card from hand face up here. Instead of using X Force, may turn X cards here face down. Agent of Evil: [S] Luke and a site. Deploy on opponent’s side of table; their total battle and duel destiny is +2.",
+"print": {
+"number": "137E"
+}
 },
 {
 "id": "1220_138@cardlist-strict-2012-07-21",
@@ -10486,7 +10504,11 @@
 "gemp": "2220_169",
 "wiki": "Luke's Blaster Pistol (V) (Virtual Block 2)",
 "icons_missing": false,
-"text": "Deploy on Luke. During battle, opponent may not move from here. Twice per battle, may target a character (target loses immunity to attrition for remainder of turn) or vehicle (with maneuver) for free. Draw destiny. Target hit and forfeit -3 if destiny +2 > defense value."
+"text": "Deploy on Luke. During battle, opponent may not move from here. Twice per battle, may target a character (target loses immunity to attrition for remainder of turn) or vehicle (with maneuver) for free. Draw destiny. Target hit and forfeit -3 if destiny +2 > defense value.",
+"print": {
+"number": "169",
+"errata_mark": ""
+}
 },
 {
 "id": "1220_169@v4gaps-errata-2011-08-26",
@@ -10572,7 +10594,11 @@
 "gemp": "2220_128",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table. During your deploy phase, may reveal an unpiloted combat vehicle from hand to ▲ its matching pilot character (or vice versa) and deploy both simultaneously. (Immune to Alter.)"
+"text": "Deploy on table. During your deploy phase, may reveal an unpiloted combat vehicle from hand to ▲ its matching pilot character (or vice versa) and deploy both simultaneously. (Immune to Alter.)",
+"print": {
+"number": "128",
+"errata_mark": ""
+}
 },
 {
 "id": "1220_128@rev1-2012-08-27",
@@ -11176,7 +11202,9 @@
 "icons_missing": false,
 "text": "If you are about to recirculate at the end of your turn, and you have fewer cards in Used Pile than Force Pile, place your Used Pile under your Force Pile instead. OR Place the top card of your Used Pile on top of your Force Pile.",
 "print": {
-"card_type": "OUT OF PLAY INTERRUPT"
+"card_type": "OUT OF PLAY INTERRUPT",
+"number": "156",
+"errata_mark": ""
 }
 },
 {
@@ -11352,7 +11380,9 @@
 "icons_missing": false,
 "text": "During your move phase, target opponent’s character present with your Wookiee. Both players draw destiny. Add Wookiee’s power; opponent adds target’s defense value. Target lost if your total destiny +2 > opponent’s total destiny.",
 "print": {
-"card_type": "OUT OF PLAY INTERRUPT"
+"card_type": "OUT OF PLAY INTERRUPT",
+"number": "160E",
+"errata_mark": ""
 }
 },
 {
@@ -12512,7 +12542,11 @@
 "gemp": "2220_35",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on your battleground. During battle, whenever opponent’s card is hit by a non-[Permanent Weapon] weapon (once per card targeted), opponent’s total power is cumulatively -4 (-2 if hit by a lightsaber)."
+"text": "Deploy on your battleground. During battle, whenever opponent’s card is hit by a non-[Permanent Weapon] weapon (once per card targeted), opponent’s total power is cumulatively -4 (-2 if hit by a lightsaber).",
+"print": {
+"number": "35",
+"errata_mark": ""
+}
 },
 {
 "id": "1220_35@rev1-2013-04-27",
@@ -12704,7 +12738,11 @@
 "wiki": null,
 "icons_missing": false,
 "text": "Deploy Hoth system, [Virtual Block 6] Ice Plains, and Main Power Generators (Light Side). May deploy Imperial Decree. For remainder of game, Walker Garrison is an Out Of Play Interrupt and [Immune to Sense]. AT-ATs are deploy -1 to marker sites. While this side up, Revolution is canceled. Opponent loses no more than 1 Force to your [Special Edition] Effects. During your control phase, may [S] one AT-AT Cannon, Hoth Blockade, Electro-Rangefinder, or a [Hoth] Epic Event. Flip this card if Main Power Generators ‘blown away’ and Hoth Blockade on Hoth. // While this side up, Revolution is canceled. At marker sites, AT-ATs move for free. Rebels are deploy +1 to Hoth sites. Your total battle destiny at Hoth system is +1 for each Imperial there. Unless opponent controls a Hoth location, your Force drain bonuses may not be canceled. Once per turn, when you deploy an AT-AT, may retrieve any one card (except an Interrupt or vehicle) into hand. During your deploy phase, may [T] a marker site. Flip this card if Hoth Blockade not on Hoth.",
-"gemp_back": "2220_72_BACK"
+"gemp_back": "2220_72_BACK",
+"print": {
+"number": "72E",
+"errata_mark": ""
+}
 },
 {
 "id": "1220_72.back@rev2-2013-04-27",
@@ -12812,7 +12850,10 @@
 "Levitation Attack (V) (Errata 2)"
 ],
 "icons_missing": false,
-"text": "[T] (or retrieve) a device (for free). [Immune to Sense] OR Cancel Sabotage targeting a device. OR During battle, place your weapon or device present in Used Pile to add 2 to your total power (3 if Vader present)."
+"text": "[T] (or retrieve) a device (for free). [Immune to Sense] OR Cancel Sabotage targeting a device. OR During battle, place your weapon or device present in Used Pile to add 2 to your total power (3 if Vader present).",
+"print": {
+"number": "62E"
+}
 },
 {
 "id": "1220_62@cardlist-strict-2012-07-21",
@@ -16139,7 +16180,11 @@
 "gemp": "2230_7",
 "wiki": null,
 "icons_missing": false,
-"text": "Aliens at same and related sites may not have their weapons stolen or be targeted by Disarmed, and, while armed with a non-lightsaber, non-[Permanent Weapon] weapon: their weapon destiny draws are +1 and opponent’s [Permanent Weapon] characters are power -1 there."
+"text": "Aliens at same and related sites may not have their weapons stolen or be targeted by Disarmed, and, while armed with a non-lightsaber, non-[Permanent Weapon] weapon: their weapon destiny draws are +1 and opponent’s [Permanent Weapon] characters are power -1 there.",
+"print": {
+"number": "07E",
+"errata_mark": ""
+}
 },
 {
 "id": "1230_7@rev1-2012-08-27",
@@ -16312,7 +16357,10 @@
 "Jabba's Space Cruiser (V) (Virtual Block 3)"
 ],
 "icons_missing": false,
-"text": "Deploys and moves like a starfighter. May add 1 alien pilot and 6 passengers. Permanent pilot provides ability of 2. Your [Independent Starship] starships may deploy here as a ‘react.’ If Jabba here, immune to attrition."
+"text": "Deploys and moves like a starfighter. May add 1 alien pilot and 6 passengers. Permanent pilot provides ability of 2. Your [Independent Starship] starships may deploy here as a ‘react.’ If Jabba here, immune to attrition.",
+"print": {
+"number": "55E"
+}
 },
 {
 "id": "1230_55@data-error-undated",
@@ -16994,7 +17042,10 @@
 "gemp": "2240_78",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table with up to 12 cards from outside your deck face-down under here. Four times per game, may play a Defensive Shield from here (as if from hand). Unless canceling your Interrupt, opponent may not play Uncertain Is The Future until the end of your first turn."
+"text": "Deploy on table with up to 12 cards from outside your deck face-down under here. Four times per game, may play a Defensive Shield from here (as if from hand). Unless canceling your Interrupt, opponent may not play Uncertain Is The Future until the end of your first turn.",
+"print": {
+"number": "77E"
+}
 },
 {
 "id": "1240_78@rev1-2013-04-27",
@@ -17054,7 +17105,10 @@
 "gemp": "2240_2094",
 "wiki": "Careful Planning (V) (Virtual Block 4) (Errata 2)",
 "icons_missing": false,
-"text": "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 [Light Side Force] and up to three Effects that are always [Immune to Alter]. Place this Interrupt in Lost Pile."
+"text": "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 [Light Side Force] and up to three Effects that are always [Immune to Alter]. Place this Interrupt in Lost Pile.",
+"print": {
+"number": "93E"
+}
 },
 {
 "id": "1240_94@data-error-undated",
@@ -17256,7 +17310,10 @@
 "gemp": "2240_81",
 "wiki": "Eject! Eject! & Imperial Atrocity",
 "icons_missing": false,
-"text": "Deploy on opponent’s just deployed [Reflections III] [Maintenance] card; opponent loses 1 Force, and you may retrieve 1 Force and/or play a Defensive Shield from under your Starting Effect. That [Maintenance] card is power -3, opponent must use 1 Force for that card to apply its ability towards drawing battle destiny, and, during opponent’s draw phase, opponent must lose 1 Force or place that card in Lost Pile. If just lost, place this card in Used Pile. (Immune to Control.) OR If you are about to lose Force during opponent’s control phase, deploy on table to reduce loss by 2."
+"text": "Deploy on opponent’s just deployed [Reflections III] [Maintenance] card; opponent loses 1 Force, and you may retrieve 1 Force and/or play a Defensive Shield from under your Starting Effect. That [Maintenance] card is power -3, opponent must use 1 Force for that card to apply its ability towards drawing battle destiny, and, during opponent’s draw phase, opponent must lose 1 Force or place that card in Lost Pile. If just lost, place this card in Used Pile. (Immune to Control.) OR If you are about to lose Force during opponent’s control phase, deploy on table to reduce loss by 2.",
+"print": {
+"number": "83E"
+}
 },
 {
 "id": "1240_81@title-2013-06-14",
@@ -17396,7 +17453,11 @@
 "gemp": "2240_112",
 "wiki": "BoShek's Modified Light Freighter (V)",
 "icons_missing": false,
-"text": "May add 2 pilots. While BoShek piloting: maneuver and hyperspeed +2; immune to attrition < 4; and if at a battleground system, may add 1 to Force drains here."
+"text": "May add 2 pilots. While BoShek piloting: maneuver and hyperspeed +2; immune to attrition < 4; and if at a battleground system, may add 1 to Force drains here.",
+"print": {
+"number": "109E",
+"errata_mark": ""
+}
 },
 {
 "id": "1240_112@title-2013-04-27",
@@ -17574,7 +17635,10 @@
 "gemp": "2240_66",
 "wiki": "Fallen Jedi (V)",
 "icons_missing": false,
-"text": "Matching weapon is Elegant Lightsaber and, if Sai'torr Kal Fas on table, may lose 2 Force to deploy it on her from Reserve Deck; reshuffle.  While with Galen or a [Sidious] Effect, adds one battle destiny.  Immune to [Permanent Weapon] weapons and attrition < 5."
+"text": "Matching weapon is Elegant Lightsaber and, if Sai'torr Kal Fas on table, may lose 2 Force to deploy it on her from Reserve Deck; reshuffle.  While with Galen or a [Sidious] Effect, adds one battle destiny.  Immune to [Permanent Weapon] weapons and attrition < 5.",
+"print": {
+"number": "67"
+}
 },
 {
 "id": "1240_66@title-2013-04-27",
@@ -18030,7 +18094,10 @@
 "Uncharted Settlements"
 ],
 "icons_missing": false,
-"text": "Deploy on [Virtual Block 4] Hidden Base. Organized Attack, S-Foils, Revolution, Your Destiny (unless you chose Rebel/Rebel Starship), and [Virtual Block 4] Ellorrs Madak are canceled. You may not deploy operatives or [Maintenance] cards. Force generation at Endor system may not be canceled. Unless Leave Them To Me on table, opponent's combat vehicles, Dark Jedi, [Maintenance] cards, and [Permanent Weapon] cards are deploy +2 to Rebel Cell sites. Opponent generates no Force at Hidden Landing Site. [Immune to Alter]"
+"text": "Deploy on [Virtual Block 4] Hidden Base. Organized Attack, S-Foils, Revolution, Your Destiny (unless you chose Rebel/Rebel Starship), and [Virtual Block 4] Ellorrs Madak are canceled. You may not deploy operatives or [Maintenance] cards. Force generation at Endor system may not be canceled. Unless Leave Them To Me on table, opponent's combat vehicles, Dark Jedi, [Maintenance] cards, and [Permanent Weapon] cards are deploy +2 to Rebel Cell sites. Opponent generates no Force at Hidden Landing Site. [Immune to Alter]",
+"print": {
+"number": "91E"
+}
 },
 {
 "id": "1240_91@cardlist-strict-2012-07-21",
@@ -18770,7 +18837,10 @@
 "gemp": "2240_8",
 "wiki": "Galen, Secret Apprentice (V)",
 "icons_missing": false,
-"text": "Galen’s forfeit may not be reduced. Power and defense value +2 while with Fallen Jedi. If defending a battle alone (or defending with Black Leader), may be targeted by Force Lightning. Immune to Clash Of Sabers and attrition < 4."
+"text": "Galen’s forfeit may not be reduced. Power and defense value +2 while with Fallen Jedi. If defending a battle alone (or defending with Black Leader), may be targeted by Force Lightning. Immune to Clash Of Sabers and attrition < 4.",
+"print": {
+"number": "04"
+}
 },
 {
 "id": "1240_8@rev1-2013-04-27",
@@ -18830,7 +18900,10 @@
 "gemp": "2240_64",
 "wiki": "Galen's Lightsaber",
 "icons_missing": false,
-"text": "Deploy on Galen. While Galen defending a battle, his and Black Leader’s immunity to attrition is +2. May target a character or creature for free. Draw two destiny. Target hit, power -3, and may not be used to satisfy attrition if total destiny > defense value"
+"text": "Deploy on Galen. While Galen defending a battle, his and Black Leader’s immunity to attrition is +2. May target a character or creature for free. Draw two destiny. Target hit, power -3, and may not be used to satisfy attrition if total destiny > defense value",
+"print": {
+"number": "63"
+}
 },
 {
 "id": "1240_64@cardlist-2012-07-21",
@@ -18928,7 +19001,10 @@
 "gemp": "2240_26",
 "wiki": "He Is Not Ready & Imperial Propaganda",
 "icons_missing": false,
-"text": "Deploy on opponent’s just deployed [Reflections III] [Maintenance] card; opponent loses 1 Force, and you may retrieve 1 Force and/or play a Defensive Shield from under your Starting Effect. That [Maintenance] card is power -3, may not apply its ability towards drawing battle destiny, and, during opponent’s draw phase, opponent must lose 1 Force or place that card in Lost Pile. If just lost, place this card in Used Pile. Immune to Honor Of The Jedi. [Immune to Control] OR If you are about to lose Force during opponent’s control phase, deploy on table to reduce loss by 2."
+"text": "Deploy on opponent’s just deployed [Reflections III] [Maintenance] card; opponent loses 1 Force, and you may retrieve 1 Force and/or play a Defensive Shield from under your Starting Effect. That [Maintenance] card is power -3, may not apply its ability towards drawing battle destiny, and, during opponent’s draw phase, opponent must lose 1 Force or place that card in Lost Pile. If just lost, place this card in Used Pile. Immune to Honor Of The Jedi. [Immune to Control] OR If you are about to lose Force during opponent’s control phase, deploy on table to reduce loss by 2.",
+"print": {
+"number": "25E"
+}
 },
 {
 "id": "1240_26@title-2013-06-14",
@@ -18959,7 +19035,11 @@
 "wiki": null,
 "icons_missing": false,
 "text": "Deploy Coruscant system, Imperial City, and A Sith’s Plans. May also deploy If The Trace Was Correct. For remainder of game, you may not deploy [Episode I] Dark Jedi. Whenever a character hit by Galen’s Lightsaber or Vader’s Lightsaber leaves table, opponent loses 2 Force. While this side up, may [S] Galen’s Fighter. Galen’s immunity to attrition is +2 for each Jedi present. Flip this card if Galen or Vader at a battleground site and opponent does not have a unique (•) character of ability > 3 present at a battleground site. // While this side up, opponent’s Force drain bonuses are canceled and your Force drains at battlegrounds may not be canceled. During your control phase, may retrieve 1 Force. During your control phase, may use 2 Force to [S] any one card without ability. If targeting a vehicle or starship with Lightsaber Parry, Tarkin’s Orders, or There Is No Conflict, that destiny draw is +2. Flip this card if opponent has a unique (•) character of ability > 3 present at a battleground site.",
-"gemp_back": "2240_58_BACK"
+"gemp_back": "2240_58_BACK",
+"print": {
+"number": "57",
+"errata_mark": ""
+}
 },
 {
 "id": "1240_58@rev1-2012-08-27",
@@ -19004,7 +19084,10 @@
 "gemp": "2240_40",
 "wiki": "If The Trace Was Correct (V)",
 "icons_missing": false,
-"text": "Deploy on table. Instead of firing Galen’s Lightsaber, may ‘throw’ it to Used Pile: draw destiny; choose up to half that number (round up) of opponent’s ability < 3 characters present to be hit. Galen’s Fighter may deploy to sites, moves for free (unless relocating), is immune to attrition < 4, and you may use 3 Force to relocate it to a battleground site (as a regular move during your move phase). If it just moved to a site opponent occupies, may take top card of Used Pile into hand (or if it just landed, any one card in Used Pile; reshuffle)."
+"text": "Deploy on table. Instead of firing Galen’s Lightsaber, may ‘throw’ it to Used Pile: draw destiny; choose up to half that number (round up) of opponent’s ability < 3 characters present to be hit. Galen’s Fighter may deploy to sites, moves for free (unless relocating), is immune to attrition < 4, and you may use 3 Force to relocate it to a battleground site (as a regular move during your move phase). If it just moved to a site opponent occupies, may take top card of Used Pile into hand (or if it just landed, any one card in Used Pile; reshuffle).",
+"print": {
+"number": "37"
+}
 },
 {
 "id": "1240_40@rev1-2013-04-27",
@@ -19277,7 +19360,10 @@
 "gemp": "2240_2",
 "wiki": "Black Leader (V)",
 "icons_missing": false,
-"text": "Adds 3 to power of anything she pilots. Deploys -1 to starships. Naboo Blaster is a matching weapon for Black Leader. While with Galen at a site, adds one battle destiny. During your control phase, may use 2 Force to retrieve a card with “back” in title. Immune to attrition < 3."
+"text": "Adds 3 to power of anything she pilots. Deploys -1 to starships. Naboo Blaster is a matching weapon for Black Leader. While with Galen at a site, adds one battle destiny. During your control phase, may use 2 Force to retrieve a card with “back” in title. Immune to attrition < 3.",
+"print": {
+"number": "02"
+}
 },
 {
 "id": "1240_2@rev1-2013-04-27",
@@ -19307,7 +19393,10 @@
 "gemp": "2240_3",
 "wiki": "Black Leader (V) (AI)",
 "icons_missing": false,
-"text": "Adds 3 to power of anything she pilots. Deploys -1 to starships. Naboo Blaster is a matching weapon for Black Leader. While with Galen at a site, adds one battle destiny. During your control phase, may use 2 Force to retrieve a card with “back” in title. Immune to attrition < 3."
+"text": "Adds 3 to power of anything she pilots. Deploys -1 to starships. Naboo Blaster is a matching weapon for Black Leader. While with Galen at a site, adds one battle destiny. During your control phase, may use 2 Force to retrieve a card with “back” in title. Immune to attrition < 3.",
+"print": {
+"number": "02AI"
+}
 },
 {
 "id": "1240_3@rev1-2013-04-27",
@@ -19895,7 +19984,10 @@
 "gemp": "2240_59",
 "wiki": "Galen's Fighter",
 "icons_missing": false,
-"text": "May add 2 pilots and 2 passengers. If Black Leader piloting, adds one battle destiny. If it just took off, may use its hyperspeed and land. Immune to attrition < 7 if Galen on table, even while landed."
+"text": "May add 2 pilots and 2 passengers. If Black Leader piloting, adds one battle destiny. If it just took off, may use its hyperspeed and land. Immune to attrition < 7 if Galen on table, even while landed.",
+"print": {
+"number": "58"
+}
 },
 {
 "id": "1240_59@rev1-2013-04-27",
@@ -20101,7 +20193,10 @@
 "gemp": "2240_17",
 "wiki": "Thrawn's Pet (V)",
 "icons_missing": false,
-"text": "Habitat: sites. Parasite: Imperials. While attached and present, at same site: all Force generation is canceled, Dark Jedi and Jedi are defense value -1 and their weapon destinies are -1, and no attacks."
+"text": "Habitat: sites. Parasite: Imperials. While attached and present, at same site: all Force generation is canceled, Dark Jedi and Jedi are defense value -1 and their weapon destinies are -1, and no attacks.",
+"print": {
+"number": "16"
+}
 },
 {
 "id": "1240_17@title-2013-04-27",
@@ -21052,6 +21147,9 @@
 "text": "When deployed, you may not initiate battle here this turn. While at opponent’s site, adds one [Light Side Force] and one [Dark Side Force]. May ‘swing’ lightsabers for free. May never be won in sabacc. Immune to attrition < 5. End of your turn: Use 1 Force to maintain OR Lose 1 Force to place in Used Pile OR Place out of play.",
 "stats": {
 "destiny": 1
+},
+"print": {
+"number": "41"
 }
 },
 {
@@ -21277,7 +21375,10 @@
 "gemp": "2250_33",
 "wiki": "Let's Go Left (V) (Errata 2)",
 "icons_missing": false,
-"text": "At each system a player controls with a capital starship, non-[Presence] characters (and vehicles) deploy -1 to related sites and sectors. If you occupy a system with a capital starship (or three unique starships) and have no Objective on table, may add 1 to each of your Force drains at related battleground sites (opponent loses no more than 2 Force from those drains)."
+"text": "At each system a player controls with a capital starship, non-[Presence] characters (and vehicles) deploy -1 to related sites and sectors. If you occupy a system with a capital starship (or three unique starships) and have no Objective on table, may add 1 to each of your Force drains at related battleground sites (opponent loses no more than 2 Force from those drains).",
+"print": {
+"number": "33E"
+}
 },
 {
 "id": "1250_33@data-error-undated",
@@ -21455,7 +21556,11 @@
 "gemp": "2250_44",
 "wiki": "Master Qui-Gon (V) (Virtual Block 5)",
 "icons_missing": false,
-"text": "Deploys -1 to [Episode I] locations. If you just lost Force from an opponent’s Effect, may ▲ an [Episode I] Interrupt (except Control), or place a card from hand under Credits Will Do Fine. Immune to Disarmed, You Are Beaten, and attrition."
+"text": "Deploys -1 to [Episode I] locations. If you just lost Force from an opponent’s Effect, may ▲ an [Episode I] Interrupt (except Control), or place a card from hand under Credits Will Do Fine. Immune to Disarmed, You Are Beaten, and attrition.",
+"print": {
+"number": "45",
+"errata_mark": ""
+}
 },
 {
 "id": "1250_44@forum-2011-03-21",
@@ -21870,7 +21975,11 @@
 "wiki": null,
 "icons_missing": false,
 "text": "Deploy Jedi Council Chamber. For remainder of game, you may not deploy Affect Mind, Senate, Rebel starships, or Rebels of ability > 2. You lose no Force to Vengeance Of The Dark Prince or Your Destiny. Jedi Survivor’s [Maintenance] is canceled. Speak With The Jedi Council is a Used Interrupt. While this side up, Yoda is deploy -3 to Jedi Council Chamber. Your Force drains are -1. Flip this card if Yoda and two other Jedi are at Jedi Council Chamber. // While this side up, Jedi are immune to attrition < 5 and ignore location deployment restrictions listed in their game text. Your lightsaber Force drain bonuses may not be canceled. You may not Force drain at Jedi Council Chamber. Whenever you initiate a battle with a Jedi, may retrieve 2 Force. Jedi Test #2 may deploy on any Jedi (as if completed), but applies only at that site. Flip this card (and place all Jedi Tests in Used Pile) if less than two Jedi at Jedi Council Chamber (unless Yoda there).",
-"gemp_back": "2250_82_BACK"
+"gemp_back": "2250_82_BACK",
+"print": {
+"number": "79",
+"errata_mark": ""
+}
 },
 {
 "id": "1250_82@rev1-2012-08-27",
@@ -22543,7 +22652,11 @@
 "gemp": "2250_26",
 "wiki": null,
 "icons_missing": false,
-"text": "During battle, use 2 Force to target your Dark Jedi and opponent’s character of equal or lesser ability present. Both targets are excluded from battle. OR Exchange two cards from hand with any one card from Force Pile; reshuffle."
+"text": "During battle, use 2 Force to target your Dark Jedi and opponent’s character of equal or lesser ability present. Both targets are excluded from battle. OR Exchange two cards from hand with any one card from Force Pile; reshuffle.",
+"print": {
+"number": "26",
+"errata_mark": ""
+}
 },
 {
 "id": "1250_26@rev1-2013-04-27",
@@ -22576,7 +22689,10 @@
 "gemp": "2250_8",
 "wiki": "The Mandalorian (V)",
 "icons_missing": false,
-"text": "Adds 2 to power of anything he pilots. May deploy Jet Pack on him for free from Reserve Deck; reshuffle; he moves using it for -1 Force. Permanent weapon is Dual Blasters (may lose 1 Force to target a Jedi; until end of turn, choose: target may not fire weapons OR target loses immunity to attrition)."
+"text": "Adds 2 to power of anything he pilots. May deploy Jet Pack on him for free from Reserve Deck; reshuffle; he moves using it for -1 Force. Permanent weapon is Dual Blasters (may lose 1 Force to target a Jedi; until end of turn, choose: target may not fire weapons OR target loses immunity to attrition).",
+"print": {
+"number": "11"
+}
 },
 {
 "id": "1250_8@title-2013-04-27",
@@ -22730,7 +22846,10 @@
 "gemp": "2250_15",
 "wiki": "Mandalorian Armor (V)",
 "icons_missing": false,
-"text": "Deploy on your alien of ability < 4. Character gains bounty hunter skill and immunity to attrition < 4. If character just hit, may place this device in Lost Pile (Used Pile if on The Mandalorian) to restore it to normal."
+"text": "Deploy on your alien of ability < 4. Character gains bounty hunter skill and immunity to attrition < 4. If character just hit, may place this device in Lost Pile (Used Pile if on The Mandalorian) to restore it to normal.",
+"print": {
+"number": "13"
+}
 },
 {
 "id": "1250_15@rev1-2013-04-27",
@@ -23047,7 +23166,11 @@
 "gemp": "2250_28",
 "wiki": null,
 "icons_missing": false,
-"text": "USED: For remainder of turn, if your starship is about to be hit (or lost), that action may instead affect your character aboard that starship. LOST: If your [Episode I] character is about to be hit (or lost), that action instead affects your other [Episode I] character present."
+"text": "USED: For remainder of turn, if your starship is about to be hit (or lost), that action may instead affect your character aboard that starship. LOST: If your [Episode I] character is about to be hit (or lost), that action instead affects your other [Episode I] character present.",
+"print": {
+"number": "28E",
+"errata_mark": ""
+}
 },
 {
 "id": "1250_28@rev1-2012-08-27",
@@ -23356,7 +23479,11 @@
 "gemp": "2261_90",
 "wiki": null,
 "icons_missing": false,
-"text": "USED: If opponent occupies your site, peek at the top two cards of Reserve Deck and take one into hand. LOST: During any move phase, lose 2 Force to relocate up to 3 of your characters from an interior Theed Palace site to a related Throne Room (or vice versa)."
+"text": "USED: If opponent occupies your site, peek at the top two cards of Reserve Deck and take one into hand. LOST: During any move phase, lose 2 Force to relocate up to 3 of your characters from an interior Theed Palace site to a related Throne Room (or vice versa).",
+"print": {
+"number": "92",
+"errata_mark": ""
+}
 },
 {
 "id": "1261_90@rev1-2013-04-27",
@@ -23522,7 +23649,11 @@
 "gemp": "2261_65",
 "wiki": "BoShek, Brash Smuggler",
 "icons_missing": false,
-"text": "[Pilot] 3. While piloting a freighter at a battleground system, adds 1 to attrition against opponent and their starships here may not ‘cloak.’ Opponent loses no more than 3 Force to your Force drains at same system."
+"text": "[Pilot] 3. While piloting a freighter at a battleground system, adds 1 to attrition against opponent and their starships here may not ‘cloak.’ Opponent loses no more than 3 Force to your Force drains at same system.",
+"print": {
+"number": "63",
+"errata_mark": ""
+}
 },
 {
 "id": "1261_65@forum-2012-02-21",
@@ -24579,7 +24710,10 @@
 "gemp": "2261_83",
 "wiki": "Mon Calamari Dockyards (Virtual Block 6)",
 "icons_missing": false,
-"text": "Deploy on table. Star Cruisers (except Home One) may deploy –2 (to a maximum of –3), ignore deployment restrictions in their game text, draw one battle destiny if not able to otherwise, and are immune to attrition < 4. Capital Support is canceled. [Immune to Alter]"
+"text": "Deploy on table. Star Cruisers (except Home One) may deploy –2 (to a maximum of –3), ignore deployment restrictions in their game text, draw one battle destiny if not able to otherwise, and are immune to attrition < 4. Capital Support is canceled. [Immune to Alter]",
+"print": {
+"number": "82"
+}
 },
 {
 "id": "1261_83@cardlist-strict-2012-07-21",
@@ -26551,7 +26685,10 @@
 "gemp": "2261_34",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table. During battle involving your starship (or vehicle), it is power +2 for each character at its related sites (those characters may be forfeited to reduce battle damage and attrition). Once per turn, may [T] a non-unique starship (or vehicle) site (if such sites leave table, place them and all your cards there in Used Pile). (Immune to Alter.)"
+"text": "Deploy on table. During battle involving your starship (or vehicle), it is power +2 for each character at its related sites (those characters may be forfeited to reduce battle damage and attrition). Once per turn, may [T] a non-unique starship (or vehicle) site (if such sites leave table, place them and all your cards there in Used Pile). (Immune to Alter.)",
+"print": {
+"number": "34"
+}
 },
 {
 "id": "1261_34@rev1-2010-04-20",
@@ -27122,7 +27259,10 @@
 "gemp": "2261_42",
 "wiki": null,
 "icons_missing": false,
-"text": "USED: Activate 1 Force. STARTING: [S] Black Leader, Bossk, Dengar, DS-61-2, or Guri (may also [S] a system with 1 [Dark Side Force], a matching starship, and an always [Immune to Alter] Effect.) When drawing your starting hand, draw four cards instead of eight. Place this Interrupt in Lost Pile."
+"text": "USED: Activate 1 Force. STARTING: [S] Black Leader, Bossk, Dengar, DS-61-2, or Guri (may also [S] a system with 1 [Dark Side Force], a matching starship, and an always [Immune to Alter] Effect.) When drawing your starting hand, draw four cards instead of eight. Place this Interrupt in Lost Pile.",
+"print": {
+"number": "45"
+}
 },
 {
 "id": "1261_42@rev1-2010-04-20",
@@ -27180,7 +27320,10 @@
 "gemp": "2263_7",
 "wiki": "The Emperor's Reach (V)",
 "icons_missing": false,
-"text": "[Pilot] 3. Once per game, may [S] a TIE Defender. While piloting, opponent may not cancel or substitute battle destiny draws here. While piloting an Imperial starfighter, it is maneuver +2 and he draws one battle destiny if unable to otherwise."
+"text": "[Pilot] 3. Once per game, may [S] a TIE Defender. While piloting, opponent may not cancel or substitute battle destiny draws here. While piloting an Imperial starfighter, it is maneuver +2 and he draws one battle destiny if unable to otherwise.",
+"print": {
+"number": "3•08"
+}
 },
 {
 "id": "1263_7@title-2013-04-27",
@@ -27307,7 +27450,10 @@
 "gemp": "2261_46",
 "wiki": "One Beautiful Thing",
 "icons_missing": false,
-"text": "Lose 1 Force to [S] (or retrieve) Black Leader. OR During battle where you have no Dark Jedi or droids and only two cards with ability there (a male and a female), add one destiny to total power (and attrition against you = 0)."
+"text": "Lose 1 Force to [S] (or retrieve) Black Leader. OR During battle where you have no Dark Jedi or droids and only two cards with ability there (a male and a female), add one destiny to total power (and attrition against you = 0).",
+"print": {
+"number": "47"
+}
 },
 {
 "id": "1261_46@cardlist-2012-07-21",
@@ -27351,7 +27497,10 @@
 "gemp": "2261_45",
 "wiki": "One Bright Spot",
 "icons_missing": false,
-"text": "If Galen was just lost and Black Leader is on table (or vice versa), place the just-lost character on your Used Pile instead. OR If Black Leader is participating in a battle, you may lose Galen from hand to satisfy all battle damage and attrition against you."
+"text": "If Galen was just lost and Black Leader is on table (or vice versa), place the just-lost character on your Used Pile instead. OR If Black Leader is participating in a battle, you may lose Galen from hand to satisfy all battle damage and attrition against you.",
+"print": {
+"number": "46"
+}
 },
 {
 "id": "1261_45@rev1-2013-04-27",
@@ -27435,7 +27584,11 @@
 "gemp": "2262_7",
 "wiki": null,
 "icons_missing": false,
-"text": "If your character just won an epic duel, deploy on that character. Character is immune to Clash Of Sabers, Disarmed, and Sorry About The Mess. During your control phase, if at a battleground, opponent loses 1 Force. If this card just lost, place it in Used Pile. (Immune to Control.)"
+"text": "If your character just won an epic duel, deploy on that character. Character is immune to Clash Of Sabers, Disarmed, and Sorry About The Mess. During your control phase, if at a battleground, opponent loses 1 Force. If this card just lost, place it in Used Pile. (Immune to Control.)",
+"print": {
+"number": "2 • 09",
+"errata_mark": ""
+}
 },
 {
 "id": "1262_7@rev1-2013-04-27",
@@ -27575,7 +27728,10 @@
 "gemp": "2263_2010",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on Vader. [Coruscant] holograms are lost. Opponent may not add destiny draws to total power or attrition here. While with a Skywalker or Jedi, Vader’s defense value is +2 (maximum of 8) and his immunity to attrition is +2. When Vader leaves table, place Effect in Used Pile. (Immune to Alter.)"
+"text": "Deploy on Vader. [Coruscant] holograms are lost. Opponent may not add destiny draws to total power or attrition here. While with a Skywalker or Jedi, Vader’s defense value is +2 (maximum of 8) and his immunity to attrition is +2. When Vader leaves table, place Effect in Used Pile. (Immune to Alter.)",
+"print": {
+"number": "3•10E"
+}
 },
 {
 "id": "1263_10@data-error-undated",
@@ -28223,7 +28379,10 @@
 "gemp": "2271_2031",
 "wiki": null,
 "icons_missing": false,
-"text": "[Pilot] 2, 3: Red 3. While piloting Red 3, it is maneuver +1 and he draws one battle destiny if not able to otherwise. If at opponent’s system, instead of Force draining here, may take any one card into hand from Force Pile; reshuffle."
+"text": "[Pilot] 2, 3: Red 3. While piloting Red 3, it is maneuver +1 and he draws one battle destiny if not able to otherwise. If at opponent’s system, instead of Force draining here, may take any one card into hand from Force Pile; reshuffle.",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_31@data-error-undated",
@@ -28515,7 +28674,11 @@
 "gemp": "2273_1041",
 "wiki": null,
 "icons_missing": false,
-"text": "If just converted, may raise this system to the top. || If your Coruscant system was converted, Force generation +1 here."
+"text": "If just converted, may raise this system to the top. || If your Coruscant system was converted, Force generation +1 here.",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1273_41@printed-2011-06-03",
@@ -28875,7 +29038,11 @@
 "gemp": "2274_18",
 "wiki": null,
 "icons_missing": false,
-"text": "Unless Imperial Atrocity on table, if you are about to lose Force during opponent’s control phase, deploy on table to reduce loss by 4 (ignore other modifiers); opponent may [S] any one card. [Immune to Control] OR Use 2 Force to deploy on table and stack one just-played Interrupt here."
+"text": "Unless Imperial Atrocity on table, if you are about to lose Force during opponent’s control phase, deploy on table to reduce loss by 4 (ignore other modifiers); opponent may [S] any one card. [Immune to Control] OR Use 2 Force to deploy on table and stack one just-played Interrupt here.",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1274_18@rev1-2012-08-27",
@@ -28995,7 +29162,11 @@
 "gemp": "2271_39",
 "wiki": "Luke, Trust Me",
 "icons_missing": false,
-"text": "Unless your Epic Event on table, deploy on table. Once per game, may ▲ a [Setup] card. May place this Effect in Used Pile to ▲ an Immediate Effect. May place this Effect in Lost Pile to cancel a Force drain. (Immune to Alter.)"
+"text": "Unless your Epic Event on table, deploy on table. Once per game, may ▲ a [Setup] card. May place this Effect in Used Pile to ▲ an Immediate Effect. May place this Effect in Lost Pile to cancel a Force drain. (Immune to Alter.)",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1271_39@forum-2012-01-19",
@@ -29099,7 +29270,10 @@
 "gemp": "2271_40",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on Yavin 4 system; it is ‘liberated’. At sites related to other ‘liberated’ systems, may add 2 to power of each Rebel warrior (to a maximum of 4). Once per turn, if you control this system, may retrieve 1 Force when you Force drain at another ‘liberated’ system."
+"text": "Deploy on Yavin 4 system; it is ‘liberated’. At sites related to other ‘liberated’ systems, may add 2 to power of each Rebel warrior (to a maximum of 4). Once per turn, if you control this system, may retrieve 1 Force when you Force drain at another ‘liberated’ system.",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_40@printed-2010-06-18",
@@ -29301,7 +29475,10 @@
 "gemp": "2271_2041",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table. Once per game, if Vader on table, may ▼ Obi-Wan. May place this Effect in Used Pile to ▲ a [Grabber]. If you just attempted to ▼ or ▲ a card, and the card was not found, may place this Effect in Lost Pile to search your Force Pile for that card; reshuffle."
+"text": "Deploy on table. Once per game, if Vader on table, may ▼ Obi-Wan. May place this Effect in Used Pile to ▲ a [Grabber]. If you just attempted to ▼ or ▲ a card, and the card was not found, may place this Effect in Lost Pile to search your Force Pile for that card; reshuffle.",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_41@data-error-undated",
@@ -29561,7 +29738,11 @@
 "gemp": "2272_22",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table; [S] and stack a non-lightsaber weapon (without “lost” in game text) here. If a battle was just initiated, may deploy weapon here on a participating card. Return weapon here at end of weapons segment (if possible), if it leaves table, or at end of battle. [Immune to Alter]"
+"text": "Deploy on table; [S] and stack a non-lightsaber weapon (without “lost” in game text) here. If a battle was just initiated, may deploy weapon here on a participating card. Return weapon here at end of weapons segment (if possible), if it leaves table, or at end of battle. [Immune to Alter]",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1272_22@rev1-2013-04-27",
@@ -29769,7 +29950,11 @@
 "gemp": "2272_23",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table. Canceled if your Senate or [Reflections 2] objective on table. Rogue Squadron pilots are spies, and, unless your character of ability > 4 at a site, power +2, armor = 4, immune to attrition < 4, and weapon destiny draws targeting them are -1 (may not be further reduced). [Immune to Alter]"
+"text": "Deploy on table. Canceled if your Senate or [Reflections 2] objective on table. Rogue Squadron pilots are spies, and, unless your character of ability > 4 at a site, power +2, armor = 4, immune to attrition < 4, and weapon destiny draws targeting them are -1 (may not be further reduced). [Immune to Alter]",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1272_23@rev1-2013-04-27",
@@ -29985,7 +30170,10 @@
 "gemp": "2272_26",
 "wiki": "The Camp (V)",
 "icons_missing": false,
-"text": "Unless your [Reflections 2] objective on table, deploy on table. If [Permanent Weapon] Maul in battle at a site, and you have no unique (•) character of ability > 3 (except Luke of ability = 4) there, lightsabers there may not be ‘swung’ twice. Once per game, may [S] one K’lor’slug or a [Setup] card. [Immune to Alter]"
+"text": "Unless your [Reflections 2] objective on table, deploy on table. If [Permanent Weapon] Maul in battle at a site, and you have no unique (•) character of ability > 3 (except Luke of ability = 4) there, lightsabers there may not be ‘swung’ twice. Once per game, may [S] one K’lor’slug or a [Setup] card. [Immune to Alter]",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1272_26@cardlist-strict-2012-07-21",
@@ -30047,7 +30235,11 @@
 "gemp": "2273_36",
 "wiki": null,
 "icons_missing": false,
-"text": "If [Virtual Block 7] Rebel Strike Team on table, deploy on table. Your [Endor] Epic Event total is +1 for each non-Jedi scout at Bunker. For each of your non-Jedi scouts in battle, attrition against opponent is +1. While opponent's [Endor] objective on table, Bunker may not be converted. May [S] Bunker. [Immune to Alter]"
+"text": "If [Virtual Block 7] Rebel Strike Team on table, deploy on table. Your [Endor] Epic Event total is +1 for each non-Jedi scout at Bunker. For each of your non-Jedi scouts in battle, attrition against opponent is +1. While opponent's [Endor] objective on table, Bunker may not be converted. May [S] Bunker. [Immune to Alter]",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1273_36@rev1-2012-08-27",
@@ -30448,7 +30640,10 @@
 "gemp": "2271_2008",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table. Once per turn, if your character of ability > 4 just failed to ‘hit’ an [Episode I] Jedi (or [Virtual Block 6] Luke) with a non-[Permanent Weapon] lightsaber, may lose 1 Force to ‘swing’ at target again. May place this Effect in Used Pile to cancel Obi-Wan’s Journal."
+"text": "Deploy on table. Once per turn, if your character of ability > 4 just failed to ‘hit’ an [Episode I] Jedi (or [Virtual Block 6] Luke) with a non-[Permanent Weapon] lightsaber, may lose 1 Force to ‘swing’ at target again. May place this Effect in Used Pile to cancel Obi-Wan’s Journal.",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_8@data-error-undated",
@@ -30802,7 +30997,10 @@
 "gemp": "2271_18",
 "wiki": null,
 "icons_missing": false,
-"text": "If Death Star orbits Alderaan (and [Virtual Block 7] Central Core on table), deploy on Death Star and fire Superlaser at Alderaan; it is 'blown away.' Once during your control phase, if Death Star orbiting a planet (except a Rebel Base) without related sites, may fire Superlaser at planet (regardless of Objective restrictions) as follows: Draw destiny. Add 2 if you control that system. If destiny + Y - Z > 8, target is 'blown away' and opponent loses 4 Force from Life Force. Y = total Death Star sites where opponent has no presence. Z = total sites at Yavin 4."
+"text": "If Death Star orbits Alderaan (and [Virtual Block 7] Central Core on table), deploy on Death Star and fire Superlaser at Alderaan; it is 'blown away.' Once during your control phase, if Death Star orbiting a planet (except a Rebel Base) without related sites, may fire Superlaser at planet (regardless of Objective restrictions) as follows: Draw destiny. Add 2 if you control that system. If destiny + Y - Z > 8, target is 'blown away' and opponent loses 4 Force from Life Force. Y = total Death Star sites where opponent has no presence. Z = total sites at Yavin 4.",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_18@cardlist-strict-2012-07-21",
@@ -30945,7 +31143,11 @@
 "gemp": "2271_2",
 "wiki": "Darth Vader, More Machine Than Man",
 "icons_missing": false,
-"text": "Adds 3 to power of anything he pilots. [Vader] cards never deploy unless Rise Of The Dark Lord on table. Once per turn, if at a site you control, may apply his ability to draw battle destiny elsewhere. Immune to Clash Of Sabers, Disarmed, and attrition < 5."
+"text": "Adds 3 to power of anything he pilots. [Vader] cards never deploy unless Rise Of The Dark Lord on table. Once per turn, if at a site you control, may apply his ability to draw battle destiny elsewhere. Immune to Clash Of Sabers, Disarmed, and attrition < 5.",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1271_2@forum-2011-03-21",
@@ -31147,7 +31349,10 @@
 "gemp": "2271_2003",
 "wiki": null,
 "icons_missing": false,
-"text": "[Pilot] 2, 3: Black 5. While piloting Black 5, it is maneuver +1 and he draws one battle destiny if not able to otherwise. If at opponent’s system, instead of Force draining here, may take any one card into hand from Force Pile; reshuffle."
+"text": "[Pilot] 2, 3: Black 5. While piloting Black 5, it is maneuver +1 and he draws one battle destiny if not able to otherwise. If at opponent’s system, instead of Force draining here, may take any one card into hand from Force Pile; reshuffle.",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_3@data-error-undated",
@@ -31556,7 +31761,10 @@
 "gemp": "2271_10",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table. Once per game, if Obi-Wan on table, may ▼ Vader. May place this Effect in Used Pile to ▲ a [Grabber]. If you just attempted to ▼ or ▲ a card, and the card was not found, may place this Effect in Lost Pile to search your Force Pile for that card; reshuffle."
+"text": "Deploy on table. Once per game, if Obi-Wan on table, may ▼ Vader. May place this Effect in Used Pile to ▲ a [Grabber]. If you just attempted to ▼ or ▲ a card, and the card was not found, may place this Effect in Lost Pile to search your Force Pile for that card; reshuffle.",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_10@rev1-undated",
@@ -31648,7 +31856,10 @@
 "gemp": "2271_2011",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table. Once per game, may ▲ a [Setup] card. May place this Effect in Used Pile to ▲ an Immediate Effect. May place this Effect in Lost Pile to cancel a Force drain. (Immune to Alter.)"
+"text": "Deploy on table. Once per game, may ▲ a [Setup] card. May place this Effect in Used Pile to ▲ an Immediate Effect. May place this Effect in Lost Pile to cancel a Force drain. (Immune to Alter.)",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_11@rev1-undated",
@@ -31722,7 +31933,10 @@
 "gemp": "2271_2012",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table. Sunsdown is canceled. ISB agents who are leaders are deploy –2 to sites with “ISB” in title. Once per game, may ▲ a [Setup] Mission. Look Sir, Droids and your Interrupts with “advisor” in title may be played as follows: “USED: Use 1 Force to ▲ an ISB agent.” (Immune to Alter.)"
+"text": "Deploy on table. Sunsdown is canceled. ISB agents who are leaders are deploy –2 to sites with “ISB” in title. Once per game, may ▲ a [Setup] Mission. Look Sir, Droids and your Interrupts with “advisor” in title may be played as follows: “USED: Use 1 Force to ▲ an ISB agent.” (Immune to Alter.)",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_12@data-error-undated",
@@ -31780,7 +31994,11 @@
 "gemp": "2272_5",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on table; [S] and stack a non-lightsaber weapon (without “lost” in game text) here. If a battle was just initiated, may deploy weapon here on a participating card. Return weapon here at end of weapons segment (if possible), if it leaves table, or at end of battle. [Immune to Alter]"
+"text": "Deploy on table; [S] and stack a non-lightsaber weapon (without “lost” in game text) here. If a battle was just initiated, may deploy weapon here on a participating card. Return weapon here at end of weapons segment (if possible), if it leaves table, or at end of battle. [Immune to Alter]",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1272_5@rev1-2013-04-27",
@@ -32230,7 +32448,10 @@
 "gemp": "2271_19",
 "wiki": "Rise Of The Dark Lord",
 "icons_missing": false,
-"text": "Deploy on table (only at start of game) with three different [Vader] Effects from Reserve Deck face down under here. Once per turn, may deploy a [Vader] Effect from here (never from elsewhere). Limit one [Vader] Effect on table and, when lost, stack it under here. You may cancel your [Vader] Effect at any time. Twisted And Evil: Dark Jedi Presence, Jedi Presence, Revenge Of The Sith and Sith Tests are canceled. When using The Empire's Back to [T] Vader, it is a Used Interrupt. If you just drew a [Vader] card for destiny, may take it into hand."
+"text": "Deploy on table (only at start of game) with three different [Vader] Effects from Reserve Deck face down under here. Once per turn, may deploy a [Vader] Effect from here (never from elsewhere). Limit one [Vader] Effect on table and, when lost, stack it under here. You may cancel your [Vader] Effect at any time. Twisted And Evil: Dark Jedi Presence, Jedi Presence, Revenge Of The Sith and Sith Tests are canceled. When using The Empire's Back to [T] Vader, it is a Used Interrupt. If you just drew a [Vader] card for destiny, may take it into hand.",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_19@cardlist-strict-2012-07-21",
@@ -32292,7 +32513,10 @@
 "gemp": "2271_2006",
 "wiki": null,
 "icons_missing": false,
-"text": "[Pilot] 2. Matching pilot for Saber Squadron TIE and while piloting it: it may relocate using [Virtual Block 7] Combat Response, adds one destiny to total power only, and may add 1 to Force drains here (opponent loses no more than 2 Force to that Force drain)."
+"text": "[Pilot] 2. Matching pilot for Saber Squadron TIE and while piloting it: it may relocate using [Virtual Block 7] Combat Response, adds one destiny to total power only, and may add 1 to Force drains here (opponent loses no more than 2 Force to that Force drain).",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_6@rev1-undated",
@@ -32476,7 +32700,11 @@
 "gemp": "2273_19",
 "wiki": null,
 "icons_missing": false,
-"text": "If your [Virtual Block 7] office on table, deploy on table. Program Trap is canceled. Cards stacked here are ‘spice’ cards. Once per turn, if you control Extraction Facility, may place a ‘spice’ card in owner’s Lost Pile to draw up to 2 cards from Reserve Deck. Once during your turn, may: use 2 Force to stack a card from Lost Pile here, [T] a non-character card with “Kessel” in title, and/or ‘mine’ (opponent draws destiny; draw up to X destiny, where X = 1 plus number of Kessel locations you occupy; if any of the printed destiny numbers match, stack opponent’s destiny or top card of your Lost Pile here)."
+"text": "If your [Virtual Block 7] office on table, deploy on table. Program Trap is canceled. Cards stacked here are ‘spice’ cards. Once per turn, if you control Extraction Facility, may place a ‘spice’ card in owner’s Lost Pile to draw up to 2 cards from Reserve Deck. Once during your turn, may: use 2 Force to stack a card from Lost Pile here, [T] a non-character card with “Kessel” in title, and/or ‘mine’ (opponent draws destiny; draw up to X destiny, where X = 1 plus number of Kessel locations you occupy; if any of the printed destiny numbers match, stack opponent’s destiny or top card of your Lost Pile here).",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1273_19@rev1-2013-04-27",
@@ -32522,7 +32750,11 @@
 "gemp": "2274_4",
 "wiki": "Floating Refinery (V)",
 "icons_missing": false,
-"text": "Deploy on a cloud sector (limit one per sector). Your Force generation is +1 at cloud sectors you occupy. Once during your control phase, if you occupy this sector, may draw destiny. If destiny > 2, retrieve 1 Force. If lost from table, place this device in Used Pile."
+"text": "Deploy on a cloud sector (limit one per sector). Your Force generation is +1 at cloud sectors you occupy. Once during your control phase, if you occupy this sector, may draw destiny. If destiny > 2, retrieve 1 Force. If lost from table, place this device in Used Pile.",
+"print": {
+"number": "",
+"errata_mark": ""
+}
 },
 {
 "id": "1274_4@rev1-2013-04-27",
@@ -32662,7 +32894,10 @@
 "gemp": "2271_17",
 "wiki": null,
 "icons_missing": false,
-"text": "Deploy on [Vader] Vader. During your battle phase, may cancel this Effect to allow Vader to make a regular move. In order for opponent's character to move away from here, opponent must first lose 1 Force. While defending a battle at opponent's site, Vader is power +2 and immune to attrition. (Immune to Alter.)"
+"text": "Deploy on [Vader] Vader. During your battle phase, may cancel this Effect to allow Vader to make a regular move. In order for opponent's character to move away from here, opponent must first lose 1 Force. While defending a battle at opponent's site, Vader is power +2 and immune to attrition. (Immune to Alter.)",
+"print": {
+"number": ""
+}
 },
 {
 "id": "1271_17@original-current-2010-06-18",

@@ -210,7 +210,7 @@ def ship_italics(title: str) -> str:
 
 LEGACY_SHIELD_FADE = {'1000d_L6077', '1000d_L6595', '1000d_L6369', '1000d_L5981', '1000d_L6008', '1000d_L5319', '1000d_L6047', '1000d_L6299'}
 UNDERCOVER_FRAME = {"7_48", "215_20", "110_1", "1009_L5394", "223_32", "206_4", "2_107"}   # printed on the opponent's frame
-LEGACY_NOLORE = {"1004_L5987", "1008_L5896", "1004_L5505", "1004_L6345"}   # Virtual Block cards printed without a lore box (Uncharted Settlements; rev 92: Scoundrel's Luck, Eject! Eject!, He Is Not Ready)
+LEGACY_NOLORE = {"1004_L5987", "1008_L5896", "1004_L5505", "1004_L6345"}   # Virtual Block cards printed without a lore box (Uncharted Settlements; rev 93: Scoundrel's Luck, Eject! Eject!, He Is Not Ready)
 CAPTIVE_ART = {"200_16", "205_14"}
 CAPTIVE_NOART = {"10_42", "1006_L5620"}   # Jabba's Prize: no art window
 SHIP_NAMES: set = set()   # unique starship/vehicle proper names (from the italic titles; filled by the server)
@@ -704,7 +704,7 @@ def _gemp_to_spec(c: dict) -> dict:
         if " / " in title:   # GEMP keeps both sides on the front: "Front / Back", text "Front: ... Back: ..."
             ft, bt = title.split(" / ", 1)
             gt = f.get("gametext") or ""
-            if c.get("legacy"):   # rev 92: "Systems Will Slip Through Your Fingers (V):" (Hidden Base (V))
+            if c.get("legacy"):   # rev 93: "Systems Will Slip Through Your Fingers (V):" (Hidden Base (V))
                 gt = gt.replace(bt.replace("•", "").strip() + " (V):", bt.replace("•", "").strip() + ":")
             i = gt.find(bt.replace("•", "").strip() + ":")
             spec["title"] = ft
@@ -738,6 +738,8 @@ def _gemp_to_spec(c: dict) -> dict:
         spec["slip_type"] = "Epic Event"
         if not c.get("legacy") and (side == "Light" or pc_era):
             spec["text_grow"] = "auto"   # a shorter art window over a tall text box (Attack Run, Communing); rev 90: render.py counts the lines (the PC raises the box one line for each over ten, on both sides)
+        if c.get("legacy") and f.get("epicBanner"):   # rev 92: drawn with a banner between art and text box
+            spec["card_type"] = "EPIC EVENT"
         # the printed Epic Events set each step on its own line with a bold run-in label (Communing: "The Living Force:";
         # rev 90: also "We're Not Going To Attack?:", "...As Will Your Friends:", Emperor's Orders)
         spec["game_text"] = re.sub(r"(?<=[.):'’”\"]) ((?:…|\.\.\.)?(?:[A-Z][\w'’!-]*,? ){0,6}[A-Z][\w'’!-]*(?:[!?…]|\.\.\.)?):(?= )", r"\n*\1:*", spec["game_text"])
@@ -921,6 +923,8 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         _d2 = DISC2_DECIPHER.get(str((spec.get("source") or {}).get("set")))
         if card.get("decipher_print") and card.get("disc2") and _d2:
             card["disc2_title_dx"], card["disc2_title_ls"], card["disc2_title_dw"] = _d2
+        if card["template"] == "ls-epic-event" and spec.get("card_type"):
+            card["template"] = "ls-epic-event-banner"
         if card.get("decipher_print") and str((spec.get("source") or {}).get("set")) == "11" and card["template"] == "ls-epic-event":
             card["copyright_ink"] = "#fff"   # rev 84: Boonta Eve Podrace, I Did It! print the line white on the purple (other Light Epic Events black)
             # rev 84 (geometry 2): line measured against the card body on both printed faces (Boonta Eve Podrace 11_24,
@@ -1102,6 +1106,12 @@ def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = 
     pr = v.get("print") or {}   # rev 91: what only this version printed: its banner, a stat box with another label
     if pr.get("card_type"):
         spec["card_type"] = pr["card_type"]
+    if "number" in pr:   # rev 92: the release sheet's own slip number; the card's labels are read off the later PC image
+        spec["number"] = pr["number"]
+    if "errata_mark" in pr:
+        spec["labels"] = [x for x in spec.get("labels") or [] if x.get("preset") != "errata"]
+        if pr["errata_mark"]:
+            spec["labels"].append({"preset": "errata", "text": pr["errata_mark"]})
     for row in spec.get("stats") or []:
         if row and row[0] in (pr.get("stats") or {}):
             row[:] = pr["stats"][row[0]]
@@ -1119,7 +1129,7 @@ def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = 
     if spec.get("slip_type") == "Character":   # sheets / Master List print the pilot icon as "3." (icon lost): "[Pilot] 3"
         t = re.sub(r"^\s*\{icon:pilot\}\s*(\d)\.?\s+|^\s*(\d)\.\s+(?=[A-Z])", lambda m: "{pilot:%s}. " % (m.group(1) or m.group(2)), t)
     part = (v.get("part") or "game_text").lower()
-    if spec.get("slip_type") == "Objective" and part == "game_text":   # rev 91: the record keeps both sides of a sheet in one text ("front // back"); rev 92: or "(front) … (back) …"
+    if spec.get("slip_type") == "Objective" and part == "game_text":   # rev 91: the record keeps both sides of a sheet in one text ("front // back"); rev 93: or "(front) … (back) …"
         two = re.split(r"\s+//\s+|\s*\(back\)\s*", re.sub(r"^\s*\(front\)\s*", "", t))
         if len(two) == 2:
             spec["game_text"], spec["game_text_back"] = objective_text(two[0], True), objective_text(two[1], False)
@@ -1186,7 +1196,7 @@ def legacy_typeset(gid: str, template: str, side: str) -> dict | None:
         for k in ("x", "w", "size", "track", "pitch", "indent", "y"):
             if c.get(k) is not None:
                 if k == "y" and b == "gt" and d.get("y") is not None and abs(c[k] - d["y"]) > 3:
-                    if 5 < d["y"] - c[k] < 12 or (template in ("ls-effect", "ds-effect") and 25 < d["y"] - c[k]):   # rev 92: or the PC's ten-line slip
+                    if 5 < d["y"] - c[k] < 12 or (template in ("ls-effect", "ds-effect") and 25 < d["y"] - c[k]):   # rev 93: or the PC's ten-line slip
                         d["raised"] = round(d["y"] - c[k], 2)   # the PC printed this card with its text box one line up
                     continue   # a raised text box (six lines, no-lore combos): text_grow moves it, from the template's line
                 d[k] = c[k]

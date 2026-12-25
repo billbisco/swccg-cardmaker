@@ -479,6 +479,11 @@ TEMPLATES["ls-jeditest-olive"] = dict(TEMPLATES["ls-jeditest-tall"], frame=("fra
     art=(243, 387, 1144, 721), title=(405, 196, 880, 100), destiny=(1308, 201, 104, 104),
     card_type=(262, 1178, 1110, 61), game_text=(308, 1306, 1046, 684), gt_size=60, gt_lh_add=-2.7, gt_grow=False)
 TEMPLATES["ls-epic-event"] = dict(TEMPLATES["objective-ls"], frame=("frames/ls-epic-event.png", 0, 0))
+# rev 92: the Virtual Block Light Epic Events drawn with an EPIC EVENT banner (Strong Is Vader, It Is The Future You See (V));
+# tools/make_epic_banner_frame.py.
+TEMPLATES["ls-epic-event-banner"] = dict(TEMPLATES["ls-epic-event"], frame=("frames/ls-epic-event-banner.png", 0, 0),
+                                         art=TEMPLATES["ls-epic-event"]["art"][:3] + (TEMPLATES["ls-epic-event"]["art"][3] - 170,),
+                                         card_type=(262, 1184, 1109, 61), game_text=(305, 1312, 1085, 692))
 # Virtual Block Missions (make_mission_frames.py): full art under the Admiral's Order title bar, tan panel at the foot
 for _sd, _D in (("ls", 324), ("ds", 336)):
     _e = dict(TEMPLATES[f"{_sd}-effect"], **_EFFECT_PRE62[_sd]); _P = 1080
@@ -599,6 +604,7 @@ TEXT_FIT = {
     "objective": {"box": (300, 1339, 1066, 663)},
     "objective-ls": {"box": (303, 1353, 1054, 651)},
     "ls-epic-event": {"box": (303, 1353, 1054, 651), "grow_max": 230},   # 230: Attack Run, the tallest printed box
+    "ls-epic-event-banner": {"box": (303, 1307, 1054, 697)},
     "epic-event": {"box": (304, 1339, 1060, 661), "grow_max": 78},   # twelve lines (Emperor's Orders, Revenge Of The Sith): 78 px, on a 61 px pitch
     "ls-jeditest-olive": {"box": (304, 1307, 1044, 683), "size": 60, "lh": 57.6},
     "ds-effect-tall": {"box": (314, 1664, 1000, 335)},
@@ -799,7 +805,7 @@ def stat_boxes(t: dict, n: int):
     """The stat boxes' interiors (x, width) as painted in the template's frame, measured on a row through their middle
     (Bill 2026-10-13: the text must sit in the printed boxes as on the Decipher cards). Dark frames: black wells;
     Light frames: grey wells right of a dark bevel. Falls back to the template's own numbers."""
-    y0 = t.get("_stats_y0", t["stats_y"])   # rev 92: a raised stat bar is the template's own, moved
+    y0 = t.get("_stats_y0", t["stats_y"])   # rev 93: a raised stat bar is the template's own, moved
     key = (t["frame"], y0)
     if key not in _EDGE_CACHE:
         fr, fx, fy = t["frame"]
@@ -2497,7 +2503,7 @@ def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
     if len(lines) < 2 or os.environ.get("CM_PC_HINTS") == "0":
         return text
     # letters, not words: the PDF text splits a word here and there ("plac e") and carries the no-Alter / no-Control icon's
-    # letter (rev 92)
+    # letter (rev 93)
     chars = lambda x: len("".join(_pc_words(x)))
     pcw = ["".join(_pc_words(l)) for l in lines]
     if "".join(pcw) != "".join(_pc_words(text)):
@@ -2522,7 +2528,7 @@ def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
         k += len(l); j = pos.get(k)
         if j is None:
             continue
-        # rev 92: signs and icons between the last word of one line and the first of the next ("(•)", "<", "▲", an inline
+        # rev 93: signs and icons between the last word of one line and the first of the next ("(•)", "<", "▲", an inline
         # icon). Signs go where the PC's line shows them; the PDF text has no icons, so one stays on the line while it fits.
         gap = []
         for i in reversed([x for x in word if start < x < j]):
@@ -2572,7 +2578,7 @@ def pc_tight_lines(text: str, p: dict) -> int:
 
 
 def pc_abbreviate(text: str) -> str:
-    """rev 92: the PC's Reserve Deck arrows in the wordings the card data spells out ("take into hand from Reserve Deck and
+    """rev 93: the PC's Reserve Deck arrows in the wordings the card data spells out ("take into hand from Reserve Deck and
     stack", "deploy from Reserve Deck two Effects", "take into hand Alter from Reserve Deck; reshuffle"): Imperial
     Stockpile, Lone Pilot, Look Sir, Droids, Combat Response, Master Kenobi print them. The same for the pilot icon with a
     second number ("(pilot) 2, 3: any combat vehicle.", Commander Igar). Used on over-long texts only."""
@@ -2587,7 +2593,7 @@ def pc_abbreviate(text: str) -> str:
 
 
 def pc_fit_text(text: str, p: dict, room: int) -> str:
-    """rev 92: what the PC did to a text of more lines than its box holds, before it touched box or type: the Reserve Deck
+    """rev 93: what the PC did to a text of more lines than its box holds, before it touched box or type: the Reserve Deck
     arrows, then LOST: / STARTING: run on in the same paragraph (You Swindled Me!, Let The Wookiee Win)."""
     if pc_card_lines(text, p) > room:
         text = pc_abbreviate(text)
@@ -2618,7 +2624,7 @@ def pc_box(p: dict, bottom: float, raise_px: float = 0, lines: int = 0) -> tuple
     css = f"font-family:PCText;font-size:{fs:.3f}px;line-height:{lh:.3f}px;letter-spacing:{p.get('track', 0) * fs / 1000:.3f}px;white-space:normal;"
     n = max(1, int((bottom - top) / lh + 0.15))   # whole lines the frame holds: the PC never squeezed the leading
     if lines > n and base + (lines - 1) * lh <= PC_LAST_LINE * PT + 136:
-        n = lines   # rev 92: the PC's own card holds this many (Missions: twelve lines, the last at 223.4 pt)
+        n = lines   # rev 93: the PC's own card holds this many (Missions: twelve lines, the last at 223.4 pt)
     return left, top, width, n * lh + 0.25 * lh, css
 
 
@@ -2730,7 +2736,7 @@ def build_html(card: dict) -> str:
             or "stats_y" in t and pc_tight_lines(card.get("game_text") or "", pcg0) > room):   # Master Kenobi: the one raised character
         # rev 74: a sixth line of game text: the PC raised banner and text box one line (Protocol Failure (V), Palace
         # Raider (V): first baseline 181.4 pt instead of 189.5 pt) rather than shrink the type
-        # rev 92: longer texts the same way (pc_raised_y): the box rises, the type keeps its size
+        # rev 93: longer texts the same way (pc_raised_y): the box rises, the type keeps its size
         # (characters, starships and vehicles: only when the text does not fit at the PC's tightest setting either)
         n_ = pc_card_lines(card.get("game_text") or "", pcg0)
         if "stats_y" in t:
@@ -2740,7 +2746,7 @@ def build_html(card: dict) -> str:
             card = dict(card, text_grow=int(round((pcg0["y"] - y_) * PT)), _pc_raised=True, _steady=n_ > 6)
     elif pcg0 and card.get("no_lore_box") and card["template"] in PC_GROW_TEMPLATES and isinstance(card.get("text_grow"), (int, float)) \
             and pc_card_lines(card.get("game_text") or "", pcg0) >= 10:
-        # rev 92: a card printed without lore box: ten lines need the PC's own tall slip, a few px over the combos' box
+        # rev 93: a card printed without lore box: ten lines need the PC's own tall slip, a few px over the combos' box
         card = dict(card, text_grow=max(card["text_grow"], int(round((pcg0["y"] - pc_raised_y(pc_card_lines(card["game_text"], pcg0), lore=False)) * PT))), _steady=True)
     if card.get("text_grow") == "auto":   # rev 90: Epic Events: the box rises one line for every line over ten
         f_ = t.get("fit") or {}
@@ -3124,7 +3130,7 @@ def build_html(card: dict) -> str:
         if pcg:   # rev 74: Virtual Legacy — the PC's own frame, size, tracking and pitch (gempdata/legacy_typeset.json)
             gx_, gy_, gw_, gh_ = t["game_text"]
             gtx_ = pc_hint_breaks(card["game_text"], pcg.get("lines"), pcg)
-            # rev 92: a captive's text starts at the top of its tall box
+            # rev 93: a captive's text starts at the top of its tall box
             l_, tp_, w_, h_, st_ = pc_box(pcg, gy_ + gh_, float(card.get("text_grow") or t.get("_text_up") or 0), gtx_.count("\u2029") + 1 if "\u2029" in gtx_ else pc_card_lines(card["game_text"], pcg) if card.get("_steady") else 0)
             if "\u2029" in gtx_:
                 w_ += 2 * PT   # the PC's own breaks: a line must never wrap early on our 0.1-0.2 pt wider words
@@ -3608,7 +3614,7 @@ def build_html(card: dict) -> str:
     .pcic > *{{flex:none;margin-left:0!important;margin-right:0!important}}
     .gt-icon{{vertical-align:-9px;margin:0 3px}}
     .steady img, .steady svg, .steady .noicon{{margin-top:-20px!important;margin-bottom:-20px!important;position:relative;top:-20px}}
-    .pctext.steady .pcic{{height:0;align-items:center;vertical-align:middle;position:relative;top:-0.06em}}   /* rev 92: on the capitals' middle line */
+    .pctext.steady .pcic{{height:0;align-items:center;vertical-align:middle;position:relative;top:-0.06em}}   /* rev 93: on the capitals' middle line */
     .pctext.steady .pcic > *{{margin-top:0!important;margin-bottom:0!important;top:0}}
     .steady b, .steady .dot, .steady .dia{{line-height:0}}   /* the bold face's other ascent made its lines a pixel taller */
     .dct .gt-icon{{transform:scaleX({1 / DC_TEXT["gt"]["k"]:.4f})}}
@@ -3698,7 +3704,7 @@ def build_html(card: dict) -> str:
         const set = (s, l, t) => { el.style.fontSize = s + 'px'; el.style.lineHeight = l + 'px'; el.style.letterSpacing = t.toFixed(2) + 'px'; };
         let done = false;
         const stepS = parseFloat(d.fitStep || 1);
-        // rev 92: an inline icon must not cost type size: it stops pushing its line down before anything shrinks
+        // rev 93: an inline icon must not cost type size: it stops pushing its line down before anything shrinks
         if (el.classList.contains('pctext') && overflows(el)) el.classList.add('steady');
         for (let s = maxS; s >= minS - 1e-6 && !done; s -= stepS) {
           let l = d.fitStep ? s * lhRatio : Math.round(s * lhRatio), t = ls0;

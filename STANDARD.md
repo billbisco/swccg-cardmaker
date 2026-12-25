@@ -2030,7 +2030,17 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     NOOOOOOOOOOOO!, Deep Hatred and Rebel Leadership; "Debris Zone (V)" in the margin strip; 15 lores; Katana's banner
     "DREADNAUGHT". Kept, because the PC's image prints it: "Leave Them To Me (Ref III)" without "(V)".
   - **Tests:** `python3 -m unittest tests.test_legacy_versions`.
-- Rev 92 (2026-12-24, swccg-guild/work#49; Bill, 24 Dec: "I think Decipher and the PC generally tried to make text bigger and
+- Rev 92 (2026-12-24): **An older Virtual Legacy version prints its own slip's number.** `card_labels.json` holds the number and
+  errata mark of the PC's card image, which is often a later printing ("E", or a sheet renumbered by one), so an original
+  version came out as "E" instead of "39" (Imperial Justice (V)) or "140E" instead of "139E" (Away Put Your Weapon (V)).
+  `print` in `tools/legacy/version_fixes.json` takes `number` and `errata_mark` ("" = none): 70 versions, each read off its
+  release-sheet slip. Only versions that are not the card's latest; the latest keep the PC image's mark. Alternate-image
+  printings without a slip of their own on hand (Galen Marek, Maris Brood, Master Qui-Gon) are left as they were.
+  - **Light Epic Events with a banner** (Strong Is Vader, It Is The Future You See (V)): the PC drew EPIC EVENT in a banner
+    between art and text box. We had none, so the scan's own banner showed inside the art window. New frame
+    `ls-epic-event-banner` (`tools/make_epic_banner_frame.py`: our Epic Event frame, our Light Effect banner), chosen by
+    `epicBanner` in fill.json.
+- Rev 93 (2026-12-24, swccg-guild/work#49; Bill, 24 Dec: "I think Decipher and the PC generally tried to make text bigger and
   fit. We also want the text to match its sister cards and not look out of place if possible."): **long Virtual Legacy texts
   are set at their sister cards' size.** Rev 90 left nine at 36-45 px and about 60 more at 50-55. Read against the PC's gifs and
   its Virtual Legacy master lists, where every one of these cards prints at 7.15-7.4 pt (59.6-61.7 px):
@@ -2053,7 +2063,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Both faces in one text:** Hidden Base and four recorded Objective versions held front and back together; split.
   - **Icons sit on the capitals' middle line** and cost no type size (`.pctext.steady .pcic`); the raised stat bar keeps its
     text inset and the picture reaches the frame.
-  - **Regression** against Rev 91: 4,526 faces of Decipher, Reflections and modern cards build the same page, and the 712
+  - **Regression** (Virtual Legacy against Rev 92, the rest against Rev 91): 4,526 faces of Decipher, Reflections and modern cards build the same page, and the 712
     faces of the 2002-08 remasters lay out the same. Of 1,220 Virtual Legacy faces, 317 change: 154 set larger, none
     smaller, the rest take the PC's line breaks or box (four lose a lore box the card never printed). None overflows; the smallest is
     58.9 px.

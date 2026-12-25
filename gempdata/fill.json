@@ -517,7 +517,9 @@
   ]
  },
  "1002_L5613": {
-  "gametext": "If you deployed only 1 location (unless it is [Coruscant], [Reflections 3], or [Special Edition]), play instead of a Starting Interrupt. ▼ Battle Plan, Do, Or Do Not, and a [Immune to Alter] Effect. Revolution, insert cards, and your [Maintenance] and [Permanent Weapon] cards are lost. You go first. Choose one: {Jedi}: Deploy on table. At start of your turn, turn all cards here face up. During your turn, may use 1 Force for each card stacked here to stack a card from hand face up here. Instead of using X Force, may turn X cards here face down. {Agent of Evil}: ▲ Luke and a site. Deploy on opponent's side of table; their total battle and duel destiny is +2."
+  "gametext": "If you deployed only 1 location (unless it is [Coruscant], [Reflections 3], or [Special Edition]), play instead of a Starting Interrupt. ▼ Battle Plan, Do, Or Do Not, and a [Immune to Alter] Effect. Revolution, insert cards, and your [Maintenance] and [Permanent Weapon] cards are lost. You go first. Choose one: {Jedi}: Deploy on table. At start of your turn, turn all cards here face up. During your turn, may use 1 Force for each card stacked here to stack a card from hand face up here. Instead of using X Force, may turn X cards here face down. {Agent of Evil}: ▲ Luke and a site. Deploy on opponent's side of table; their total battle and duel destiny is +2.",
+  "_note": "rev 92: It Is The Future You See (V) is drawn with an EPIC EVENT banner",
+  "epicBanner": true
  },
  "1009_L5356": {
   "gametext": "Deploy on Begun, The Clone War Has. Unless a card stacked here, if you control three Muunilinst locations (and opponent controls no Muunilinst locations), opponent loses 1 Force (cannot be reduced) and stacks lost card here face down (Mission complete).\n{Reward}: Your Force drains at Muunilinst locations are +1 and, once per turn, may raise your converted Muunilinst site to the top.\n{Turn The Tide}: If opponent controls two Muunilinst locations, place this Mission in Used Pile."
@@ -1201,5 +1203,9 @@
  "1003_L5833": {
   "_note": "rev 91: printed with a uniqueness dot",
   "title": "•Rebel Leadership (V)"
+ },
+ "1006_L5927": {
+  "_note": "rev 92: Strong Is Vader is drawn with an EPIC EVENT banner",
+  "epicBanner": true
  }
 }
