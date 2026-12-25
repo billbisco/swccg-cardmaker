@@ -192,7 +192,9 @@ def convert(c: dict, vs) -> dict:
         card["disc"], card["disc2"] = "republic", "ds-imperial-ring"   # Sate Pestage: Republic + Imperial discs
     if (c.get("affiliation") or "").lower() in ("alien/imperial", "imperial/alien", "alien + imperial"):
         card["disc2"] = "ds-imperial-ring"   # Arica: Alien frame + the Imperial ring
-    if "republic" in (c.get("affiliation") or "").lower() and re.search(r"[+/]", c.get("affiliation") or "") and "imperial" not in (c.get("affiliation") or "").lower():
+    if (c.get("affiliation") or "").strip().lower() == "new republic":
+        card["disc"] = "new-republic"    # rev 102: Virtual Block 8 and 9's own disc (Anakin Solo, General Bel Iblis, Jaina Solo)
+    elif "republic" in (c.get("affiliation") or "").lower() and re.search(r"[+/]", c.get("affiliation") or "") and "imperial" not in (c.get("affiliation") or "").lower():
         card["disc2"] = "republic"       # two affiliations (VS16 Senators: Rebel + Republic, Alien + Republic): frame disc + crest
     elif "republic" in (c.get("affiliation") or "").lower() and not card.get("disc2"):
         card["disc"] = "republic"        # Bardez "LS - Character - Rebel" Republic affiliation disc (Obi-Wan, Padmé (V))
