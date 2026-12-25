@@ -2040,7 +2040,21 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     between art and text box. We had none, so the scan's own banner showed inside the art window. New frame
     `ls-epic-event-banner` (`tools/make_epic_banner_frame.py`: our Epic Event frame, our Light Effect banner), chosen by
     `epicBanner` in fill.json.
-- Rev 93 (2026-12-24, swccg-guild/work#49; Bill, 24 Dec: "I think Decipher and the PC generally tried to make text bigger and
+- Rev 93 (2026-12-25): **Card-list texts of Virtual Legacy versions.** The PC card list runs "(Original concept by …)" and "(Errata
+  Text - September 9th, 2009)" on behind the game text; they are no part of it and no longer print there (`legacy_marks`; the
+  credit is its own label). It Is The Future You See (V) PC-E1 is spelled out in `version_fixes.json` (its list entry had lost
+  the breaks: "Choose one:JEDI:"). A version of an **Epic Event** now sets its steps on lines of their own like the card's
+  own text (`epic_steps`: Luminous Beings, Agent of Evil); USED: / LOST: inside a quoted Interrupt run on, as printed (The
+  Force Unleashed).
+- Rev 94 (2026-12-25): **Decipher errata versions, the rest.** 21 more entries in `decipher_errata.json` (106 in all): the
+  text-only errata whose PC D-E card or slip differs from Decipher's words by a comma, a capital or its own rewording
+  (Assault Rifle, 8D8, Hyper Escape, Luke Seeker, Hidden Base / Systems Will Slip Through Your Fingers …), each read off its
+  Glossary or FAQ entry. Mantellian Savrip is the November 1996 FAQ: "attrition and battle damage", the rest as printed.
+  Glossary typos stay ("2 force", "Also, When", "<3", "(Immune to Alter).", no stop after "power +2"). "LIGHT:" on Detention
+  Block Control Room names the half of the card, so it is not set in the text. Legendary Starfighter and Pride Of The Empire
+  take the Glossary's bullet. An Objective's back: render the same spec with `face: "back"`.
+  Printed Hidden Base / Systems Will Slip: "system(s)" is upright on both faces (rev 84 had set it in italics).
+- Rev 95 (2026-12-25, swccg-guild/work#49; Bill, 24 Dec: "I think Decipher and the PC generally tried to make text bigger and
   fit. We also want the text to match its sister cards and not look out of place if possible."): **long Virtual Legacy texts
   are set at their sister cards' size.** Rev 90 left nine at 36-45 px and about 60 more at 50-55. Read against the PC's gifs and
   its Virtual Legacy master lists, where every one of these cards prints at 7.15-7.4 pt (59.6-61.7 px):
