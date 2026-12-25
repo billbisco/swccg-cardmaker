@@ -2131,3 +2131,5 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     an opening "Immediately" on the 7 side is bold.
     Jabba's Prize versions keep the card's three paragraphs.
   - "[Block 8]", "[Episode 1]" and "[pilot]" in version texts are drawn as icons.
+  - **A recorded lore break that does not fit** is dropped: with `lore_lines` in a spec the first line could run into the
+    cut corner of a Light lore box (our Luke's Blaster Pistol (V) pictures, made again from old saved specs).

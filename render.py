@@ -668,6 +668,14 @@ LORE_CSS = {"ff": "AGLightCn", "fs": 58, "ls": 0.25, "lh": 60, "pt": 4, "ind": 6
 # indent, first-line cut for the window's bevelled corner, tracking)
 LORE_X = {"Dark": (319, 1270, 90, 0, 0.0), "Light": (326, 1290, 75, 40, 0.0)}   # 16/26 Dark, 17/21 Light exact
 
+
+def lore_line_width(line: str) -> float:
+    """Width (card px) of one line of lore in our lore face at its ordinary size."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Light.ttf"), LORE_CSS["fs"])
+    return f.getlength(re.sub(r"[*_]|\{[^}]*\}", "", line).strip())
+
+
 # Rev 84 (Decipher text setting): game text and lore as Decipher set them on its own printings (card "decipher_print").
 # Measured on printed faces (wiki hires scans 1497 px, Decipher archive / web scans 350-367 px; the wiki's 745 px gifs of
 # Decipher cards are the PC's errata re-renders and were left out), registered to our renders by the card body:
@@ -3047,6 +3055,8 @@ def build_html(card: dict) -> str:
         lx_, ly_, lw_, lh_ = t["lore"]
         tx0, rgt, ind, cut, lsp = t.get("lore_x") or LORE_X["Light" if t.get("dark_text") else "Dark"]
         lore_ = pc_hint_breaks(card["lore"], card.get("lore_lines"))   # rev 74: the printed card's own lore line breaks
+        if "\u2029" in lore_ and cut and lore_line_width(lore_.split("\u2029")[0]) + ind > rgt - tx0:
+            lore_ = card["lore"]   # rev 101: a recorded first line that would run into the cut corner (Luke's Blaster Pistol (V)): wrap it ourselves
         if "\u2029" in lore_:
             rgt += 40; cut = 0
         if dc_text(card, t) and not card.get("no_lore_box"):

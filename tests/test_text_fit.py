@@ -181,6 +181,13 @@ class TextFit(unittest.TestCase):
                      "During your deploy phase, may use 1 Force.": "During your deploy phase, may use 1 Force."}.items():
             self.assertEqual(render.pc_abbreviate(a), b)
 
+    def test_recorded_lore_line_stays_out_of_the_corner(self):
+        rest = ["Alliance from a black market dealer on Ord Mantell.", "Carried by Luke as backup for his father's lightsaber."]
+        f = self.fit("1002_L5707", want_lore=True, lore_lines=["Merr-Sonn Model 57. Part of an arms lot purchased for the"] + rest)
+        self.assertLess(f["lines"][0]["right"], 1290)
+        f = self.fit("1002_L5707", want_lore=True, lore_lines=["Merr-Sonn Model 57. Part of an arms lot purchased", "for the " + rest[0], rest[1]])
+        self.assertLess(f["lines"][0]["right"], 1235)   # a break that fits is kept
+
     def test_wrong_recorded_breaks_are_rewrapped(self):
         self.assertGreaterEqual(self.fit("12_89b")["size"], 61)
 
