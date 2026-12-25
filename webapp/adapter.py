@@ -1202,6 +1202,10 @@ def legacy_typeset(gid: str, template: str, side: str) -> dict | None:
             d = dict((fx if "character" not in template else side_tp).get("lore") or {})
         if b == "gt" and "y" not in d and d:
             d["y"] = (side_tp.get("gt") or {}).get("y", 189.5)
+        if b == "gt" and template == "ds-effect-tall":
+            # rev 97: the few combos behind this template's number print their text box raised already, and text_grow
+            # raises it too: start from the ordinary Effect's line (There Is No Try & Oppressive Enforcement (V))
+            d["y"] = (fx.get("gt") or {}).get("y", 189.5)
         for k in ("x", "w", "size", "track", "pitch", "indent", "y"):
             if c.get(k) is not None:
                 if k == "y" and b == "gt" and d.get("y") is not None and abs(c[k] - d["y"]) > 3:

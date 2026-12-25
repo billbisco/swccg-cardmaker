@@ -947,6 +947,10 @@ def game_text_html(text: str) -> str:
             # 30 x 17 px at 745 (Domain Of Evil); cut from the Game Aid icon (assets/icons/jedi-test-stone.png)
             out.append(f'<span style="white-space:nowrap"><img class="gt-icon" src="{data_uri(ASSETS / "icons/jedi-test-stone.png")}" style="height:36px;vertical-align:-1px;margin-right:6px">')
             pend[0] = True
+        elif name == "ga" and arg == "virtual" and str(card_ctx.get("set_mark") or "").startswith("vb:"):
+            # rev 97: Virtual Block cards print [Virtual] as the block's own diamond with a V (Tarkin's Bounty, Breached
+            # Defenses & Molator, Strong Is Vader ...); the ring is the Virtual Sets' icon
+            out.append(inline_set_mark("vb:V"))
         elif name == "ga":   # a Players Committee Game Aid icon (Feb 2024 reference sheet), e.g. {ga:separatist}
             gf = ASSETS / (dc_inline(arg) or f"icons/pc-gameaid-x4/{arg}.png")
             if not gf.exists() and str(arg).startswith("disc-"):   # rev 73: a printed disc of our own ({ga:disc-vader}, Virtual Block 7)
