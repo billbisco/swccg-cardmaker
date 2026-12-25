@@ -13628,7 +13628,8 @@
    "title": "•Anakin Solo",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock8-Light/large/anakinsolo.gif",
    "original_title": "Kashyyyk Operative (V)",
-   "concept_credit": "Original concept by John Moorley, 2012 EuroWorlds Qualifier"
+   "concept_credit": "Original concept by John Moorley, 2012 EuroWorlds Qualifier",
+   "lore": "*Padawan*."
   },
   "pc-legacy:5346": {
    "title": "•Antilles Maneuver & •Rebel Reinforcements",
@@ -14074,7 +14075,8 @@
   "pc-legacy:5536": {
    "title": "•General Bel Iblis",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock9-Light/large/generalbeliblis.gif",
-   "original_title": "•General Crix Madine (V)"
+   "original_title": "•General Crix Madine (V)",
+   "lore": "Insurgent *leader*. Corellian."
   },
   "pc-legacy:5537": {
    "title": "•General Bob Hudsol",

@@ -345,7 +345,7 @@ _RG = {"wide": True, "art": (134, 138, 1952, 1356), "title": (436, 214, 924, 115
        # playtest photos mapped to the card body (Local Trouble 1957 px: left x 114, y 177-508; right x 2116, y 185-521;
        # Strangle right y 197-523; the run is 12 % longer than our Decipher line: 31.5 px); drawn only when the card has a line (original playtest set 15o; Remastered prints none)
        "rg_copy": ((112, 352), (2116, 348)), "rg_copy_size": 31.5}
-# Rev 102 (approved 2026-12-25, #49 B4 / B5 / B7; Decipher's proof scans of 2001 over Bardez): the text box's edges where the proofs print
+# Rev 103 (approved 2026-12-25, #49 B4 / B5 / B7; Decipher's proof scans of 2001 over Bardez): the text box's edges where the proofs print
 # them (frames/*-proof.png, make_rg_frames.py), game text from x 347 on a 66 px pitch, coins 67 px on a 25 px step from the
 # corner. The PC's landscape (ALT) faces keep Bardez's frames (_RG_PC).
 _RG_PROOF = {"game_text": (347, 1164, 1568, 214), "gt_lh_add": 0, "coins": (1942, 1358, 25, 67)}
@@ -3326,7 +3326,7 @@ def build_html(card: dict) -> str:
     sec('coins')
     if t.get("coins") and card.get("credits"):   # Reflections Gold credit value: gold coins stacked up from the box foot
         cx_, cy_, step_, csz_ = (*t["coins"], 0)[:4]
-        # the coin itself is 53 of the picture's 57 px (Rev 102: the proofs' size)
+        # the coin itself is 53 of the picture's 57 px (Rev 103: the proofs' size)
         csz_ = f";width:{csz_ * 57 / 53:.1f}px;margin:{-csz_ * 2 / 53:.1f}px" if csz_ else ""
         for k in range(min(int(card["credits"]), 4)):
             parts.append(f'<img src="{data_uri(ASSETS / "icons/rg-coin.png")}" style="position:absolute;left:{cx_}px;top:{cy_ - k * step_}px{csz_}">')

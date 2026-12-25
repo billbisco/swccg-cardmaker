@@ -2082,7 +2082,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     smaller, the rest take the PC's line breaks or box (four lose a lore box the card never printed). None overflows; the smallest is
     58.9 px.
   - **Tests:** `python3 -m unittest tests.test_text_fit` (12).
-- Rev 97 (2026-12-25, swccg-guild/work#49; rev 96 was a draft, now rev 102): two Virtual Block errors, against the PC's gifs.
+- Rev 97 (2026-12-25, swccg-guild/work#49; rev 96 was a draft, now rev 103): two Virtual Block errors, against the PC's gifs.
   - **Dark Effect combos** (There Is No Try & Oppressive Enforcement (V), Breached Defenses & Molator, Dark Waters & Krayt Dragon
     Bones, Den Of Thieves & Special Delivery, Begin Landing Your Troops & The Dark Path): the text started over the EFFECT banner.
     The measured first line of `ds-effect-tall` is the raised box's already, and `text_grow` raised it again; it now starts from
@@ -2133,7 +2133,15 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - "[Block 8]", "[Episode 1]" and "[pilot]" in version texts are drawn as icons.
   - **A recorded lore break that does not fit** is dropped: with `lore_lines` in a spec the first line could run into the
     cut corner of a Light lore box (our Luke's Blaster Pistol (V) pictures, made again from old saved specs).
-- Rev 102 (2026-12-25, swccg-guild/work#49 AC8; approved by Bill, 2026-12-25, `docs/design-log/48-deviations.md` D3-D5; drafted as rev 96):
+- Rev 102 (2026-12-25): **[New Republic], and the backs of new Virtual Block Objectives.**
+  - **New Republic disc** (`assets/icons/disc-new-republic.png`, drawn by `tools/make_new_republic_disc.py` from the release-sheet
+    slips): red starbird on black, 15 white stars, thin gold rim. Anakin Solo, General Bel Iblis and Jaina Solo print it as their type
+    disc (they had the Republic's); inline it is the icon of We'll Handle This (V), PC-E1, which showed the words "[New Republic]".
+  - **An Objective's back names its own base card** in the bottom strip (`caption_back`, from the "_BACK" entries of
+    `card_labels.json`): eight new Objectives, among them Aggressive Negotiations "•Thrown Back (V)", Indentured To The Empire
+    "•Death Star II (V)". We printed the back's own title.
+  - Republic At War / Aggressive Negotiations prints no Episode I disc. "leader" (Bel Iblis) and "Padawan" (Anakin Solo) are bold.
+- Rev 103 (2026-12-25, swccg-guild/work#49 AC8; approved by Bill, 2026-12-25, `docs/design-log/48-deviations.md` D3-D5; drafted as rev 96):
   **Reflections Gold landscape Effects and Interrupts follow Decipher's proof scans of 2001** where they differ from Bardez's
   drawing. Measured on ten scans registered to the card's outer frame lines, master px:
   - **Text box** (B4): top edge 5-11 px lower; foot 4-7 px higher on Light, 4-5 px lower on Dark; the Light Interrupt's left

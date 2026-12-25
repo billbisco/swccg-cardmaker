@@ -108,6 +108,7 @@ INLINE = {   # GEMP's bracketed icon names in game text -> renderer tokens
     "[Immune to Sense]": "{sense}", "[Immune To Sense]": "{sense}", "[Immune To Sense.]": "{sense}", "[Immune to Control.]": "{control}", "[Immune to Control]": "{control}",
     "[Episode I]": "{episode1}", "[Light Side Force]": "{light-force}", "[Dark Side Force]": "{dark-force}",
     "[Maintenance]": "{maintenance}", "[Independent]": "{independent}", "[Grabber]": "{grabber}",
+    "[New Republic]": "{ga:disc-new-republic}",   # rev 102: the round disc, inline (We'll Handle This (V), PC-E1)
     "[Republic]": "{icon:republic}", "[Pilot]": "{icon:pilot}", "[Warrior]": "{icon:warrior}",
     "[Permanent Weapon]": "{permanent-weapon}", "[Permanent weapon]": "{permanent-weapon}", "[permanent weapon]": "{permanent-weapon}",
     "[maintenance]": "{maintenance}", "[Presence]": "{presence}", "[Nav Computer]": "{nav}",
@@ -144,6 +145,7 @@ FACTION = {"independent", "independent-starship", "trade-federation", "clone-arm
 # rev 73: a type disc printed left of the text box top of two Virtual Block 7 Missions (PC id -> icon), as printed:
 # Rebel Aces / Imperial Aces carry the Objective icon there (template match on the PC gifs, r 0.83 / 0.81)
 MISSION_DISC = {"5825": "objective", "6389": "objective"}
+NO_EP1_DISC = {"5858"}   # rev 102: Republic At War / Aggressive Negotiations (V) prints no Episode I disc on either face
 RING = {"Episode I": "episode1", "Episode VII": "episode7", "Sidious": "sidious", "Skywalker": "skywalker", "Personal Force": "personal-force"}
 LOC_ICON = {"Planet": "planet", "Interior": "interior", "Exterior": "exterior", "Mobile": "mobile",
             "Underground": "underground", "Underwater": "underwater", "Starship": "starship", "Vehicle": "vehicle",
@@ -327,6 +329,19 @@ def _img_key(u) -> str:
 
 _LABELS_BY_IMAGE: dict = {}
 _LABELS_INDEXED = [-1]   # len(PC_LABELS) when the image index was built
+
+
+_BACK_LABELS = {}
+
+
+def pc_back_label(c: dict) -> dict:
+    """Rev 102: the label entry of the card's back face ("…_BACK"), matched by the back's own PC image."""
+    if not _BACK_LABELS:
+        for k, e in PC_LABELS.items():
+            if k.endswith("_BACK") and e.get("image"):
+                _BACK_LABELS.setdefault(_img_key(e["image"]), e)
+    url = (c.get("back") or {}).get("imageUrl")
+    return (_BACK_LABELS.get(_img_key(url)) if url else None) or {}
 
 
 def pc_labels_for(c: dict) -> dict:
@@ -553,6 +568,8 @@ def _gemp_to_spec(c: dict) -> dict:
     spec["expansion_style"] = "decipher" if (sid.isdigit() and (int(sid) < 200 or int(sid) >= 1000)) or sid == "1000d" else "pc"
     spec["border"] = "white" if sid in WHITE_BORDER_SETS else "black"   # rev 76: Unlimited / Revised / Anthology printings
     rings = [RING[i] for i in icons if i in RING]
+    if c.get("legacy") and str(c.get("id")) in NO_EP1_DISC:
+        rings = [r for r in rings if r != "episode1"]
     if rings:
         spec["ring_icons"] = rings   # Episode I / VII, Sidious, Skywalker discs under the expansion sphere (A Close Race, Porg)
     if "Setup" in icons:
@@ -721,6 +738,10 @@ def _gemp_to_spec(c: dict) -> dict:
                     spec[k] = pc_shorthand(spec.get(k) or "")
             spec["title_back"] = bt
             spec["destiny_back"] = "7"
+            if c.get("legacy"):   # rev 102: a new Objective's back is pasted over another card than its front ("•Thrown Back (V)")
+                cb = pc_back_label(c).get("original_title")
+                if cb:
+                    spec["caption_back"] = cb.replace("'", "\u2019")
             return finish(spec)
         b = c.get("back") or {}
         spec["title_back"] = b.get("title") or ""

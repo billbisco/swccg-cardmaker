@@ -111,7 +111,7 @@ class TextFit(unittest.TestCase):
         self.assertEqual(len(self.fit("15_253")["lines"]), 2)   # Imperial Supply: USED and LOST on a line each
 
     def test_rg_text_starts_where_the_proofs_print_it(self):
-        # rev 102: Decipher's 2001 proofs: first letter at master x 346-356, 66 px pitch
+        # rev 103: Decipher's 2001 proofs: first letter at master x 346-356, 66 px pitch
         for gid in ("15_146o", "15_271o", "15_20o", "15_170o"):
             with self.subTest(gid):
                 f = self.fit(gid); self.check_inside(f, gid)
