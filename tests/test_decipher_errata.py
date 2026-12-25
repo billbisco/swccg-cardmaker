@@ -1,9 +1,13 @@
 """Decipher errata versions (gempdata/decipher_errata.json): each gives a marked card without a PC errata mark."""
+import os
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
+# this file loads the server first in a full run: give the renders of the other tests a folder that exists
+os.environ.setdefault("CARDMAKER_OUT", tempfile.mkdtemp()); os.environ.setdefault("CARDMAKER_DATA", tempfile.mkdtemp())
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from webapp import server  # noqa: E402
 
