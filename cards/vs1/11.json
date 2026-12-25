@@ -17,7 +17,7 @@
  "base_page": "Fusion Generator Supply Tanks (Dark)",
  "art": {
   "src": "src/vs1/11-Premiere-D-fusiongeneratorsupplytanks.gif",
-  "modern": "src/vs1/modern/11-VB1-D-fusiongeneratorsupplytanks-pre.gif"
+  "modern_unused": "src/vs1/modern/11-VB1-D-fusiongeneratorsupplytanks-pre.gif"
  },
  "id": "vs1-11",
  "virtual_set": 1,

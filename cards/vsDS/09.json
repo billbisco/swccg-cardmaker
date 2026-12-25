@@ -27,5 +27,8 @@
  "grabber": true,
  "game_text_lines": "Plays on table. Once per game, may use 1 Force to\nstack one Interrupt just played here. To play any new\nInterrupt of the same name, player must first stack it\nhere and use +1 Force for each Interrupt in stack,\neven if Interrupt is normally free.",
  "caption_drop": 52.2,
- "number_drop": 51.7
+ "number_drop": 51.7,
+ "ring_icons": [
+  "episode1"
+ ]
 }

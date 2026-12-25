@@ -30,7 +30,7 @@
  "base_page": "Owen Lars (Original)",
  "art": {
   "src": "src/vs15/21-Premiere-L-owenlars.gif",
-  "modern": "src/vs15/modern/21-VB1-L-owenlars-pre.gif"
+  "modern_unused": "src/vs15/modern/21-VB1-L-owenlars-pre.gif"
  },
  "id": "vs15-21",
  "virtual_set": 15,

@@ -2093,3 +2093,21 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **2002-08 remasters: the picture fills the frame's window.** `build_vs.convert` now sets `art_cover_hole`, as the web card
     maker does. Before, the art box left a black strip inside the frame: 17 px (of 1632) at the left and 20 px at the foot of
     Light characters, 9-15 px at the sides of Effects, Interrupts, Dark characters and Dark shields. The printed cards have none.
+- Rev 99 (2026-12-25, swccg-guild/work#49, #71): **the 2002-08 remasters keep the top half of the printed card** (the rule at the top of
+  this file). 135 remasters, up to five of each frame type, compared at full size with the printed Decipher cards:
+  - **Set sphere and copyright line** (`dc_top`, set by `build_vs.convert` for our remasters): where Decipher printed them, as on
+    Decipher's own cards since rev 84 (`DC_PRINT`, `DC_TOP`): the sphere 56 px in its black hole (was 62-70 px, bare), the line in
+    Decipher's setting; black on creatures and sites (was white); on systems in two halves, with the base card's sphere. Light
+    Objectives and Epic Events print the line in white (was black on purple, hardly legible).
+  - **Whole picture:** on Episode I era bases (`art_trim`) pale scenery was taken for the frame and up to 15 % cut off each side
+    (We'll Handle This lost its feet); on remasters the trim is now at most 3 %.
+  - **Better picture source** for 52 cards: Decipher's 745 px scan instead of the PC's 350 px picture (green and yellow casts: Han
+    Seeker, Laser Gate), or Decipher's 350 px scan where the PC's picture ends above the window's foot (a red, cyan or grey strip:
+    Expand The Empire, Affect Mind). The PC's picture stays in the card file as `modern_unused`.
+  - **Creature titles** black, as Decipher and the PC print them (were white).
+  - **Discs:** Episode I on eleven cards that print it (A Tragedy Has Occurred, Fanfare, seven sites ...); the Imperial disc on Arica
+    and Mara Jade, The Emperor's Hand.
+  - **Admiral's Orders:** the scan mapped to its own card edge, so the old text box and copyright line no longer show beside ours.
+  - **Light droids:** the wide stat box shows the frame's own silver (was flat grey). All Light droid cards.
+  - **Tall text boxes** (`grown_frame`): no step of colour in the side bars. All cards with a raised text box.
+  - After Her! prints double quotation marks; _Firespray_ in italics on Slave I.

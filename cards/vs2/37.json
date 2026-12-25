@@ -17,7 +17,7 @@
  "base_page": "Imperial Reinforcements",
  "art": {
   "src": "src/vs2/37-Premiere-D-imperialreinforcements.gif",
-  "modern": "src/vs2/modern/37-VB1-D-imperialreinforcements-pre.gif"
+  "modern_unused": "src/vs2/modern/37-VB1-D-imperialreinforcements-pre.gif"
  },
  "id": "vs2-37",
  "virtual_set": 2,

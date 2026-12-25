@@ -23,7 +23,7 @@
  "base_page": "Expand The Empire",
  "art": {
   "src": "src/vs16/44-Premiere-D-expandtheempire.gif",
-  "modern": "src/vs16/modern/44-VB5-D-expandtheempire-pre.gif"
+  "modern_unused": "src/vs16/modern/44-VB5-D-expandtheempire-pre.gif"
  },
  "grabber": false,
  "game_text_lines": "Deploy on Senate. May raise your converted Senate\nto the top. Jedi here are politics +4. While your total\npolitics here > 5, at battlegrounds where you have an\nImperial, your Force drains and battle destiny draws\nare +1. Your aliens (except Mara), senators, Maul,\nand {independent} starships are lost. {alter}",

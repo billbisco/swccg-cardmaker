@@ -17,7 +17,7 @@
  "base_page": "Affect Mind",
  "art": {
   "src": "src/vs2/01-Premiere-L-affectmind.gif",
-  "modern": "src/vs2/modern/01-VSh-L-affectmind-pre.gif"
+  "modern_unused": "src/vs2/modern/01-VSh-L-affectmind-pre.gif"
  },
  "id": "vs2-01",
  "virtual_set": 2,

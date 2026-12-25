@@ -40,7 +40,7 @@
  "base_page": "Blast The Door, Kid! (Original)",
  "art": {
   "src": "src/vs16/09-ANH-L-blastthedoorkid.gif",
-  "modern": "src/vs16/modern/09-VB5-L-clonetrooper-pre.gif"
+  "modern_unused": "src/vs16/modern/09-VB5-L-clonetrooper-pre.gif"
  },
  "ring_icons": [
   "episode1"

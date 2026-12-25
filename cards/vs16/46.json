@@ -35,7 +35,7 @@
  "base_page": "Emperor's Power",
  "art": {
   "src": "src/vs16/46-DS2-D-emperorspower.gif",
-  "modern": "src/vs16/modern/46-VB5-D-lordsidious-pre.gif"
+  "modern_unused": "src/vs16/modern/46-VB5-D-lordsidious-pre.gif"
  },
  "id": "vs16-46",
  "virtual_set": 16,

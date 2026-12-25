@@ -17,7 +17,7 @@
  "base_page": "Emergency Deployment",
  "art": {
   "src": "src/vs2/31-Premiere-D-emergencydeployment.gif",
-  "modern": "src/vs2/modern/31-VB1-D-emergencydeployment-pre.gif"
+  "modern_unused": "src/vs2/modern/31-VB1-D-emergencydeployment-pre.gif"
  },
  "id": "vs2-31",
  "virtual_set": 2,

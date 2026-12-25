@@ -17,7 +17,7 @@
  "base_page": "Obi-Wan's Cape",
  "art": {
   "src": "src/vs2/16-Premiere-L-obiwanscape.gif",
-  "modern": "src/vs2/modern/16-VB1-L-obiwanscape-pre.gif"
+  "modern_unused": "src/vs2/modern/16-VB1-L-obiwanscape-pre.gif"
  },
  "id": "vs2-16",
  "virtual_set": 2,

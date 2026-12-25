@@ -159,7 +159,7 @@ TEMPLATES = {
         "stats_wide": (620, 720), "game_text": (354, 1660, 932, 326),
         "deploy": (201, 1832, 48, 80), "forfeit": (201, 1936, 48, 82),
         "icon_slots": [(1367, 1653), (1367, 1757)], "set_icon_abs": (1372, 1935),
-        "expansion_ring": (1380, 397), "expansion_size": 70, "copyright_x": 1428, "dark_text": True, "stats_wide_fill": "#c9c9cb",
+        "expansion_ring": (1380, 397), "expansion_size": 70, "copyright_x": 1428, "dark_text": True, "stats_wide_fill": "transparent",   # rev 99: the frame has its own wide silver box
         "stats_row3": ("frames/ls-stats-row3.png", 285, 1488), "stats_row3_boxes": [(311, 269), (630, 263), (944, 403)],
     },
     "ls-shield": {
@@ -1163,6 +1163,8 @@ def art_crop(card: dict, win=None, tag: str = "") -> str:
         # the silver band and the mapped edge)
         def innermost(lines, n):
             cut = 0
+            if card.get("dc_top"):   # rev 99: pale scenery (sky, walls, robes) is no frame: up to 15 % of the picture was cut off
+                n = max(2, round(n * 0.2))
             for i in range(n):
                 if silver(lines(i)): cut = i + 1
             return cut
@@ -1571,7 +1573,10 @@ def grown_frame(card: dict, t: dict, fr: Path, fx: int, fy: int):
             rows.append(band if len(rows) % 2 == 0 else band[::-1])
         G[e:gy + 30] = np.concatenate(rows)[:gy + 30 - e]
     elif D:
-        G[e:gy + 30] = np.array(Image.fromarray(F[gy + 40:gy + gh - 40]).resize((F.shape[1], gy + 30 - e), Image.LANCZOS))
+        # rev 99: the side bars' own rows, down and back up again, so both joins meet the row they came from (the stretched
+        # band ended in a visible step of colour beside the text)
+        n_ = gy + 30 - e; tri = np.minimum(np.arange(n_), n_ - 1 - np.arange(n_))
+        G[e:gy + 30] = F[gy + 30 + np.minimum(tri, gh - 70)]
     G[gy + 30:] = F[gy + 30:]
     if card.get("no_lore_box") and t.get("lore") and t.get("combo_corners"):
         G = combo_corners(G, top, t["combo_corners"])   # rev 84: as printed (Reflections II / Coruscant combos, PC reissues)
@@ -2718,9 +2723,25 @@ def decipher_toned(fr: Path, side: str, disc, circle) -> Path:
     return out
 
 
+# rev 99: remaster template -> the DC_PRINT entry of the printed card under the slip
+DC_TOP = {"creature": "creature-dc", "ds-character-droid": "ds-character-droid-dc", "ls-character-droid": "ls-character-droid-dc",
+          "ls-shield-fade": "ls-effect", "ds-shield-fade": "ds-effect", "ls-shield-dc-slip": "ls-shield-dc"}
+
+
 def build_html(card: dict) -> str:
     t = TEMPLATES[card["template"]]
-    if card.get("decipher_print") and DC_PRINT.get(card["template"]):
+    if card.get("dc_top") and DC_TOP.get(card["template"], card["template"]) in DC_PRINT:
+        # rev 99: a 2002-08 slip covers only the lower half of a printed Decipher card, so our remasters carry the sphere in its
+        # hole and the copyright line where Decipher printed them (DC_PRINT, as on Decipher's own cards)
+        d_ = DC_PRINT[DC_TOP.get(card["template"], card["template"])]
+        t = dc_template(t, {k: v for k, v in d_.items() if k != "ep1"})
+        if d_.get("ep1") and "episode1" in (card.get("ring_icons") or []):
+            t = dc_template(t, d_["ep1"])
+        if card["template"] == "creature":
+            t = dict(t, title_ink="#000")   # Decipher and the PC print creature titles in black
+        elif card["template"] == "ds-admirals-order":
+            t = dict(t, dc_sphere=(1415, 414, 56))   # over the scan's own (Nothing Can Get Through Our Shield), clear of its Episode I disc
+    elif card.get("decipher_print") and DC_PRINT.get(card["template"]):
         t = dc_template(t, {k: v for k, v in DC_PRINT[card["template"]].items() if k != "ep1"})   # rev 84: sphere and copyright line where Decipher printed them
         if DC_PRINT[card["template"]].get("ep1") and "episode1" in (card.get("ring_icons") or []):
             t = dc_template(t, DC_PRINT[card["template"]]["ep1"])   # rev 84: Episode I-era sites
@@ -3270,7 +3291,7 @@ def build_html(card: dict) -> str:
         if t.get("expansion_halo"):   # rev 84: the frame's ring round the combo sphere (Light: red paint; Dark: lighter rim)
             hc_, hp_ = t["expansion_halo"]
             parts.append(f'<div style="position:absolute;left:{x - hp_}px;top:{y - hp_}px;width:{sz + 2 * hp_}px;height:{sz + 2 * hp_}px;border-radius:50%;background:{hc_}"></div>')
-        if t.get("dc_sphere") and card.get("decipher_print"):
+        if t.get("dc_sphere") and (card.get("decipher_print") or card.get("dc_top")):
             # rev 84: Decipher's printed sphere: the disc (its own dark rim included) in a hole only 1 px wider, the
             # frame's light bevel showing round it (measured on 120 printed scans, see DC_PRINT)
             cx_, cy_, d_ = t["dc_sphere"]
@@ -3296,7 +3317,7 @@ def build_html(card: dict) -> str:
     if card.get("expansion_icon") and t.get("system_ring") and card.get("draw_system_ring"):
         # systems keep the scan whole (its own sphere included): drawn only when asked (card maker: no scan, or a new set)
         x, y, sz = t["system_ring"]
-        if card.get("decipher_print") and t.get("dc_system_ring"):
+        if (card.get("decipher_print") or card.get("dc_top")) and t.get("dc_system_ring"):
             x, y, sz = t["dc_system_ring"]   # rev 84: where the printed systems carry it (Light systems, sets 1-9)
             if card.get("side") == "Dark" and t.get("dc_system_ring_dark"):
                 x, y, sz = t["dc_system_ring_dark"]   # rev 84: Dark systems (the layer is turned 180° afterwards)
@@ -3319,7 +3340,7 @@ def build_html(card: dict) -> str:
         ic_ = card["expansion_icon"]
         if "episode1" in (card.get("ring_icons") or []) and card.get("set_mark"):
             ic_ = "icons/inline-episode1.png"   # PC Episode I systems print the circled Episode I icon there (Naboo (V))
-        if card.get("decipher_print") and t.get("dc_system_ring") and ic_ in DC_SPHERE_ZOOM:
+        if (card.get("decipher_print") or card.get("dc_top")) and t.get("dc_system_ring") and ic_ in DC_SPHERE_ZOOM:
             parts.append(dc_sphere_img(ic_, x + sz / 2, y + sz / 2, sz, system=True))   # rev 84: Coruscant's gold rim at the edge
         else:
             parts.append(f'<img src="{data_uri(ASSETS / ic_)}" style="position:absolute;left:{x}px;top:{y}px;width:{sz}px;height:{sz}px">')
@@ -3382,7 +3403,7 @@ def build_html(card: dict) -> str:
         txt = copy_txt
         cut = txt.find("TM, ®")
         halves = (txt[:cut].strip(), txt[cut:].strip()) if cut > 0 else (txt, "")
-        dc_ = card.get("decipher_print")
+        dc_ = card.get("decipher_print") or card.get("dc_top")
         boxes_ = t["copyright_split"]
         if dc_ and t.get("dc_split"):   # rev 84: the two halves where Decipher printed them (centre x, y)
             boxes_ = [(x_ - 18, y_ - 210, 36, 420) for x_, y_ in t["dc_split"]]
@@ -3404,7 +3425,7 @@ def build_html(card: dict) -> str:
                 rot_ = "90deg" if k_ == 0 else "-90deg"
                 parts.append(f'<div class="copy" style="position:absolute;left:{cx - 30:g}px;top:{cy - 400:g}px;width:60px;height:800px">'
                              f'<div class="copyin dccopy" style="color:#fff;font-size:{t.get("rg_copy_size", DC_COPY["size"])}px;transform:rotate({rot_}) scaleX({DC_COPY["cond"]})">{dc_copy_html(part)}</div></div>')
-    elif copy_txt and t.get("dc_copy") and card.get("decipher_print") and not (t.get("dc_copy_unless_scan") and card.get("art_scan")):
+    elif copy_txt and t.get("dc_copy") and (card.get("decipher_print") or card.get("dc_top")) and not (t.get("dc_copy_unless_scan") and card.get("art_scan")):
         # rev 84: Decipher's typesetting of the line (taller, condensed, full-size circled © and ®), centred on dc_copy;
         # full-art Admiral's Orders print it over the picture (a scan already carries it: dc_copy_unless_scan)
         dcx, dcy = t["dc_copy"]
@@ -3417,7 +3438,7 @@ def build_html(card: dict) -> str:
         if card.get("copyright_dxy"):   # rev 84: a printing's own offset of the line (Tatooine's Light Epic Events)
             cx, cy = cx + card["copyright_dxy"][0], cy + card["copyright_dxy"][1]
         # rev 84: a Decipher card keeps the template's place but takes Decipher's typesetting (full-size ®)
-        dc_ = card.get("decipher_print")
+        dc_ = card.get("decipher_print") or card.get("dc_top")
         ink_ = f' style="color:{card["copyright_ink"]}"' if card.get("copyright_ink") else ""   # rev 84: Tatooine's Light Epic Events print white
         parts.append(f'<div class="copy" style="position:absolute;left:{cx}px;top:{cy}px;width:{cw}px;height:{ch}px">'
                      f'<div class="copyin{" dccopy" if dc_ else ""}"{ink_}>{dc_copy_html(copy_txt) if dc_ else esc(copy_txt)}</div></div>')

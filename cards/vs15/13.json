@@ -26,7 +26,7 @@
  "base_page": "M-HYD 'Binary' Droid",
  "art": {
   "src": "src/vs15/13-ANH-L-mhydbinarydroid.gif",
-  "modern": "src/vs15/modern/13-VB1-L-il19-pre.gif"
+  "modern_unused": "src/vs15/modern/13-VB1-L-il19-pre.gif"
  },
  "id": "vs15-13",
  "virtual_set": 15,

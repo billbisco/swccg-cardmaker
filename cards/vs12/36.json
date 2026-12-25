@@ -21,7 +21,7 @@
  "base_page": "Laser Gate",
  "art": {
   "src": "src/vs12/36-ANH-D-lasergate.gif",
-  "modern": "src/vs12/modern/36-VB4-D-lasergate-pre.gif"
+  "modern_unused": "src/vs12/modern/36-VB4-D-lasergate-pre.gif"
  },
  "notes": "Restricted (••), as printed. Banner DEVICE. Curly apostrophes in opponent’s. Lore matches the 745 px scan. Copyright 1996 legible on the 745 px scan (ANH-D-lasergate.gif, printed text — not tagged errata). Modern: VB4 only (-pre, 350 px).",
  "game_text_lines": "Deploy between two non-exterior Death Star sites.\nUnless aboard a Lift Tube, for opponent’s character to\npass opponent must first lose 1 Force. At adjacent sites:\nweapon destiny draws are -1, your Force generation may\nnot be limited, and opponent’s characters are deploy +2."

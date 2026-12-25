@@ -17,7 +17,7 @@
  "base_page": "He Is Not Ready",
  "art": {
   "src": "src/vs11/23-Dagobah-D-heisnotready.gif",
-  "modern": "src/vs11/modern/23-VB4-D-heisnotready-pre.gif"
+  "modern_unused": "src/vs11/modern/23-VB4-D-heisnotready-pre.gif"
  },
  "id": "vs11-23",
  "virtual_set": 11,

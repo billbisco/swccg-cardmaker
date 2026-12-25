@@ -17,7 +17,7 @@
  "base_page": "Imperial Domination",
  "art": {
   "src": "src/vs4/39-Hoth-D-imperialdomination.gif",
-  "modern": "src/vs4/modern/39-VB2-D-imperialdomination-pre.gif"
+  "modern_unused": "src/vs4/modern/39-VB2-D-imperialdomination-pre.gif"
  },
  "id": "vs4-39",
  "virtual_set": 4,

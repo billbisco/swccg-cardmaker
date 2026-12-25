@@ -21,7 +21,7 @@
  "base_page": "Cane Adiss (Original)",
  "art": {
   "src": "src/vs8/29-JP-D-caneadiss.gif",
-  "modern": "src/vs8/modern/29-VB3-D-caneadiss-pre.gif"
+  "modern_unused": "src/vs8/modern/29-VB3-D-caneadiss-pre.gif"
  },
  "notes": "UNIQUENESS: the slip heading and caption print '•Cane Adiss (V)' (unique), but the printed card has no dot (wiki: Unrestricted) — title kept as printed (no dot), caption as the slip prints it (STANDARD: heading differs from printed card). Banner IMMEDIATE EFFECT with NO grabber box → grabber false (printed base is already an Immediate Effect). Red circle-slash C at the end → {control}. Slip text matches the stub. Lore matches the wiki and both scans. The wiki's default 'Cane Adiss' page is the Glossary Supplement wording; printed face = 'Cane Adiss (Original)'. Art: the 745 px JP-D-caneadiss.gif is tagged D-E1 (errata face) — art only; printed face JP-D-caneadiss-decipher-archive.gif (350 px, photo on white page) also downloaded. Copyright 1998 legible. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
  "grabber": false,

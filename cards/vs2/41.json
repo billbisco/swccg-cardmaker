@@ -17,7 +17,7 @@
  "base_page": "Local Trouble",
  "art": {
   "src": "src/vs2/41-Premiere-D-localtrouble.gif",
-  "modern": "src/vs2/modern/41-VB1-D-localtrouble-pre.gif"
+  "modern_unused": "src/vs2/modern/41-VB1-D-localtrouble-pre.gif"
  },
  "id": "vs2-41",
  "virtual_set": 2,

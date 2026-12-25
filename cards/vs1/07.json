@@ -17,7 +17,7 @@
  "base_page": "Assault Rifle",
  "art": {
   "src": "src/vs1/07-Premiere-D-assaultrifle.gif",
-  "modern": "src/vs1/modern/07-VB1-D-assaultrifle-pre.gif"
+  "modern_unused": "src/vs1/modern/07-VB1-D-assaultrifle-pre.gif"
  },
  "id": "vs1-07",
  "virtual_set": 1,

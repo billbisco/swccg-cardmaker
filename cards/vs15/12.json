@@ -17,7 +17,7 @@
  "base_page": "Hidden Base / Systems Will Slip Through Your Fingers",
  "art": {
   "src": "src/vs15/12-SE-L-hiddenbase.gif",
-  "modern": "src/vs15/modern/12-VB4-L-hiddenbase-pre.gif"
+  "modern_unused": "src/vs15/modern/12-VB4-L-hiddenbase-pre.gif"
  },
  "id": "vs15-12",
  "virtual_set": 15,
@@ -29,7 +29,7 @@
  "destiny_back": "7",
  "art_back": {
   "src": "src/vs15/12-SE-L-systemswillslipthroughyourfingers.gif",
-  "modern": "src/vs15/modern/12-VB4-L-systemswillslipthroughyourfingers-pre.gif"
+  "modern_unused": "src/vs15/modern/12-VB4-L-systemswillslipthroughyourfingers-pre.gif"
  },
  "notes": "Sheet group: Rebel Cell. Objective, two slips: front 12-Hidden_Base.png (heading/strip 'Hidden Base (V)'), back 12b-Hidden_Base.png (heading/strip 'Systems Will Slip Through Your Fingers (V)', same number 12). Non-unique (no dot). Front: the first three lines (deploy + Choose) are italic; bold lead words For/While/Flip; back: bold While/Flip. Inline icons (zoomed): front line 1 gold sphere before 'Hidden Landing Site' = the VS15 set sphere itself (identical to the slip's own set symbol; Rebel Cell - Hidden Landing Site is VS15 #22) → {ovs}; 'Alien/' + blue square with spoked wheel = Independent → {independent} (GEMP '[Independent Starship]'); 'Republic/' + square lavender tile with the silver crest = {icon:republic-square} (GEMP '[Republic]'). Back line 4: plain silver/white sphere before 'artillery weapons' = the Hoth expansion icon (matches assets/icons/set-hoth-grainy.png; GEMP Legacy text '[Hoth] artillery weapons') → {set:hoth}. Stub differences: stub reads the front {ovs} as 'Rebel' ('Rebel Hidden Landing Site') and the back Hoth icon as 'Rebel artillery weapons' — both wrong; ▼/▲ expanded on the stub. Base: Special Edition Objective 'Hidden Base / Systems Will Slip Through Your Fingers' (printed page; Errata/PC Errata pages also exist). Objectives have no lore. Destiny: front 0, back 7 (wiki base). Base scans SE-L-hiddenbase.gif and SE-L-systemswillslipthroughyourfingers.gif are 745 px; copyright '© LUCASFILM LTD. & TM. TM, ® & © 1998 DECIPHER INC.' legible on both. Modern: Virtual Block 4 -pre files (348/347 px) for both faces (no V0/V<N> 745 remake on the wiki).",
  "game_text_lines": "_Deploy a planet system (with {ovs} Hidden Landing Site\nthere) and Uncharted Settlements. Choose: Rebel/Rebel\nstarship, Alien/{independent} starship, or Republic/{icon:republic-square} starship._\n*For* remainder of game, you may not deploy cards with\nability except vehicles, Jedi Masters, and the pair you\nchose. Once per turn, may ▼ a battleground system.\n*While* this side up, once per turn, may ▼ a Rebel Cell\nsite or a character (of ability-2 or -3) to a Rebel Cell site.\n*Flip* this card if you occupy three Rebel Cell sites (and\nopponent controls no Rebel Cell sites).",
