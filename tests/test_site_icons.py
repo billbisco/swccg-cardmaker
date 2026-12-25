@@ -1,4 +1,4 @@
-"""Rev 105: the order of a virtual site's icon boxes, from the outside in, as its picture prints them.
+"""Rev 107: the order of a virtual site's icon boxes, from the outside in, as its picture prints them.
 
     python3 -m unittest tests.test_site_icons
 """

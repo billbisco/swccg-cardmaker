@@ -147,7 +147,7 @@ FACTION = {"independent", "independent-starship", "trade-federation", "clone-arm
 MISSION_DISC = {"5825": "objective", "6389": "objective"}
 NO_EP1_DISC = {"5858"}   # rev 102: Republic At War / Aggressive Negotiations (V) prints no Episode I disc on either face
 RING = {"Episode I": "episode1", "Episode VII": "episode7", "Sidious": "sidious", "Skywalker": "skywalker", "Personal Force": "personal-force"}
-# rev 105: virtual sites that print their icon boxes in another order than the rule, or other icons than the card data has;
+# rev 107: virtual sites that print their icon boxes in another order than the rule, or other icons than the card data has;
 # from the outside in, read off the Players Committee's pictures
 SITE_ICONS = {
     "1003_L5512": ("planet", "interior", "exterior"),             # Endor: Ewok Village (V), Virtual Block 3
@@ -679,11 +679,11 @@ def _gemp_to_spec(c: dict) -> dict:
         # icon boxes are drawn right to left from the list: scomp outermost, then planet, then the rest (Docking Bay 94)
         li = [LOC_ICON[i] for i in reversed(icons) if i in LOC_ICON]
         li.sort(key=lambda k: {"scomp": 0, "planet": 1}.get(k, 2))
-        if "mobile" in li and "starship" in li:   # every set since rev 105
+        if "mobile" in li and "starship" in li:   # every set since rev 107
             # rev 84: Decipher prints the mobile icon outside the starship icon (Executor: Comm Station, Home One: War
             # Room, Star Destroyer: Launch Bay, Blockade Flagship: Bridge); GEMP lists them either way round
             li.remove("mobile"); li.insert(li.index("starship"), "mobile")
-        if "exterior" in li and "interior" in li:   # every set since rev 105
+        if "exterior" in li and "interior" in li:   # every set since rev 107
             # rev 84 (sites 2): Decipher prints the exterior icon outside the interior one (Hoth: Echo Docking Bay,
             # Death Star: Docking Bay 327, Executor: Docking Bay, Star Destroyer: Launch Bay); GEMP lists them either way
             li.remove("exterior"); li.insert(li.index("interior"), "exterior")
