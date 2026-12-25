@@ -1,6 +1,10 @@
 {
- "_doc": "Fixes laid over the Virtual Legacy version record (legacy-versions-v4.json) when build_versions.py writes gempdata/legacy_versions.json (STANDARD rev 91). texts: version id -> {from: the record's words, text: the same words with the inline icons put back, read off the printed slip (or the PC card image where the sheet has no text)}; an entry whose text equals from only says that nothing is missing. An entry is skipped with a warning when the record's text is neither. print: version id -> what that version printed besides its text (card_type = the banner, stats = the stat boxes by the label they replace).",
+ "_doc": "Fixes laid over the Virtual Legacy version record (legacy-versions-v4.json) when build_versions.py writes gempdata/legacy_versions.json (STANDARD rev 91). texts: version id -> {from: the record's words, text: the same words with the inline icons put back, read off the printed slip (or the PC card image where the sheet has no text)}; an entry whose text equals from only says that nothing is missing. An entry is skipped with a warning when the record's text is neither. print: version id -> what that version printed besides its text (card_type = the banner, stats = the stat boxes by the label they replace, number = the slip number at the margin strip's right end, errata_mark = the mark there, empty when the slip prints none).",
  "print": {
+  "1210_38@printed-2009-12-07": {
+   "number": "39",
+   "errata_mark": ""
+  },
   "1210_80@printed-2009-12-07": {
    "stats": {
     "ARMOR": [
@@ -9,14 +13,245 @@
     ]
    }
   },
-  "1220_156@printed-2009-12-07": {
-   "card_type": "OUT OF PLAY INTERRUPT"
+  "1220_111@printed-2009-12-07": {
+   "number": "112",
+   "errata_mark": ""
   },
-  "1220_160@printed-2009-12-07": {
-   "card_type": "OUT OF PLAY INTERRUPT"
+  "1220_121@printed-2009-12-07": {
+   "number": "121",
+   "errata_mark": ""
+  },
+  "1220_128@printed-2009-12-07": {
+   "number": "128",
+   "errata_mark": ""
+  },
+  "1220_138@printed-2009-12-07": {
+   "number": "137E"
+  },
+  "1220_139@printed-2009-12-07": {
+   "number": "139E"
   },
   "1220_156@cardlist-strict-2012-07-21": {
    "card_type": "OUT OF PLAY INTERRUPT"
+  },
+  "1220_156@printed-2009-12-07": {
+   "card_type": "OUT OF PLAY INTERRUPT",
+   "number": "156",
+   "errata_mark": ""
+  },
+  "1220_160@printed-2009-12-07": {
+   "card_type": "OUT OF PLAY INTERRUPT",
+   "number": "160E",
+   "errata_mark": ""
+  },
+  "1220_169@printed-2009-12-07": {
+   "number": "169",
+   "errata_mark": ""
+  },
+  "1220_35@printed-2009-12-07": {
+   "number": "35",
+   "errata_mark": ""
+  },
+  "1220_62@printed-2009-12-07": {
+   "number": "62E"
+  },
+  "1220_72@printed-2009-12-07": {
+   "number": "72E",
+   "errata_mark": ""
+  },
+  "1230_55@printed-2009-12-07": {
+   "number": "55E"
+  },
+  "1230_7@printed-2009-12-07": {
+   "number": "07E",
+   "errata_mark": ""
+  },
+  "1240_112@original-current-2009-12-07": {
+   "number": "109E",
+   "errata_mark": ""
+  },
+  "1240_17@original-current-2009-12-07": {
+   "number": "16"
+  },
+  "1240_26@printed-2009-12-07": {
+   "number": "25E"
+  },
+  "1240_2@printed-2009-12-07": {
+   "number": "02"
+  },
+  "1240_3@printed-2009-12-07": {
+   "number": "02AI"
+  },
+  "1240_40@printed-2009-12-07": {
+   "number": "37"
+  },
+  "1240_58@printed-2009-12-07": {
+   "number": "57",
+   "errata_mark": ""
+  },
+  "1240_59@printed-2009-12-07": {
+   "number": "58"
+  },
+  "1240_64@printed-2009-12-07": {
+   "number": "63"
+  },
+  "1240_66@original-current-2009-12-07": {
+   "number": "67"
+  },
+  "1240_78@printed-2009-12-07": {
+   "number": "77E"
+  },
+  "1240_81@printed-2009-12-07": {
+   "number": "83E"
+  },
+  "1240_8@printed-2009-12-07": {
+   "number": "04"
+  },
+  "1240_91@original-current-2009-12-07": {
+   "number": "91E"
+  },
+  "1240_94@printed-2009-12-07": {
+   "number": "93E"
+  },
+  "1250_15@printed-2009-12-07": {
+   "number": "13"
+  },
+  "1250_26@printed-2009-12-07": {
+   "number": "26",
+   "errata_mark": ""
+  },
+  "1250_28@printed-2009-12-07": {
+   "number": "28E",
+   "errata_mark": ""
+  },
+  "1250_33@printed-2009-12-07": {
+   "number": "33E"
+  },
+  "1250_41@printed-2009-12-07": {
+   "number": "41"
+  },
+  "1250_44@printed-2009-12-07": {
+   "number": "45",
+   "errata_mark": ""
+  },
+  "1250_82@printed-2009-12-07": {
+   "number": "79",
+   "errata_mark": ""
+  },
+  "1250_8@original-current-2009-12-07": {
+   "number": "11"
+  },
+  "1261_34@printed-2009-09-04": {
+   "number": "34"
+  },
+  "1261_42@printed-2009-09-04": {
+   "number": "45"
+  },
+  "1261_45@printed-2009-09-04": {
+   "number": "46"
+  },
+  "1261_46@printed-2009-09-04": {
+   "number": "47"
+  },
+  "1261_65@printed-2009-09-04": {
+   "number": "63",
+   "errata_mark": ""
+  },
+  "1261_83@printed-2009-09-04": {
+   "number": "82"
+  },
+  "1261_90@printed-2009-09-04": {
+   "number": "92",
+   "errata_mark": ""
+  },
+  "1262_7@printed-2009-12-07": {
+   "number": "2 • 09",
+   "errata_mark": ""
+  },
+  "1263_10@printed-2010-03-15": {
+   "number": "3•10E"
+  },
+  "1263_7@printed-2010-03-15": {
+   "number": "3•08"
+  },
+  "1271_10@printed-2010-06-18": {
+   "number": ""
+  },
+  "1271_11@printed-2010-06-18": {
+   "number": ""
+  },
+  "1271_12@printed-2010-06-18": {
+   "number": ""
+  },
+  "1271_17@first-printing-2010-06-18": {
+   "number": ""
+  },
+  "1271_18@printed-2010-06-18": {
+   "number": ""
+  },
+  "1271_19@printed-2010-06-18": {
+   "number": ""
+  },
+  "1271_2@printed-2010-06-18": {
+   "number": "",
+   "errata_mark": ""
+  },
+  "1271_31@printed-2010-06-18": {
+   "number": ""
+  },
+  "1271_39@printed-2010-06-18": {
+   "number": "",
+   "errata_mark": ""
+  },
+  "1271_3@printed-2010-06-18": {
+   "number": ""
+  },
+  "1271_40@first-printing-2010-06-18": {
+   "number": ""
+  },
+  "1271_41@printed-2010-06-18": {
+   "number": ""
+  },
+  "1271_6@printed-2010-06-18": {
+   "number": ""
+  },
+  "1271_8@printed-2010-06-18": {
+   "number": ""
+  },
+  "1272_22@printed-2010-12-15": {
+   "number": "",
+   "errata_mark": ""
+  },
+  "1272_23@printed-2010-12-15": {
+   "number": "",
+   "errata_mark": ""
+  },
+  "1272_26@printed-2010-12-15": {
+   "number": ""
+  },
+  "1272_5@printed-2010-12-15": {
+   "number": "",
+   "errata_mark": ""
+  },
+  "1273_19@printed-2011-06-03": {
+   "number": "",
+   "errata_mark": ""
+  },
+  "1273_36@printed-2011-06-03": {
+   "number": "",
+   "errata_mark": ""
+  },
+  "1273_41@first-printing-2011-06-03": {
+   "number": "",
+   "errata_mark": ""
+  },
+  "1274_18@printed-2011-12-16": {
+   "number": "",
+   "errata_mark": ""
+  },
+  "1274_4@printed-2011-12-16": {
+   "number": "",
+   "errata_mark": ""
   }
  },
  "texts": {
