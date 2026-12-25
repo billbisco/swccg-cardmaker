@@ -1,0 +1,21 @@
+{
+ "_doc": "Where a card's lore sets other words bold than adapter.lore_bold's rule: card id -> {\"more\": words also bold, \"less\": words left plain}. Rule and cards were read off 752 Players Committee pictures and 798 scans of Decipher's cards (stroke width of every word, the doubtful ones by eye; rev 110).",
+ "1_17": {"less": ["Senator"]},
+ "1_20": {"less": ["leader"]},
+ "2_89": {"less": ["bounty hunters"]},
+ "2_95": {"less": ["spies"]},
+ "3_14": {"less": ["spies"]},
+ "6_43": {"more": ["spy"]},
+ "7_167": {"less": ["smugglers"]},
+ "7_195": {"less": ["smugglers"]},
+ "8_92": {"less": ["scouts"]},
+ "8_133": {"less": ["hologram"]},
+ "10_42": {"less": ["gangster"]},
+ "12_15": {"less": ["Senator"]},
+ "202_1": {"less": ["Senator"]},
+ "202_2": {"more": ["Smugglers"]},
+ "209_8": {"more": ["scouts"]},
+ "220_9": {"less": ["senator"]},
+ "222_15": {"more": ["Thieves", "Spies"]},
+ "224_16": {"less": ["pirate"]}
+}

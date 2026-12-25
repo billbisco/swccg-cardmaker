@@ -46,6 +46,10 @@ longer, and its g, y, parentheses and quotes differ visibly at large sizes.
 ChangeLog
 ---------
 
+2026-12-25 (swccg-cardmaker contributors) Holotable Text LoreBold Version 1.000
+- Holotable Text LoreBold (tools/make_lore_bold.py): Holotable Text Bold at 75.4 % width with the line metrics of Light, for
+  the bold words in a lore. Decipher and the Players Committee set them as narrow as the light text around them.
+
 2026-11-10 (swccg-cardmaker contributors) Holotable Text PC Version 1.000
 - Holotable Text PC Regular and Bold (source/build_pc.py): Holotable Text with the advance widths and kerning pairs of
   the Players Committee's Virtual Legacy slips (numbers read from their PDFs, source/pc_widths.json), so Virtual
