@@ -2007,6 +2007,10 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     of its own, and the text shrank to make room (Shocking Revelation (V), AT-AT Cannon (V)). One break now, on the side of
     the mark where the PC's line has it. An inline icon there (a gap in the recorded lines) ends the line if it fits, else
     opens the next.
+    The letters A / S / C the PDF reading left in the recorded lines for the red Immune-to marks no longer make a text miss
+    its lines (`pc_line_words`): 180 more texts break where the PC broke. `check_typeset.py` on the 266 cards that change
+    and have recorded lines: game text as the PC's on all but three (Look Sir, Droids (V), Separatist Uprising, Contract Killers: their words were not
+    comparable before).
   - **Lost inline icons:** `tools/legacy/version_fixes.json` puts back the icons the record's texts lost when they were read
     from the PDFs ("( ) , ,", "non- weapon", a final "A"): 203 texts, none is marked `icons_missing` any more.
     `build_versions.py` lays them over the record (`--fixes-only` without it) and warns when the record's words change.

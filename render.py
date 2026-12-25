@@ -2466,13 +2466,28 @@ def _pc_words(s: str) -> list:
     return [w for w in (re.sub(r"[^A-Za-z0-9]", "", x).lower() for x in s.split()) if w]
 
 
+def pc_line_words(lines: list, text: str) -> list | None:
+    """The words on each of the PC's lines when they are this text's words, else None. rev 91: the PDF read some of the
+    red Immune to Alter / Sense / Control marks as a letter A, S or C; the text has the icon there, so the letter goes."""
+    want, k, out = _pc_words(text), 0, []
+    for l in lines:
+        ws = []
+        for w in _pc_words(l):
+            if k < len(want) and want[k] == w:
+                ws.append(w); k += 1
+            elif w not in ("a", "s", "c") or not re.search(r"\{(alter|sense|control)\}", text):
+                return None
+        out.append(ws)
+    return out if k == len(want) else None
+
+
 def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
     """The same words as the PC's own card: break where the PC broke (its composer sometimes broke a word early, kept
     "Yavin 4 site" together ...). Returns text with U+2029 at each PC line start, or the text unchanged."""
     if not lines or len(lines) < 2 or os.environ.get("CM_PC_HINTS") == "0":
         return text
-    pcw = [_pc_words(l) for l in lines]
-    if [w for l in pcw for w in l] != _pc_words(text):
+    pcw = pc_line_words(lines, text)
+    if pcw is None:
         return text
     text = re.sub(r"\s*[¶\n]\s*", " ", text)   # the PC ran USED: / LOST: on in one paragraph where its lines say so
     # rev 91: a mark without a word (▲ ▼ > < = +) at the break stands on the line the PC printed it on: one break, after
