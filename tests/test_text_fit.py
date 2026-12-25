@@ -121,7 +121,7 @@ class TextFit(unittest.TestCase):
             with self.subTest(gid):
                 self.check_inside(self.fit(gid), gid)
 
-    # rev 91: the nine Virtual Legacy texts that had shrunk to 36-45 px; lines as on the published card (None: our text's
+    # rev 92: the nine Virtual Legacy texts that had shrunk to 36-45 px; lines as on the published card (None: our text's
     # wording differs from it)
     LONG = {"1006_L5620": None, "1009_L5436": 5, "1002_L6667": 5, "1004_L5505": None, "1004_L6345": 10, "1008_L5896": 9,
             "1005_L6228": 5, "1008_L6230": 10, "1006_L6563": 5}

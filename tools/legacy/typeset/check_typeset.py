@@ -29,7 +29,8 @@ def strip_codes(s):
 
 JS = """(sel) => { const el = document.querySelector(sel); if (!el) return null;
   const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const rows = []; let n;
-  while ((n = tw.nextNode())) { const t = n.textContent; const re = /\\S+/g; let m;
+  while ((n = tw.nextNode())) { const up = n.parentElement.closest('.noicon, div'); if (up && up !== el && (up.matches('.noicon') || up.querySelector('svg'))) continue;   // the letter / digit drawn inside an inline mark is no word
+    const t = n.textContent; const re = /\\S+/g; let m;
     while ((m = re.exec(t))) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
       const b = r.getClientRects()[0]; if (!b) continue; rows.push([Math.round(b.top + b.height / 2), m[0]]); } }
   rows.sort((a, b) => a[0] - b[0]); const lines = [];
@@ -56,15 +57,17 @@ def main():
             todo = []
             # the master list prints one of the card's recorded texts: use the one with the PDF's words
             pdfw = words(" ".join((TS[gid].get("gt") or {}).get("lines") or []))
-            if pdfw and words(strip_codes(spec.get("game_text"))) != pdfw:
+            same = lambda t: words(strip_codes(t)) == pdfw or render.pc_line_words((TS[gid].get("gt") or {}).get("lines") or [], t or "")
+            if pdfw and not same(spec.get("game_text")):
                 for v in server.LEGACY_VERSIONS.get(gid, []):
                     s2 = dict(spec); adapter.apply_version(s2, v)
                     if a.off: s2["pc_typeset"] = False
-                    if words(strip_codes(s2.get("game_text"))) == pdfw:
+                    if same(s2.get("game_text")):
                         spec = s2; rec["version"] = v.get("code") or v.get("label"); break
                 card = adapter.spec_to_card(dict(spec, _art=None, _art_kind=None, _set_icon_file=None), build_vs); card.pop("art", None)
             for blk, sel, field in (("gt", ".gt", "game_text"), ("lore", ".lore", "lore")):
                 pdf = (TS[gid].get(blk) or {}).get("lines")
+                pdf = pdf and spec.get(field) and [" ".join(l) for l in render.pc_line_words(pdf, spec[field]) or []] or pdf   # rev 91: without the letters the PDF read for red marks
                 if not pdf or not spec.get(field): continue
                 if words(" ".join(pdf)) != words(strip_codes(spec[field])):
                     rec[blk] = "text differs"; continue

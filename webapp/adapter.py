@@ -210,7 +210,7 @@ def ship_italics(title: str) -> str:
 
 LEGACY_SHIELD_FADE = {'1000d_L6077', '1000d_L6595', '1000d_L6369', '1000d_L5981', '1000d_L6008', '1000d_L5319', '1000d_L6047', '1000d_L6299'}
 UNDERCOVER_FRAME = {"7_48", "215_20", "110_1", "1009_L5394", "223_32", "206_4", "2_107"}   # printed on the opponent's frame
-LEGACY_NOLORE = {"1004_L5987", "1008_L5896", "1004_L5505", "1004_L6345"}   # Virtual Block cards printed without a lore box (Uncharted Settlements; rev 91: Scoundrel's Luck, Eject! Eject!, He Is Not Ready)
+LEGACY_NOLORE = {"1004_L5987", "1008_L5896", "1004_L5505", "1004_L6345"}   # Virtual Block cards printed without a lore box (Uncharted Settlements; rev 92: Scoundrel's Luck, Eject! Eject!, He Is Not Ready)
 CAPTIVE_ART = {"200_16", "205_14"}
 CAPTIVE_NOART = {"10_42", "1006_L5620"}   # Jabba's Prize: no art window
 SHIP_NAMES: set = set()   # unique starship/vehicle proper names (from the italic titles; filled by the server)
@@ -436,6 +436,8 @@ def _gemp_to_spec(c: dict) -> dict:
             "copyright": copyright_for(c.get("set"), card_type=f.get("type") or ""), "set_mark": set_mark_for(c.get("set"))}
     if f.get("loreLines"):   # rev 84: the printed lore's own line breaks (gempdata/fill.json "loreLines"; Teemto Pagalies' Podracer)
         spec["lore_lines"] = list(f["loreLines"])
+    if f.get("invertText"):   # rev 91: a card printed with its words upside down (Through The Force Things You Will See (V))
+        spec["invert_text"] = f["invertText"]
     if c.get("wide"):   # Reflections Gold "wide vision" cards (set 15): landscape per the card data
         spec["_wide"] = True
     if f.get("credits"):   # Reflections Gold credit value: gold coins
@@ -566,7 +568,7 @@ def _gemp_to_spec(c: dict) -> dict:
         col = [x for x in col if x != "nav"]
     if str(c.get("set")) == "1":   # Premiere printed no astromech icon (R2-X2, R1-G4)
         col = [x for x in col if x != "astromech"]
-    if exp in ("Reflections II", "Reflections III") and "Death Star II" in icons and typ == "Character":
+    if (exp in ("Reflections II", "Reflections III") or c.get("legacy") and spec.get("expansion") in ("Reflections II", "Reflections III")) and "Death Star II" in icons and typ == "Character":
         col.append("ds2")   # Reflections reprints print the original set's DS2 icon in the column (Luke, Rebel Scout; The Emperor)
     if typ in ("Starship", "Vehicle"):   # starships print their faction icon at the top of the column (Blockade Support Ship)
         col = [c_ for c_ in col if c_ in FACTION] + [c_ for c_ in col if c_ not in FACTION]
@@ -702,7 +704,7 @@ def _gemp_to_spec(c: dict) -> dict:
         if " / " in title:   # GEMP keeps both sides on the front: "Front / Back", text "Front: ... Back: ..."
             ft, bt = title.split(" / ", 1)
             gt = f.get("gametext") or ""
-            if c.get("legacy"):   # rev 91: "Systems Will Slip Through Your Fingers (V):" (Hidden Base (V))
+            if c.get("legacy"):   # rev 92: "Systems Will Slip Through Your Fingers (V):" (Hidden Base (V))
                 gt = gt.replace(bt.replace("•", "").strip() + " (V):", bt.replace("•", "").strip() + ":")
             i = gt.find(bt.replace("•", "").strip() + ":")
             spec["title"] = ft
@@ -743,7 +745,7 @@ def _gemp_to_spec(c: dict) -> dict:
         spec["slip_type"] = "Admiral's Order"
     else:
         spec["slip_type"] = typ or "Effect"; spec["card_type"] = typ.upper()
-    if typ in ("Starship", "Vehicle") and (str(c.get("gempId") or "").split("_")[0] in DECIPHER_SETS or is_wide_printed(c.get("gempId"))):
+    if typ in ("Starship", "Vehicle") and (str(c.get("gempId") or "").split("_")[0] in DECIPHER_SETS or is_wide_printed(c.get("gempId")) or c.get("legacy")):   # rev 91: and the PC on its Virtual Block starships
         # rev 84: Decipher set the class name italic in the banner (CAPITAL: _IMPERIAL_-CLASS STAR DESTROYER,
         # _VICTORY_-CLASS, _SUPER_-CLASS: Devastator, Victory-Class Star Destroyer, Executor, Flagship Executor)
         spec["card_type"] = re.sub(r"(?<![_\w])([A-Z]{3,})(?=-CLASS\b)", r"_\1_", spec.get("card_type") or "")
@@ -968,7 +970,7 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         pass
     if spec.get("foil"):
         card["foil"] = True
-    for k in ("labels", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "disc_left", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
+    for k in ("labels", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "disc_left", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks", "invert_text"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
         if spec.get(k):
             card[k] = spec[k]
     if spec.get("maker_mark"):   # swccg-guild/work#1306: " · swccg.com 2026" (+ " · ES") at the end of the legal line
@@ -1097,6 +1099,12 @@ def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = 
             for row in spec.get("stats") or []:
                 if row and row[0] == lab:
                     row[1] = str(val)
+    pr = v.get("print") or {}   # rev 91: what only this version printed: its banner, a stat box with another label
+    if pr.get("card_type"):
+        spec["card_type"] = pr["card_type"]
+    for row in spec.get("stats") or []:
+        if row and row[0] in (pr.get("stats") or {}):
+            row[:] = pr["stats"][row[0]]
     spec["version_id"] = v.get("id")
     # rev 87: a version whose source prints the title differently (the PC card list's "Dash in Rogue 10", "Bossk with
     # Mortar Gun (V)"): card_labels.json "versions" -> {code or id: {"title": ..., "caption": ...}} (swccg-guild/work#1383)
@@ -1111,7 +1119,7 @@ def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = 
     if spec.get("slip_type") == "Character":   # sheets / Master List print the pilot icon as "3." (icon lost): "[Pilot] 3"
         t = re.sub(r"^\s*\{icon:pilot\}\s*(\d)\.?\s+|^\s*(\d)\.\s+(?=[A-Z])", lambda m: "{pilot:%s}. " % (m.group(1) or m.group(2)), t)
     part = (v.get("part") or "game_text").lower()
-    if spec.get("slip_type") == "Objective" and part == "game_text":   # rev 91: some records hold both faces in one text
+    if spec.get("slip_type") == "Objective" and part == "game_text":   # rev 91: the record keeps both sides of a sheet in one text ("front // back"); rev 92: or "(front) … (back) …"
         two = re.split(r"\s+//\s+|\s*\(back\)\s*", re.sub(r"^\s*\(front\)\s*", "", t))
         if len(two) == 2:
             spec["game_text"], spec["game_text_back"] = objective_text(two[0], True), objective_text(two[1], False)
@@ -1159,7 +1167,7 @@ def legacy_typeset(gid: str, template: str, side: str) -> dict | None:
             _TYPESET = {"templates": {}, "cards": {}}
     T = _TYPESET["templates"]
     base = template.replace("-dc", "") if template not in T else template
-    tp = T.get(template) or T.get(base) or {}
+    tp = T.get(template) or T.get(base) or T.get(template.replace("-dc-pc", "-dc")) or {}   # rev 91: creature-dc-pc is measured as creature-dc
     side_tp = T.get("ls-character-rebel" if side == "Light" else "ds-character-imperial", {})
     fx = (T.get("ls-effect" if side == "Light" else "ds-effect") or {})
     card = _TYPESET["cards"].get(gid or "", {})
@@ -1178,7 +1186,7 @@ def legacy_typeset(gid: str, template: str, side: str) -> dict | None:
         for k in ("x", "w", "size", "track", "pitch", "indent", "y"):
             if c.get(k) is not None:
                 if k == "y" and b == "gt" and d.get("y") is not None and abs(c[k] - d["y"]) > 3:
-                    if 5 < d["y"] - c[k] < 12 or (template in ("ls-effect", "ds-effect") and 25 < d["y"] - c[k]):   # rev 91: or the PC's ten-line slip
+                    if 5 < d["y"] - c[k] < 12 or (template in ("ls-effect", "ds-effect") and 25 < d["y"] - c[k]):   # rev 92: or the PC's ten-line slip
                         d["raised"] = round(d["y"] - c[k], 2)   # the PC printed this card with its text box one line up
                     continue   # a raised text box (six lines, no-lore combos): text_grow moves it, from the template's line
                 d[k] = c[k]

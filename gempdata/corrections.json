@@ -657,5 +657,101 @@
         "your [Cloud City] icon characters of ability > 1 to any [Jabba's Palace] icon location"
       ]
     ]
+  },
+  "1004_L6471": {
+    "lore": [
+      "Nebulon-B Frigates.",
+      "Nebulon-B Frigate."
+    ]
+  },
+  "1002_L6732": {
+    "lore": [
+      "Shuttle Customized",
+      "Customized"
+    ]
+  },
+  "1001_L6494": {
+    "lore": [
+      "'Look like",
+      "'Looks like"
+    ]
+  },
+  "1001_L6497": {
+    "lore": [
+      "R2- D2",
+      "R2-D2"
+    ]
+  },
+  "1001_L5401": {
+    "lore": [
+      "memorywiped",
+      "memory-wiped"
+    ]
+  },
+  "1001_L5786": {
+    "lore": [
+      "Obi- Wan",
+      "Obi-Wan"
+    ]
+  },
+  "1003_L6071": {
+    "lore": [
+      "Modified for optimal",
+      "Patrol ship. Modified for optimal"
+    ]
+  },
+  "1003_L5513": {
+    "lore": [
+      "by Rebel technicians",
+      "by Rebellion technicians"
+    ]
+  },
+  "1004_L6175": {
+    "lore": [
+      "fulfill the Emperor's will",
+      "fulfill Emperor's will"
+    ]
+  },
+  "1002_L6246": {
+    "lore": [
+      "reflexenhancing cyber implants",
+      "reflex-enhancing cyber-implants"
+    ]
+  },
+  "1002_L5707": {
+    "lore": [
+      "as a backup",
+      "as backup"
+    ]
+  },
+  "1002_L6099": {
+    "lore": [
+      "devastating coordinated",
+      "devastating, coordinated"
+    ]
+  },
+  "1001_L6502": {
+    "lore": [
+      "'All right. I'll",
+      "'All right, I'll"
+    ]
+  },
+  "1001_L6097": {
+    "lore": [
+      "target astromech aboard",
+      "target astromechs aboard"
+    ]
+  },
+  "1001_L5840": {
+    "lore": [
+      "before joining the",
+      "before joing the"
+    ]
+  },
+  "1004_L6457": {
+    "subType": [
+      "Dradnaught",
+      "Dreadnaught"
+    ]
   }
 }

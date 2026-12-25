@@ -1165,5 +1165,41 @@
    "is designed around an internal metal cycling ring which",
    "stabilizes the non-aerodynamic vehicle."
   ]
+ },
+ "1002_L5977": {
+  "_note": "rev 91: Through The Force Things You Will See (V) prints title, lore, banner, text, destiny and margin strip upside down",
+  "invertText": "all"
+ },
+ "1003_L5701": {
+  "_note": "rev 91: Luke Skywalker, Rebel Scout (V): forfeit 7, Reflections II sphere, Death Star II icon in the column",
+  "forfeit": "7",
+  "icons": [
+   "Pilot",
+   "Warrior",
+   "Reflections 2",
+   "Death Star II"
+  ]
+ },
+ "1004_L5669": {
+  "_note": "rev 91: LE-BO2D9 (Leebo) (V) as printed",
+  "deploy": "2",
+  "power": "2",
+  "forfeit": "4"
+ },
+ "1002_L6571": {
+  "_note": "rev 91: printed without a uniqueness dot",
+  "title": "Precision Targeting (V)"
+ },
+ "1002_L5762": {
+  "_note": "rev 91: printed with a uniqueness dot",
+  "title": "•NOOOOOOOOOOOO! (V)"
+ },
+ "1004_L6240": {
+  "_note": "rev 91: printed with a uniqueness dot",
+  "title": "•Deep Hatred (V)"
+ },
+ "1003_L5833": {
+  "_note": "rev 91: printed with a uniqueness dot",
+  "title": "•Rebel Leadership (V)"
  }
 }

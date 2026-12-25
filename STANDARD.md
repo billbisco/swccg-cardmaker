@@ -2001,9 +2001,38 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     pixel-identical): 69 boxes overflowed before,
     none now. Decipher's own cards change only on Epic Events and the backs of 10_26 and 12_89; every other text change is in
     the families above or a Virtual Legacy text that overflowed.
-- Rev 91 (2026-12-24, swccg-guild/work#49; Bill, 24 Dec: "I think Decipher and the PC generally tried to make text bigger and
-  fit. We also want the text to match its sister cards and not look out of place if possible."): **no Virtual Legacy text is
-  set smaller than its sister cards.** Rev 90 left nine at 36-45 px and about 60 more at 50-55. Read against the PC's gifs and
+- Rev 91 (2026-12-24): **Virtual Legacy data and typesetting found while re-making the old versions' images.** Every value read
+  off the release-sheet slip or the PC's card image.
+  - **A mark at a line break** (`render.pc_hint_breaks`): where the PC broke a line beside a ▲ ▼ > < = or + the mark got a line
+    of its own, and the text shrank to make room (Shocking Revelation (V), AT-AT Cannon (V)). One break now, on the side of
+    the mark where the PC's line has it. An inline icon there (a gap in the recorded lines) ends the line if it fits, else
+    opens the next.
+    The letters A / S / C the PDF reading left in the recorded lines for the red Immune-to marks no longer make a text miss
+    its lines (`pc_line_words`): 180 more texts break where the PC broke. `check_typeset.py` on the 266 cards that change
+    and have recorded lines: game text as the PC's on all but three (Look Sir, Droids (V), Separatist Uprising, Contract Killers: their words were not
+    comparable before).
+  - **Lost inline icons:** `tools/legacy/version_fixes.json` puts back the icons the record's texts lost when they were read
+    from the PDFs ("( ) , ,", "non- weapon", a final "A"): 203 texts, none is marked `icons_missing` any more.
+    `build_versions.py` lays them over the record (`--fixes-only` without it) and warns when the record's words change.
+    Words are untouched. Two icons differ from GEMP's text and follow the print: Yavin Sentry (V) prints [Reflections III]
+    lightsabers (GEMP: [Episode I]); Strong Is Vader prints [Virtual Block 6] Mind What You Have Learned on the 2010 sheet and
+    the master list, [Virtual] on the first sheet and the PC card image.
+  - **What one version printed** (`print` in the same file; adapter.apply_version): the first Through The Force Things You
+    Will See (V) and Wookiee Strangle (V) are OUT OF PLAY INTERRUPTs; the first Dewback (V) has MANEUVER 4, not ARMOR 4.
+  - **Both sides in one text** ("front // back", the Objectives of the sheets) are now put on the two faces.
+  - **Upside-down card:** Through The Force Things You Will See (V) prints title, lore, banner, text, destiny and the margin
+    strip upside down (`invertText: "all"` in fill.json; spec `invert_text`: true = without the strip, as the 2008 remaster).
+  - **Creatures** of the Virtual Blocks take the measured creature text frame (first line at 197.1 pt); it was the
+    characters' (190.1 pt), so the first line stood above the box (One-Arm (V)).
+  - **Class names** in a banner are italic on Virtual Block starships too (CAPITAL: _IMPERIAL_-CLASS), as on all 17 that have one.
+  - **Card data** (fill.json, corrections.json, card_labels.json): Luke Skywalker, Rebel Scout (V) forfeit 7, Reflections II
+    sphere and Death Star II icon; LE-BO2D9 (V) deploy 2, power 2, forfeit 4; uniqueness dots of Precision Targeting (none),
+    NOOOOOOOOOOOO!, Deep Hatred and Rebel Leadership; "Debris Zone (V)" in the margin strip; 15 lores; Katana's banner
+    "DREADNAUGHT". Kept, because the PC's image prints it: "Leave Them To Me (Ref III)" without "(V)".
+  - **Tests:** `python3 -m unittest tests.test_legacy_versions`.
+- Rev 92 (2026-12-24, swccg-guild/work#49; Bill, 24 Dec: "I think Decipher and the PC generally tried to make text bigger and
+  fit. We also want the text to match its sister cards and not look out of place if possible."): **long Virtual Legacy texts
+  are set at their sister cards' size.** Rev 90 left nine at 36-45 px and about 60 more at 50-55. Read against the PC's gifs and
   its Virtual Legacy master lists, where every one of these cards prints at 7.15-7.4 pt (59.6-61.7 px):
   - **Recorded line breaks round icons and signs** (`pc_hint_breaks`): the PDF text has no icons, and we put an icon or a
     sign that starts a printed line ("{republic} starfighter", "< 9.", "▲") at the end of the line before. That line
@@ -2024,7 +2053,8 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Both faces in one text:** Hidden Base and four recorded Objective versions held front and back together; split.
   - **Icons sit on the capitals' middle line** and cost no type size (`.pctext.steady .pcic`); the raised stat bar keeps its
     text inset and the picture reaches the frame.
-  - **Regression:** 4,526 faces of Decipher, Reflections and modern cards build the same page as Rev 90, and the 712 faces of the
-    2002-08 remasters lay out the same. Of 1,340 Virtual Legacy faces, 374 change: 185 larger, none smaller, the rest take the PC's
-    line breaks or box. None overflows; none is under 57 px.
+  - **Regression** against Rev 91: 4,526 faces of Decipher, Reflections and modern cards build the same page, and the 712
+    faces of the 2002-08 remasters lay out the same. Of 1,220 Virtual Legacy faces, 317 change: 154 set larger, none
+    smaller, the rest take the PC's line breaks or box (four lose a lore box the card never printed). None overflows; the smallest is
+    58.9 px.
   - **Tests:** `python3 -m unittest tests.test_text_fit` (12).
