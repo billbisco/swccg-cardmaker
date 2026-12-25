@@ -33,7 +33,7 @@ for c in CARDS:
     try:
         spec = json.loads(get("/card/" + c))["spec"]
         im = Image.open(io.BytesIO(get("/render", {"spec": spec, "size": "holotable", "format": "png"}))).convert("RGB")
-        colours = len(set(im.resize((60, 60)).getdata()))
+        colours = len(im.resize((60, 60)).getcolors(3600))
         if sorted(im.size) != [745, 1039]: bad.append(f"{c}: size {im.size}")
         elif colours < 200: bad.append(f"{c}: nearly blank ({colours} colours)")
         if a.save: Path(a.save).mkdir(parents=True, exist_ok=True); im.save(Path(a.save) / (c.split("?")[0] + ".png"))
