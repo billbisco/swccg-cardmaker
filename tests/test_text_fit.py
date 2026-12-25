@@ -121,6 +121,35 @@ class TextFit(unittest.TestCase):
             with self.subTest(gid):
                 self.check_inside(self.fit(gid), gid)
 
+    # rev 95: the nine Virtual Legacy texts that had shrunk to 36-45 px; lines as on the published card (None: our text's
+    # wording differs from it)
+    LONG = {"1006_L5620": None, "1009_L5436": 5, "1002_L6667": 5, "1004_L5505": None, "1004_L6345": 10, "1008_L5896": 9,
+            "1005_L6228": 5, "1008_L6230": 10, "1006_L6563": 5}
+
+    def test_long_legacy_texts_keep_their_sisters_size(self):
+        for gid, n in self.LONG.items():
+            with self.subTest(gid):
+                f = self.fit(gid); self.check_inside(f, gid)
+                self.assertGreaterEqual(f["size"], 59)   # the PC's own cards: 59.6-61.7
+                if n: self.assertEqual(len(f["lines"]), n)
+
+    def test_recorded_break_keeps_icons_on_the_printed_line(self):
+        for gid, starts in {"1009_L5436": {1: "{icon:republic}"}, "1002_L6667": {3: "weapons", 4: "{permanent-weapon}"},
+                            "1005_L6228": {1: "<", 2: "Admiral"}, "1006_L6563": {3: "Grotto"}}.items():
+            p = adapter.legacy_typeset(gid, *{"1009": ("ls-character-rebel", "Light"), "1002": ("ds-effect", "Dark"), "1005": ("ds-character-imperial", "Dark"),
+                                              "1006": ("ds-interrupt", "Dark")}[gid[:4]])["gt"]
+            L = render.pc_hint_breaks(adapter.gemp_to_spec(server.CARDS[gid])["game_text"], p["lines"], p).split("\u2029")
+            self.assertEqual(len(L), len(p["lines"]), gid)
+            for i, w in starts.items():
+                self.assertTrue(L[i].startswith(w), (gid, L))
+
+    def test_abbreviations(self):
+        for a, b in {"Deploy on table; take into hand from Reserve Deck and stack a weapon here; reshuffle. If": "Deploy on table; ▲ and stack a weapon here. If",
+                     "OR take into hand Alter from Reserve Deck; reshuffle.": "OR ▲ Alter.", "may deploy from Reserve Deck a site; reshuffle.": "may ▼ a site.",
+                     "Adds 2 to power of anything he pilots, 3 to power of any combat vehicle. Once": "{pilot:2}, 3: any combat vehicle. Once",
+                     "During your deploy phase, may use 1 Force.": "During your deploy phase, may use 1 Force."}.items():
+            self.assertEqual(render.pc_abbreviate(a), b)
+
     def test_wrong_recorded_breaks_are_rewrapped(self):
         self.assertGreaterEqual(self.fit("12_89b")["size"], 61)
 

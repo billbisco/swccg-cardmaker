@@ -755,7 +755,14 @@
    ]
   ]
  },
+ "1008_L5896": {
+  "lore": ""
+ },
+ "1008_L6230": {
+  "lore": ""
+ },
  "1006_L5620": {
+  "gametext": "Jabba's Prize is a Light Side card and does not count toward your deck limit (but subtracts one from the number of cards you may start under your Starting Effect). Reveal to opponent when deploying your Starting Effect.¶¶{Deploys only at start of game if Jabba's Prize is at Security Tower (replaces opponent's Jabba's Prize imprisoned in Security Tower); otherwise place out of play.}¶¶May not be placed in Reserve Deck. Jabba's Prize is a persona of Corran Horn only while on table. If Jabba's Prize was just released or leaves table, place it out of play. For remainder of game, you may not deploy [Maintenance] Falcon. While Jabba's Prize at Audience Chamber, opponent's battle destiny draws there are +1.",
   "printedStats": [
    [
     "POWER",
@@ -772,13 +779,13 @@
   ]
  },
  "1004_L5505": {
-  "lore": "The Guidenhouser ejection seat has saved many pilots from their exploding starships. However, system malfunctions have sometimes caused spontaneous ejection."
+  "lore": ""
  },
  "1006_L5615": {
   "lore": "\"It's not fair! The transfer circuits are working!\""
  },
  "1004_L6345": {
-  "lore": "\"All his life has he looked away. To the future; to the horizon. Never his mind on where he was! Hmm? What he was doing! Hm.\""
+  "lore": ""
  },
  "1009_L6546": {
   "lore": "Commanding Viceroy of the Trade Federation forces assigned to the blockade of Naboo. Takes responsibility for his own actions. Neimoidian {leader}."

@@ -2054,3 +2054,31 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   Block Control Room names the half of the card, so it is not set in the text. Legendary Starfighter and Pride Of The Empire
   take the Glossary's bullet. An Objective's back: render the same spec with `face: "back"`.
   Printed Hidden Base / Systems Will Slip: "system(s)" is upright on both faces (rev 84 had set it in italics).
+- Rev 95 (2026-12-25, swccg-guild/work#49; Bill, 24 Dec: "I think Decipher and the PC generally tried to make text bigger and
+  fit. We also want the text to match its sister cards and not look out of place if possible."): **long Virtual Legacy texts
+  are set at their sister cards' size.** Rev 90 left nine at 36-45 px and about 60 more at 50-55. Read against the PC's gifs and
+  its Virtual Legacy master lists, where every one of these cards prints at 7.15-7.4 pt (59.6-61.7 px):
+  - **Recorded line breaks round icons and signs** (`pc_hint_breaks`): the PDF text has no icons, and we put an icon or a
+    sign that starts a printed line ("{republic} starfighter", "< 9.", "▲") at the end of the line before. That line
+    overflowed, wrapped, and the whole text shrank (Commander Adar Tallon, Sudden Impact, Daultay Dofine, Operational As
+    Planned, Black 2, Red 1 ...). Signs now go where the PC's line shows them; an icon stays on a line while it fits. Words are
+    compared letter by letter (the PDF splits "plac e" and carries the no-Alter icon's "A"), so more cards take the PC's breaks.
+  - **What the PC did with a long text, in its order** (`build_html`, only when the text has more lines than its box holds):
+    1. ▲ / ▼ for the Reserve Deck and the pilot icon for "Adds 2 to power of anything he pilots" in the wordings the data
+       spells out, then LOST: / STARTING: run on (`pc_fit_text`);
+    2. banner and text box rise and the picture loses its foot (`pc_raised_y`): first baseline 181.4 pt for six lines, 155.2 pt
+       for ten (He Is Not Ready, Eject! Eject!, Death Mark & Hutt Bounty). Seven to nine lines under a lore box, which the PC
+       never printed, sit between the two in even steps. A ten-line box runs down to a last baseline of 223.6 pt, as printed;
+    3. characters, starships and vehicles rise the same way when the text does not fit at the PC's tightest setting (7.15 pt,
+       tracking -5) either: the PC did it on Master Kenobi.
+  - **Printed without a lore box:** Scoundrel's Luck, Eject! Eject!, He Is Not Ready, Death Mark & Hutt Bounty
+    (`LEGACY_NOLORE`, `fill.json` lore ""); the picture fills the window up to the title bar.
+  - **Jabba's Prize:** the text starts at the top of its tall box (`_text_up`), with the card's three paragraphs.
+  - **Both faces in one text:** Hidden Base and four recorded Objective versions held front and back together; split.
+  - **Icons sit on the capitals' middle line** and cost no type size (`.pctext.steady .pcic`); the raised stat bar keeps its
+    text inset and the picture reaches the frame.
+  - **Regression** against Rev 94: 4,526 faces of Decipher, Reflections and modern cards build the same page, and the 712
+    faces of the 2002-08 remasters lay out the same. Of 1,220 Virtual Legacy faces, 317 change: 154 set larger, none
+    smaller, the rest take the PC's line breaks or box (four lose a lore box the card never printed). None overflows; the smallest is
+    58.9 px.
+  - **Tests:** `python3 -m unittest tests.test_text_fit` (12).
