@@ -2082,7 +2082,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     smaller, the rest take the PC's line breaks or box (four lose a lore box the card never printed). None overflows; the smallest is
     58.9 px.
   - **Tests:** `python3 -m unittest tests.test_text_fit` (12).
-- Rev 97 (2026-12-25, swccg-guild/work#49; Rev 96 is the Reflections Gold proposal): two Virtual Block errors, against the PC's gifs.
+- Rev 97 (2026-12-25, swccg-guild/work#49; rev 96 was a draft, now rev 103): two Virtual Block errors, against the PC's gifs.
   - **Dark Effect combos** (There Is No Try & Oppressive Enforcement (V), Breached Defenses & Molator, Dark Waters & Krayt Dragon
     Bones, Den Of Thieves & Special Delivery, Begin Landing Your Troops & The Dark Path): the text started over the EFFECT banner.
     The measured first line of `ds-effect-tall` is the raised box's already, and `text_grow` raised it again; it now starts from
@@ -2141,3 +2141,11 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     `card_labels.json`): eight new Objectives, among them Aggressive Negotiations "•Thrown Back (V)", Indentured To The Empire
     "•Death Star II (V)". We printed the back's own title.
   - Republic At War / Aggressive Negotiations prints no Episode I disc. "leader" (Bel Iblis) and "Padawan" (Anakin Solo) are bold.
+- Rev 103 (2026-12-25, swccg-guild/work#49 AC8; approved by Bill, 2026-12-25, `docs/design-log/48-deviations.md` D3-D5; drafted as rev 96):
+  **Reflections Gold landscape Effects and Interrupts follow Decipher's proof scans of 2001** where they differ from Bardez's
+  drawing. Measured on ten scans registered to the card's outer frame lines, master px:
+  - **Text box** (B4): top edge 5-11 px lower; foot 4-7 px higher on Light, 4-5 px lower on Dark; the Light Interrupt's left
+    edge 8 px further in. `python3 make_rg_frames.py proof` makes `frames/rg-*-proof.png` from Bardez's frames.
+  - **Game text** (B5): starts at x 347 (was 330), 66 px pitch (was 68).
+  - **Credit coins** (B7): 67 px (were 53), overlapping on a 25 px step, stacked up from the panel's lower right corner.
+  - The PC's landscape (ALT) faces (`rg-*-pc`) keep Bardez's frames and their own setting.
