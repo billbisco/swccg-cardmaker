@@ -2149,7 +2149,16 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Game text** (B5): starts at x 347 (was 330), 66 px pitch (was 68).
   - **Credit coins** (B7): 67 px (were 53), overlapping on a 25 px step, stacked up from the panel's lower right corner.
   - The PC's landscape (ALT) faces (`rg-*-pc`) keep Bardez's frames and their own setting.
-- Rev 104 (2026-12-25, swccg-guild/work#49): **no bracketed word where the card prints an icon.** The last four cards, each read
+- Rev 104 (2026-12-25): **Icons the print has and the card data writes out.** The PC card data spells the ▲ / ▼ icons and Immune to
+  Alter / Sense / Control out in many ways the shorthand rules did not know ("deploy from Reserve Deck a farm", "take into hand …
+  from reserve deck"), and leaves some out. Only the icons change: other words of the data stay.
+  - Virtual Block cards: the icons of all cards in the Master List PDFs (Wingdings 3 arrows, Wingdings 2 circles) counted against
+    ours; cards not in the PDFs, and later Virtual Set cards, read off their PC pictures. 120 cards, on their own text and on their
+    versions: `gempdata/printed_icons.json`, `adapter.printed_icons`. S-foils had a ▼ the card does not print.
+  - Virtual Set and Virtual Premium **Objectives** take the shorthand on both faces, as every other card does (23 Objectives).
+    "always immune to Alter" stays in words on Virtual Set cards, as they print it.
+  - Center Of Tyranny, A Stunning Move, Separatist Uprising and Republic At War: both faces have the text of their PC pictures.
+- Rev 105 (2026-12-25, swccg-guild/work#49): **no bracketed word where the card prints an icon.** The last four cards, each read
   on its published picture: Do, Or Do Not & Wise Advice (V) (Set 27) Immune to Sense; Trade Federation Tactics & We're Hit Artoo,
   the Trade Federation; Presence Of The Force & Dark Waters, a Dark and a Light Force; Eyes In The Dark (V), the Virtual Block 5
   diamond. A test now reads every card and version. Kept as printed: the Navigation Charts' [0]-[13], and [Ship-docking] on

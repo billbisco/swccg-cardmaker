@@ -149,7 +149,7 @@ class TextFit(unittest.TestCase):
         self.assertEqual(html("12", 15)[0].get("copyright_ink"), "#fff")   # Hidden Base
 
     def test_no_card_prints_a_bracketed_word_for_an_icon(self):
-        # rev 104: every card and every Virtual Legacy version; the Navigation Charts' [0]-[13] are printed so
+        # rev 105: every card and every Virtual Legacy version; the Navigation Charts' [0]-[13] are printed so
         bad = []
         for g, c in server.CARDS.items():
             specs = [adapter.gemp_to_spec(c)]

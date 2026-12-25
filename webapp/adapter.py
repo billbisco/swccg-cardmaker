@@ -175,7 +175,7 @@ def game_text(t: str) -> str:
     t = re.sub(r"\[Set (\d{1,2})\]", r"{pcset:\1}", t)
     t = re.sub(r"\[V(\d{1,2})\]", r"{pcset:\1}", t)   # [V17] = Virtual Set 17
     t = t.replace("[Set D]", "{pcset:D}").replace("[S]", "{sense}").replace("[Sith]", "{ga:character-sith}")
-    # rev 104: marks spelled out in the card data where the published card prints the icon (the last four cards with one)
+    # rev 105: marks spelled out in the card data where the published card prints the icon (the last four cards with one)
     t = re.sub(r"<span[^>]*>(\[[^\]<]*\])</span>", r"\1", t)
     for k, v in (("[Sense]", "{sense}"),   # Do, Or Do Not & Wise Advice (V)
                  ("[Trade Federation icon]", "{ga:trade-federation}"),   # Trade Federation Tactics & We're Hit Artoo
@@ -390,6 +390,7 @@ def gemp_to_spec(c: dict) -> dict:
     spec = _gemp_to_spec(c)
     if c.get("legacy") and spec.get("game_text"):
         spec["game_text"] = legacy_italics(spec["game_text"], c.get("gempId"))
+    printed_icons(spec, True)
     pr = dc_printed_data().get(str(c.get("gempId") or "")) if not c.get("legacy") else None
     if pr:
         import copy
@@ -740,7 +741,7 @@ def _gemp_to_spec(c: dict) -> dict:
             if i > 0:
                 spec["game_text"] = gt_quotes(game_text(gt[:i].strip().removeprefix(ft.replace("•", "").strip() + ":").strip()), _dset(c))
                 spec["game_text_back"] = gt_quotes(game_text(gt[i + len(bt.replace("•", "").strip()) + 1:].strip()), _dset(c))
-            if c.get("legacy"):
+            if pc_era:   # rev 104: the Virtual Sets' Objectives too (Rescue The Princess: "may ▼ a Death Star site")
                 for k in ("game_text", "game_text_back"):
                     spec[k] = pc_shorthand(spec.get(k) or "")
             spec["title_back"] = bt
@@ -1103,6 +1104,29 @@ def apply_language(spec: dict, card: dict) -> dict:
 _ITALICS = None
 
 
+_PRINTED_ICONS = None
+
+
+def printed_icons(spec: dict, own: bool = False) -> dict:
+    """Rev 104: icons the PC's card prints and the data writes out ("deploy from Reserve Deck a farm; reshuffle" -> "▼ a
+    farm"), gempdata/printed_icons.json: "words" on the card's own text and its versions, "text" (own=True) for the few
+    cards whose data has other words than their PC picture."""
+    global _PRINTED_ICONS
+    if _PRINTED_ICONS is None:
+        import json
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", "printed_icons.json")
+        with open(p, encoding="utf-8") as fh:
+            _PRINTED_ICONS = json.load(fh)
+    gid = str(spec.get("gempId") or "")
+    if own:
+        spec.update(_PRINTED_ICONS["text"].get(gid, {}))
+    for wrong, right in _PRINTED_ICONS["words"].get(gid, ()):
+        for k in ("game_text", "game_text_back", "dark_text"):
+            if wrong in (spec.get(k) or "") and not (wrong in right and right in spec[k]):
+                spec[k] = spec[k].replace(wrong, right)
+    return spec
+
+
 def legacy_italics(t: str, gid) -> str:
     """Rev 101: the italics a Virtual Block card prints and the card data leaves out: the sentence that works while the card
     is not in play ("When drawn for destiny, ..."), a ship's name, a paragraph (gempdata/legacy_italics.json: card id ->
@@ -1148,6 +1172,10 @@ def polish_text(t: str, pc_era: bool = True, legacy_version: bool = False) -> st
 
 
 def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = None) -> dict:
+    return printed_icons(_apply_version(spec, v, text, labels))
+
+
+def _apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = None) -> dict:
     """Put one published version's text (gempdata/legacy_versions.json, from legacy-versions-v4) on a Virtual Legacy spec
     (STANDARD rev 71). Everything else (art, frame, title, lore, icons, slip number) stays the printed card's.
     Rev 73: the version's recorded stats (`stats`: destiny …; stat-only versions such as Jedi Survivor (V) PC-E1) go on
