@@ -639,10 +639,14 @@ def _gemp_to_spec(c: dict) -> dict:
         st = [["POWER", f.get("power") or "0"]]
         if f.get("maneuver"): st.append(["MANEUVER", f["maneuver"]])
         if f.get("armor"): st.append(["ARMOR", f["armor"]])
-        if typ == "Starship" and not f.get("hyperspeed") and any(str(x).lower() == "no hyperdrive" for x in f.get("extraText") or []):
+        if typ == "Starship" and not f.get("hyperspeed") and any(str(x).lower().startswith("no hyper") for x in f.get("extraText") or []):   # also the data's "NO HYPERSPPED" (OS-72-1, OS-72-2)
             st.append(["NO HYPERDRIVE", ""])   # TIEs
-        elif typ == "Starship": st.append(["HYPERSPEED", f.get("hyperspeed") or "0"])
-        else: st.append(["LANDSPEED", f.get("landspeed") or "0"])
+        elif typ == "Starship" and not f.get("hyperspeed") and f.get("landspeed"):
+            st.append(["LANDSPEED", f["landspeed"]])   # rev 106: so on Decipher's 2001 playtest print of Star Destroyer Executor
+        # rev 106: a value the card data lacks stays empty, never a made-up 0 (Bo-Katan's Gauntlet Starfighter printed
+        # "HYPERSPEED 0"); tests/test_starship_stats.py finds such a card, gempdata/fill.json holds the printed value
+        elif typ == "Starship": st.append(["HYPERSPEED", f.get("hyperspeed") or ""])
+        else: st.append(["LANDSPEED", f.get("landspeed") or ""])
         spec["stats"] = st[:3]
         spec["icons"] = col
         if sub.startswith("Squadron") and len(col) > 3:   # X-wing Assault Squadron: the icon row under the stats
@@ -778,10 +782,11 @@ def _gemp_to_spec(c: dict) -> dict:
         spec["slip_type"] = "Admiral's Order"
     else:
         spec["slip_type"] = typ or "Effect"; spec["card_type"] = typ.upper()
-    if typ in ("Starship", "Vehicle") and (str(c.get("gempId") or "").split("_")[0] in DECIPHER_SETS or is_wide_printed(c.get("gempId")) or c.get("legacy")):   # rev 91: and the PC on its Virtual Block starships
-        # rev 84: Decipher set the class name italic in the banner (CAPITAL: _IMPERIAL_-CLASS STAR DESTROYER,
-        # _VICTORY_-CLASS, _SUPER_-CLASS: Devastator, Victory-Class Star Destroyer, Executor, Flagship Executor)
-        spec["card_type"] = re.sub(r"(?<![_\w])([A-Z]{3,})(?=-CLASS\b)", r"_\1_", spec.get("card_type") or "")
+    if typ in ("Starship", "Vehicle"):
+        # Decipher (rev 84) and the Players Committee (rev 91 Virtual Blocks, rev 106 Virtual Sets: read on all 34 pictures)
+        # set the class name italic in the banner: CAPITAL: _IMPERIAL_-CLASS STAR DESTROYER, _KOM'RK_-CLASS, _MANDATOR IV_-CLASS.
+        # Decipher's YV-CLASS FREIGHTER (Medium Bulk Freighter) is upright, as printed
+        spec["card_type"] = re.sub(r"(?<![_\w])([A-Z][A-Z'\u2019]{2,}(?: [IVX]+)?)(?=-CLASS\b)", r"_\1_", spec.get("card_type") or "").replace("'", "\u2019")
     return finish(spec)
 
 
