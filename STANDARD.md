@@ -2036,3 +2036,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   `print` in `tools/legacy/version_fixes.json` takes `number` and `errata_mark` ("" = none): 70 versions, each read off its
   release-sheet slip. Only versions that are not the card's latest; the latest keep the PC image's mark. Alternate-image
   printings without a slip of their own on hand (Galen Marek, Maris Brood, Master Qui-Gon) are left as they were.
+  - **Light Epic Events with a banner** (Strong Is Vader, It Is The Future You See (V)): the PC drew EPIC EVENT in a banner
+    between art and text box. We had none, so the scan's own banner showed inside the art window. New frame
+    `ls-epic-event-banner` (`tools/make_epic_banner_frame.py`: our Epic Event frame, our Light Effect banner), chosen by
+    `epicBanner` in fill.json.

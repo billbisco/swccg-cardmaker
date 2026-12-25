@@ -733,6 +733,8 @@ def _gemp_to_spec(c: dict) -> dict:
         spec["slip_type"] = "Epic Event"
         if not c.get("legacy") and (side == "Light" or pc_era):
             spec["text_grow"] = "auto"   # a shorter art window over a tall text box (Attack Run, Communing); rev 90: render.py counts the lines (the PC raises the box one line for each over ten, on both sides)
+        if c.get("legacy") and f.get("epicBanner"):   # rev 92: drawn with a banner between art and text box
+            spec["card_type"] = "EPIC EVENT"
         # the printed Epic Events set each step on its own line with a bold run-in label (Communing: "The Living Force:";
         # rev 90: also "We're Not Going To Attack?:", "...As Will Your Friends:", Emperor's Orders)
         spec["game_text"] = re.sub(r"(?<=[.):'’”\"]) ((?:…|\.\.\.)?(?:[A-Z][\w'’!-]*,? ){0,6}[A-Z][\w'’!-]*(?:[!?…]|\.\.\.)?):(?= )", r"\n*\1:*", spec["game_text"])
@@ -916,6 +918,8 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         _d2 = DISC2_DECIPHER.get(str((spec.get("source") or {}).get("set")))
         if card.get("decipher_print") and card.get("disc2") and _d2:
             card["disc2_title_dx"], card["disc2_title_ls"], card["disc2_title_dw"] = _d2
+        if card["template"] == "ls-epic-event" and spec.get("card_type"):
+            card["template"] = "ls-epic-event-banner"
         if card.get("decipher_print") and str((spec.get("source") or {}).get("set")) == "11" and card["template"] == "ls-epic-event":
             card["copyright_ink"] = "#fff"   # rev 84: Boonta Eve Podrace, I Did It! print the line white on the purple (other Light Epic Events black)
             # rev 84 (geometry 2): line measured against the card body on both printed faces (Boonta Eve Podrace 11_24,

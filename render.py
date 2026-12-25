@@ -479,6 +479,11 @@ TEMPLATES["ls-jeditest-olive"] = dict(TEMPLATES["ls-jeditest-tall"], frame=("fra
     art=(243, 387, 1144, 721), title=(405, 196, 880, 100), destiny=(1308, 201, 104, 104),
     card_type=(262, 1178, 1110, 61), game_text=(308, 1306, 1046, 684), gt_size=60, gt_lh_add=-2.7, gt_grow=False)
 TEMPLATES["ls-epic-event"] = dict(TEMPLATES["objective-ls"], frame=("frames/ls-epic-event.png", 0, 0))
+# rev 92: the Virtual Block Light Epic Events drawn with an EPIC EVENT banner (Strong Is Vader, It Is The Future You See (V));
+# tools/make_epic_banner_frame.py.
+TEMPLATES["ls-epic-event-banner"] = dict(TEMPLATES["ls-epic-event"], frame=("frames/ls-epic-event-banner.png", 0, 0),
+                                         art=TEMPLATES["ls-epic-event"]["art"][:3] + (TEMPLATES["ls-epic-event"]["art"][3] - 170,),
+                                         card_type=(262, 1184, 1109, 61), game_text=(305, 1312, 1085, 692))
 # Virtual Block Missions (make_mission_frames.py): full art under the Admiral's Order title bar, tan panel at the foot
 for _sd, _D in (("ls", 324), ("ds", 336)):
     _e = dict(TEMPLATES[f"{_sd}-effect"], **_EFFECT_PRE62[_sd]); _P = 1080
@@ -599,6 +604,7 @@ TEXT_FIT = {
     "objective": {"box": (300, 1339, 1066, 663)},
     "objective-ls": {"box": (303, 1353, 1054, 651)},
     "ls-epic-event": {"box": (303, 1353, 1054, 651), "grow_max": 230},   # 230: Attack Run, the tallest printed box
+    "ls-epic-event-banner": {"box": (303, 1307, 1054, 697)},
     "epic-event": {"box": (304, 1339, 1060, 661), "grow_max": 78},   # twelve lines (Emperor's Orders, Revenge Of The Sith): 78 px, on a 61 px pitch
     "ls-jeditest-olive": {"box": (304, 1307, 1044, 683), "size": 60, "lh": 57.6},
     "ds-effect-tall": {"box": (314, 1664, 1000, 335)},
