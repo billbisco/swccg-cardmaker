@@ -32,7 +32,7 @@
  "base_page": "BoShek",
  "art": {
   "src": "src/vs1/01-Premiere-L-boshek.gif",
-  "modern": "src/vs1/modern/01-VB1-L-boshek-pre.gif"
+  "modern_unused": "src/vs1/modern/01-VB1-L-boshek-pre.gif"
  },
  "id": "vs1-01",
  "virtual_set": 1,

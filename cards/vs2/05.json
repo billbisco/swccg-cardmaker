@@ -17,7 +17,7 @@
  "base_page": "Demotion",
  "art": {
   "src": "src/vs2/05-Premiere-L-demotion.gif",
-  "modern": "src/vs2/modern/05-VB1-L-demotion-pre.gif"
+  "modern_unused": "src/vs2/modern/05-VB1-L-demotion-pre.gif"
  },
  "id": "vs2-05",
  "virtual_set": 2,

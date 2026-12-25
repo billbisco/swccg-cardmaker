@@ -130,6 +130,17 @@ class TextFit(unittest.TestCase):
         c = json.load(open(ROOT / "cards/vs12/14.json", encoding="utf-8"))
         self.assertTrue(build_vs.convert(c, 12).get("art_cover_hole"))
 
+    def test_remaster_keeps_the_printed_top_half(self):
+        # rev 100: sphere in its hole, copyright line and creature title as Decipher printed them; whole art; two discs
+        import json
+        def html(k, vs):
+            card = build_vs.convert(json.load(open(ROOT / f"cards/vs{vs}/{k}.json", encoding="utf-8")), vs); card.pop("art", None)
+            return card, render.build_html(card)
+        self.assertIn("dccopy", html("14", 12)[1])
+        card, h = html("42", 4); self.assertTrue(card["dc_top"]); self.assertIn("font-size:81.4px;color:#000", h)   # One-Arm
+        self.assertEqual(html("38", 15)[0].get("disc2"), "ds-imperial-ring")   # Arica
+        self.assertEqual(html("12", 15)[0].get("copyright_ink"), "#fff")   # Hidden Base
+
     def test_manual_adjustment(self):
         for gid in ("225_48", "217_3", "211_26", "208_26", "225_47", "225_34", "15_300", "15_181"):
             with self.subTest(gid):

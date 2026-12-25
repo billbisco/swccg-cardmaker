@@ -29,7 +29,7 @@
  "base_page": "Biggs Darklighter",
  "art": {
   "src": "src/vs2/02-Premiere-L-biggsdarklighter.gif",
-  "modern": "src/vs2/modern/02-VB1-L-biggsdarklighter-pre.gif"
+  "modern_unused": "src/vs2/modern/02-VB1-L-biggsdarklighter-pre.gif"
  },
  "id": "vs2-02",
  "virtual_set": 2,

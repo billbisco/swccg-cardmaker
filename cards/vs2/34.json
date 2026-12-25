@@ -17,7 +17,7 @@
  "base_page": "Han Seeker",
  "art": {
   "src": "src/vs2/34-Premiere-D-hanseeker.gif",
-  "modern": "src/vs2/modern/34-VB1-D-hanseeker-pre.gif"
+  "modern_unused": "src/vs2/modern/34-VB1-D-hanseeker-pre.gif"
  },
  "id": "vs2-34",
  "virtual_set": 2,

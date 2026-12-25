@@ -17,7 +17,7 @@
  "base_page": "Weapons Display",
  "art": {
   "src": "src/vs6/24-SE-L-weaponsdisplay.gif",
-  "modern": "src/vs6/modern/24-VSh-L-weaponsdisplay-pre.gif"
+  "modern_unused": "src/vs6/modern/24-VSh-L-weaponsdisplay-pre.gif"
  },
  "id": "vs6-24",
  "virtual_set": 6,

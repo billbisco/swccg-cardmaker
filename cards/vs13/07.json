@@ -29,7 +29,7 @@
  "base_page": "Jek Porkins (Original)",
  "art": {
   "src": "src/vs13/07-Premiere-L-jekporkins.gif",
-  "modern": "src/vs13/modern/07-VB1-L-jekporkins-pre.gif"
+  "modern_unused": "src/vs13/modern/07-VB1-L-jekporkins-pre.gif"
  },
  "id": "vs13-07",
  "virtual_set": 13,

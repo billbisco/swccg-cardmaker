@@ -17,7 +17,7 @@
  "base_page": "Crossfire",
  "art": {
   "src": "src/vs9/30-Endor-D-crossfire.gif",
-  "modern": "src/vs9/modern/30-VB3-D-crossfire-pre.gif"
+  "modern_unused": "src/vs9/modern/30-VB3-D-crossfire-pre.gif"
  },
  "id": "vs9-30",
  "virtual_set": 9,

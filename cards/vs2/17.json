@@ -17,7 +17,7 @@
  "base_page": "Panic",
  "art": {
   "src": "src/vs2/17-Premiere-L-panic.gif",
-  "modern": "src/vs2/modern/17-VB1-L-panic-pre.gif"
+  "modern_unused": "src/vs2/modern/17-VB1-L-panic-pre.gif"
  },
  "id": "vs2-17",
  "virtual_set": 2,

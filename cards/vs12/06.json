@@ -17,7 +17,7 @@
  "base_page": "Crash Site Memorial",
  "art": {
   "src": "src/vs12/06-Premiere-L-crashsitememorial.gif",
-  "modern": "src/vs12/modern/06-VB1-L-crashsitememorial-pre.gif"
+  "modern_unused": "src/vs12/modern/06-VB1-L-crashsitememorial-pre.gif"
  },
  "id": "vs12-06",
  "virtual_set": 12,

@@ -17,7 +17,7 @@
  "base_page": "The Professor",
  "art": {
   "src": "src/vs9/22-Dagobah-L-theprofessor.gif",
-  "modern": "src/vs9/modern/22-VSh-L-theprofessor-pre.gif"
+  "modern_unused": "src/vs9/modern/22-VSh-L-theprofessor-pre.gif"
  },
  "id": "vs9-22",
  "virtual_set": 9,

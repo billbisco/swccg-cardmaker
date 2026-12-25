@@ -21,7 +21,7 @@
  "base_page": "Bantha Herd",
  "art": {
   "src": "src/vs8/27-SE-D-banthaherd.gif",
-  "modern": "src/vs8/modern/27-VB3-D-banthaherd-pre.gif"
+  "modern_unused": "src/vs8/modern/27-VB3-D-banthaherd-pre.gif"
  },
  "notes": "Restricted (••) on slip heading, caption and printed card. Printed base is a MOBILE EFFECT; slip banner reads EFFECT, no grabber box. Curly single quotes around ‘react’; red circle-slash A at the end → {alter}. Slip text otherwise matches the stub. Lore matches the wiki and both scans. Art: the 745 px SE-D-banthaherd.gif is tagged D-E1 (PC errata face: game text differs from the printed card) — used for art only; the printed face is SE-D-banthaherd-decipher-archive.gif (350 px, photo on a white page, also downloaded to src/vs8/). Copyright: Special Edition form, 1998 legible. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
  "grabber": false,

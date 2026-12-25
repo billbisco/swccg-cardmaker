@@ -27,5 +27,8 @@
  "grabber": false,
  "game_text_lines": "Plays on table. Once per game, may ▲ an Immediate\nEffect. Unless opponent occupies a battleground\nsystem, Mobilization Points is suspended.",
  "caption_drop": 53.8,
- "number_drop": 51.9
+ "number_drop": 51.9,
+ "ring_icons": [
+  "episode1"
+ ]
 }

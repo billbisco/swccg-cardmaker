@@ -17,7 +17,7 @@
  "base_page": "Access Denied",
  "art": {
   "src": "src/vs6/01-CC-L-accessdenied.gif",
-  "modern": "src/vs6/modern/01-VB2-L-accessdenied-pre.gif"
+  "modern_unused": "src/vs6/modern/01-VB2-L-accessdenied-pre.gif"
  },
  "id": "vs6-01",
  "virtual_set": 6,

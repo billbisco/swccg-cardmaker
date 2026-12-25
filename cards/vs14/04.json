@@ -19,12 +19,7 @@
  "art": {
   "src": "src/vs14/04-DS2-L-capitalsupport.gif",
   "modern": null,
-  "bbox": [
-   15.8,
-   18.5,
-   330.0,
-   473.7
-  ]
+  "bbox": [17.0, 15.5, 337.0, 475.6]
  },
  "notes": "Unique. ADMIRAL'S ORDER (printed base is a Death Star II Admiral's Order, full-art): the slip is the black text box only — no banner, stats or icons (as vs9/16). The stub's type 'Effect' is wrong; the base is an Admiral's Order. Admiral's Orders print no lore → lore ''. Slip text matches the stub. art.bbox not measured (vs9/16 carries one — needs measuring for the Admiral's Order template). Base scan only 350 px; copyright line just legible vertically right of the text box, '© LUCASFILM LTD. & TM. TM, ® & © 2000 DECIPHER INC.'. No modern PC remake found on the wiki (V0–V50, VB1–VB7 searched) → modern null.",
  "id": "vs14-04",

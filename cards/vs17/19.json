@@ -39,7 +39,7 @@
  "base_page": "Stormtrooper",
  "art": {
   "src": "src/vs17/19-Premiere-D-stormtrooper.gif",
-  "modern": "src/vs17/modern/19-VB4-D-imperialstormtrooper-pre.gif"
+  "modern_unused": "src/vs17/modern/19-VB4-D-imperialstormtrooper-pre.gif"
  },
  "ring_icons": [
   "episode1"

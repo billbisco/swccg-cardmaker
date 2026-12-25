@@ -27,5 +27,8 @@
  "grabber": false,
  "game_text_lines": "Plays on table. Once per game, may ▲ an Immediate\nEffect. Unless opponent occupies a battleground\nsystem, Staging Areas is suspended. Order To Engage\nand Scramble are canceled.",
  "caption_drop": 52.2,
- "number_drop": 51.7
+ "number_drop": 51.7,
+ "ring_icons": [
+  "episode1"
+ ]
 }

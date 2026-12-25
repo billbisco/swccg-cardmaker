@@ -18,12 +18,7 @@
  "art": {
   "src": "src/vs14/13-DS2-L-takingthemwithus.gif",
   "modern": "src/vs14/modern/13-VB3-L-takingthemwithus-pre.gif",
-  "bbox": [
-   15.8,
-   18.5,
-   330.0,
-   473.7
-  ]
+  "bbox": [15.0, 15.5, 333.6, 473.6]
  },
  "id": "vs14-13",
  "virtual_set": 14,

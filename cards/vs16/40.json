@@ -21,7 +21,7 @@
  "base_page": "Dead Jawa",
  "art": {
   "src": "src/vs16/40-Premiere-D-deadjawa.gif",
-  "modern": "src/vs16/modern/40-VB5-D-anenemyoftherepublic-pre.gif"
+  "modern_unused": "src/vs16/modern/40-VB5-D-anenemyoftherepublic-pre.gif"
  },
  "heading": "•An Enemy Of The Republic (V)",
  "combo": true,
