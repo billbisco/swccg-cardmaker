@@ -2414,6 +2414,15 @@ def fit_count_lines(text: str, width: float, size: float, track: float = -0.4) -
     return lines
 
 
+def pc_line_width(text: str, p: dict) -> float:
+    """Width (master px) of one line of game text in the PC frame p, as pc_count_lines measures it."""
+    pc_count_lines("", p)   # loads the advances
+    fs = p["size"] * PT; tr = p.get("track", 0) * fs / 1000; adv, dflt = _PC_ADV["r"]
+    text = re.sub(r"\{pilot:([^}]*)\}", r"{pilot} \1", text)
+    icons = len(re.findall(r"\{[^}]*\}", text)); text = re.sub(r"\{[^}]*\}", "", text).replace("*", "").replace("_", "")
+    return icons * PC_ICON_W + sum(adv.get(ord(c), dflt) * fs + tr for c in text.strip())
+
+
 def pc_count_lines(text: str, p: dict) -> int:
     """Lines the PC frame p needs for this game text: greedy wrap with the PC font's advance widths (the browser wraps
     the same way: no kerning, fixed tracking), inline icons at PC_ICON_W."""
@@ -2457,27 +2466,66 @@ def _pc_words(s: str) -> list:
     return [w for w in (re.sub(r"[^A-Za-z0-9]", "", x).lower() for x in s.split()) if w]
 
 
-def pc_hint_breaks(text: str, lines: list) -> str:
+def pc_line_words(lines: list, text: str) -> list | None:
+    """The words on each of the PC's lines when they are this text's words, else None. rev 91: the PDF read some of the
+    red Immune to Alter / Sense / Control marks as a letter A, S or C; the text has the icon there, so the letter goes."""
+    want, k, out = _pc_words(text), 0, []
+    for l in lines:
+        ws = []
+        for w in _pc_words(l):
+            if k < len(want) and want[k] == w:
+                ws.append(w); k += 1
+            elif w not in ("a", "s", "c") or not re.search(r"\{(alter|sense|control)\}", text):
+                return None
+        out.append(ws)
+    return out if k == len(want) else None
+
+
+def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
     """The same words as the PC's own card: break where the PC broke (its composer sometimes broke a word early, kept
     "Yavin 4 site" together ...). Returns text with U+2029 at each PC line start, or the text unchanged."""
     if not lines or len(lines) < 2 or os.environ.get("CM_PC_HINTS") == "0":
         return text
-    pcw = [_pc_words(l) for l in lines]
-    if [w for l in pcw for w in l] != _pc_words(text):
+    pcw = pc_line_words(lines, text)
+    if pcw is None:
         return text
     text = re.sub(r"\s*[¶\n]\s*", " ", text)   # the PC ran USED: / LOST: on in one paragraph where its lines say so
-    starts, k = set(), 0
-    for l in pcw[:-1]:
-        k += len(l); starts.add(k)
-    out, n = [], 0
-    for tok in re.split(r"(\s+)", text):
-        if tok and not tok.isspace():
-            if n in starts and out and out[-1].isspace():
-                out[-1] = "\u2029"
-            n += len(_pc_words(tok))
-        out.append(tok)
-    return "".join(out)
-
+    # rev 91: a mark without a word (▲ ▼ > < = +) at the break stands on the line the PC printed it on: one break, after
+    # the marks that end the PC's line (▲ and > used to get a line of their own, which cost type size). An inline icon is
+    # only a gap in the recorded lines: it closes the line when it fits there, else it opens the next.
+    toks = re.split(r"(\s+)", text)
+    words = [j for j, tok in enumerate(toks) if tok and _pc_words(tok)]
+    mark = lambda tok: tok and not tok.startswith("{") and not _pc_words(tok)
+    n, at = 0, {}
+    for j in words:   # words before token j -> its index (a token can hold two words)
+        at[n] = j; n += len(_pc_words(toks[j]))
+    k = 0
+    for l, w in zip(lines[:-1], pcw[:-1]):
+        k += len(w)
+        j = at.get(k)
+        if not j:
+            continue
+        prev = max((q for q in words if q < j), default=-1)
+        between = [q for q in range(prev + 1, j) if toks[q] and not toks[q].isspace()]
+        tail = 0
+        for tok in reversed(l.split()):
+            if not mark(tok):
+                break
+            tail += 1
+        first = j   # the token that opens the new line
+        marks = [q for q in between if mark(toks[q])]
+        if marks and tail < len(marks):
+            first = marks[tail]
+        icons = []   # the icons just before the new line, after any mark the PC's line ends with
+        for q in reversed([q for q in between if q < first]):
+            if not toks[q].startswith("{"):
+                break
+            icons.insert(0, q)
+        if icons and not (p and pc_line_width(re.split(r"\u2029", "".join(toks[:icons[-1] + 1]))[-1], p) <= p["w"] * PT + 0.2 + 2 * PT):
+            first = icons[0]
+        if first and toks[first - 1].isspace():
+            toks[first - 1] = "\u2029"
+    return "".join(toks)
 
 
 def pc_box(p: dict, bottom: float, raise_px: float = 0) -> tuple:
@@ -2667,7 +2715,7 @@ def build_html(card: dict) -> str:
         return f"left:{x}px;top:{y}px;width:{w}px;height:{h}px;{style}"
 
     wb = card.get("border") == "white"   # Unlimited / Revised / Anthology printings: white outer border (rev 76)
-    cls = " ".join(c for c in ("inv" if card.get("invert_text") else "", "wb" if wb else "") if c)
+    cls = " ".join(c for c in ("inv" if card.get("invert_text") else "", "invcap" if card.get("invert_text") == "all" else "", "wb" if wb else "") if c)
     parts = [f'<div id="card"{f' class="{cls}"' if cls else ''} style="position:relative;width:{W}px;height:{H}px;background:{"#fff" if wb else "#000"};overflow:hidden">']
     if wb:   # the card body stays black under the frame (locations' starfield, frame gaps); only the bleed turns white
         bw_, bh_ = (1931, 1343) if W > H else (1343, 1931)
@@ -2976,7 +3024,7 @@ def build_html(card: dict) -> str:
         if pcg:   # rev 74: Virtual Legacy — the PC's own frame, size, tracking and pitch (gempdata/legacy_typeset.json)
             gx_, gy_, gw_, gh_ = t["game_text"]
             l_, tp_, w_, h_, st_ = pc_box(pcg, gy_ + gh_, float(card.get("text_grow") or 0))
-            gtx_ = pc_hint_breaks(card["game_text"], pcg.get("lines"))
+            gtx_ = pc_hint_breaks(card["game_text"], pcg.get("lines"), pcg)
             if "\u2029" in gtx_:
                 w_ += 2 * PT   # the PC's own breaks: a line must never wrap early on our 0.1-0.2 pt wider words
             parts.append(f'<div class="gt fit pctext"{pc_fit_attrs(pcg)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;{st_}">{game_text_html(gtx_)}</div>')
@@ -3444,6 +3492,7 @@ def build_html(card: dict) -> str:
     {font_css}
     body{{margin:0;background:#000}}
     .inv .title, .inv .lore, .inv .ctype, .inv .gt, .inv .destiny {{rotate:180deg}}   /* Dagobah's upside-down cards (Through The Force Things You Will See) */
+    .invcap .label {{rotate:180deg;transform-origin:50% 44% !important}}   /* rev 91: and the margin strip's errata mark */
     .title{{font-family:HoloTitle;font-size:{t.get("title_size", 81.4)}px;color:{t.get("title_ink", ink)};letter-spacing:{t.get("title_ls", 1)}px;{title_stroke_css}line-height:90px;white-space:nowrap}}
     .destiny{{font-family:AGMedExt;font-size:80px;color:#fff;display:flex;align-items:center;justify-content:center;padding-top:2px;box-sizing:border-box}}
     .lore{{font-family:{LP["ff"]};font-size:{LP["fs"]}px;color:{ink};letter-spacing:{LP["ls"]}px;line-height:{LP["lh"]}px;padding:{LP["pt"]}px 0 0 0;box-sizing:border-box;text-align:{card.get("lore_align", "left")};overflow-wrap:anywhere;text-indent:{card.get("lore_indent", LP["ind"])}px}}
@@ -3637,6 +3686,13 @@ def build_html(card: dict) -> str:
             place(cap, fs);
             const lim = num ? num.querySelector('.capt').getBoundingClientRect().left - 40 : cap.getBoundingClientRect().right;
             while (fs > 30 && sp.getBoundingClientRect().right > lim) { fs -= 0.5; place(cap, fs); }
+          }
+          if (document.querySelector('.invcap')) for (const el of [cap, num]) {   // rev 91: the strip's words upside down in their own places
+            if (!el) continue;
+            const sp = el.querySelector('.capt'), fs = parseFloat(sp.style.fontSize), m = met(sp, 'H'), sx = +el.dataset.capsx || 1;
+            const mid = (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent / 2) / 100 * fs;
+            sp.style.display = 'inline-block'; sp.style.transformOrigin = 'left top';
+            sp.style.transform = `translate(${sp.offsetWidth * sx}px, ${2 * mid + (el === cap ? 9 : 0)}px) rotate(180deg) scaleX(${sx})`;
           }
         }
       }

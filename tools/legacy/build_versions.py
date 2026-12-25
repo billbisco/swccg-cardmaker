@@ -11,7 +11,9 @@ Writes {"aliases": {GEMP id -> legacy card id}, "versions": {legacy card id -> [
 - versions (only entries with `is_version: true`), in order (original, PC-E1, PC-E2 …, v4 `version_seq`): id, code,
   label, kind, date, part, seq, gemp (the GEMP card that carries that text), latest, wiki, text, and icons_missing = true
   when the transcription dropped inline icons (printed-sheet texts read from the PDFs: "( ) , ,"). Render those only
-  with the icons put back (--text), never as they stand.
+  with the icons put back (--text), never as they stand. rev 91: tools/legacy/version_fixes.json puts back the icons
+  read off the slips and adds `print` (a banner / stat box only that version printed); `--fixes-only` applies it to the
+  file in the repo without the record.
 - rev 73: stat-only versions (`part: stats`, e.g. Jedi Survivor (V) PC-E1 destiny 1 -> 3) are versions too, and every
   version carries the stats it records (`stats`: destiny, power …) for the API to print.
 - notes: v4 entries with `is_version: null` (capitals / punctuation only, waiting on Bill): shown, never selectable.
@@ -27,11 +29,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ap = argparse.ArgumentParser()
-ap.add_argument("record")
+ap.add_argument("record", nargs="?")
 ap.add_argument("--gemp", help="swccg-gemp clone")
 ap.add_argument("--ref", action="append", help="git ref(s) to read, later wins (default origin/master)")
+ap.add_argument("--fixes-only", action="store_true", help="apply version_fixes.json to the existing gempdata file and stop")
 a = ap.parse_args()
-rec = json.load(open(a.record, encoding="utf-8"))
+if not (a.record or a.fixes_only):
+    ap.error("give the version record (or --fixes-only)")
 
 CARDS_DIR = "src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/"
 MAPPING = "src/gemp-swccg-cards/src/main/resources/blueprintMapping.txt"
@@ -68,6 +72,34 @@ if a.gemp:
     # a 22xx id retired on a later ref beats a class still present on an earlier one
     gemp_ver = {k: v for k, v in gemp_ver.items() if v not in retired}
 
+def apply_fixes(versions: dict) -> int:
+    """rev 91: tools/legacy/version_fixes.json over the record's versions (icons put back, a version's own banner / stats)."""
+    fx = json.load(open(Path(__file__).with_name("version_fixes.json"), encoding="utf-8"))
+    n, seen = 0, set()
+    for v in (x for vs in versions.values() for x in vs):
+        t = fx["texts"].get(v["id"])
+        if t:
+            seen.add(v["id"])
+            if v["text"] not in (t["from"], t["text"]):
+                print("version_fixes.json: the record's text changed, not applied:", v["id"])
+            else:
+                n += v["text"] != t["text"] or v["icons_missing"]
+                v["text"], v["icons_missing"] = t["text"], False
+        if v["id"] in fx["print"]:
+            seen.add(v["id"]); v["print"] = fx["print"][v["id"]]
+    for i in sorted((set(fx["texts"]) | set(fx["print"])) - seen):
+        print("version_fixes.json: no such version:", i)
+    return n
+
+
+if a.fixes_only:   # lay the fixes over the gempdata/legacy_versions.json in the repo; no record needed
+    f = ROOT / "gempdata/legacy_versions.json"
+    d = json.load(open(f, encoding="utf-8"))
+    print(apply_fixes(d["versions"]), "versions fixed,", sum(x["icons_missing"] for v in d["versions"].values() for x in v), "with icons missing")
+    json.dump(d, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    raise SystemExit
+
+rec = json.load(open(a.record, encoding="utf-8"))
 leg = {}
 for side in ("Light", "Dark"):
     for c in json.load(open(ROOT / f"gempdata/{side}Legacy.json", encoding="utf-8"))["cards"]:
@@ -142,6 +174,7 @@ if unused:
     for (cur, code), b in gemp_ver.items():
         if b in unused and cur in by_current:
             aliases.setdefault(b, by_current[cur])
+apply_fixes(versions)
 json.dump({"_meta": {"source": "swccg-guild legacy-versions-v%s.json (%s)" % (rec.get("_about", {}).get("version", "?"),
                                                                              rec.get("_about", {}).get("built", "")),
                      "gemp": gemp_refs or "record gemp_22xx", "tool": "tools/legacy/build_versions.py"},
