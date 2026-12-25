@@ -2119,3 +2119,15 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Tall text boxes** (`grown_frame`): no step of colour in the side bars. All cards with a raised text box.
   - **Sites:** the slip's Episode I disc beside the set sphere is whole (half of it was off the card's edge; ten sites).
   - After Her! prints double quotation marks; _Firespray_ in italics on Slave I.
+- Rev 101 (2026-12-25): **Italics of Virtual Block game text, and Objective versions laid out as Objectives.**
+  - **Italics the data lacked.** The PC sets the sentence that works while a card is not in play in italics ("When drawn for
+    destiny, …", "If opponent went first this game, …"). All 1,050 cards in the Master List PDFs were compared by the slant of their
+    vector text (a sheared matrix, not an italic font). 17 cards get their sentence and its versions follow; ship names and classes
+    follow the print too (_Redemption_, _Victory-class_; upright: TIE Avenger, Dreadnaught, "The" before _Falcon_). Data:
+    `gempdata/legacy_italics.json`, `adapter.legacy_italics`.
+  - **Vengeance Of The Dark Prince** is a card title: its first word is no longer set as the ship.
+  - **Objective versions** whose record holds only the front (We Have A Plan (V), Mind What You Have Learned (V), Wookiee
+    Slaving Operation) or both sides under the card's names (Republic At War) take the Objective's setup line and paragraphs;
+    an opening "Immediately" on the 7 side is bold.
+    Jabba's Prize versions keep the card's three paragraphs.
+  - "[Block 8]", "[Episode 1]" and "[pilot]" in version texts are drawn as icons.
