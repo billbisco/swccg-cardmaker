@@ -2040,3 +2040,9 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     between art and text box. We had none, so the scan's own banner showed inside the art window. New frame
     `ls-epic-event-banner` (`tools/make_epic_banner_frame.py`: our Epic Event frame, our Light Effect banner), chosen by
     `epicBanner` in fill.json.
+- Rev 93 (2026-12-25): **Card-list texts of Virtual Legacy versions.** The PC card list runs "(Original concept by …)" and "(Errata
+  Text - September 9th, 2009)" on behind the game text; they are no part of it and no longer print there (`legacy_marks`; the
+  credit is its own label). It Is The Future You See (V) PC-E1 is spelled out in `version_fixes.json` (its list entry had lost
+  the breaks: "Choose one:JEDI:"). A version of an **Epic Event** now sets its steps on lines of their own like the card's
+  own text (`epic_steps`: Luminous Beings, Agent of Evil); USED: / LOST: inside a quoted Interrupt run on, as printed (The
+  Force Unleashed).

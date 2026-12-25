@@ -737,7 +737,7 @@ def _gemp_to_spec(c: dict) -> dict:
             spec["card_type"] = "EPIC EVENT"
         # the printed Epic Events set each step on its own line with a bold run-in label (Communing: "The Living Force:";
         # rev 90: also "We're Not Going To Attack?:", "...As Will Your Friends:", Emperor's Orders)
-        spec["game_text"] = re.sub(r"(?<=[.):'’”\"]) ((?:…|\.\.\.)?(?:[A-Z][\w'’!-]*,? ){0,6}[A-Z][\w'’!-]*(?:[!?…]|\.\.\.)?):(?= )", r"\n*\1:*", spec["game_text"])
+        spec["game_text"] = epic_steps(spec["game_text"])
     elif "Admiral" in typ:
         spec["slip_type"] = "Admiral's Order"
     else:
@@ -763,6 +763,11 @@ def is_wide_printed(gid) -> bool:
     Finalizer (AI) both 1039 x 745; I Must Be Allowed To Speak (V) and Bow To The First Order 745 x 1039 (portrait),
     their (ALT) printings 1039 x 745 (the old entries 200_41 / 204_47 turned the portrait cards landscape)."""
     return str(gid or "") in WIDE_PRINTED
+
+
+def epic_steps(t: str) -> str:
+    """An Epic Event's steps each on their own line with a bold run-in label ("Provide Cover:", "Agent of Evil:")."""
+    return re.sub(r"(?<=[.):'’”\"]) (?!(?:USED|LOST|STARTING):)((?:…|\.\.\.)?(?:(?:[A-Z][\w'’!-]*,?|of) ){0,6}[A-Z][\w'’!-]*(?:[!?…]|\.\.\.)?):(?= )", r"\n*\1:*", t)
 
 
 def objective_text(t: str, front: bool) -> str:
@@ -1063,6 +1068,8 @@ def legacy_marks(t: str) -> str:
     hand) and [T] (▼, deploy), as the slips print them; Immune to Sense is always spelled out there ("(Immune to Sense.)",
     "[Immune to Sense]"). Only for version texts: in GEMP / PC card data [S] stays the Immune to Sense mark (rev 72)."""
     t = (t or "").replace("[S]", "▲").replace("[T]", "▼")
+    # rev 93: the card list runs its notes on behind the text; the card prints the credit apart and the date nowhere
+    t = re.sub(r"(?:\s*\((?:Original concept by|Errata Text)[^()]*\))+\s*$", "", t)
     return re.sub(r"(?<=[.!?:)\"'”’])[ \t]{2,}", " ", t)   # the 2012-13 card list puts two spaces after a sentence
 
 
@@ -1133,6 +1140,8 @@ def apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None = 
         spec["dark_text"] = t
     else:   # game_text, ls, and the rotated halves of the few 4-way cards
         spec["game_text"] = t
+        if spec.get("slip_type") == "Epic Event":   # rev 93: its steps, as on the card's own text
+            spec["game_text"] = epic_steps(t)
     spec.pop("game_text_lines", None)
     spec["version_id"] = v.get("id")
     return spec
