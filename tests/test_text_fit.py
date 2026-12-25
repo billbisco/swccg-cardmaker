@@ -131,7 +131,7 @@ class TextFit(unittest.TestCase):
         self.assertTrue(build_vs.convert(c, 12).get("art_cover_hole"))
 
     def test_remaster_keeps_the_printed_top_half(self):
-        # rev 99: sphere in its hole, copyright line and creature title as Decipher printed them; whole art; two discs
+        # rev 100: sphere in its hole, copyright line and creature title as Decipher printed them; whole art; two discs
         import json
         def html(k, vs):
             card = build_vs.convert(json.load(open(ROOT / f"cards/vs{vs}/{k}.json", encoding="utf-8")), vs); card.pop("art", None)

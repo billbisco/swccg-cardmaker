@@ -159,7 +159,7 @@ TEMPLATES = {
         "stats_wide": (620, 720), "game_text": (354, 1660, 932, 326),
         "deploy": (201, 1832, 48, 80), "forfeit": (201, 1936, 48, 82),
         "icon_slots": [(1367, 1653), (1367, 1757)], "set_icon_abs": (1372, 1935),
-        "expansion_ring": (1380, 397), "expansion_size": 70, "copyright_x": 1428, "dark_text": True, "stats_wide_fill": "transparent",   # rev 99: the frame has its own wide silver box
+        "expansion_ring": (1380, 397), "expansion_size": 70, "copyright_x": 1428, "dark_text": True, "stats_wide_fill": "transparent",   # rev 100: the frame has its own wide silver box
         "stats_row3": ("frames/ls-stats-row3.png", 285, 1488), "stats_row3_boxes": [(311, 269), (630, 263), (944, 403)],
     },
     "ls-shield": {
@@ -1163,7 +1163,7 @@ def art_crop(card: dict, win=None, tag: str = "") -> str:
         # the silver band and the mapped edge)
         def innermost(lines, n):
             cut = 0
-            if card.get("dc_top"):   # rev 99: pale scenery (sky, walls, robes) is no frame: up to 15 % of the picture was cut off
+            if card.get("dc_top"):   # rev 100: pale scenery (sky, walls, robes) is no frame: up to 15 % of the picture was cut off
                 n = max(2, round(n * 0.2))
             for i in range(n):
                 if silver(lines(i)): cut = i + 1
@@ -1573,7 +1573,7 @@ def grown_frame(card: dict, t: dict, fr: Path, fx: int, fy: int):
             rows.append(band if len(rows) % 2 == 0 else band[::-1])
         G[e:gy + 30] = np.concatenate(rows)[:gy + 30 - e]
     elif D:
-        # rev 99: the side bars' own rows, down and back up again, so both joins meet the row they came from (the stretched
+        # rev 100: the side bars' own rows, down and back up again, so both joins meet the row they came from (the stretched
         # band ended in a visible step of colour beside the text)
         n_ = gy + 30 - e; tri = np.minimum(np.arange(n_), n_ - 1 - np.arange(n_))
         G[e:gy + 30] = F[gy + 30 + np.minimum(tri, gh - 70)]
@@ -2723,7 +2723,7 @@ def decipher_toned(fr: Path, side: str, disc, circle) -> Path:
     return out
 
 
-# rev 99: remaster template -> the DC_PRINT entry of the printed card under the slip
+# rev 100: remaster template -> the DC_PRINT entry of the printed card under the slip
 DC_TOP = {"creature": "creature-dc", "ds-character-droid": "ds-character-droid-dc", "ls-character-droid": "ls-character-droid-dc",
           "ls-shield-fade": "ls-effect", "ds-shield-fade": "ds-effect", "ls-shield-dc-slip": "ls-shield-dc"}
 
@@ -2731,7 +2731,7 @@ DC_TOP = {"creature": "creature-dc", "ds-character-droid": "ds-character-droid-d
 def build_html(card: dict) -> str:
     t = TEMPLATES[card["template"]]
     if card.get("dc_top") and DC_TOP.get(card["template"], card["template"]) in DC_PRINT:
-        # rev 99: a 2002-08 slip covers only the lower half of a printed Decipher card, so our remasters carry the sphere in its
+        # rev 100: a 2002-08 slip covers only the lower half of a printed Decipher card, so our remasters carry the sphere in its
         # hole and the copyright line where Decipher printed them (DC_PRINT, as on Decipher's own cards)
         d_ = DC_PRINT[DC_TOP.get(card["template"], card["template"])]
         t = dc_template(t, {k: v for k, v in d_.items() if k != "ep1"})
@@ -3499,10 +3499,10 @@ def build_html(card: dict) -> str:
     sec('icons')
     if (t.get("landscape") or t.get("system")) and card.get("icons") and t.get("set_icon_abs"):
         sx_, sy_ = t["set_icon_abs"]; sz_ = t.get("set_icon_size", 60)
-        for k, ic in enumerate(card["icons"]):   # margin discs the slip prints beside the set sphere (Episode I)
+        for k, ic in enumerate(card["icons"]):   # margin discs the slip prints beside the set sphere (Episode I); rev 100: on sites inwards (half the disc was off the card)
             f_ = ICON_FILES.get(ic) or ((f"icons/set-{ic[4:]}-decipher.png" if (ASSETS / f"icons/set-{ic[4:]}-decipher.png").exists() else f"icons/set-{ic[4:]}-grainy.png") if ic.startswith("set:") else None)
             if f_:
-                parts.append(f'<img src="{data_uri(ASSETS / f_)}" style="position:absolute;left:{sx_}px;top:{sy_ - (k + 1) * (sz_ + 14)}px;width:{sz_}px;height:{sz_}px">')
+                parts.append(f'<img src="{data_uri(ASSETS / f_)}" style="position:absolute;left:{sx_}px;top:{sy_ - (k + 1) * (sz_ + 14) * (-1 if t.get('landscape') else 1)}px;width:{sz_}px;height:{sz_}px">')
     sec('caption')
     # bottom strip in the black border: title (as the slip prints it) left, card number right
     cap = card["caption"] if card.get("caption") is not None else card["title"]   # "" = no strip text (Decipher cards)

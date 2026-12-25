@@ -216,7 +216,7 @@ def convert(c: dict, vs) -> dict:
         card["back"] = {"title": c.get("title_back") or "", "caption": c.get("caption_back") or f"{c.get('title_back','')} (V)",
                         "destiny": c.get("destiny_back") or "7", "game_text": _token_fix(c.get("game_text_back_lines") or c.get("game_text_back") or ""),
                         "art": {"src": (c.get("art_back") or {}).get("modern") or (c.get("art_back") or {}).get("src")}}
-    if vs:   # rev 99: our remasters of the 2002-08 cards: the printed Decipher card's top half (render.DC_TOP)
+    if vs:   # rev 100: our remasters of the 2002-08 cards: the printed Decipher card's top half (render.DC_TOP)
         card["dc_top"] = True
         if t in ("objective-ls", "ls-epic-event"):
             card["copyright_ink"] = "#fff"   # printed white on the purple

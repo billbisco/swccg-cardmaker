@@ -2093,7 +2093,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **2002-08 remasters: the picture fills the frame's window.** `build_vs.convert` now sets `art_cover_hole`, as the web card
     maker does. Before, the art box left a black strip inside the frame: 17 px (of 1632) at the left and 20 px at the foot of
     Light characters, 9-15 px at the sides of Effects, Interrupts, Dark characters and Dark shields. The printed cards have none.
-- Rev 99 (2026-12-25, swccg-guild/work#49, #71): **the 2002-08 remasters keep the top half of the printed card** (the rule at the top of
+- Rev 100 (2026-12-25, swccg-guild/work#49, #71): **the 2002-08 remasters keep the top half of the printed card** (the rule at the top of
   this file). 135 remasters, up to five of each frame type, compared at full size with the printed Decipher cards:
   - **Set sphere and copyright line** (`dc_top`, set by `build_vs.convert` for our remasters): where Decipher printed them, as on
     Decipher's own cards since rev 84 (`DC_PRINT`, `DC_TOP`): the sphere 56 px in its black hole (was 62-70 px, bare), the line in
@@ -2110,4 +2110,5 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Admiral's Orders:** the scan mapped to its own card edge, so the old text box and copyright line no longer show beside ours.
   - **Light droids:** the wide stat box shows the frame's own silver (was flat grey). All Light droid cards.
   - **Tall text boxes** (`grown_frame`): no step of colour in the side bars. All cards with a raised text box.
+  - **Sites:** the slip's Episode I disc beside the set sphere is whole (half of it was off the card's edge; ten sites).
   - After Her! prints double quotation marks; _Firespray_ in italics on Slave I.
