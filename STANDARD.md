@@ -2177,3 +2177,22 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   Blockade Flagship: Prison (the other way round), eight with the planet inside, Carida: ISB Training Academy with its grabber box, and two whose card data has an
   interior icon no print shows (Jakku: Docking Bay, Dark Muunilinst: City Of Harnaidan). Light Geonosis: Rocky Plains keeps its
   exterior icon, as on the release sheet; only the PC's picture shows an interior one.
+- Rev 108 (2026-12-25, swccg-guild/work#52, #55): **the two character frames print each kind of card where its own cards have it.**
+  Measured on the letters and numbers themselves, 24+ PC pictures and 28+ scans of printed cards (1497 x 2073), Rebel and Imperial.
+  - **One frame size suits both:** PC, print and ours agree within 0.5 px (745) over the whole plate. What differs is where the
+    PC and Decipher set things on it, so each kind has its own places: `render.OWN_PLACES` ("pc" / "print"). Rev 79 had moved
+    Decipher's cards to the PC's: they go back to print (Light title 4 px left, Dark POWER / ABILITY 3-5 px right, icon boxes
+    1-2.5 px down, Light lore 2 px up, stat numbers 10-15 % narrower).
+  - **Stats** word by word (`stat_adj`: place, width, height of each word and number); the number in the third box follows its
+    word. ROAR 4 (Chewbacca Of Kashyyyk) is a word and a number.
+  - **Two affiliation discs have a frame of their own**, printed (Emperor Palpatine, The Emperor) and on the PC's 13 cards: straight
+    title bar, plain rectangular lore box 15 px lower, lore without an indent (`TWO_DISC`,
+    `tools/pc_characters/make_two_disc_frames.py`). The PC's second disc has its own silver ring (`make_second_discs.py`);
+    Master Sidious has a third.
+  - **Icon boxes** of the PC's characters (`pc_icon_column`): Warriors in a row share one tall box (Ahsoka Tano 2, Alien Mob 3,
+    General Grievous 4; not the Tonnika Sisters), three boxes on one pitch on Light cards too, four at full size on a foot.
+    Pilot stands over Warrior (Count Dooku, Commander Narra). BT-1 & Triple Zero has its Presence icon.
+  - **All frames:** the PC's gold ring (Set 0, Defensive Shields, Premium) leans the other way than the blue one; the number after
+    an inline pilot icon stands 4 px closer. Bold lore words are bold again on Decipher's Dark cards (the thinning stroke ate them).
+  - The 2002-08 remasters and the Virtual Legacy slips keep the places they were approved in: 708 of 712 remasters are the same to
+    the pixel. The Emperor (V), Bail Organa, Senator Leia Organa and Senator Padmé Amidala change: they have two discs.

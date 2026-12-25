@@ -176,6 +176,8 @@ def convert(c: dict, vs) -> dict:
         card["art_trim"] = True          # Episode I frame: trim the silver edge the classic art box would include
     if "dark jedi" in (c.get("affiliation") or "").lower() and "imperial" in (c.get("affiliation") or "").lower():
         card["disc"], card["disc2"] = "dark-jedi", "ds-imperial-ring"   # Reflections II Emperor: two discs on the Imperial frame
+        if "republic" in (c.get("affiliation") or "").lower():
+            card["disc3"] = "republic"   # rev 108: Master Sidious prints three
     _aff = (c.get("affiliation") or "").lower()
     for _fac in ("resistance", "first order"):   # sequel-era factions (PC Game Aid discs): own disc, or second disc
         if _fac in _aff:

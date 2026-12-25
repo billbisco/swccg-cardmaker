@@ -610,6 +610,10 @@ def _gemp_to_spec(c: dict) -> dict:
     sid_ = str(c.get("set") or "")
     if typ == "Character" and sid_.isdigit() and int(sid_) < 200:   # Decipher droids print no Nav Computer column icon (R2-D2)
         col = [x for x in col if x != "nav"]
+    if typ == "Character" and sid_.isdigit() and 200 <= int(sid_) < 1000 and "pilot" in col and "warrior" in col and col.index("warrior") < col.index("pilot"):
+        col.remove("pilot"); col.insert(col.index("warrior"), "pilot")   # rev 108: the PC prints Pilot over Warrior, whatever the order in the card data (Count Dooku)
+    if typ == "Character" and not c.get("legacy") and "Presence Droid" in icons and "presence" not in col:
+        col.append("presence")   # rev 108: BT-1 & Triple Zero: the card data's other name for the battle droid's icon
     if str(c.get("set")) == "1":   # Premiere printed no astromech icon (R2-X2, R1-G4)
         col = [x for x in col if x != "astromech"]
     if (exp in ("Reflections II", "Reflections III") or c.get("legacy") and spec.get("expansion") in ("Reflections II", "Reflections III")) and "Death Star II" in icons and typ == "Character":
@@ -644,7 +648,9 @@ def _gemp_to_spec(c: dict) -> dict:
                 plus = "".join(x.replace(" ", "") for x in f.get("extraText") or [] if re.fullmatch(r"\s*[+-]\s*\w\s*", str(x)))
                 spec["stats"].append(["ARMOR", f["armor"] + plus])   # Chewie, Enraged: ARMOR 4+X
             elif f.get("extraText"):   # third box label: FORCE-ATTUNED, FORCE-SENSITIVE … (Lando)
-                spec["stats"].append([dedupe(f["extraText"][0]).upper(), ""])
+                x3 = dedupe(f["extraText"][0]).upper()
+                m3 = re.fullmatch(r"([A-Z]+) (\d+)", x3) if not c.get("legacy") else None   # rev 108: a word with its own number (Chewbacca Of Kashyyyk: ROAR 4)
+                spec["stats"].append([m3.group(1), m3.group(2)] if m3 else [x3, ""])
         spec["icons"] = col
     elif typ in ("Starship", "Vehicle"):
         spec["slip_type"] = "Starfighter" if "starfighter" in sub.lower() else ("Vehicle" if typ == "Vehicle" else "Starship")
