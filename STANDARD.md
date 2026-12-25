@@ -2133,3 +2133,11 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - "[Block 8]", "[Episode 1]" and "[pilot]" in version texts are drawn as icons.
   - **A recorded lore break that does not fit** is dropped: with `lore_lines` in a spec the first line could run into the
     cut corner of a Light lore box (our Luke's Blaster Pistol (V) pictures, made again from old saved specs).
+- Rev 102 (2026-12-25): **[New Republic], and the backs of new Virtual Block Objectives.**
+  - **New Republic disc** (`assets/icons/disc-new-republic.png`, drawn by `tools/make_new_republic_disc.py` from the release-sheet
+    slips): red starbird on black, 15 white stars, thin gold rim. Anakin Solo, General Bel Iblis and Jaina Solo print it as their type
+    disc (they had the Republic's); inline it is the icon of We'll Handle This (V), PC-E1, which showed the words "[New Republic]".
+  - **An Objective's back names its own base card** in the bottom strip (`caption_back`, from the "_BACK" entries of
+    `card_labels.json`): eight new Objectives, among them Aggressive Negotiations "•Thrown Back (V)", Indentured To The Empire
+    "•Death Star II (V)". We printed the back's own title.
+  - Republic At War / Aggressive Negotiations prints no Episode I disc. "leader" (Bel Iblis) and "Padawan" (Anakin Solo) are bold.
