@@ -717,6 +717,9 @@ DCT_BOLD = " .lore.dct b{-webkit-text-stroke:0;letter-spacing:-1.2px}"
 
 # rev 109: the PC's italic is narrower than our upright face slanted (tools/make_pc_italic.py)
 PC_ITALIC = " .gt i{font-family:PCItalic;font-style:normal}"
+# rev 110: bold words in the lore ("**Enclosed**", "**leader**"): a face as narrow as the light one
+# (tools/make_lore_bold.py); ours was the upright face thickened by the browser
+LORE_BOLD = " .lore b{font-family:LoreBold;font-weight:normal;-webkit-text-stroke:0;letter-spacing:%gpx}"
 
 
 def dc_stroke(card: dict, t: dict, box: str) -> str:
@@ -2844,6 +2847,78 @@ for _a, _b in (("ls-character-alien", "ls-character-rebel"), ("ds-character-alie
                                               "BATTLE DROID": (3, 1.005, 0, 3), "DESTROYER DROID": (-2, 1.02, 0, 3), "v2": (6, 0.98, 0.5, 1), "✶": (-9, 0.9, 1, -1)}))
 
 
+# the lower half of starships and vehicles, measured on 36 PC pictures and 40 scans of printed cards
+LOW_PLACES: dict = {
+    ("pc", "ls-starship-starfighter"): {
+        "title": (407, 196, 867, 100), "destiny": (1313, 198, 104, 104), "lore_pc": (375, None), "art": (247, 657, 1140, 711), "card_type": (263, 1460, 1117, 61),
+        "copyright": (1417, 665, 36, 711), "expansion_ring": (1381, 412), "deploy": (195, 1828, 59, 81), "forfeit": (203, 1931, 47, 85), "scomp": (178, 1688),
+        "game_text": (352, 1720, 992, 288), "icon_slots": [(1359, 1725), (1359, 1828)],
+        "pc_stack": {"bottom": 1984, "bottom4": 1976, "span": 356, "k": 0.955, "mark": (1370, 1967)},
+        "stat_adj": {"POWER": (7, 0.912, 2, 4), "ARMOR": (5, 0.945, 2, 4), "MANEUVER": (5, 0.924, 2, 4), "*": (2, 0.903, 3, 4), "v1": (0, 0.98, 2, 3),
+                     "v2": (-7, 1, 2, 2.5), "v2:ARMOR": (16, 1, 2, 3), "v3": (-11, 0.98, 2, 2)}},
+    ("print", "ls-starship-starfighter"): {
+        "title": (407, 195, 867, 100), "destiny": (1316, 195, 104, 104), "art": (247, 657, 1140, 711), "card_type": (263, 1460, 1117, 61), "dc_copy": (1438, 1015),
+        "deploy": (194, 1827, 59, 81), "forfeit": (201, 1930, 47, 85), "scomp": (176, 1691), "game_text": (349, 1716, 995, 288), "icon_slots": [(1360, 1720), (1360, 1825)],
+        "stat_adj": {"POWER": (8, 1, 0, 1), "ARMOR": (5, 1.04, 0, 2), "MANEUVER": (5, 1.045, 0, 2), "*": (1, 1.004, 0, 0.5), "v1": (7, 0.94, 1, -1),
+                     "v2": (-9, 0.9, 1, -2), "v2:ARMOR": (11, 0.9, 1, -2), "v3": (-12, 0.96, 0.5, -2)}},
+    ("pc", "ds-starship-starfighter"): {
+        "title": (403, 200, 871, 100), "destiny": (1313, 199, 104, 104), "lore_pc": (379, 80), "art": (245, 663, 1138, 712), "card_type": (266, 1461, 1103, 61),
+        "copyright_x": 1421, "expansion_ring": (1382, 412), "scomp": (174, 1692), "deploy": (202, 1827, 45, 82), "forfeit": (202, 1935, 46, 84), "game_text": (361, 1727, 921, 270),
+        "icon_slots": [(1354, 1717), (1354, 1820)], "pc_stack": {"bottom": 1982, "span": 356, "k": 0.955, "mark": (1369, 1969)},
+        "stat_adj": {"POWER": (4, 1.028, 2, 5), "ARMOR": (4, 1.041, 1, 5), "MANEUVER": (2, 1.076, 2, 4), "HYPERSPEED": (4, 1.011, 1, 5), "*": (4, 1.041, 1, 5),
+                     "v1": (1, 0.96, 3, 2), "v2": (5, 0.96, 3, 2), "v2:ARMOR": (23, 0.98, 3, 2), "v3": (-1, 1, 3, 3)}},
+    ("print", "ds-starship-starfighter"): {
+        "title": (403, 199, 871, 100), "destiny": (1313, 198, 104, 104), "lore": (321, 376, 989, 190), "art": (245, 663, 1138, 712), "card_type": (266, 1461, 1103, 61),
+        "dc_copy": (1439, 1018), "scomp": (176, 1694), "expansion_ring": (1382, 406), "deploy": (202, 1828, 45, 82), "forfeit": (204, 1935, 46, 84), "game_text": (356, 1723, 926, 271), "icon_slots": [(1355, 1717), (1354, 1821)],
+        "stat_adj": {"POWER": (12, 1.02, 1, 2), "ARMOR": (8, 1.034, 0, 2), "MANEUVER": (8, 1.06, 0, 2), "HYPERSPEED": (8, 1.015, 0, 2), "*": (8, 1.045, 1, 2),
+                     "v1": (4, 0.85, 2.5, 0), "v2": (9, 0.9, 2, 0), "v2:ARMOR": (27, 0.92, 2, 0), "v3": (-1, 0.92, 2, 0)}},
+    ("pc", "ls-vehicle"): {
+        "title": (407, 196, 867, 100), "lore_pc": (374, None), "art": (242, 659, 1144, 718), "card_type": (266, 1463, 1117, 61), "copyright_x": 1416,
+        "expansion_ring": (1381, 405), "deploy": (195, 1828, 59, 81), "forfeit": (203, 1931, 47, 85), "scomp": (179, 1688), "game_text": (351, 1720, 993, 289),
+        "icon_slots": [(1359, 1725), (1359, 1828)],
+        "stat_adj": {"POWER": (-1, 0.925, 2, 4), "ARMOR": (0, 0.945, 2, 4), "MANEUVER": (0, 0.945, 2, 4), "*": (0, 0.857, 2, 4), "v1": (-6, 1, 3, 3),
+                     "v2": (-7, 1, 2, 2.5), "v2:ARMOR": (14, 1, 2, 3), "v3": (2, 1, 3, 2)}},
+    ("print", "ls-vehicle"): {
+        "title": (409, 198, 865, 100), "destiny": (1314, 197, 104, 104), "lore": (320, 374, 1019, 193), "art": (242, 659, 1144, 718), "card_type": (266, 1463, 1117, 61),
+        "deploy": (195, 1828, 59, 81), "forfeit": (202, 1932, 47, 85), "scomp": (177, 1691), "game_text": (353, 1716, 991, 289), "icon_slots": [(1360, 1720), (1360, 1825)],
+        "stat_adj": {"POWER": (0, 1.014, 0.5, 1.5), "ARMOR": (-1, 1.04, 1, 2), "MANEUVER": (2, 1.046, 1, 3), "*": (-1, 0.956, 1, 2), "v1": (2, 0.92, 2.5, 0),
+                     "v2": (-10, 0.9, 3, 0), "v2:ARMOR": (11, 0.94, 3, 1), "v3": (1, 0.85, 3, -0.5)}},
+    ("pc", "ds-vehicle"): {
+        "title": (403, 200, 871, 100), "destiny": (1313, 199, 104, 104), "lore_pc": (379, 80), "art": (246, 663, 1138, 712), "card_type": (263, 1461, 1103, 61),
+        "copyright_x": 1421, "expansion_ring": (1383, 409), "deploy": (203, 1826, 45, 82), "forfeit": (202, 1934, 46, 84), "scomp": (174, 1692),
+        "game_text": (360, 1727, 926, 269), "icon_slots": [(1353, 1717), (1353, 1821)],
+        "stat_adj": {"POWER": (4, 1.028, 3, 6), "ARMOR": (4, 1.041, 2, 6), "MANEUVER": (2, 1.076, 2, 6), "*": (4, 0.94, 2, 6), "v1": (1, 1, 4, 4),
+                     "v2": (5, 0.96, 4, 4), "v2:ARMOR": (23, 0.96, 4, 4), "v3": (8, 0.98, 4, 3)}},
+    ("print", "ds-vehicle"): {
+        "title": (403, 199, 871, 100), "destiny": (1314, 198, 104, 104), "lore": (321, 377, 989, 190), "art": (246, 663, 1138, 712), "card_type": (263, 1461, 1103, 61),
+        "dc_copy": (1439, 1014), "deploy": (204, 1829, 45, 82), "forfeit": (204, 1935, 46, 84), "scomp": (177, 1695), "game_text": (355, 1723, 931, 270),
+        "icon_slots": [(1357, 1717), (1357, 1823)],
+        "stat_adj": {"POWER": (13, 1.02, 3, 4), "ARMOR": (8, 1.034, 2.5, 4), "MANEUVER": (8, 1.06, 2.5, 4), "*": (8, 0.956, 2.5, 4), "v1": (5, 0.92, 4.5, 2),
+                     "v2": (10, 0.9, 4.5, 1), "v2:ARMOR": (28, 0.9, 4.5, 1), "v3": (9, 0.83, 4, 1.5)}},
+    ("pc", "ls-weapon"): {"card_type": (266, 1503, 1109, 61), "game_text": (313, 1654, 1017, 330)}, ("pc", "ls-device"): {"card_type": (264, 1502, 1109, 61), "game_text": (313, 1654, 1017, 330)},
+    ("pc", "ds-weapon"): {"lore_pc": (374.5, 80), "game_text": (316, 1663, 1018, 335)}, ("pc", "ds-device"): {"lore_pc": (374.5, 80), "game_text": (316, 1663, 1018, 335)},
+    ("print", "ls-weapon"): {"game_text": (312, 1659, 1018, 330)}, ("print", "ls-device"): {"game_text": (313, 1659, 1017, 330), "card_type": (270, 1506, 1109, 61)},
+    ("print", "ds-weapon"): {"card_type": (271, 1505, 1109, 61)}, ("print", "ds-device"): {"card_type": (271, 1505, 1109, 61)},
+}
+# rev 110 (#57-#61): weapons, devices, starships and vehicles stand on the Effects' plate too; ours (Bardez) were 0.3 % too small.
+# Refitted copies; weapons and devices take every place from the Effect frame (#62), starships and vehicles their upper half.
+_UPPER = ("title", "title_long_left", "title_size", "title_ls", "title_stroke", "decipher_title", "destiny", "lore", "lore_x", "lore_indent", "copy_size", "copy_ls",
+          "expansion_size")
+for _a, _fr in (("ls-weapon", (140, 138)), ("ds-weapon", (143, 141)), ("ls-device", (140, 138)), ("ds-device", (143, 141)),
+                ("ls-starship-starfighter", (57, 66)), ("ds-starship-starfighter", (143, 142)), ("ls-vehicle", (140, 144)), ("ds-vehicle", (143, 142))):
+    _b = TEMPLATES[f"{_a[:2]}-effect"]; _low = _a.endswith(("starfighter", "vehicle"))
+    for _k in ("pc", "print"):
+        _g = {k: _b[k] for k in _UPPER + (() if _low else ("ctype_size", "ctype_spacing", "card_type", "game_text", "art", "copyright_x")) if k in _b}
+        if _k == "print":   # the printed sphere stands where the Effects have it
+            _g = dc_template(dict(_g, expansion_ring=_b["expansion_ring"]), {"dc_sphere": DC_PRINT[f"{_a[:2]}-effect"]["dc_sphere"]})
+        OWN_PLACES[(_k, _a)] = dict(_g, **{"frame": (f"frames/{_a}-fit.png",) + _fr, **LOW_PLACES.get((_k, _a), {})})
+
+# rev 110: the printed sphere of aliens and droids, measured again on 36 scans
+for _a, (_dx, _dy) in {"ls-character-alien": (5, 2), "ls-character-droid-dc": (2, 2), "ds-character-alien": (-1, -3), "ds-character-droid-dc": (0, -3)}.items():
+    _x, _y = OWN_PLACES[("print", _a)]["expansion_ring"]
+    OWN_PLACES[("print", _a)] = dict(OWN_PLACES[("print", _a)], expansion_ring=(_x + _dx, _y + _dy))
+
+
 # rev 108: a character with two affiliation discs stands on a frame of its own, printed (Emperor Palpatine, The Emperor) and on
 # the PC's (13 cards): a straight title bar and a plain rectangular lore box 15 px (745) lower, the lore without an indent
 # (tools/pc_characters/make_two_disc_frames.py)
@@ -2967,6 +3042,9 @@ def build_html(card: dict) -> str:
         "PCText": "fonts/HolotableText/HolotableTextPC-Regular.ttf",   # rev 74: Virtual Legacy text with the PC slips' advance widths (Akzidenz-Grotesk BE Condensed)
         "PCTextBold": "fonts/HolotableText/HolotableTextPC-Bold.ttf",   # bottom-strip number (the PC's DefensiveShields.pdf sets it in Akzidenz-Grotesk BE Bold Italic)
     }
+    lore_b = "*" in (card.get("lore") or "") and not card.get("pc_type") and (card.get("decipher_print") or str(card.get("set_mark") or "").startswith("pc:"))
+    if lore_b:
+        fonts["LoreBold"] = "fonts/HolotableText/HolotableText-LoreBold.ttf"   # rev 110
     if str(card.get("set_mark") or "").startswith("pc:"):
         fonts["PCItalic"] = "fonts/HolotableText/HolotableText-PCItalic.ttf"   # rev 109
         fonts["PCSetNum"] = "fonts/LiberationSans-Digits.ttf"   # rev 109: Arial's digits, as in the PC's set marks (same license as the Narrow)
@@ -3247,7 +3325,7 @@ def build_html(card: dict) -> str:
             w_ = (rgt - p["x"] + p["dw"][side]) / k
             parts.append(f'<div class="lore fit dct" data-fit-step="1"{fit_attrs(card, "lore")} style="position:absolute;left:{p["x"]}px;top:{ly_}px;width:{w_:.2f}px;height:{max(lh_, p["min_h"])}px;'
                          f'transform:scaleX({k});transform-origin:left top;line-height:{p["lh"]}px;'
-                         f'text-indent:{card.get("lore_indent", t.get("lore_indent", p["indent"])) / k:.2f}px;letter-spacing:0px;{dc_stroke(card, t, "lore")}{nw_}">'
+                         f'text-indent:{card.get("lore_indent", t.get("lore_indent", p["indent"]) if t.get("disc2_own") else p["indent"]) / k:.2f}px;letter-spacing:0px;{dc_stroke(card, t, "lore")}{nw_}">'
                          f'<span style="float:right;width:{cut / k:.2f}px;height:58px"></span>{dc_nobreak(game_text_html(lore_))}</div>')
         else:
             if not t.get("wide"):
@@ -3308,7 +3386,7 @@ def build_html(card: dict) -> str:
             adj = ""
             if t.get("stat_adj"):   # rev 108: word and number where this kind of card has them (OWN_PLACES)
                 sa = t["stat_adj"]; plain_ = re.sub(r"<[^>]+>", "", str(label)).strip().upper()
-                adj = " data-la=\"%g %g %g %g\"" % (sa.get(plain_) or sa["*"]) + " data-va=\"%g %g %g %g\"" % sa[f"v{min(i, 2) + 1}"]
+                adj = " data-la=\"%g %g %g %g\"" % (sa.get(plain_) or sa["*"]) + " data-va=\"%g %g %g %g\"" % (sa.get(f"v{min(i, 2) + 1}:{plain_}") or sa[f"v{min(i, 2) + 1}"])
             parts.append(f'<div class="stat"{stat_min}{adj} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:68px">'
                          f'<span{lab_style if lab_style else " class=lab"}>{dc_star_img(48) if label == "✶" else esc(label)}</span>{f'<span class="{vcls}"{gap_style if vcls == "val" else ""}>' + (f'<span style="font-family:DejaVu Sans;font-weight:bold;font-size:0.9em;position:relative;top:4px">✱</span>' if star_val else esc(value)) + "</span>" if value and not (value == "✶" and card["template"] == "creature-dc") else ""}'
                          f'{f'<span class="{vcls}" style="transform:none;margin-right:{t.get("stat_pl", 16) + 10}px;padding-bottom:2px">' + dc_star_img(47) + "</span>" if value == "✶" and card["template"] == "creature-dc" else ""}</div>')
@@ -3434,7 +3512,7 @@ def build_html(card: dict) -> str:
         # (Azure Angel, Booster In Pulsar Skate, Bravo Fighter (V), Acclamator-Class Assault Ship, Blockade Support Ship)
         n = len(packed); k = min(_pcs["k"], _pcs["span"] / (n * 90 + (n - 1) * 10)); pitch = 100 * k
         x0 = slots[0][0]
-        slots = [(x0 + int((89 - 89 * k) / 2), int(_pcs["bottom"] - 90 * k - (n - 1 - i) * pitch)) for i in range(n)]
+        slots = [(x0 + int((89 - 89 * k) / 2), int((_pcs.get("bottom4", _pcs["bottom"]) if n > 3 else _pcs["bottom"]) - 90 * k - (n - 1 - i) * pitch)) for i in range(n)]
         sizes = [k] * n
         card["_pc_mark_stacked"] = True
     elif packed and slots and ("warrior2" in packed or len(packed) > len(slots)) and "set_icon_abs" in t:
@@ -3848,7 +3926,7 @@ def build_html(card: dict) -> str:
     .title{{font-family:HoloTitle;font-size:{t.get("title_size", 81.4)}px;color:{t.get("title_ink", ink)};letter-spacing:{t.get("title_ls", 1)}px;{title_stroke_css}line-height:90px;white-space:nowrap}}
     .destiny{{font-family:AGMedExt;font-size:80px;color:#fff;display:flex;align-items:center;justify-content:center;padding-top:2px;box-sizing:border-box}}
     .lore{{font-family:{LP["ff"]};font-size:{LP["fs"]}px;color:{ink};letter-spacing:{LP["ls"]}px;line-height:{LP["lh"]}px;padding:{LP["pt"]}px 0 0 0;box-sizing:border-box;text-align:{card.get("lore_align", "left")};overflow-wrap:anywhere;text-indent:{card.get("lore_indent", LP["ind"])}px}}
-    .lore b{{font-family:AGCn;font-weight:bold}}{DCT_BOLD if card.get("decipher_print") and not t.get("dark_text") else PC_ITALIC if str(card.get("set_mark") or "").startswith("pc:") and not card.get("decipher_print") else ""}
+    .lore b{{font-family:AGCn;font-weight:bold}}{(LORE_BOLD % (-0.7 if card.get("decipher_print") else 0)) if lore_b else DCT_BOLD if card.get("decipher_print") and not t.get("dark_text") else ""}{PC_ITALIC if str(card.get("set_mark") or "").startswith("pc:") and not card.get("decipher_print") else ""}
     .gt{{font-family:AGCn;font-size:{t.get("gt_size", 62)}px;color:{t.get("gt_ink", ink)};letter-spacing:0.5px;line-height:{t.get("gt_size", 62) + t.get("gt_lh_add", 2)}px;box-sizing:border-box;padding:6px 0 0 0;letter-spacing:{t.get("gt_ls", -0.4)}px;white-space:{"pre" if "\n" in card.get("game_text", "") else "normal"}}}
     .glyph{{font-family:"DejaVu Sans",sans-serif;font-size:1.0em;line-height:0;vertical-align:0.02em}}
     .tri{{font-family:"DejaVu Sans",sans-serif;font-size:0.88em;vertical-align:0.14em;line-height:0}}

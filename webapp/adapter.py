@@ -577,6 +577,8 @@ def _gemp_to_spec(c: dict) -> dict:
             spec["grow_keep_frame"] = True   # shield combos keep the shield frame (A Useless Gesture & Death Star Sentry)
     if pc_era:
         spec["game_text"] = pc_shorthand(spec["game_text"])
+        if not c.get("legacy"):
+            spec["game_text"] = re.sub(r"(?<=[.!?’] )\{(alter|sense|control)\}\.(?=\s|$)", r"{\1}", spec["game_text"])   # rev 110: no full stop after the icon (Best Starpilot In The Galaxy)
         # the PC prints titles with typographic apostrophes (You Know What I’ve Come For, Ommni Box & It’s Worse, #63)
         spec["title"] = spec["title"].replace("'", "\u2019")
         spec["caption"] = (spec.get("caption") or "").replace("'", "\u2019")
@@ -601,6 +603,7 @@ def _gemp_to_spec(c: dict) -> dict:
         rings = [r for r in rings if r != "episode1"]
     if rings:
         spec["ring_icons"] = rings   # Episode I / VII, Sidious, Skywalker discs under the expansion sphere (A Close Race, Porg)
+    pc_discs(spec, c.get("gempId"))
     if "Setup" in icons:
         spec["banner_icon"] = "setup"   # in the banner's right end (A Remote Planet (V))
     elif c.get("legacy") and typ == "Mission" and ("Clone Army" in icons or "Separatist" in icons):
@@ -971,6 +974,9 @@ def spec_to_card(spec: dict, build_vs) -> dict:
     card = build_vs.convert(dict(c, number=c["number"] if c["number"].isdigit() else "0"), vs or 0)
     if not ovs:
         card["art_cover_hole"] = True
+        _pr = decipher_print(spec, card) and (spec.get("language") or "en") == "en"
+        if (_pr or str(card.get("set_mark") or "").startswith("pc:")) and card.get("lore") and "*" not in (spec.get("lore") or ""):
+            card["lore"] = lore_bold(card["lore"].replace("*", ""), spec.get("gempId"), card["template"], _pr)   # rev 110
         # printed Decipher cards with no sphere: the first disc takes the sphere's place. PC Virtual cards keep the disc in
         # the second slot even with no sphere (Aayla Secura VS0, You Know What I've Come For, #63)
         card["ring_fill"] = not str(card.get("set_mark") or "").startswith("pc:")
@@ -1175,6 +1181,57 @@ def legacy_italics(t: str, gid) -> str:
         if right not in t:
             t = t.replace(wrong, right)
     return t
+
+
+_PC_DISCS = None
+
+
+def pc_discs(spec: dict, gid) -> dict:
+    """Rev 110: the expansion sphere and Episode discs as the Players Committee's card prints them, where the card data has
+    others (gempdata/pc_discs.json)."""
+    global _PC_DISCS
+    if _PC_DISCS is None:
+        import json
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", "pc_discs.json"), encoding="utf-8") as fh:
+            _PC_DISCS = json.load(fh)
+    e = _PC_DISCS.get(str(gid or "").split("^")[0]) or {}
+    if "sphere" in e:
+        spec["expansion"] = e["sphere"] or None
+    if "rings" in e:
+        spec["ring_icons"] = list(e["rings"])
+    return spec
+
+
+BOLD_TRAITS = r"bounty hunter|information broker|jedi council member|leader|spy|smuggler|gambler|scout|thief|gangster|musician|senator"
+BOLD_TRAITS_PRINT = r"bounty hunters|information brokers|leaders|spies|smugglers|gamblers|scouts|thieves|gangsters|musicians|senators"
+_LORE_BOLD = None
+
+
+def lore_bold(lore: str, gid, template: str, printed: bool = False) -> str:
+    """Rev 110: the words a card's lore sets bold, as Decipher (printed) and the Players Committee print it: a character's
+    traits (never "assassin", which only the remasters bold), "dejarik" and "hologram" on any card, "enclosed" on a vehicle.
+    Decipher also bolds the plural ("Smugglers and scouts employed by the ISB"), the PC "pirate" and "scavenger". Not a
+    trait: "Former leader", "Gold Leader", "Dejarik hologram". gempdata/lore_bold.json has the few cards that differ."""
+    global _LORE_BOLD
+    if _LORE_BOLD is None:
+        import json
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", "lore_bold.json"), encoding="utf-8") as fh:
+            _LORE_BOLD = json.load(fh)
+    e = _LORE_BOLD.get(str(gid or "").split("^")[0]) or {}
+    words = [re.escape(w) for w in e.get("more", [])] + ["hologram", "dejarik"] + (["enclosed"] if "vehicle" in template else [])
+    if "character" in template:
+        words += [BOLD_TRAITS_PRINT, BOLD_TRAITS] if printed else [BOLD_TRAITS, "pirate|scavenger"]
+
+    def one(m):
+        before, after = m.string[:m.start()], m.string[m.end():]
+        if m.group(0) in e.get("more", []):
+            return f"*{m.group(0)}*"
+        if m.group(0) in e.get("less", []) or re.search(r"(?i)(\bformer\s+|\bthen-|\bdejarik\s+)$", before) or \
+                printed and re.search(r"\b(Gold|Red|Blue|Green|Rogue) (Squadron )?$", before) or \
+                re.match(r"[’']s\b", after):
+            return m.group(0)
+        return f"*{m.group(0)}*"
+    return re.sub(rf"(?i)(?<![A-Za-z])(?:{'|'.join(words)})(?![A-Za-z])", one, lore)
 
 
 _PC_ITALICS = None

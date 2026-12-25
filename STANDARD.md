@@ -2216,3 +2216,21 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     checks that the lines still fit the words.
   - 704 of 712 remasters and all Virtual Legacy characters are the same to the pixel. Eight remasters change, all with two discs: Chewbacca
     (VS3), The Emperor (VS6), Mara Jade (VS12), Arica (VS15), Bail Organa, Senators Jar Jar Binks, Leia Organa and Padmé Amidala (VS16).
+- Rev 110 (2026-12-25, swccg-guild/work#57, #58, #59, #60, #61, #53, #54, #56, #281): **Starships, vehicles, weapons and devices in their
+  measured places; bold lore words, small discs and line breaks as on the cards.**
+  - **Frames.** All eight were 0.23-0.37 % too small. Refitted copies (`frames/*-fit.png`, `refit_frame.py`) lie on the PC's plate within half
+    a master pixel. Title, destiny and lore stand where the Effects of the same side have them; the rest comes from 58 PC pictures and 80
+    scans, the PC's and Decipher's each on its own (`OWN_PLACES`, `LOW_PLACES`). Stat words and numbers were up to 27 master px off; the
+    second number stands further right after ARMOR than after MANEUVER (`stat_adj` "v2:ARMOR"). Remasters and Virtual Legacy keep theirs.
+  - **Lore indent.** Decipher indents the first line of every lore, except with two discs and on Podracers. Rev 108 had taken the indent
+    from Light Effects, Interrupts, Shields, weapons, devices, starships and vehicles by mistake; it is back, with a test.
+  - **Bold lore words** (`adapter.lore_bold`): the same rule for the PC and Decipher, read off 752 PC pictures and 798 scans by the stroke width
+    of every word. Bold: a character's traits (leader, spy, gangster ...), "hologram", "dejarik", "enclosed" on a vehicle; the PC also
+    "pirate" and "scavenger", Decipher also the plural. Plain: "assassin" (bold only on remasters), "Former ...", "Gold Leader", "Dejarik
+    hologram". `gempdata/lore_bold.json` has the 18 cards that differ. The face is as narrow as the light text (`tools/make_lore_bold.py`).
+  - **Small discs** (`gempdata/pc_discs.json`): the expansion sphere and Episode discs of 29 PC cards follow the card where the card data
+    differs. 14 gain a disc (Jedi Holocron, Ysanne Isard, Jannah ...), 15 lose one (Wuher, Alter, Wookiee Guide ...).
+  - No full stop after a closing "Immune to Alter" icon (Best Starpilot In The Galaxy, Reflection).
+  - **Decipher's line breaks** of all other card types read off their scans (1,079 lores, 1,280 game texts). 25 more texts corrected where GEMP
+    and the wiki shared a fault, and the full texts of eight Objectives. Grotto Werribee prints FORCE SENSITIVE without a hyphen.
+  - All 712 remasters and all Virtual Legacy slips are the same to the pixel.

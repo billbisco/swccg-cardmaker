@@ -1,5 +1,10 @@
 {
  "_doc": "Values the Players Committee JSON lacks, transcribed from the printed cards (Holotable scans) by the card maker QA (2026-10-15). gempId -> front fields set as-is (lightSideIcons, darkSideIcons, gametext …); printedStats = the stat boxes as printed.",
+ "12_107": {
+  "extraText": [
+   "Force Sensitive"
+  ]
+ },
  "1005_L5385": {
   "lightSideIcons": 1,
   "darkSideIcons": 1
