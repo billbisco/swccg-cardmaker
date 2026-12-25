@@ -688,6 +688,7 @@
   "_image": "Premiere-D-fearwillkeeptheminline-decipher-archive.gif",
   "_label": "Decipher final (Glossary Version 2.0)",
   "lore": "'The regional governers now have direct control over their territories. Fear will keep the local systems in line. Fear of this battle station.'",
+  "_as_printed": "governers",
   "_scan": "Premiere-D-fearwillkeeptheminline-hires.webp"
  },
  "1_218": {
@@ -5840,6 +5841,7 @@
  "1_80": {
   "lore": "Overcrowding in heavy fire zones increases chances of accidently shooting one's own comrades. Stormtroopers never let accuracy get in the way of victory.",
   "_page": "Friendly Fire",
+  "_as_printed": "accidently",
   "_scan": "Premiere-L-friendlyfire-hires.webp"
  },
  "3_122": {
@@ -5865,6 +5867,7 @@
  "5_21": {
   "lore": "Imperial recruits are repeatedly assured that small cracks between the plates of their armor pose little risk from baster fire. Their first day of battle often tells a different story.",
   "_page": "Crack Shot",
+  "_as_printed": "baster",
   "_scan": "CC-L-crackshot-hires.webp"
  },
  "1_101": {
@@ -5915,6 +5918,7 @@
  "1_239": {
   "lore": "Imperial leaders are ruthlessly effective when working together. Tarkin, Motti amd Tagge presented a deadly combination as they plotted to, 'crush the Rebellion.'",
   "_page": "Dark Collaboration",
+  "_as_printed": "amd",
   "_scan": "Premiere-D-darkcollaboration-hires.webp"
  },
  "1_132": {

@@ -408,6 +408,7 @@ def gemp_to_spec(c: dict) -> dict:
     if c.get("legacy") and spec.get("game_text"):
         spec["game_text"] = legacy_italics(spec["game_text"], c.get("gempId"))
     printed_icons(spec, True)
+    pc_printed(spec, c.get("gempId"))
     if not c.get("legacy") and spec.get("game_text"):
         spec["game_text"] = pc_italics(spec["game_text"], c.get("gempId"))
         if str(c.get("set") or "").isdigit() and int(c["set"]) >= 200:   # rev 109: the PC's senators bold it as Decipher's do
@@ -974,6 +975,12 @@ def spec_to_card(spec: dict, build_vs) -> dict:
     card = build_vs.convert(dict(c, number=c["number"] if c["number"].isdigit() else "0"), vs or 0)
     if not ovs:
         card["art_cover_hole"] = True
+        if str(card.get("set_mark") or "").startswith("pc:") and (spec.get("language") or "en") == "en":
+            card["pc_lines"] = pc_lines(spec.get("gempId"))   # rev 111
+            if len((card["pc_lines"] or {}).get("game_text") or ()) == 6 and card["template"] in ("ls-effect", "ds-effect", "ls-interrupt", "ds-interrupt") and not card.get("text_grow"):
+                card["text_grow"] = 64; card["grow_keep_frame"] = True   # six lines: the PC raises banner and text box one line (Tallon Roll, 200_105)
+        if spec.get("low_discs"):
+            card["low_discs"] = spec["low_discs"]
         _pr = decipher_print(spec, card) and (spec.get("language") or "en") == "en"
         if (_pr or str(card.get("set_mark") or "").startswith("pc:")) and card.get("lore") and "*" not in (spec.get("lore") or ""):
             card["lore"] = lore_bold(card["lore"].replace("*", ""), spec.get("gempId"), card["template"], _pr)   # rev 110
@@ -1183,6 +1190,41 @@ def legacy_italics(t: str, gid) -> str:
     return t
 
 
+_PC_PRINTED = _PC_LINES = None
+
+
+def _gempdata(name: str) -> dict:
+    import json
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", name), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def pc_lines(gid) -> dict | None:
+    """Rev 111: where the Players Committee's own card breaks its lines (gempdata/pc_lines.json)."""
+    global _PC_LINES
+    if _PC_LINES is None:
+        _PC_LINES = _gempdata("pc_lines.json")
+    g = str(gid or "")
+    return (_PC_LINES.get(g) or _PC_LINES.get(g.split("^")[0])) if g and g != "_doc" else None
+
+
+def pc_printed(spec: dict, gid) -> dict:
+    """Rev 111: the words the Players Committee's card prints where the card data has others (gempdata/pc_printed.json)."""
+    global _PC_PRINTED
+    if _PC_PRINTED is None:
+        _PC_PRINTED = _gempdata("pc_printed.json")
+    for k, v in (_PC_PRINTED.get(str(gid or "").split("^")[0]) or {}).items():
+        if isinstance(v, str):
+            spec[k] = v
+        else:
+            for wrong, right in v:
+                spec[k] = (spec.get(k) or "").replace(wrong, right)
+    if re.match(r"[23]\d\d_", str(gid or "")):   # Virtual Sets 0-27 and Premium, not the Virtual Blocks (1000 up)
+        spec["game_text"] = re.sub(r"\b(\d+)\^?(st|nd|rd|th)\b", lambda m: f"{m[1]}{{sup:{m[2].upper()}}}", spec.get("game_text") or "", flags=re.I)
+        spec["lore"] = re.sub(r"\b(\d+)(ST|ND|RD|TH)\b", r"\1{sup:\2}", spec.get("lore") or "")
+    return spec
+
+
 _PC_DISCS = None
 
 
@@ -1199,6 +1241,8 @@ def pc_discs(spec: dict, gid) -> dict:
         spec["expansion"] = e["sphere"] or None
     if "rings" in e:
         spec["ring_icons"] = list(e["rings"])
+    if "low" in e:
+        spec["low_discs"] = e["low"]
     return spec
 
 

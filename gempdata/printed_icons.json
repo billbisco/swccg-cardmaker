@@ -690,7 +690,7 @@
   "200_117": [
    [
     "If your starting location was a system, deploy from Reserve Deck a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {dark-force} and up to three Effects that are always {alter}.",
-    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {dark-force} and up to three Effects that are always {alter}."
+    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {dark-force} and up to three Effects that are always immune to Alter."
    ]
   ],
   "200_49": [
@@ -702,7 +702,7 @@
   "200_50": [
    [
     "If your starting location was a system, deploy from Reserve Deck a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {light-force} icons and up to three Effects that are always {alter}.",
-    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {light-force} icons and up to three Effects that are always {alter}."
+    "If your starting location was a system, ▼ a related site (must be a battleground if the system is a non-battleground or Endor) with < 3 {light-force} and up to three Effects that are always immune to Alter."
    ]
   ],
   "201_9": [
