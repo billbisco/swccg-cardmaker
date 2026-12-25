@@ -2046,3 +2046,11 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   the breaks: "Choose one:JEDI:"). A version of an **Epic Event** now sets its steps on lines of their own like the card's
   own text (`epic_steps`: Luminous Beings, Agent of Evil); USED: / LOST: inside a quoted Interrupt run on, as printed (The
   Force Unleashed).
+- Rev 94 (2026-12-25): **Decipher errata versions, the rest.** 21 more entries in `decipher_errata.json` (106 in all): the
+  text-only errata whose PC D-E card or slip differs from Decipher's words by a comma, a capital or its own rewording
+  (Assault Rifle, 8D8, Hyper Escape, Luke Seeker, Hidden Base / Systems Will Slip Through Your Fingers …), each read off its
+  Glossary or FAQ entry. Mantellian Savrip is the November 1996 FAQ: "attrition and battle damage", the rest as printed.
+  Glossary typos stay ("2 force", "Also, When", "<3", "(Immune to Alter).", no stop after "power +2"). "LIGHT:" on Detention
+  Block Control Room names the half of the card, so it is not set in the text. Legendary Starfighter and Pride Of The Empire
+  take the Glossary's bullet. An Objective's back: render the same spec with `face: "back"`.
+  Printed Hidden Base / Systems Will Slip: "system(s)" is upright on both faces (rev 84 had set it in italics).
