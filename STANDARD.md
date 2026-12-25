@@ -2149,3 +2149,8 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Game text** (B5): starts at x 347 (was 330), 66 px pitch (was 68).
   - **Credit coins** (B7): 67 px (were 53), overlapping on a 25 px step, stacked up from the panel's lower right corner.
   - The PC's landscape (ALT) faces (`rg-*-pc`) keep Bardez's frames and their own setting.
+- Rev 104 (2026-12-25, swccg-guild/work#49): **no bracketed word where the card prints an icon.** The last four cards, each read
+  on its published picture: Do, Or Do Not & Wise Advice (V) (Set 27) Immune to Sense; Trade Federation Tactics & We're Hit Artoo,
+  the Trade Federation; Presence Of The Force & Dark Waters, a Dark and a Light Force; Eyes In The Dark (V), the Virtual Block 5
+  diamond. A test now reads every card and version. Kept as printed: the Navigation Charts' [0]-[13], and [Ship-docking] on
+  2002-08 slips.

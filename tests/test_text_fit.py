@@ -148,6 +148,18 @@ class TextFit(unittest.TestCase):
         self.assertEqual(html("38", 15)[0].get("disc2"), "ds-imperial-ring")   # Arica
         self.assertEqual(html("12", 15)[0].get("copyright_ink"), "#fff")   # Hidden Base
 
+    def test_no_card_prints_a_bracketed_word_for_an_icon(self):
+        # rev 104: every card and every Virtual Legacy version; the Navigation Charts' [0]-[13] are printed so
+        bad = []
+        for g, c in server.CARDS.items():
+            specs = [adapter.gemp_to_spec(c)]
+            for v in server.LEGACY_VERSIONS.get(g, []):
+                specs.append(adapter.gemp_to_spec(c)); adapter.apply_version(specs[-1], v, labels=adapter.pc_labels_for(c))
+            for s in specs:
+                for k in ("game_text", "dark_text", "game_text_back"):
+                    bad += [(g, m) for m in re.findall(r"\[[^\]\n]+\]", s.get(k) or "") if not m[1:-1].isdigit()]
+        self.assertEqual(bad, [])
+
     def test_manual_adjustment(self):
         for gid in ("225_48", "217_3", "211_26", "208_26", "225_47", "225_34", "15_300", "15_181"):
             with self.subTest(gid):

@@ -175,6 +175,13 @@ def game_text(t: str) -> str:
     t = re.sub(r"\[Set (\d{1,2})\]", r"{pcset:\1}", t)
     t = re.sub(r"\[V(\d{1,2})\]", r"{pcset:\1}", t)   # [V17] = Virtual Set 17
     t = t.replace("[Set D]", "{pcset:D}").replace("[S]", "{sense}").replace("[Sith]", "{ga:character-sith}")
+    # rev 104: marks spelled out in the card data where the published card prints the icon (the last four cards with one)
+    t = re.sub(r"<span[^>]*>(\[[^\]<]*\])</span>", r"\1", t)
+    for k, v in (("[Sense]", "{sense}"),   # Do, Or Do Not & Wise Advice (V)
+                 ("[Trade Federation icon]", "{ga:trade-federation}"),   # Trade Federation Tactics & We're Hit Artoo
+                 ("one [Dark] and one [Light]", "one {dark-force} and one {light-force}"),   # Presence Of The Force & Dark Waters
+                 ("[Virtual Block] Wipe Them Out, All Of Them", "{vb:5} Wipe Them Out, All Of Them")):   # Eyes In The Dark (V)
+        t = t.replace(k, v)
     t = re.sub(r"(?i)\[download\]", "▼", t); t = re.sub(r"(?i)\[upload\]", "▲", t)     # the modern Virtual Set marks
     return t
 
