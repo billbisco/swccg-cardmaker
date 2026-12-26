@@ -238,6 +238,7 @@ LEGACY_SHIELD_FADE = {'1000d_L6077', '1000d_L6595', '1000d_L6369', '1000d_L5981'
 UNDERCOVER_FRAME = {"7_48", "215_20", "110_1", "1009_L5394", "223_32", "206_4", "2_107"}   # printed on the opponent's frame
 LEGACY_NOLORE = {"1004_L5987", "1008_L5896", "1004_L5505", "1004_L6345"}   # Virtual Block cards printed without a lore box (Uncharted Settlements; rev 95: Scoundrel's Luck, Eject! Eject!, He Is Not Ready)
 CAPTIVE_ART = {"200_16", "205_14"}
+LIGHT_FRAME = {"205_14_BACK"}   # rev 112: Luke, seized by Vader: a Dark Side card on the Light frame
 CAPTIVE_NOART = {"10_42", "1006_L5620"}   # Jabba's Prize: no art window
 SHIP_NAMES: set = set()   # unique starship/vehicle proper names (from the italic titles; filled by the server)
 SHIP_EXTRA = {"Rand Ecliptic", "Ecliptic", "Falcon", "Hound's Tooth", "Tantive IV", "Slave I"}
@@ -399,6 +400,9 @@ def dc_printed_data() -> dict:
     return _DC_PRINTED
 
 
+BACK_LABEL_KEYS = ("caption", "labels", "errata_mark", "art_credit", "copyright", "margin_left", "margin_right")
+
+
 def gemp_to_spec(c: dict) -> dict:
     """GEMP card -> spec. Rev 84 (Decipher printed text): a Decipher card whose GEMP text is an errata also carries the
     printed version of every spec field that differs (`dc_printed`, with the errata values in `dc_errata`), built by the
@@ -409,6 +413,16 @@ def gemp_to_spec(c: dict) -> dict:
         spec["game_text"] = legacy_italics(spec["game_text"], c.get("gempId"))
     printed_icons(spec, True)
     pc_printed(spec, c.get("gempId"))
+    if c.get("back") and (c.get("front") or {}).get("type") != "Objective" and re.match(r"[23]\d\d_[^/]*$", str(c.get("gempId") or "")) and not str(c["gempId"]).endswith("_BACK"):
+        # rev 112: a card that flips into another card (The Mythrol, The Falcon, Junkyard Garbage): its back is a whole card
+        spec["back_card"] = gemp_to_spec({**{k: v for k, v in c.items() if k != "back"}, "gempId": f"{c['gempId']}_BACK", "front": dict(c["back"], subType="" if c["back"].get("subType") == "Back" else (c["back"].get("subType") or "").replace("Combat Vehicle:", "Combat:"))})
+        if spec["back_card"].get("side_frame") == "Light":
+            spec["back_card"]["icons"] = ["pilot-light" if i == "pilot" else i for i in spec["back_card"].get("icons") or []]
+    elif c.get("back") and re.match(r"[23]\d\d_", str(c.get("gempId") or "")) and (PC_LABELS.get(f"{c['gempId']}_BACK") or pc_back_label(c)):
+        # rev 112: an Objective's other side has a bottom strip, errata mark, art credit and legal line of its own
+        b = _gemp_to_spec({**{k: v for k, v in c.items() if k != "back"}, "gempId": f"{c['gempId']}_BACK",
+                           "front": dict(c["front"], title=(c["back"].get("title") or ""), imageUrl=c["back"].get("imageUrl"))})
+        spec["back_labels"] = {k: b.get(k) for k in BACK_LABEL_KEYS if b.get(k) != spec.get(k)}
     if not c.get("legacy") and spec.get("game_text"):
         spec["game_text"] = pc_italics(spec["game_text"], c.get("gempId"))
         if str(c.get("set") or "").isdigit() and int(c["set"]) >= 200:   # rev 109: the PC's senators bold it as Decipher's do
@@ -563,6 +577,8 @@ def _gemp_to_spec(c: dict) -> dict:
     spec["lore"] = ship_text(re.sub(r"\{([A-Za-z][A-Za-z' ]*)\}", r"*\1*", spec["lore"]))   # {leader} = bold in lore
     if c.get("gempId") in UNDERCOVER_FRAME:   # undercover spies print on the other side's frame (TK-422, Boushh, U-3PO)
         spec["side_frame"] = "Dark" if side == "Light" else "Light"
+    if c.get("gempId") in LIGHT_FRAME:
+        spec["side_frame"] = "Light"
     if c.get("gempId") in CAPTIVE_NOART:
         spec["side_frame"] = "Light"; spec["captive_noart"] = True
     if c.get("gempId") in CAPTIVE_ART:   # carbonite captives (The Mythrol, Luke Skywalker, The Emperor's Prize): printed
@@ -977,6 +993,8 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         card["art_cover_hole"] = True
         if str(card.get("set_mark") or "").startswith("pc:") and (spec.get("language") or "en") == "en":
             card["pc_lines"] = pc_lines(spec.get("gempId"))   # rev 111
+            if card.get("back") and card["pc_lines"]:   # rev 112: an Objective's other side
+                card["back"]["pc_lines"] = {"game_text": card["pc_lines"].get("game_text_back")}
             if len((card["pc_lines"] or {}).get("game_text") or ()) == 6 and card["template"] in ("ls-effect", "ds-effect", "ls-interrupt", "ds-interrupt") and not card.get("text_grow"):
                 card["text_grow"] = 64; card["grow_keep_frame"] = True   # six lines: the PC raises banner and text box one line (Tallon Roll, 200_105)
         if spec.get("low_discs"):
@@ -1107,6 +1125,12 @@ def spec_to_card(spec: dict, build_vs) -> dict:
     if spec.get("pc_typeset") is not False and re.fullmatch(r"10\d\d[a-z]?_L\d+", gid_ or "") and not ovs \
             and not card["template"].startswith(("loc-", "ls-jeditest", "objective", "epic-event")):
         card["pc_type"] = spec["pc_typeset"] if isinstance(spec.get("pc_typeset"), dict) else legacy_typeset(gid_, card["template"], spec.get("side"))   # systems: the scan carries its own sphere; draw ours when there's none or it changed
+    if card.get("back") and isinstance(spec.get("back_labels"), dict):   # rev 112
+        b = spec_to_card({**{k: v for k, v in spec.items() if k not in ("back_labels", "title_back", "game_text_back", "destiny_back", "caption_back")}, "_art": None, **spec["back_labels"]}, build_vs)
+        card["back"].update({k: b.get(k) for k in BACK_LABEL_KEYS})
+    if isinstance(spec.get("back_card"), dict) and not card.get("back"):   # rev 112: the back is a card of its own; a front key it lacks is emptied, not inherited
+        b = spec_to_card(dict(spec["back_card"], _art=None, language=spec.get("language")), build_vs); b.pop("art", None); b.pop("id", None)
+        card["back"] = {**{k: None for k in card if k not in ("id", "art")}, **b}
     return card
 
 
@@ -1190,6 +1214,11 @@ def legacy_italics(t: str, gid) -> str:
     return t
 
 
+def _pc_key(gid) -> str:
+    """204_35^AI -> 204_35, 204_35^AI_BACK -> 204_35_BACK: a card's other pictures share its data."""
+    return re.sub(r"\^[^_]*", "", str(gid or ""))
+
+
 _PC_PRINTED = _PC_LINES = None
 
 
@@ -1205,7 +1234,7 @@ def pc_lines(gid) -> dict | None:
     if _PC_LINES is None:
         _PC_LINES = _gempdata("pc_lines.json")
     g = str(gid or "")
-    return (_PC_LINES.get(g) or _PC_LINES.get(g.split("^")[0])) if g and g != "_doc" else None
+    return (_PC_LINES.get(g) or _PC_LINES.get(_pc_key(g))) if g and g != "_doc" else None
 
 
 def pc_printed(spec: dict, gid) -> dict:
@@ -1213,7 +1242,7 @@ def pc_printed(spec: dict, gid) -> dict:
     global _PC_PRINTED
     if _PC_PRINTED is None:
         _PC_PRINTED = _gempdata("pc_printed.json")
-    for k, v in (_PC_PRINTED.get(str(gid or "").split("^")[0]) or {}).items():
+    for k, v in (_PC_PRINTED.get(_pc_key(gid)) or {}).items():
         if isinstance(v, str):
             spec[k] = v
         else:
@@ -1221,6 +1250,8 @@ def pc_printed(spec: dict, gid) -> dict:
                 spec[k] = (spec.get(k) or "").replace(wrong, right)
     if re.match(r"[23]\d\d_", str(gid or "")):   # Virtual Sets 0-27 and Premium, not the Virtual Blocks (1000 up)
         spec["game_text"] = re.sub(r"\b(\d+)\^?(st|nd|rd|th)\b", lambda m: f"{m[1]}{{sup:{m[2].upper()}}}", spec.get("game_text") or "", flags=re.I)
+        if spec.get("game_text_back"):
+            spec["game_text_back"] = re.sub(r"\b(\d+)\^?(st|nd|rd|th)\b", lambda m: f"{m[1]}{{sup:{m[2].upper()}}}", spec["game_text_back"], flags=re.I)
         spec["lore"] = re.sub(r"\b(\d+)(ST|ND|RD|TH)\b", r"\1{sup:\2}", spec.get("lore") or "")
     return spec
 
@@ -1236,7 +1267,7 @@ def pc_discs(spec: dict, gid) -> dict:
         import json
         with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", "pc_discs.json"), encoding="utf-8") as fh:
             _PC_DISCS = json.load(fh)
-    e = _PC_DISCS.get(str(gid or "").split("^")[0]) or {}
+    e = _PC_DISCS.get(_pc_key(gid)) or {}
     if "sphere" in e:
         spec["expansion"] = e["sphere"] or None
     if "rings" in e:
@@ -1261,7 +1292,7 @@ def lore_bold(lore: str, gid, template: str, printed: bool = False) -> str:
         import json
         with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", "lore_bold.json"), encoding="utf-8") as fh:
             _LORE_BOLD = json.load(fh)
-    e = _LORE_BOLD.get(str(gid or "").split("^")[0]) or {}
+    e = _LORE_BOLD.get(_pc_key(gid)) or {}
     words = [re.escape(w) for w in e.get("more", [])] + ["hologram", "dejarik"] + (["enclosed"] if "vehicle" in template else [])
     if "character" in template:
         words += [BOLD_TRAITS_PRINT, BOLD_TRAITS] if printed else [BOLD_TRAITS, "pirate|scavenger"]
@@ -1289,7 +1320,7 @@ def pc_italics(t: str, gid) -> str:
         import json
         with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", "pc_italics.json"), encoding="utf-8") as fh:
             _PC_ITALICS = json.load(fh)
-    e = _PC_ITALICS.get(str(gid or "").split("^")[0])
+    e = _PC_ITALICS.get(_pc_key(gid))
     if not isinstance(e, list) or "_" + e[0] in t:
         return t
     i = t.find(e[0])

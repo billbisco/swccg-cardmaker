@@ -2253,3 +2253,14 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     numbers leave the PC's room round them.
   - Four odd words are Decipher's own and stay (`_as_printed`): governers (Fear Will Keep Them In Line), accidently (Friendly Fire), baster (Crack
     Shot), amd (Dark Collaboration).
+- Rev 112 (2026-12-25, swccg-guild/work#48, #57, #58, #60, #61, #65, #67): **A guard against unmeant changes, and the backs of cards that flip.**
+  - **Layout guard** (`tools/guard`, `tests/test_layout_guard.py`, README "Before a Rev goes out"): every card is laid out before and after a Rev
+    and the differences are sorted by kind (icon lost or gained, text size, indent, line count, place). A kind that `tests/guard/expected.json`
+    does not list stops the pull request. Run on the earlier Revs it names each fault: 614 printed cards without lore indent (108), set numbers
+    twice in a text (109), 18 lost icons (110).
+  - **Backs of the PC's Objectives** carry their own strip, errata mark, art credit, legal line and line breaks; they had the front's.
+    `card_labels.json` "<id>_BACK", `pc_lines.json` and `pc_printed.json` "game_text_back".
+  - **Cards that flip into another card** have a back (`back_card`): The Mythrol, The Falcon Junkyard Garbage, Luke Skywalker The Emperor's
+    Prize (a Dark Side card on the Light frame, `LIGHT_FRAME`), 227_23, and the systems Geonosis and Utapau, whose data had both sides' texts in one
+    box. The editor shows both sides.
+  - Small places: power value of Light starfighters, ROAR's value, legal line of Dark weapons and devices (1-2 px of 745).
