@@ -1,5 +1,5 @@
 {
- "_doc": "The line breaks of the Players Committee's portrait cards (Virtual Sets 0-27), read off the card pictures: card id -> {\"lore\", \"game_text\", \"game_text_back\": the lines}. Two readings of each text had to agree; a symbol at the start of a line was placed by where the first word stands (rev 111). render.dc_hint",
+ "_doc": "The line breaks of the Players Committee's portrait cards (Virtual Sets 0-27), read off the card pictures: card id -> {\"lore\", \"game_text\", \"game_text_back\": the lines}; since rev 115 also the 18 sites with a text of two lines (\"dark_text\" = the Dark half). Two readings of each text had to agree; a symbol at the start of a line was placed by where the first word stands (rev 111). render.dc_hint",
  "200_1": {"game_text": ["Power +1 for each opponent’s character here. When", "with two of your aliens (or clones), adds one battle", "destiny. May not be targeted by weapons unless", "each of your other aliens and clones present are", "‘hit.’ Immune to You are Beaten and attrition < 5."]},
  "200_2": {"game_text": ["{pilot:3}. Deploys -2 aboard _Azure Angel_. Adds 2 to", "maneuver of anything he pilots. Players may initiate", "battles here for free. During battle, your battle", "destiny draws and Anakin’s weapon destiny draws", "are +1. Immune to attrition < 4."]},
  "200_3": {"game_text": ["Your clones deploy -1 here. While at an {episode1}", "battleground site, adds one battle destiny.", "Permanent weapon is •Twin Blasters (may target", "a character for free; draw two destiny; target hit", "and forfeit -3 if total destiny -2 > defense value)."]},
@@ -981,5 +981,23 @@
  "301_5": {"lore": ["Han was not sure if Lando had forgiven him for", "winning the _Millennium Falcon_. As the old gamblers’ saying", "about sabacc goes: “Win the game, lose a friend.”"], "game_text": ["Plays on table. Cancels A Dangerous Time, Bad Feeling", "Have I, Colo Claw Fish, Field Promotion, and Imperial", "Supply. Each player may play only one card with", "“sabacc” in title each turn. You may lose 1 Force to", "cancel a card with “sabacc” in title."]},
  "301_6": {"lore": ["Docking bay security officer. *Leader*. Honored for", "bravery aboard the Star Destroyer _Thunderflare_ where he", "rescued five officers from the wreckage of a shuttle crash."], "game_text": ["While aboard _Thunderflare_, attrition against you is -2", "here. Once during your turn, if at a battleground, may", "peek at top card of opponent’s Reserve Deck. If it is a", "character, may reveal it and opponent loses 1 Force", "(if it is a Rebel, may also place it on Used Pile)."]},
  "301_7": {"game_text": ["_When choosing the destiny value of this card, must use", "3 Force to choose 7._", "{pilot:2}. May deploy as a ‘react.’ Your Rebel pilots", "aboard snub fighters here are forfeit +1."]},
- "301_8": {"game_text": ["May add 1 pilot. If Puck Naeco piloting, he may be", "placed in Used Pile instead of Lost Pile when he is", "forfeited. Immune to attrition < 4."]}
+ "301_8": {"game_text": ["May add 1 pilot. If Puck Naeco piloting, he may be", "placed in Used Pile instead of Lost Pile when he is", "forfeited. Immune to attrition < 4."]},
+ "208_49": {"dark_text": ["Once per game, may exchange an Interrupt from hand with bottom card of your Reserve Deck.", "Ice Storm is canceled at Hoth sites."]},
+ "209_50": {"dark_text": ["Once per game, may ▼ Vader here. During your move phase,", "Vader may move between here and any battleground site."]},
+ "216_4": {"dark_text": ["May ▼ non-{set:theed} Sidious here.", "If your {set:se} objective on table, gains one {light-force} icon and opponent’s Force drains are +2 here."]},
+ "227_13": {"dark_text": ["While you occupy with a non-unique {presence} card,", "your non-unique {presence} cards are power +1 at same and related sites."]},
+ "210_1": {"game_text": ["May ▼ {ga:episode-vii-sequel-era} Luke here. Once per turn, if Luke alone here,", "may subtract 2 from opponent’s total power during a battle at another location."]},
+ "204_29": {"game_text": ["Once per game, may ▼ Rey here. Rey deploys -2 here.", "If Rey present, she may not be targeted by weapons."]},
+ "214_19": {"game_text": ["Deploys only if a {set:ds2} objective on table.", "During opponent’s turn, if an Imperial at Landing Platform, Luke may move from here to there for free."]},
+ "216_25": {"game_text": ["While Qui-Gon ‘communing,’ no Force drains here and,", "once per turn, may ▼ Theed Palace Generator."]},
+ "216_26": {"game_text": ["If Yoda here or {pcset:16} Yoda ‘communing,’ Broken Concentration is canceled and,", "once per turn, you may subtract 2 from attrition against you."]},
+ "216_43": {"game_text": ["While Obi-Wan ‘communing,’ no Force drains here and,", "once per turn, may subtract 2 from a just drawn {permanent-weapon} weapon destiny."]},
+ "217_27": {"game_text": ["Deploys only as a starting location.", "If you just chose *You Have That Power, Too* on your {ga:skywalker-theme} Epic Event, ▼ My Parents Were Strong."]},
+ "217_34": {"game_text": ["If you just chose *I Have It* on your {ga:skywalker-theme} Epic Event, ▼ Like My Father Before Me.", "If Anakin ‘communing,’ you may initiate battles for free."]},
+ "217_48": {"game_text": ["Deploys only as a starting location.", "If you just chose *My Father Has It* on your {ga:skywalker-theme} Epic Event, ▼ Your Thoughts Dwell On Your Mother."]},
+ "219_31": {"game_text": ["During your move phase, {episode1} Jedi may move between here and a battleground site. While a Jedi", "here, opponent’s characters deploy +2 here and cancels Force drains at Jedi Council Chamber."]},
+ "219_41": {"game_text": ["Ezra and Kanan deploy -1 here. Unless you occupy, Vader may not deploy here", "and opponent’s characters, vehicles, and starships deploy and move to here for +2 Force."]},
+ "221_54": {"game_text": ["Deploys only if a {ga:clone-army} objective on table.", "Once per turn, may ▼ a Kamino site or {ga:clone-army} battleground."]},
+ "226_17": {"game_text": ["Deploys only as a starting location.", "Once per game, may ▲ a Wookiee. While Wookiee Homestead on table, no Force drains here."]},
+ "226_23": {"game_text": ["During your move phase, Jedi survivors may move from here to a Jabiim site", "(or to opponent’s battleground site)."]}
 }

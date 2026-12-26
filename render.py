@@ -5,6 +5,7 @@ the card area is 1343×1931 at (144,144) on a 1632×2220 black bleed. A Holotabl
 card area at half scale with a ~37 px black border, so one render serves both.
 """
 from __future__ import annotations
+import pc_sites
 import base64, json, os, re, sys
 from pathlib import Path
 from PIL import Image
@@ -1122,9 +1123,11 @@ def loc_title(card: dict, bar: str = "Light") -> str:
     dot / diamond is red on the bar of the card's own side and in the bar's text colour on the other (VS13 slips:
     Light cards print a white dot on the Dark bar, Dark cards a black dot on the Light bar)."""
     t = card.get("card_type") or card["title"]
+    if pc_sites.on(card):
+        t = pc_sites.title(t)
     h = esc_i(t)
     cls = "dot" if bar == card.get("side", "Light") else "dot plain"
-    return '<span class="lt">' + re.sub(r"^([•◊＊]+)", lambda m: f'<span class="{cls}">{m.group(1)}</span>', h) + '</span>'
+    return '<span class="lt">' + re.sub(r"^([•◊＊]+)", lambda m: f'<span class="{cls}{" pcdia" if "•" not in m.group(1) else ""}">{m.group(1)}</span>', h) + '</span>'
 
 
 def title_dots(h: str, card: dict) -> str:
@@ -1746,6 +1749,8 @@ def loc_grow(card: dict) -> tuple[int, int]:
     if card.get("lang") == "ja":   # rev 83: Takara's taller site text boxes (lang_ja.site_frame_rows; the art window is kept)
         import lang_ja
         return lang_ja.SITE_SHIFT, lang_ja.SITE_SHIFT
+    if card.get("dc_two_lines"):   # rev 115: Special Edition's ◊ sites: both boxes taller, also round a single line
+        return pc_sites.LIGHT_TWO[0], pc_sites.DARK_TWO[1]
     if not card.get("text_lines"):
         return 0, 0
     return (28 if "\n" in card.get("game_text", "") else 0), (28 if "\n" in card.get("dark_text", "") else 0)
@@ -1762,9 +1767,10 @@ def starship_frame(frame: Image.Image, card: dict, t: dict, DL: int, DD: int) ->
     keep = np.zeros((H, Wd), bool)
     def E(n, slot0):
         return (slot0 - (n - 1) * t["slot_pitch"] - 55 - 4) if n else 1790
-    lb = max(1574, E(len(card.get("light_icons", [])), t["ls_slot0"]))
-    db = 2072 - max(1581, E(len(card.get("dark_icons", [])), t["ls_slot0"]))
-    m = 4   # bevels stay silver
+    pcs = pc_sites.on(card)   # rev 115
+    lb = (max if not pcs else lambda a_, b_: b_)(1574, E(len(card.get("light_icons", [])), t["ls_slot0"]))
+    db = 2072 - (max if not pcs else lambda a_, b_: b_)(1581, E(len(card.get("dark_icons", [])), t["ls_slot0"]))
+    m = 5 if pcs else 4   # bevels stay silver
     for x0, y0, x1, y1 in ((163, 1135 - DL, 444, 1252 - DL), (440, 1135 - DL, lb + 2, 1252 - DL),   # Light slot, bar
                            (163, 1252 - DL, 1900, 1370),                                              # Light text box
                            (163, 106, 1900, 225 + DD),                                                # Dark text box
@@ -1778,10 +1784,13 @@ def starship_frame(frame: Image.Image, card: dict, t: dict, DL: int, DD: int) ->
     silver = (np.abs(rgb[:, :, 0] - rgb[:, :, 2]) < 30) & (rgb.mean(axis=2) > 80) & (fa[:, :, 3] > 0)
     paint = silver & ~keep
     lum = rgb.mean(axis=2, keepdims=True) / 172.0
-    dc = bool(card.get("decipher_print"))   # rev 84: Decipher's printed blue, sampled on the margins of 9 printed sites
+    if pcs and card["frame_style"] == "ls-starship":   # the card's own rim
+        keep[:76] = keep[1400:] = True; keep[:, :80] = keep[:, 1992:] = True
+    paint = silver & ~keep
+    dc = bool(card.get("decipher_print")) or pcs and card["frame_style"] == "ls-starship"   # rev 84: Decipher's printed blue, sampled on the margins of 9 printed sites
     if card["frame_style"] == "ls-starship" and dc:
         # printed Light: Sandcrawler: Loading Bay (33, 105, 165), Home One: War Room (36, 107, 157); ours was (41, 128, 175)
-        col = np.array([32.4, 97.7, 149.0], float)
+        col = np.array([32.4, 97.7, 149.0] if not pcs else [44, 106, 162], float)
         # rev 84 (site wear): Decipher's worn paint, the per-pixel median of four printed Light faces
         # (tools/make_site_wear.py): large scratched patches, heaviest on the strips beside the picture, a silver rim
         wm = np.array(Image.open(ASSETS / "frames/site-wear-light.png").convert("L")) > 127
@@ -1811,6 +1820,9 @@ def starship_frame(frame: Image.Image, card: dict, t: dict, DL: int, DD: int) ->
         # Executor: Docking Bay (35, 99, 140); ours was (19, 102, 172)
         col = np.array([33.2, 91.3, 131.2] if dc else [18, 95, 160], float)
     tint = np.clip(lum * col * 1.08, 0, 255)
+    if pcs and card["frame_style"] == "ds-starship":   # rev 115: the PC's own blue (tools/pc_sites/make_blue.py)
+        paint = (fa[:, :, 3] > 0) & ~keep
+        tint = np.asarray(Image.open(ASSETS / "frames/site-blue-dark-pc.webp").convert("RGB").resize((Wd, H), Image.BICUBIC), float)
     rgb[paint] = tint[paint]
     fa[:, :, :3] = rgb
     return Image.fromarray(fa.astype(np.uint8), "RGBA")
@@ -1826,7 +1838,8 @@ def loc_frame(card: dict, t: dict) -> Path:
     glow = Image.open(LOC / "force-light.png").convert("RGBA")
     gx, gy = t["ls_force"]
     DL, DD = loc_grow(card)
-    if card.get("light_force", True):
+    PC = pc_sites.on(card)
+    if card.get("light_force", True) and not PC:
         nl = int(card.get("light_force_count") or 1)
         for k in range(nl):   # two Light Force icons = two sabers in the slot (Tatooine: Cantina), the Dark rule mirrored
             pos = (fx + gx + ((40 + k * 64) if nl > 1 else 0), fy + gy - DL)
@@ -1836,7 +1849,7 @@ def loc_frame(card: dict, t: dict) -> Path:
                 from PIL import ImageChops
                 reg = canvas.crop((pos[0], pos[1], pos[0] + glow.width, pos[1] + glow.height))
                 canvas.paste(ImageChops.lighter(reg.convert("RGB"), glow.convert("RGB")).convert("RGBA"), pos)
-    if card.get("dark_force", False):
+    if card.get("dark_force", False) and not PC:
         g = Image.open(LOC / "force-dark.png").convert("RGBA").rotate(180)   # the Dark Force icon is the red saber
         # mirror of the light glow box about the card centre (frame coords: x' = 2071-x-w, y' = 1479-y-h)
         n = int(card.get("dark_force_count") or 1)
@@ -1862,6 +1875,10 @@ def loc_frame(card: dict, t: dict) -> Path:
     def extend_bar(img, n, y0, y1, cap1):
         E = (t["ls_slot0"] - (n - 1) * t["slot_pitch"] - 55 - 4) if n else 1790
         S = E - cap1
+        if S < 0 and PC:   # rev 115: four or five icons: the bar ends before them, its end cap in sight
+            img = img.copy(); cap = img.crop((1300, y0, cap1, y1))
+            img.paste(img.crop((1795, y0, 1855, y1)).resize((1790 - E, y1 - y0)), (E, y0)); img.paste(cap, (1300 + S, y0))
+            return img
         if S <= 0:
             return img
         img = img.copy()
@@ -1874,7 +1891,7 @@ def loc_frame(card: dict, t: dict) -> Path:
         import numpy as np, lang_ja
         fa = np.array(frame); lang_ja.site_frame_rows(fa, fa.copy(), DL)
         frame = Image.fromarray(fa, "RGBA")
-    elif DL or DD:   # taller text box: slide the title band toward the art, stretch the box interior
+    elif (DL or DD) and not card.get("dc_two_lines"):   # taller text box: slide the title band toward the art, stretch the box interior
         import numpy as np
         fa = np.array(frame); old = fa.copy()
         if DL:
@@ -1882,6 +1899,9 @@ def loc_frame(card: dict, t: dict) -> Path:
         if DD:
             fa[160 + DD:381 + DD] = old[160:381]; fa[160:160 + DD] = old[122:122 + DD]
         frame = Image.fromarray(fa, "RGBA")
+    elif PC and t["pc_two"] or card.get("dc_two_lines"):
+        import numpy as np
+        frame = Image.fromarray(pc_sites.second_plate(np.array(frame)), "RGBA"); DL, DD = pc_sites.LIGHT_TWO[0], pc_sites.DARK_TWO[1]
     if card.get("frame_style") in ("ls-starship", "ds-starship"):
         frame = starship_frame(frame, card, t, DL, DD)
     canvas.alpha_composite(frame, (fx, fy))
@@ -1891,6 +1911,9 @@ def loc_frame(card: dict, t: dict) -> Path:
         hole = fa_[383:1096, 188:1884, 3] == 0
         ca[fy + 383:fy + 1096, fx + 188:fx + 1884, 3][hole] = 0
         canvas = Image.fromarray(ca, "RGBA")
+    if card.get("dc_two_lines"):   # the same here
+        ca, fa_ = np.array(canvas), np.array(frame); hole = fa_[376:1102, 182:1890, 3] < 128
+        ca[fy + 376:fy + 1102, fx + 182:fx + 1890, 3][hole] = 0; canvas = Image.fromarray(ca, "RGBA")
     ly = t["slot_y"]
     dy = 1479 - ly - 111
     box = Image.open(LOC / "box.png").convert("RGBA")
@@ -1924,7 +1947,9 @@ def loc_frame(card: dict, t: dict) -> Path:
 
     place(card.get("light_icons", []) if not card.get("light_half_absent") else [], True)
     place(card.get("dark_icons", []) if not card.get("dark_half_absent") else [], False)
-    if card.get("light_half_absent") or card.get("dark_half_absent"):   # full-art AI / ALT site: open that half to the art
+    if PC:
+        canvas = pc_sites.frame_moved(canvas, card)
+    if not PC and (card.get("light_half_absent") or card.get("dark_half_absent")):   # full-art AI / ALT site: open that half to the art
         import numpy as np
         ca = np.array(canvas)
         if card.get("dark_half_absent"): ca[:fy + 380, :, 3] = 0
@@ -2002,6 +2027,9 @@ def loc_text_div(card: dict, light: bool, x, y, w, h, pre: str, ja: bool, system
     """A location half's text box (Light: game_text, Dark: dark_text, turned 180° by its CSS). rev 83: a Japanese half
     with printed line breaks is set at Takara's size for those lines, not fitted."""
     cls, key = ("ltext", "game_text") if light else ("dtext", "dark_text")
+    if pc_sites.on(card) and not card.get("text_adjust") and not card.get("text_fit") and (card.get(key) or "").strip():
+        ht_, nw_ = pc_line_hint(card[key], (card.get("pc_lines") or {}).get(key))
+        return pc_sites.text_div(light, wide_one(game_text_html(ht_), .05, .075), ht_.count("\u2029") + 1, pc_sites.two(card))
     if ja:
         import lang_ja
         ll = lang_ja.loc_lines(card, light, w, game_text_html, system)
@@ -3057,6 +3085,25 @@ for _k in ("objective-ls", "ls-epic-event", "ls-epic-event-banner"):
     PC_DISCS[_k] = ("light-purple", (678.8, 159), (61, 160))
 
 
+# rev 115: what 122 scans of Decipher's cards still showed, as the middle value of each kind (master px, right / down): the sphere, the legal line,
+# the destiny number and the title. Single scans stray by up to 2 px of 745 round these.
+PRINT_NUDGE: dict = {
+    "ds-character-alien": {"dc_copy": (2, 3), "expansion": (0, -3)}, "ds-character-droid-dc": {"dc_copy": (2, 3), "expansion": (0, -3)}, "ds-character-imperial": {"dc_copy": (0, 4), "expansion": (-1, -4)},
+    "ds-device": {"destiny": (3, -1)}, "ds-shield-dc": {"copyright_x": (3, 0), "expansion": (-3, -1)}, "ds-vehicle": {"dc_copy": (0, 3)},
+    "ls-character-alien": {"destiny": (2, -2), "expansion": (5, 2)}, "ls-character-droid-dc": {"expansion": (2, 3)}, "ls-character-rebel": {"destiny": (1, -3), "expansion": (0, 2)},
+    "ls-device": {"title": (3, 2)}, "ls-weapon": {"title": (2, 2), "destiny": (2, -2)}, "ls-shield-dc": {"copyright_x": (-2, 0), "expansion": (-4, 1)}, "ls-starship-starfighter": {"expansion": (-2, 1)},
+    "objective": {"expansion": (3, -2)}, "objective-ls": {"expansion": (2, -1)}}
+
+
+def print_nudge(card: dict, t: dict) -> dict:
+    t = dict(t)
+    for k, (dx, dy) in PRINT_NUDGE.get(card["template"], {}).items():
+        for k in (("dc_sphere", "expansion_ring") if k == "expansion" else (k,)):
+            if k in t:
+                t[k] = t[k] + dx if isinstance(t[k], (int, float)) else (t[k][0] + dx, t[k][1] + dy, *t[k][2:])
+    return t
+
+
 def pc_disc_places(card: dict) -> tuple | None:
     if not str(card.get("set_mark") or "").startswith("pc:") or card.get("pc_type") or card.get("decipher_print") or card.get("dc_top"):
         return None
@@ -3159,6 +3206,10 @@ def build_html(card: dict) -> str:
     if not card.get("dc_top") and not card.get("pc_type") and card.get("lang") != "ja" \
             and not (str(card.get("set_mark") or "").startswith("vb:") and card["template"].startswith(("objective", "epic-event", "ls-epic-event"))):   # rev 113, 114: the Virtual Blocks' keep theirs
         t = dict(t, **OWN_PLACES.get(("print" if card.get("decipher_print") else "pc", card["template"]), {}))
+        if card.get("decipher_print"):
+            t = print_nudge(card, t)
+    if pc_sites.on(card):   # rev 115 (#66)
+        t = pc_sites.places(card, t)
     if card["template"] == "objective" and card.get("decipher_print") and str(card.get("dc_expansion") or "").lower().startswith(("coruscant", "reflections iii", "reflections 3", "theed")):
         x_, y_, w_, h_ = t["game_text"]; t = dict(t, game_text=(x_, y_ - 7, w_, h_))   # rev 113: the last three sets' text stands higher (4 of 4)
     if " or " in str(card.get("destiny") or "") and card["template"] == "ls-character-droid-dc" and not card.get("pc_type") and not card.get("dc_top"):
@@ -3223,15 +3274,16 @@ def build_html(card: dict) -> str:
         fonts["PCItalic"] = "fonts/HolotableText/HolotableText-PCItalic.ttf"   # rev 109
         fonts["PCSetNum"] = "fonts/LiberationSans-Digits.ttf"   # rev 109: Arial's digits, as in the PC's set marks (same license as the Narrow)
     font_css = "\n".join(f'@font-face{{font-family:"{k}";src:url("{data_uri(ASSETS / v)}");}}' for k, v in fonts.items())
-    if "(" in str(card.get("game_text")) + str(card.get("game_text_back")) and not card.get("pc_type") and ("PCItalic" in fonts or card.get("decipher_print")):   # rev 111
+    if "(" in str(card.get("game_text")) + str(card.get("game_text_back")) + (str(card.get("dark_text")) if pc_sites.on(card) else "") and not card.get("pc_type") and ("PCItalic" in fonts or card.get("decipher_print")):   # rev 111
         font_css += f'\n@font-face{{font-family:"AGCn";src:url("{data_uri(ASSETS / "fonts/HolotableText/HolotableText-Brackets.ttf")}");unicode-range:U+28-29;}}'
     global W, H
     W, H = (2220, 1632) if is_wide(t) else (1632, 2220)
     if t.get("landscape"):
         fr, fx, fy = loc_frame(card, t), 0, 0
         ax_, ay_, aw_, ah_ = t["art"]
-        if card.get("dark_half_absent"): t = dict(t, art=(134, 138, 1952, ay_ + ah_ - 138))
-        if card.get("light_half_absent"): t = dict(t, art=(134, t["art"][1], 1952, 1494 - t["art"][1]))
+        if pc_sites.on(card): pass
+        elif card.get("dark_half_absent"): t = dict(t, art=(134, 138, 1952, ay_ + ah_ - 138))
+        if card.get("light_half_absent") and not pc_sites.on(card): t = dict(t, art=(134, t["art"][1], 1952, 1494 - t["art"][1]))
         card["_art_box"] = t["art"]
     elif t.get("system"):
         if card.get("lang") == "ja":   # rev 83: bars, icons, parsec and Force moved with Takara's taller boxes
@@ -3267,7 +3319,7 @@ def build_html(card: dict) -> str:
         if not t.get("landscape") and not t.get("system") and ("stats" in t or "lore" in t):   # rev 80: also the lore box sides
             fr = lang_ja.frame(fr, fx, fy, card, t, (stat_boxes(t, len(t["stats"])) or t["stats"]) if "stats" in t else None)
     ax, ay, aw, ah = t["art"]
-    art = art_crop(card) if card.get("art") and not t.get("_noart") else ""
+    art = art_crop(card, t["art"], "-rect") if pc_sites.on(card) and (card.get("art") or {}).get("rect") and not t.get("_noart") else art_crop(card) if card.get("art") and not t.get("_noart") else ""
     if t.get("chart") and not art:   # starfield with a spiral galaxy glow (Hyperoute Navigation Chart)
         import numpy as np
         rng = np.random.default_rng(9); ax_, ay_, aw_, ah_ = t["art"]
@@ -3416,23 +3468,31 @@ def build_html(card: dict) -> str:
             mtxt = f'{mk.group(1)}<span style="font-size:0.62em;vertical-align:0.45em">{mk.group(2).upper()}</span> MARKER'
             mw = 250
             x1 -= mw + 14
-            parts.append(f'<div class="mkbox" style="position:absolute;left:{x1 + 6}px;top:{y + 4}px;width:{mw}px;height:{h - 8}px;background:#000;color:#fff;font-family:AGBoldCnA;font-size:54px;letter-spacing:2px;white-space:pre;display:flex;align-items:center;justify-content:center">{mtxt}</div>')
+            parts.append(pc_sites.marker(mtxt, True, t["pc_two"]) if pc_sites.on(card) and not LA else "" if pc_sites.on(card) else f'<div class="mkbox" style="position:absolute;left:{x1 + 6}px;top:{y + 4}px;width:{mw}px;height:{h - 8}px;background:#000;color:#fff;font-family:AGBoldCnA;font-size:54px;letter-spacing:2px;white-space:pre;display:flex;align-items:center;justify-content:center">{mtxt}</div>')
+        PCS = pc_sites.on(card)
+        if PCS:   # rev 115: the middle of the letters; the script puts them on the card's middle
+            y, h = 1224 - (pc_sites.LIGHT_TWO[0] if t["pc_two"] else 0), 80
         if not LA:
-            parts.append(f'<div class="title ltitle" style="position:absolute;left:{x0}px;top:{y}px;width:{x1 - x0}px;height:{h}px">{loc_title(card, "Light")}</div>')
+            parts.append(f'<div class="title ltitle"{pc_sites.bar(nbox, True, bool(mk)) if PCS else ""} style="position:absolute;left:{x0}px;top:{y}px;width:{x1 - x0}px;height:{h}px">{loc_title(card, "Light")}</div>')
         nbox = len(card.get("dark_icons", []))
         dx, dy_, dw, dh = t["ds_bar"]; dy_ += DD
+        if PCS:
+            dy_, dh = 318 + (pc_sites.DARK_TWO[1] if t["pc_two"] else 0), 80
         dx0 = dx if nbox == 0 else t["frame_off"][0] + t["ds_slot0"] + (nbox - 1) * t["slot_pitch"] + 55
         if mk:
-            parts.append(f'<div class="mkbox" style="position:absolute;left:{dx0 + 8}px;top:{dy_ + 4}px;width:{mw}px;height:{dh - 8}px;background:#000;color:#fff;font-family:AGBoldCnA;font-size:54px;letter-spacing:2px;white-space:pre;display:flex;align-items:center;justify-content:center;transform:rotate(180deg)">{mtxt}</div>')
+            parts.append(pc_sites.marker(mtxt, False, t["pc_two"]) if pc_sites.on(card) and not DA else "" if pc_sites.on(card) else f'<div class="mkbox" style="position:absolute;left:{dx0 + 8}px;top:{dy_ + 4}px;width:{mw}px;height:{dh - 8}px;background:#000;color:#fff;font-family:AGBoldCnA;font-size:54px;letter-spacing:2px;white-space:pre;display:flex;align-items:center;justify-content:center;transform:rotate(180deg)">{mtxt}</div>')
             dx0 += mw + 14
         if not DA:
-            parts.append(f'<div class="title dtitle" style="position:absolute;left:{dx0}px;top:{dy_}px;width:{dx + dw - dx0}px;height:{dh}px">{loc_title(card, "Dark")}</div>')
+            parts.append(f'<div class="title dtitle"{pc_sites.bar(nbox, False, bool(mk)) if PCS else ""} style="position:absolute;left:{dx0}px;top:{dy_}px;width:{dx + dw - dx0}px;height:{dh}px">{loc_title(card, "Dark")}</div>')
         sec('location_text')
         JO = __import__("lang_ja").SITE_OUT if card.get("lang") == "ja" else 0   # rev 83: Takara's boxes also reach further out
         lx, ly_, lw, lh = t["ls_text"]; ly_ -= DL; lh += DL + JO
+        TW = card.get("dc_two_lines")   # rev 115
+        lx, lw, lh = (lx + 8, lw - 16, lh + pc_sites.LIGHT_TWO[1]) if TW else (lx, lw, lh)
         if not LA:
             parts.append(loc_text_div(card, True, lx, ly_, lw, lh, pre, ja))
         tx, ty, tw, th = t["ds_text"]; th += DD + JO; ty -= JO
+        ty, th = (ty - pc_sites.DARK_TWO[0], th + pc_sites.DARK_TWO[0]) if TW else (ty, th)
         if not DA:
             parts.append(loc_text_div(card, False, tx, ty, tw, th, pre, ja))
     elif t.get("system"):
@@ -3809,7 +3869,17 @@ def build_html(card: dict) -> str:
             parts.append(f'<img src="{data_uri(ASSETS / img_[4:])}" style="position:absolute;left:{2 * lx_ + 71 - 28:g}px;top:{2 * ly_ + 73 - 28:g}px;width:56px;height:56px">')
             continue
         parts.append(pc_disc_html(pcd[0], "ep", (lx_, ly_), img_, 56 if "/ep" in img_ else 49))
-    if pcd and card.get("expansion_icon"):
+    if pc_sites.on(card):   # rev 115: on the rim, one under the other: expansion, Episode; Skywalker's at the foot
+        ic_ = ([(card["expansion_icon"], 49)] if card.get("expansion_icon") else []) + [(f"icons/pc-rings/ep{r[-1]}.png", 56) for r in card.get("ring_icons") or [] if r in ("episode1", "episode7")]
+        for (f_, d_), (cx_, cy_) in zip([] if pc_sites.in_picture(card) else ic_, pc_sites.DISCS):
+            parts.append(pc_sites.disc(card, pc_disc_html("site", "ep" if d_ == 56 else "sphere", ((cx_ - 71) / 2, (cy_ - 73) / 2), f_, d_), cx_, cy_))
+        for r in card.get("ring_icons") or []:
+            if r in pc_sites.LOW:
+                parts.append(pc_sites.disc(card, pc_disc_html("site", "sphere", ((pc_sites.LOW[r][0] - 71) / 2, (pc_sites.LOW[r][1] - 73) / 2), RING_DISCS[r], 52), *pc_sites.LOW[r]))
+        for f_, cx_, cy_ in card.get("low_discs") or []:   # a square mark by the icon boxes (Clone Army), px of the 1039 px picture
+            cx_, cy_ = 2 * cx_ + 72.5, 2 * cy_ + 70.5
+            parts.append(pc_sites.disc(card, f'<img src="{data_uri(ASSETS / f_.removeprefix("box:"))}" style="position:absolute;left:{cx_ - 27:g}px;top:{cy_ - 27:g}px;width:54px;height:54px">', cx_, cy_))
+    elif pcd and card.get("expansion_icon"):
         parts.append(pc_disc_html(pcd[0], "sphere", pcd[1], card["expansion_icon"], 49))
     elif card.get("expansion_icon") and "expansion_ring" in t:
         x, y = t["expansion_ring"]
@@ -3874,7 +3944,7 @@ def build_html(card: dict) -> str:
             parts.append(f'<img src="{data_uri(ASSETS / ic_)}" style="position:absolute;left:{x}px;top:{y}px;width:{sz}px;height:{sz}px">')
     sec('ring_icons')
     # Episode I icon below the ring, as the Episode I-era printed cards carry it (Radiant VII, Wesa Ready To Do Our-sa Part)
-    if card.get("ring_icons") and "expansion_ring" in t:
+    if card.get("ring_icons") and "expansion_ring" in t and not pc_sites.on(card):
         x, y = t["expansion_ring"]
         sz = t.get("expansion_size", 62)
         k = 0 if (card.get("ring_fill") and not card.get("expansion_icon")) else 1   # card maker: no sphere -> the first disc takes its place (Aayla Secura)
@@ -3931,7 +4001,13 @@ def build_html(card: dict) -> str:
     sec('copyright')
     # vertical Lucasfilm / Decipher line on the right margin of the art, as on the printed card
     copy_txt = (card.get("copyright") or "") + maker_mark_suffix(card) if card.get("copyright") else ""   # swccg-guild/work#1306: the maker's mark ends the line
-    if copy_txt and t.get("copyright_split") and card.get("copyright_split"):   # systems (card maker): split over the two bottom margins
+    if copy_txt and pc_sites.on(card) and pc_sites.in_picture(card):
+        pass
+    elif copy_txt and pc_sites.on(card):   # rev 115: hangs from the discs, white on the blue starship sites
+        n_ = min(2, bool(card.get("expansion_icon")) + sum(r in ("episode1", "episode7") for r in card.get("ring_icons") or []))
+        parts.append(f'<div class="copy" style="position:absolute;left:{pc_sites.COPY_X - 18:g}px;top:{pc_sites.LEGAL_END[n_]}px;width:36px;height:0;justify-content:flex-start;align-items:flex-start">'
+                     f'<div class="copyin" style="transform-origin:right center;position:absolute;right:18px;top:0;transform:translateY(-50%) rotate(-90deg);color:{pc_sites.legal_ink(card)};font-size:25.9px;letter-spacing:.8px">{pc_reg(esc(copy_txt))}</div></div>')
+    elif copy_txt and t.get("copyright_split") and card.get("copyright_split"):   # systems (card maker): split over the two bottom margins
         txt = copy_txt
         cut = txt.find("TM, ®")
         halves = (txt[:cut].strip(), txt[cut:].strip()) if cut > 0 else (txt, "")
@@ -3971,7 +4047,7 @@ def build_html(card: dict) -> str:
             cx, cy = cx + card["copyright_dxy"][0], cy + card["copyright_dxy"][1]
         if str(card.get("set_mark") or "").startswith("pc:") and not card.get("pc_type") and not card.get("dc_top"):   # rev 114
             if int(card.get("text_grow") or 0) > 0 and not card.get("no_lore_box"):   # a grown box makes the picture shorter: the line goes up with its middle
-                cy -= round(card["text_grow"] * {"epic-event": .41, "ls-epic-event": .33, "ds-effect": .375, "ls-effect": .375}.get(card["template"], 0))
+                cy -= round(card["text_grow"] * {"epic-event": .41, "ls-epic-event": .33 if int(card["text_grow"]) > 100 else 0, "ds-effect": .375, "ls-effect": .375}.get(card["template"], 0))
             cy += (COPY_DY_COMBO if card.get("no_lore_box") else COPY_DY).get(card["template"], (0, 0, 0, 0))[copy_kind(copy_txt)]
         # rev 84: a Decipher card keeps the template's place but takes Decipher's typesetting (full-size ®)
         dc_ = card.get("decipher_print") or card.get("dc_top")
@@ -3981,7 +4057,13 @@ def build_html(card: dict) -> str:
     sec('art_credit')
     # PC art credit up the left side of the art ("Image courtesy of Jesus Conde", Endless Legions VS26; swccg-guild/work#100):
     # the copyright line's mirror image about the art window, same face and size
-    if card.get("art_credit") and not t.get("no_copyright"):
+    if card.get("art_credit") and pc_sites.on(card) and pc_sites.absent(card):
+        parts.append(pc_sites.border_credit(esc(card["art_credit"]), False))
+    elif card.get("art_credit") and pc_sites.on(card):   # rev 115: right of the legal line, from where that ends, reading down
+        n_ = min(2, bool(card.get("expansion_icon")) + sum(r in ("episode1", "episode7") for r in card.get("ring_icons") or []))
+        parts.append(pc_sites.side_layer(f'<div class="artcredit" style="position:absolute;left:{pc_sites.LEGAL_END[n_]}px;top:{2220 - 2053 - 30}px;height:60px;line-height:60px;white-space:nowrap;font-family:AGCn;font-size:51px;'
+                     f'color:#fff;-webkit-text-stroke:1.6px #fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 4px #000,2px 2px 4px #000">{esc(card["art_credit"])}</div>'))
+    elif card.get("art_credit") and not t.get("no_copyright"):
         cx, cy, cw, ch = t.get("copyright", (t.get("copyright_x", 1404), ay, 36, ah))
         # measured on Endless Legions (PC hires, ×2 = master px): text centre x ≈ 2 × 61.5, run 235 px at 745 → 51 px face
         cs_ = card.get("credit_set") or 11; cs_ = cs_ if isinstance(cs_, dict) else {"pt": cs_}   # rev 114: long ones are smaller (gempdata/pc_credits.json)
@@ -4092,7 +4174,11 @@ def build_html(card: dict) -> str:
     # card "errata_mark": "D-E1" is a shortcut for {"preset": "errata", "text": "D-E1"}; "labels": [{preset|x/y, text, …}]
     for i_, lb in enumerate(card_labels(card)):
         sec(f"label{i_}")
-        if t.get("labels_rotated") and (lb.get("preset") in ("bottom-left", "bottom-right", "ai", "errata") or lb.get("kind") == "art_credit"):
+        if pc_sites.on(card) and pc_sites.absent(card) and lb.get("preset") == "concept":
+            parts.append(pc_sites.border_credit(esc(str(lb.get("text"))), lb.get("kind") != "art_credit"))
+        elif pc_sites.on(card):
+            parts.append(pc_sites.side_layer(label_html(dict(pc_sites.LABELS.get(lb.get("kind") or lb.get("preset"), {}), **lb), H, W)))
+        elif t.get("labels_rotated") and (lb.get("preset") in ("bottom-left", "bottom-right", "ai", "errata") or lb.get("kind") == "art_credit"):
             # rev 84: the PC's landscape cards (Finalizer, Finalizer (AI), the (ALT) Effects) set the labels as on a portrait
             # card turned a quarter left: the caption, the (AI) stamp, the errata mark and the art credit read upward in the
             # right margin; "Original concept by ..." stays in the bottom bar (Bow To The First Order (ALT))
@@ -4137,6 +4223,8 @@ def build_html(card: dict) -> str:
     dsys = card.get("side") == "Dark" and card["template"] == "loc-system"
     fixes = PC_PIECE_FIX.get(card["template"], {}) if card.get("pc_type") else {}
     for (name, i), j in reversed(list(zip(marks, ends))):
+        if name == "art" and card.get("side") == "Dark" and pc_sites.on(card):   # rev 115: the picture stays upright when the card is turned
+            ax_, ay_, aw_, ah_ = t["art"]; parts[i:j] = [f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;transform-origin:{ax_ + aw_ / 2:g}px {ay_ + ah_ / 2:g}px;transform:rotate(180deg)">'] + parts[i:j] + ["</div>"]; j = i + (j - i) + 2
         turn = ";rotate:180deg" if dsys and name not in ("art", "caption", "number") and not str(name).startswith("x:") else ""
         fx_ = fixes.get(name)
         if fx_ and name and j > i:   # rev 74: the piece where the PC's card has it (see PC_PIECE_FIX)
@@ -4204,7 +4292,7 @@ def build_html(card: dict) -> str:
     .ltitle .dot, .dtitle .dot{{font-family:"DejaVu Sans",sans-serif;color:#d4141c;font-size:0.8em;margin-right:6px;vertical-align:0.05em}}
     .ltitle .dot.plain, .dtitle .dot.plain{{color:inherit}}
     {f".ltitle .dot:not(.plain), .dtitle .dot:not(.plain){{color:{bullet_colour(card)}}}" if bullet_colour(card) else ""}
-    {".ltitle .dot, .dtitle .dot{font-size:0.88em;margin-right:-7px}" if card.get("decipher_print") else ""}
+    {".ltitle .dot, .dtitle .dot{font-size:0.88em;margin-right:-7px} .ltitle .pcdia, .dtitle .pcdia{margin-right:0}" if card.get("decipher_print") else ""}
     .ltitle span.lt, .dtitle span.lt{{display:inline-block;white-space:nowrap;transform-origin:center center}}
     {".ltitle, .dtitle{letter-spacing:1.4px} .ltitle span.lt{-webkit-text-stroke:1px #000}" if card.get("decipher_print") and (t.get("landscape") or t.get("system")) else ""}
     .ltitle{{color:#000;display:flex;align-items:center;justify-content:center;padding-top:6px;box-sizing:border-box}}
@@ -4479,6 +4567,9 @@ def build_html(card: dict) -> str:
                                           for kk in ("dx", "dy", "sx", "sy", "hidden") if v.get(kk) is not None}
            for k, v in (card.get("layout") or {}).items() if isinstance(v, dict)}
     fit_js = fit_js.replace("__LAYOUT__", json.dumps(lay))
+    if pc_sites.on(card):
+        css += pc_sites.CSS
+        fit_js = fit_js.replace("      document.body.dataset.ready = '1';", pc_sites.JS + "      document.body.dataset.ready = '1';", 1)
     if t.get("landscape") and card.get("decipher_print") and t.get("dc_title_cx"):
         # rev 84 (sites 2): Decipher centres a site's title on the card's centre line (x 1110) in both bars, whatever the
         # icon boxes leave free, and only moves it off centre to clear the boxes / the Force slot (printed centres at 745:
@@ -4537,10 +4628,14 @@ def screenshot_card(card: dict, page) -> Image.Image:
         # in the bottom margin (Bill 2026-10-14).
         card["_boxes"] = {k: [im.width - b[0] - b[2], im.height - b[1] - b[3], b[2], b[3]] for k, b in card.get("_boxes", {}).items()}
         rot = im.rotate(180)
-        rot.paste(im.crop((0, 0, im.width, 144)), (0, 0))
-        rot.paste(im.crop((0, im.height - 145, im.width, im.height)), (0, im.height - 145))
+        if not pc_sites.on(card):   # rev 115: the PC's have their strip up the side, turned with the card
+            rot.paste(im.crop((0, 0, im.width, 144)), (0, 0))
+            rot.paste(im.crop((0, im.height - 145, im.width, im.height)), (0, im.height - 145))
         ax, ay, aw, ah = card.get("_art_box") or TEMPLATES[card["template"]]["art"]   # the picture itself stays upright
         DL, DD = loc_grow(card) if card["template"] == "loc-site" and card.get("lang") != "ja" else (0, 0)
+        if pc_sites.on(card):
+            return rounded(rot, 80)
+        if card.get("dc_two_lines"): DL = DD = 0   # there the window keeps its height
         y0, y1 = ay + DD, ay + ah - DL
         box = (im.width - 1 - (ax + aw - 1), im.height - 1 - (y1 - 1), im.width - (ax), im.height - y0)
         rot.paste(rot.crop(box).rotate(180), box[:2])

@@ -344,6 +344,11 @@ ART_INSET = {k: v for k, v in adapter._gempdata("art_inset.json").items() if not
 def scan_art(gid: str, p, face: str = "front") -> dict:
     r = SCAN_RECT.get(gid + ("/back" if face == "back" else "")) or (SCAN_RECT.get(gid.split("^")[0] + "/back") if face == "back" else None)
     if not r:
+        s = adapter.pc_site_side(CARDS.get(gid) or {}) if face == "front" else None
+        w, h = Image.open(p).size
+        if s and w > h:   # rev 115: the PC's sites, all on one grid
+            import pc_sites
+            return {"src": str(p), "rect": [v * w / 1039 for v in pc_sites.art_rect(s.split()[0], "full" in s)]}
         i = ART_INSET.get(gid) if face == "front" else None
         return {"src": str(p), "inset": i} if i else {"src": str(p)}
     k = Image.open(p).size[0] / 745

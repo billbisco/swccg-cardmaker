@@ -2310,3 +2310,14 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     names in bold on Epic Duel. The remasters and the Virtual Blocks keep their frame.
   - **The Falcon, Junkyard Garbage:** six lines at full size (62 px; ours had shrunk to 46): the PC raises banner, boxes, icons and scomp link by
     124 px. No other card outside the locations has small text for this reason (4,533 pages searched).
+- Rev 115 (2026-12-26, swccg-guild/work#66): **the Players Committee's sites as the PC prints them** (`pc_sites.py`; 138 pictures measured, all 157 with
+  their (AI) and (ALT) versions compared by eye, every text read).
+  - **Text** at one size, 62 px, however long: a long line is closed up, 18 cards have two lines at 58 px (`pc_lines.json`; ours had shrunk to 32-49 px).
+    A card with two lines has a second plate: both boxes 26-28 px taller. A site of one's own that is too long goes to two lines first, then gets smaller.
+  - **The PC sets a site as a portrait card and turns it a quarter:** name, errata mark, (AI) / (ALT) and credits run up the side. The plate is
+    Bardez's, 0.4 % larger. Coloured lightsabers; title lettering; discs on the rim with the black legal line hanging below them; Hoth's markers in a
+    bar of their own; the blue of starship sites (`tools/pc_sites/`).
+  - **Full-art (AI) and (ALT) sites** show the picture on the whole card, with the card's own bar and box only.
+  - **Words** of 16 sites as printed (`pc_printed.json`), 211_39's icons in the PC's order.
+  - **Decipher's 18 ◊ sites of Special Edition:** "May not deploy to ..." on a line of its own, both boxes taller, as on the scans.
+  - The legal line of Light Epic Events whose box is one line taller stays where it is (Rev 114 had it 21 px too high on four cards).

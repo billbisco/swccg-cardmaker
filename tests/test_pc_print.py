@@ -31,6 +31,10 @@ class PcPrint(unittest.TestCase):
         for g, e in data("pc_discs").items():
             with self.subTest(g):
                 c = card(g); h = render.build_html(c)
+                if render.pc_sites.on(c):   # rev 115: sites have places of their own
+                    for img, x, y in e.get("low", []):
+                        self.assertIn(f"left:{2 * x + 72.5 - 27:g}px;top:{2 * y + 70.5 - 27:g}px", h)
+                    continue
                 self.assertIsNotNone(render.pc_disc_places(c))
                 for img, x, y in e.get("low", []):
                     self.assertTrue((render.ASSETS / img.removeprefix("box:")).exists(), img)
