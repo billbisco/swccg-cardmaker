@@ -1,5 +1,5 @@
 """The render worker gives memory back: a page of its own for each card, no browser while nobody asks. No real browser."""
-import os, sys, tempfile, threading, time, types, unittest
+import importlib.util, os, sys, tempfile, threading, time, types, unittest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -32,8 +32,9 @@ class BrowserPagesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.fake = patch.dict(sys.modules, FAKE); cls.fake.start()   # the worker starts with the module
-        import server
-        cls.server = server
+        # a copy of its own: in a full run another test has loaded `server`, and its worker has the real browser
+        spec = importlib.util.spec_from_file_location("server_browser_pages", REPO / "webapp/server.py")
+        cls.server = server = importlib.util.module_from_spec(spec); spec.loader.exec_module(server)
         cls.drawn = patch.object(server.render, "screenshot_card", side_effect=lambda card, page: cls.draw(card)); cls.drawn.start()
 
     @classmethod

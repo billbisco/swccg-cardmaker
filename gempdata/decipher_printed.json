@@ -5925,5 +5925,10 @@
   "gametext": "Light: Owen Lars, Beru Lars and Luke deploy -1 here. Dark: Add 1 to each of your weapon destiny draws here.",
   "_page": "Tatooine: Lars' Moisture Farm",
   "_scan": "Premiere-L-tatooinelarsmoisturefarm-hires.webp"
+ },
+ "3_115": {
+  "gametext": "During your control phase, fire your AT-AT Cannon (if within range of the Main Power Generators) as follows: Prepare To Target The Main Generator: Draw destiny. Maximum Firepower!: If (destiny + X + Y) > 8, Main Power Generators site is 'blown away' and this card is lost. Otherwise, this card is used. X = ability of one of AT-AT's pilots. Y = total Hoth sites you control.",
+  "_page": "Target The Main Generator",
+  "_scan": "Hoth-D-targetthemaingenerator-hires.webp"
  }
 }

@@ -436,6 +436,8 @@ def gemp_to_spec(c: dict) -> dict:
         c2 = copy.deepcopy(c)
         c2["front"].update(pr)
         s2 = _gemp_to_spec(c2)
+        if s2.get("game_text"):
+            s2["game_text"] = pc_italics(s2["game_text"], c.get("gempId"))   # rev 114: Inner Strength's sentence in brackets
         keys = sorted(k for k in set(spec) | set(s2) if k not in ("source", "gempId") and spec.get(k) != s2.get(k))
         if keys:
             spec["dc_printed"] = {k: s2.get(k) for k in keys}
@@ -829,6 +831,12 @@ def _gemp_to_spec(c: dict) -> dict:
         # the printed Epic Events set each step on its own line with a bold run-in label (Communing: "The Living Force:";
         # rev 90: also "We're Not Going To Attack?:", "...As Will Your Friends:", Emperor's Orders)
         spec["game_text"] = epic_steps(spec["game_text"])
+        if c.get("gempId") == "5_129":   # rev 114: Epic Duel, as printed
+            spec["game_text"] = re.sub(r"\bIf (Vader|Obi-Wan|Luke) loses\b", r"If *\1* loses", spec["game_text"].replace(", Where X", ", where X"))
+        if c.get("gempId") in ("3_115", "222_13"):   # rev 114: Target The Main Generator, printed and PC: the picture 156 px taller, the text box shorter
+            spec["text_grow"] = -156
+        if c.get("gempId") == "9_135":   # That Thing's Operational: eleven lines in a box one line taller
+            spec["text_grow"] = 64
     elif "Admiral" in typ:
         spec["slip_type"] = "Admiral's Order"
     else:
@@ -859,7 +867,7 @@ def is_wide_printed(gid) -> bool:
 
 def epic_steps(t: str) -> str:
     """An Epic Event's steps each on their own line with a bold run-in label ("Provide Cover:", "Agent of Evil:")."""
-    return re.sub(r"(?<=[.):'’”\"]) (?!(?:USED|LOST|STARTING):)((?:…|\.\.\.)?(?:(?:[A-Z][\w'’!-]*,?|of) ){0,6}[A-Z][\w'’!-]*(?:[!?…]|\.\.\.)?):(?= )", r"\n*\1:*", t)
+    return re.sub(r"(?<=[.):'’”\"]) (?!(?:USED|LOST|STARTING):)((?:…|\.\.\.)?(?:(?:[A-Z][\w'’!-]*,?|of|the) ){0,6}[A-Z][\w'’!-]*(?:[!?…]|\.\.\.)?):(?= )", r"\n*\1:*", t)
 
 
 def objective_text(t: str, front: bool) -> str:
@@ -996,12 +1004,15 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         card["art_cover_hole"] = True
         if str(card.get("set_mark") or "").startswith("pc:") and (spec.get("language") or "en") == "en":
             card["pc_lines"] = pc_lines(spec.get("gempId"))   # rev 111
+            if _gempdata("pc_credits.json").get(spec.get("gempId")):   # rev 114
+                card["credit_set"] = _gempdata("pc_credits.json")[spec["gempId"]]
             if card.get("back") and card["pc_lines"]:   # rev 112: an Objective's other side
                 card["back"]["pc_lines"] = {"game_text": card["pc_lines"].get("game_text_back")}
                 if len(card["pc_lines"].get("game_text_back") or ()) > 10:   # rev 113: eleven lines raise the box by one (We Need Luke Skywalker)
                     card["back"]["text_grow"] = 64
-            if (len((card["pc_lines"] or {}).get("game_text") or ()) == 6 or spec.get("gempId") == "201_8") and card["template"] in ("ls-effect", "ds-effect", "ls-interrupt", "ds-interrupt") and not card.get("text_grow"):
-                card["text_grow"] = 64; card["grow_keep_frame"] = True   # six lines: the PC raises banner and text box one line (Tallon Roll, 200_105); A New Secret Base has it with five
+            if (len((card["pc_lines"] or {}).get("game_text") or ()) == 6 or spec.get("gempId") == "201_8") and card["template"] in ("ls-effect", "ds-effect", "ls-interrupt", "ds-interrupt",
+                    "ls-starship-starfighter", "ds-starship-starfighter", "ls-vehicle", "ds-vehicle") and not card.get("text_grow"):
+                card["text_grow"] = 124 if card["template"].endswith(("starfighter", "vehicle")) else 64; card.update({"text_tight": {2: -1, 4: -1, 5: -1.5} if "starship" in card["template"] else {5: -.75}} if card["text_grow"] == 124 else {}); card["grow_keep_frame"] = True   # six lines: the PC raises banner and text box one line (Tallon Roll, 200_105); A New Secret Base has it with five; rev 114: The Falcon, Junkyard Garbage
         if spec.get("low_discs"):
             card["low_discs"] = spec["low_discs"]
         _pr = decipher_print(spec, card) and (spec.get("language") or "en") == "en"

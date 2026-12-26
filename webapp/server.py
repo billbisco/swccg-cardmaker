@@ -335,7 +335,7 @@ def scan_path(gid: str, face: str = "front") -> Path | None:
 
 
 # rev 113: The Falcon, Junkyard Garbage is one picture with boxes floating on it: the part free of boxes (x0, y0, x1, y1 of 745 x 1039)
-SCAN_RECT = {"204_35": (109, 262, 651, 600), "204_35^AI": (109, 262, 651, 600), "204_35/back": (112, 262, 654, 600)}
+SCAN_RECT = {k: (88, 231, 658, 586) for k in ("204_35", "204_35^AI", "204_35/back")}   # rev 114: the ordinary window; the raised box covers 31 px at either end
 
 
 ART_INSET = {k: v for k, v in adapter._gempdata("art_inset.json").items() if not k.startswith("_")}

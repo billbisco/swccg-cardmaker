@@ -25764,5 +25764,122 @@
    "Podrace is reduced by X, where X = number of",
    "battlegrounds you occupy."
   ]
+ },
+ "2_42": {
+  "game_text": [
+   "Deploy on Death Star: Trench.",
+   "During your move phase, you may make an Attack Run as follows:",
+   "Enter Trench: Move up to 3 of your starfighters into trench (for",
+   "free). Dark Side may immediately follow with up to 3 TIEs (for free).",
+   "Provide Cover: Identify your lead starfighter (Proton Torpedoes✶",
+   "required) and wingmen (if any). Turbolaser Batteries and TIEs with",
+   "weapons may now target your starfighters (wingmen first, then lead",
+   "if no wingmen remaining). Hit starfighters are immediately lost.",
+   "It’s Away!: Draw two destiny.",
+   "Pull Up!: All starfighters now move to Death Star system (for free).",
+   "If (total destiny + X + Y - Z) > 15, Death Star is “blown away.”",
+   "X = ability of lead pilot or 3 if Targeting Computer is present.",
+   "Y = total sites at largest Rebel Base (Yavin 4 or Hoth).",
+   "Z = highest ability of TIE pilots present.",
+   "✶Immune to Overload during Attack Run."
+  ]
+ },
+ "8_43": {
+  "game_text": [
+   "Deploy on Bunker. During your control phase, if you",
+   "control Bunker with a Rebel, attempt to “blow away”",
+   "Bunker as follows:",
+   "Charges! Come On, Come On!: Draw two destiny.",
+   "Add 3 to total for each Explosive Charge on Bunker.",
+   "Move! Move! Move!: If total destiny > 12, your",
+   "characters here may relocate to Back Door for free,",
+   "Bunker and Landing Platform (if on table) are “blown",
+   "away,” opponent loses 8 Force and this card is lost."
+  ]
+ },
+ "13_24": {
+  "game_text": [
+   "Deploy on table. You may not play Sorry About The",
+   "Mess or Clash Of Sabers. During any deploy phase,",
+   "you may place one card face-down under one of",
+   "your Jedi. (These are that character’s combat cards.)",
+   "No character may have more than two combat cards",
+   "at once. Instead of drawing lightsaber combat destiny",
+   "or duel destiny, your participating character may use",
+   "one of his combat cards. Place character’s combat",
+   "cards in owner’s Used Pile when used (or if that",
+   "character leaves the table)."
+  ]
+ },
+ "2_130": {
+  "game_text": [
+   "During your control phase, fire Superlaser as follows:",
+   "Name The System: Use X Force to target a planet",
+   "system Death Star is orbiting.",
+   "You May Fire When Ready: Draw destiny.",
+   "Stand By: If (destiny + Y - Z) > 8, target system is “blown",
+   "away” and this card is lost. Otherwise, this card is used",
+   "and one Death Star Gunner on table is lost (your choice).",
+   "X = total sites at target.",
+   "Y = total Death Star sites where opponent has no presence.",
+   "Z = opponent’s choice of X or total sites at one Rebel Base",
+   "(Yavin 4 or Hoth)."
+  ]
+ },
+ "13_65": {
+  "game_text": [
+   "Deploy on table. You may not play Sniper or You Are",
+   "Beaten. During any deploy phase, you may place",
+   "one card face-down under one of your Dark Jedi.",
+   "(These are that character’s combat cards.) No character",
+   "may have more than two combat cards at once.",
+   "Instead of drawing lightsaber combat destiny or duel",
+   "destiny, your participating character may use one of",
+   "his combat cards. Place character’s combat cards in",
+   "owner’s Used Pile when used (or if that character",
+   "leaves the table)."
+  ]
+ },
+ "5_129": {
+  "game_text": [
+   "Deploy on your side of table. The Circle Is Now",
+   "Complete or Vader’s Obsession may be played to",
+   "initiate an epic duel as follows: If Vader is present",
+   "with specified target, each player draws two destiny",
+   "(add 1 to each destiny draw if using a lightsaber).",
+   "Add character’s ability. If Vader loses, place him out",
+   "of play. You lose 6 Force (9 if dueling Luke). If Obi-",
+   "Wan loses, place him out of play. Opponent loses 9",
+   "Force. If Luke loses, opponent must choose: Cross",
+   "Luke to the Dark Side and lose X Force, where X =",
+   "Luke’s ability. OR Lose Luke and lose triple X Force."
+  ]
+ },
+ "3_115": {
+  "game_text": [
+   "During your control phase, fire your AT-AT Cannon (if",
+   "within range of the Main Power Generators) as follows:",
+   "Prepare To Target The Main Generator: Draw destiny.",
+   "Maximum Firepower!: If (destiny + X + Y) > 8, Main",
+   "Power Generators site is “blown away” and this card is",
+   "lost. Otherwise, this card is used.",
+   "X = ability of one of AT-AT’s pilots.",
+   "Y = total Hoth sites you control."
+  ]
+ },
+ "9_135": {
+  "game_text": [
+   "Deploy on Reactor Core. Death Star II may move",
+   "(hyperspeed = 3). While Death Star II orbits a system",
+   "you occupy (except Endor), once during each of your",
+   "control phases, opponent loses X Force, where X = 2",
+   "plus number of related battleground sites you occupy.",
+   "Once during each of opponent’s control phases,",
+   "opponent’s piloted starfighter here may attempt to",
+   "“blow away” Death Star II. Draw destiny. Add 3 if armed",
+   "with torpedoes or missiles. Add pilot’s ability. If total",
+   "destiny > 8, starships here may attempt to ‘escape’ and",
+   "Death Star II is “blown away” (lose double Force)."
+  ]
  }
 }

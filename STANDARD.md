@@ -2296,3 +2296,17 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     box one line higher, as on the PC's cards.
   - **Banner of ships and vehicles** (PC and Decipher): 0.91 of our former width, 3-8 px higher; the longest end 50 px before the box does (`ctype_room`).
     Four ship classes worded as on the PC's card.
+- Rev 114 (2026-12-26, swccg-guild/work#68; from the live check of Rev 113, #52 to #65): **the PC's legal line and credits in their places, Epic Events
+  on the measured plate.**
+  - **Legal line of the PC's cards:** where it stands depends on the wording ("ARTWORK NEITHER ...", "TM & (c) ...", "(c) 2001 ...", "(c) LUCASFILM ...") and
+    the kind of card: up to 16 px (master) off. Measured on 295 pictures, one value per kind and wording, the same on every sample within 1 px
+    (`COPY_DY`, `tools/pc_characters/legal_line.py`). Where a box is raised the line goes up by a third to two fifths of it.
+  - **Art credit up the left margin** ("Image courtesy of ..."): the PC sets long ones by hand at 10, 9, 8 or 7 pt instead of 11 (28 cards, one of them in
+    two lines); ours ran past the picture, over the Episode disc or the deploy boxes. `gempdata/pc_credits.json`, measured on 398 pictures
+    (`tools/pc_characters/credit_line.py`).
+  - **Epic Events** (16 PC pictures, eight scans): the Objectives' plate and places, with their own disc in the printed colours (dark red hub, crimson
+    and green sectors; ours had brown, orange, turquoise and a purple gap): `make_epic_frames.py`. The box still rises with the text. Target The Main
+    Generator (printed and PC): picture 156 px taller, text box shorter. Decipher's own: its text face and line breaks, printed sentence in italics,
+    names in bold on Epic Duel. The remasters and the Virtual Blocks keep their frame.
+  - **The Falcon, Junkyard Garbage:** six lines at full size (62 px; ours had shrunk to 46): the PC raises banner, boxes, icons and scomp link by
+    124 px. No other card outside the locations has small text for this reason (4,533 pages searched).

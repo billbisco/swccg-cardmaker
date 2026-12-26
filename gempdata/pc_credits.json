@@ -1,0 +1,38 @@
+{
+ "_doc": "The size, in points, of the art credit up the left margin (\"Image courtesy of ...\") where the Players Committee did not set it at its usual 11 pt: long ones were made smaller by hand. \"lines\": it stands in two lines. Measured by laying our lettering over 398 PC pictures (tools/pc_characters/credit_line.py, rev 114); render.py art_credit",
+ "209_3": 10,
+ "209_9": 10,
+ "209_11": 10,
+ "209_12": 10,
+ "204_11^AI": 10,
+ "211_55": 10,
+ "215_4": 8,
+ "215_10": 8,
+ "217_29": 9,
+ "217_31": 10,
+ "217_49": 9,
+ "219_29": 10,
+ "219_30": 10,
+ "222_29": 9,
+ "226_26": 10,
+ "227_28": 10,
+ "202_9^AI": 10,
+ "200_80": 9,
+ "210_46^AI": 10,
+ "213_20^AI": 8,
+ "214_2": 10,
+ "217_19": 10,
+ "219_1": 10,
+ "219_6": 10,
+ "219_15": 10,
+ "225_34": 7,
+ "227_12": 9,
+ "226_19": {
+  "pt": 9,
+  "lines": [
+   "Image courtesy of @evvil.kiing &",
+   "@ighateschazzy of @sideprojektpodcast at Instagram"
+  ],
+  "dx": -28
+ }
+}

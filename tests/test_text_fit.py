@@ -92,7 +92,8 @@ class TextFit(unittest.TestCase):
         for gid, over in {"208_17": 0, "217_29": 0, "217_50": 0, "225_47": 0, "215_2": 1, "221_66": 1, "225_57": 1, "226_14": 1,
                           "216_24": 2, "225_34": 0, "211_11": 0, "209_45": 1, "11_24": 0}.items():
             with self.subTest(gid):
-                top = render.TEMPLATES["ls-epic-event" if server.CARDS[gid]["side"] == "Light" else "epic-event"]["fit"]["box"][1]
+                t = "ls-epic-event" if server.CARDS[gid]["side"] == "Light" else "epic-event"   # rev 114: PC and Decipher each have places of their own
+                top = render.OWN_PLACES[("pc", t)]["fit"]["box"][1] if gid[0] == "2" else render.OWN_PLACES[("print", t)]["game_text"][1] + 1
                 self.assertEqual(top - round(self.fit(gid)["top"]), 64 * over)
 
     def test_three_line_lore_keeps_the_pitch(self):
