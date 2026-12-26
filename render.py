@@ -692,11 +692,12 @@ def lore_line_width(line: str) -> float:
 # on the printed line breaks of 56 text blocks (sim over the measure): characters -18, Effects / Interrupts of Premiere and
 # A New Hope -33 (their printed lines are a word shorter than Hoth's onward), others 0; lore Dark -3, Light +21.
 DC_TEXT_FAMILY = re.compile(r"^(ls|ds)-(character|effect|interrupt|weapon|device|starship-starfighter|vehicle|shield-dc|admirals-order)(-(?!wide)[a-z-]+)?$"
-                            r"|^creature(-dc)?$|^objective(-ls)?$|^ls-jeditest-olive$")
+                            r"|^creature(-dc)?$|^objective(-ls)?$|^(ls-)?epic-event$|^ls-jeditest-olive$")
 # Rev 84 (2): per-template Decipher settings where the print differs from the family above (measured on printed faces:
 # Objectives both faces 8, Jedi Tests 5 incl. the 1497 px A Jedi's Strength, Defensive Shields 6 and Admiral's Orders 5
 # take the family values). "size" = the box's starting size (the fitter only shrinks: Decipher's Objectives fill to 62).
-DC_TPL = {"objective": {"size": 62, "lh": 63.5}, "objective-ls": {"size": 62, "lh": 63.5},
+DC_TPL = {**{k: {"size": 62, "lh": 64, "early": {"lh": 58.6}} for k in ("epic-event", "ls-epic-event")},   # rev 114: eight scans; up to Cloud City on a 58.6 px pitch
+          "objective": {"size": 62, "lh": 63.5}, "objective-ls": {"size": 62, "lh": 63.5},
           "ls-jeditest-olive": {"size": 58.5, "lh": 58.4, "dw": -16},
           "ls-admirals-order": {"dw": -36, "lh": 64.5, "dh": 45}, "ds-admirals-order": {"dw": -36, "lh": 64.5, "dh": 45}}
 DC_TEXT = {"gt": {"k": 1.026, "lh": 63.5, "dy": 1, "dw": {"character": -18, "early": -33}, "stroke": {"Light": 0.2, "Dark": -0.5}},
@@ -827,6 +828,21 @@ def wide_one(html: str, l: float, r: float) -> str:
     return "".join(x if x.startswith("<") else x.replace("1", f'<span style="margin:0 {r}em 0 {l}em">1</span>') for x in re.split(r"(<svg.*?</svg>|<[^>]*>)", html, flags=re.S))
 
 
+# rev 114: where the PC sets its legal line depends on the wording: px (master) down from the frame's place, for "ARTWORK NEITHER ...", "TM & (c) 1997 ...",
+# "(c) 2001 LUCASFILM ..." and "(c) LUCASFILM LTD. & TM. ..."; measured by laying the whole line over the PC's (tools/pc_characters/legal_line.py)
+COPY_DY: dict = {**{f"ds-character-{a}": (7, 0, 0, -7) for a in ("alien", "droid-dc")}, "ds-character-imperial": (7, 0, -1, -7), **{f"ls-character-{a}": (0, 3, 2, -4) for a in ("alien", "alien-rebel", "droid-dc", "rebel")},
+                 **{f"ds-{a}": (-1, -4, -5, -11) for a in ("starship-starfighter", "vehicle")}, **{f"ds-{a}": (1, -6, -7, -13) for a in ("weapon", "device", "shield-dc")},
+                 **{f"ls-{a}": (3, -2, -3, -9) for a in ("weapon", "device", "shield-dc")}, "ls-starship-starfighter": (-1, 6, 5, -1), "ls-vehicle": (2, 0, 0, 0),
+                 **{k: (14, 7, 6, 0) for k in ("objective", "epic-event")}, **{k: (6, 5, 4, -2) for k in ("objective-ls", "ls-epic-event")},
+                 "ds-effect": (-2, -9, -10, -16), "ds-interrupt": (0, -7, -8, -14), "ls-effect": (3, -2, -3, -10), "ls-interrupt": (2, -2, -4, -10)}
+COPY_DY_COMBO: dict = {**{k: (0, 4, 4, 0) for k in ("ds-shield-dc", "ls-shield-dc")}, "ds-interrupt": (0, 5, 4, -3), "ls-interrupt": (-12, 5, 4, -3),
+                       **{k: (0, 4, 3, 0) for k in ("ds-effect", "ds-effect-tall", "ls-effect")}}
+
+
+def copy_kind(txt: str) -> int:
+    return 0 if txt.startswith("ARTWORK") else 1 if txt.startswith("TM") else 2 if re.match(r"©\s*\d", txt) else 3
+
+
 def pc_reg(html: str) -> str:
     """Rev 113: the ® of the Players Committee's legal line is as large as its ©; our face has a small raised one."""
     return html.replace("®", '<span style="font-size:1.62em;line-height:0;position:relative;top:.23em">®</span>') if str(card_ctx.get("set_mark") or "").startswith("pc:") and not card_ctx.get("pc_type") else html
@@ -850,6 +866,8 @@ def dc_gt_box(card: dict, t: dict) -> str:
     """The game text box's style under dc_text: measure / k, stretched by k, Decipher's pitch and tracking."""
     p = DC_TEXT["gt"]; x, y, w, h = t["game_text"]; tpl = card.get("template", "")
     o = DC_TPL.get(tpl, {})
+    if o.get("early") and card.get("dc_expansion") in ("A New Hope", "Hoth", "Cloud City"):
+        o = dict(dict(o, **o["early"]), **({"size": 53, "lh": 56.4} if len((card.get("dc_lines") or {}).get("game_text") or ()) > 12 else {}))   # Attack Run
     dw = o.get("dw", p["dw"]["character"] if "-character" in tpl else
                p["dw"]["early"] if re.search(r"-(effect|interrupt)", tpl) and card.get("dc_expansion") in DC_EARLY else
                DC_WIDE.get(card.get("dc_expansion"), 0) if re.search(r"-(effect|interrupt)", tpl) else 0)
@@ -1662,16 +1680,17 @@ def grown_frame(card: dict, t: dict, fr: Path, fx: int, fy: int):
     if D and "stats_y" in t:
         # characters: the deploy/forfeit slots sit low in the left column — fill with the clean band above them,
         # mirrored tiles (no stretched slot, no seam)
-        band = F[gy + 40:gy + 120]; rows = []
+        b1_ = min(gy + 120, t["deploy"][1] - 16) if D == 124 and "deploy" in t else gy + 120   # rev 114: not the top of the deploy box
+        band = F[gy + 40:b1_]; rows = []
         while sum(len(r) for r in rows) < gy + 30 - e:
             rows.append(band if len(rows) % 2 == 0 else band[::-1])
         G[e:gy + 30] = np.concatenate(rows)[:gy + 30 - e]
-    elif D:
+    elif D > 0:
         # rev 100: the side bars' own rows, down and back up again, so both joins meet the row they came from (the stretched
         # band ended in a visible step of colour beside the text)
         n_ = gy + 30 - e; tri = np.minimum(np.arange(n_), n_ - 1 - np.arange(n_))
         G[e:gy + 30] = F[gy + 30 + np.minimum(tri, gh - 70)]
-    G[gy + 30:] = F[gy + 30:]
+    G[max(e, gy + 30):] = F[max(e, gy + 30):]
     if card.get("no_lore_box") and t.get("lore") and t.get("combo_corners"):
         G = combo_corners(G, top, t["combo_corners"])   # rev 84: as printed (Reflections II / Coruscant combos, PC reissues)
     elif card.get("no_lore_box") and t.get("lore"):
@@ -2855,7 +2874,7 @@ OWN_PLACES: dict = {
         "deploy": (202, 1830, 45, 78), "forfeit": (202, 1932, 45, 84),
         "pc_set_digit_size": 120, "set_ring": (101, 68, -28), "set_icon_abs": (1368, 1950), "game_text": (354, 1659, 953, 336),
         "icon_slots": [(1353, 1649), (1353, 1753), (1353, 1857)], "copyright": (1415, 659, 36, 763),
-        "stat_adj": {"POWER": (-2, 1.007, -2.5, 0), "ABILITY": (-8, 1.064, -2, 1), "JEDI MASTER": (-1, 1.073, -2, 0), "POLITICS": (-2, 0.915, -1.5, 0),
+        "stat_adj": {"POWER": (-2, 1.007, -2.5, 0), "ABILITY": (-8, 1.064, -2, 1), "JEDI MASTER": (-1, 1.066, -2, 0), "POLITICS": (-2, 0.915, -1.5, 0),
                      "*": (-1, 1.006, -1, 0), "v1": (-6.5, 1, -1.5, -2), "v2": (-4, 0.98, -1, -1), "v3": (-7, 0.98, -1.5, -1), "v3:ROAR": (-12, 0.98, -1.5, -1)}},
     ("pc", "ds-character-imperial"): {
         "forfeit": (203, 1933, 47, 85), "copyright_x": 1380, "icon_slots": [(1354, 1649), (1354, 1753), (1354, 1859)],
@@ -2990,19 +3009,26 @@ for (_k, _a), _dy in {("pc", "ls-starship-starfighter"): 5, ("pc", "ds-starship-
 
 # rev 113 (#65): Objectives, front and back: frames 0.6 % too small, title 6 px low, our Light metal 15 % too bright (tools/pc_characters/tone_frame.py).
 # The legal line of Light Objectives is white, the PC's and Decipher's.
-for _a, _fr, _o in (("objective-ls", (-13, -8), {"pc": {"copyright": (1424, 387, 36, 886), "copy_art_dy": 4, "title": (381, 192, 878, 95), "destiny": (1326, 197, 111, 113), "game_text": (307, 1356, 1085, 646), "fit": {"box": (305, 1351, 1054, 651)}},
+for _a, _fr, _o in (("objective-ls", (-13, -8), {"pc": {"copyright": (1424, 387, 36, 886), "title": (381, 192, 878, 95), "destiny": (1326, 197, 111, 113), "game_text": (307, 1356, 1085, 646), "fit": {"box": (305, 1351, 1054, 651)}},
                                                  "print": {"copyright_x": 1428, "title": (394, 193, 866, 95), "destiny": (1328, 196, 111, 113), "game_text": (306, 1350, 1084, 654), "expansion_ring": (1404, 357)}}),
-                    ("objective", (62, 64), {"pc": {"title": (393, 196, 866, 95), "destiny": (1315, 193, 105, 107), "game_text": (304, 1349, 1070, 652), "copyright": (1424, 412, 36, 855), "copy_art_dy": 14, "fit": {"box": (304, 1338, 1066, 663)}},
+                    ("objective", (62, 64), {"pc": {"title": (393, 196, 866, 95), "destiny": (1315, 193, 105, 107), "game_text": (304, 1349, 1070, 652), "copyright": (1424, 412, 36, 855), "fit": {"box": (304, 1338, 1066, 663)}},
                                              "print": {"copyright_x": 1420, "title": (394, 194, 866, 95), "destiny": (1314, 193, 105, 107), "game_text": (307, 1347, 1063, 655)}})):
     for _k in ("pc", "print"):
         OWN_PLACES[(_k, _a)] = dict({"frame": (f"frames/{_a}-fit.png",) + _fr, "title_size": 83.4, "title_ls": TEMPLATES["ls-effect" if _a.endswith("ls") else "ds-effect"]["title_ls"], "copy_size": 25.9, "copy_ls": 0.8},
                                     **({"copy_ink": "#fff"} if _a.endswith("ls") else {}), **_o[_k])
 
+# rev 114 (#68): Epic Events on the same plate, with their own disc (tools/pc_characters/make_epic_frames.py); their box still grows with the text
+for _a, _b, _g in (("epic-event", "objective", 78), ("ls-epic-event", "objective-ls", 230)):
+    for _k in ("pc", "print"):
+        _p = dict(OWN_PLACES[(_k, _b)]); _p["frame"] = (f"frames/{_a}-fit.png",) + _p["frame"][1:]
+        _p["fit"] = dict(_p.get("fit") or TEMPLATES[_a]["fit"], grow_max=_g); OWN_PLACES[(_k, _a)] = _p
+OWN_PLACES[("print", "epic-event")]["expansion_ring"] = (1397, 372)
+
 # rev 113: the legal line of the PC's characters, by its two ends on 58 pictures: 6 % longer than ours, and 35 px further right on Dark cards
 for _a in ("alien", "alien-rebel", "droid-dc", "rebel", "imperial"):
     for _s, _x in (("ls", 1415), ("ds", 1421)):
         if ("pc", f"{_s}-character-{_a}") in OWN_PLACES:
-            OWN_PLACES[("pc", f"{_s}-character-{_a}")].update(copyright=(_x, 669 if _s == "ls" else 662, 36, 770), copyright_x=_x, copy_size=25.9, copy_ls=0.8, copy_art_dy=1 if _s == "ls" else 8)
+            OWN_PLACES[("pc", f"{_s}-character-{_a}")].update(copyright=(_x, 669 if _s == "ls" else 662, 36, 770), copyright_x=_x, copy_size=25.9, copy_ls=0.8)
 
 # rev 110: the printed sphere of aliens and droids, measured again on 36 scans
 for _a, (_dx, _dy) in {"ls-character-alien": (5, 2), "ls-character-droid-dc": (2, 2), "ds-character-alien": (-1, -3), "ds-character-droid-dc": (0, -3)}.items():
@@ -3131,7 +3157,7 @@ def build_html(card: dict) -> str:
     # rev 108 (#52, #55): the remasters (dc_top) and the Virtual Legacy slips (pc_type) keep the template they were approved in;
     # every other card takes the places measured on its own kind of card: the PC's pictures or Decipher's printing
     if not card.get("dc_top") and not card.get("pc_type") and card.get("lang") != "ja" \
-            and not (str(card.get("set_mark") or "").startswith("vb:") and card["template"].startswith("objective")):   # rev 113: the Virtual Blocks' Objectives keep theirs
+            and not (str(card.get("set_mark") or "").startswith("vb:") and card["template"].startswith(("objective", "epic-event", "ls-epic-event"))):   # rev 113, 114: the Virtual Blocks' keep theirs
         t = dict(t, **OWN_PLACES.get(("print" if card.get("decipher_print") else "pc", card["template"]), {}))
     if card["template"] == "objective" and card.get("decipher_print") and str(card.get("dc_expansion") or "").lower().startswith(("coruscant", "reflections iii", "reflections 3", "theed")):
         x_, y_, w_, h_ = t["game_text"]; t = dict(t, game_text=(x_, y_ - 7, w_, h_))   # rev 113: the last three sets' text stands higher (4 of 4)
@@ -3226,6 +3252,9 @@ def build_html(card: dict) -> str:
             fr, t, fx, fy = nolore_frame(card, t, fr, fx, fy)
         elif card.get("text_grow"):
             y0_ = t.get("stats_y"); fr, t, fx, fy = grown_frame(card, t, fr, fx, fy)
+            if y0_ and "scomp" in t and card.get("grow_keep_frame"):   # rev 114: a ship's icons and scomp link rise with its boxes
+                g_ = int(card["text_grow"]); t = dict(t, scomp=(t["scomp"][0], t["scomp"][1] - g_), icon_slots=[(x, y - g_) for x, y in t["icon_slots"]])
+                t["_stats_y0"] = y0_
             if y0_ and card.get("no_lore_box"):   # rev 113: the boxes are read off the frame file, where they have not moved
                 t["_stats_y0"] = y0_; t["_artwin"] = t["_artwin"][:3] + (t["_artwin"][3] + 24,)
             if card.get("_pc_raised") and y0_:
@@ -3286,11 +3315,11 @@ def build_html(card: dict) -> str:
             if not card.get("pc_type") and not card.get("dc_top") and not str(card.get("set_mark") or "").startswith("vb:"):   # rev 113: no black line at the window's top
                 src_ = art_bleed(OUT / f"_art_{card['id']}-rect.png", ww, wh, 0); wx, wy, ww, wh = wx - ART_BLEED, wy - ART_BLEED, ww + 2 * ART_BLEED, wh + 2 * ART_BLEED
             parts.append(f'<img src="{src_}" style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px">')
-        elif card.get("no_lore_box") and card.get("text_grow_scan") or card.get("text_grow") == 64 and str(card.get("set_mark") or "").startswith("pc:") and not card["art"].get("rect"):
+        elif card.get("no_lore_box") and card.get("text_grow_scan") or card.get("text_grow") in (64, 124, -156) and (str(card.get("set_mark") or "").startswith("pc:") or card["text_grow"] == -156) and not card["art"].get("rect"):
             # (rev 113: the PC's six-line Effects too: their picture's window ends one line higher, as ours)
             # the card's own (no-lore) scan: its art already sits in this raised window — map the window itself
             card_ = card
-            if (t.get("combo_corners") or card.get("text_grow") == 64) and not card["art"].get("bbox"):
+            if (t.get("combo_corners") or card.get("text_grow") in (64, 124, -156)) and not card["art"].get("bbox"):
                 # rev 84: the combo scans (res.starwarsccg.org, wiki) are Holotable faces — 745 x 1039 or scaled down
                 # (354 x 492) — with the card body at (37, 36)..(708.5, 1001.5) of 745: map by that, not by the silver
                 # frame's bbox (found 3-4 % small on the 354 px GIFs: the printed frame and copyright showed in the window)
@@ -3309,8 +3338,11 @@ def build_html(card: dict) -> str:
                 src_ = art_bleed(OUT / f"_art_{card['id']}-nolore.png", ww, wh, 12 if card.get("decipher_print") else 4); wx, wy, ww, wh = wx - ART_BLEED, wy - ART_BLEED, ww + 2 * ART_BLEED, wh + 2 * ART_BLEED
             parts.append(f'<img src="{src_}" style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px">')
         else:
+            iw_, ih_ = aw, ah
+            if "epic-event" in card["template"] and not card.get("pc_type") and not card.get("dc_top") and not str(card.get("set_mark") or "").startswith("vb:"):
+                wx, wy, ww, wh, iw_, ih_ = wx - 8, wy - 8, ww + 16, wh + 16, aw + 16, ah + 16   # rev 114: under the rim on every side
             parts.append(f'<div style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px;overflow:hidden">'
-                         f'<img src="{art}" style="position:absolute;left:0;top:{0 if card.get("pc_type") or card.get("art_keep_top") else (wh - ah) // 2}px;width:{aw}px;height:{ah}px"></div>')
+                         f'<img src="{art}" style="position:absolute;left:0;top:{0 if card.get("pc_type") or card.get("art_keep_top") else (wh - ih_) // 2}px;width:{iw_}px;height:{ih_}px"></div>')
             # rev 74: a Virtual Legacy slip with a raised text box was pasted over the printed card: the art keeps its top
             # and loses its foot (and a scan of the PC card never shows its own banner inside the window: Protocol Failure (V))
     elif art and card.get("art") and card.get("art_cover_hole") and not t.get("landscape") and not t.get("system") and not t.get("wide"):
@@ -3619,13 +3651,19 @@ def build_html(card: dict) -> str:
         else:
             f_ = None if card.get("virtual_set") else t.get("fit")
             gtx_, nw_ = pc_line_hint(card["game_text"], card["pc_lines"].get("game_text")) if card.get("pc_lines") else (card["game_text"], "")   # rev 111
+            tight_ = card.get("text_tight") and nw_ and "\u2029" in gtx_   # rev 114: The Falcon's six lines start 5 px further left, the long ones are set closer (line -> px)
+            if tight_:
+                t = dict(t, game_text=(t["game_text"][0] - 5, *t["game_text"][1:]))
             if f_:   # rev 90: the last frame families (TEXT_FIT); a raised box (text_grow) carries its text with it
                 x_, y_, w_, h_ = f_["box"]; up_ = int(card.get("text_grow") or 0)
                 st_ = f"left:{x_}px;top:{y_ - up_}px;width:{w_}px;height:{h_ + up_}px"
                 if f_.get("size"): st_ += f";font-size:{f_['size']}px;line-height:{f_['lh']}px"
                 parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}{nw_}">{pc_gaps(pc_one(game_text_html(gtx_), nw_), card, nw_)}</div>')
             else:
-                parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}{nw_}">{pc_gaps(pc_one(game_text_html(gtx_), nw_), card, nw_)}</div>')
+                h_gt = pc_gaps(pc_one(game_text_html(gtx_), nw_), card, nw_)
+                if tight_:
+                    h_gt = '<br class="pb">'.join(f'<span style="letter-spacing:{card["text_tight"][i]}px">{x}</span>' if i in card["text_tight"] else x for i, x in enumerate(h_gt.split('<br class="pb">')))
+                parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}{nw_}">{h_gt}</div>')
     # deploy / forfeit
     if card.get("deploy") not in (None, "") and "deploy" not in t and "game_text" in t and not t.get("wide"):
         # a card type whose frame has no deploy/forfeit boxes but the printing has them (artillery: Ewok Catapult):
@@ -3931,8 +3969,10 @@ def build_html(card: dict) -> str:
         cx, cy, cw, ch = t.get("copyright", (t.get("copyright_x", 1404), ay, 36, ah))
         if card.get("copyright_dxy"):   # rev 84: a printing's own offset of the line (Tatooine's Light Epic Events)
             cx, cy = cx + card["copyright_dxy"][0], cy + card["copyright_dxy"][1]
-        if t.get("copy_art_dy") and copy_txt.startswith("ARTWORK"):   # rev 113: the PC's longer wording stands a little lower
-            cy += t["copy_art_dy"]
+        if str(card.get("set_mark") or "").startswith("pc:") and not card.get("pc_type") and not card.get("dc_top"):   # rev 114
+            if int(card.get("text_grow") or 0) > 0 and not card.get("no_lore_box"):   # a grown box makes the picture shorter: the line goes up with its middle
+                cy -= round(card["text_grow"] * {"epic-event": .41, "ls-epic-event": .33, "ds-effect": .375, "ls-effect": .375}.get(card["template"], 0))
+            cy += (COPY_DY_COMBO if card.get("no_lore_box") else COPY_DY).get(card["template"], (0, 0, 0, 0))[copy_kind(copy_txt)]
         # rev 84: a Decipher card keeps the template's place but takes Decipher's typesetting (full-size ®)
         dc_ = card.get("decipher_print") or card.get("dc_top")
         ink_ = f' style="color:{card.get("copyright_ink") or t["copy_ink"]}"' if card.get("copyright_ink") or t.get("copy_ink") else ""   # rev 84: Tatooine's Light Epic Events print white
@@ -3944,10 +3984,12 @@ def build_html(card: dict) -> str:
     if card.get("art_credit") and not t.get("no_copyright"):
         cx, cy, cw, ch = t.get("copyright", (t.get("copyright_x", 1404), ay, 36, ah))
         # measured on Endless Legions (PC hires, ×2 = master px): text centre x ≈ 2 × 61.5, run 235 px at 745 → 51 px face
-        lx = t.get("art_credit_x", ax - (cx - (ax + aw)) - cw + 10)
+        cs_ = card.get("credit_set") or 11; cs_ = cs_ if isinstance(cs_, dict) else {"pt": cs_}   # rev 114: long ones are smaller (gempdata/pc_credits.json)
+        two_ = cs_.get("lines") and '<div style="line-height:.98;text-align:center">' + "<br>".join(esc(x) for x in cs_["lines"]) + "</div>"
+        lx = t.get("art_credit_x", ax - (cx - (ax + aw)) - cw + 10) + cs_.get("dx", 0)
         parts.append(f'<div class="copy" style="position:absolute;left:{lx}px;top:{cy}px;width:{cw}px;height:{ch}px">'
-                     f'<div class="copyin artcredit" style="font-family:{t.get("art_credit_font", "AGCn")};font-size:{t.get("art_credit_size", 51)}px;letter-spacing:0;'
-                     f'color:#fff;-webkit-text-stroke:1.6px #fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 4px #000,2px 2px 4px #000">{esc(card["art_credit"])}</div></div>')
+                     f'<div class="copyin artcredit" style="font-family:{t.get("art_credit_font", "AGCn")};font-size:{t.get("art_credit_size", 51) * cs_["pt"] / 11:g}px;letter-spacing:0;'
+                     f'color:#fff;-webkit-text-stroke:1.6px #fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 4px #000,2px 2px 4px #000">{two_ or esc(card["art_credit"])}</div></div>')
     sec('credits')
     # slip credit lines in the side margins (Wokling (V): "Original concept by …" left, "GenCon 2002 Winner" right),
     # italic, reading bottom-to-top, spanning the banner + text box
