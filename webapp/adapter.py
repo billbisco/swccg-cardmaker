@@ -150,6 +150,7 @@ RING = {"Episode I": "episode1", "Episode VII": "episode7", "Sidious": "sidious"
 # rev 107: virtual sites that print their icon boxes in another order than the rule, or other icons than the card data has;
 # from the outside in, read off the Players Committee's pictures
 SITE_ICONS = {
+    "211_39": ("planet", "interior", "underground"),              # Maz's Castle: Hidden Recess, as the PC prints it
     "1003_L5512": ("planet", "interior", "exterior"),             # Endor: Ewok Village (V), Virtual Block 3
     "1005_L5385": ("scomp", "starship", "mobile", "interior"),    # Blockade Flagship: Prison
     "1001_L5948": ("scomp", "exterior", "planet"),                # Tatooine: Lars' Moisture Farm (V)
@@ -1029,6 +1030,11 @@ def spec_to_card(spec: dict, build_vs) -> dict:
             card["dc_expansion"] = spec.get("expansion")   # rev 84: Decipher's text setting differs by set (render.DC_EARLY)
             if card.get("lore"):
                 card["lore"] = dc_ellipses(card["lore"])   # rev 84: Decipher spaced its lore ellipses ". . ."
+            if card["template"] == "loc-site":   # rev 115: "May not deploy to ..." has a line of its own (18 sites of Special Edition)
+                for k_ in ("game_text", "dark_text"):
+                    m_ = re.match(r"(May not deploy to [^.]*\.) (.+)$", card.get(k_) or "", re.S)
+                    if m_:
+                        card[k_] = m_[1] + "\n" + m_[2]; card["text_lines"] = card["dc_two_lines"] = True
             dl = decipher_lines(spec.get("gempId"))
             if dl:   # rev 84 (2): the printed card's own line breaks (gempdata/decipher_lines.json)
                 card["dc_lines"] = dl
@@ -1244,6 +1250,15 @@ def _gempdata(name: str) -> dict:
     import json
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", name), encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def pc_site_side(c: dict) -> str | None:
+    """Rev 115: "Light" / "Dark" for a site of Virtual Sets 0-27 in the ordinary site frame ("Light full": a full-art (AI) / (ALT) one)."""
+    f = c.get("front") or {}
+    if c.get("legacy") or f.get("type") != "Location" or f.get("subType") != "Site" or not re.match(r"[23]\d\d_", str(c.get("gempId") or "")):
+        return None
+    s = gemp_to_spec(c)
+    return s["side"] + (" full" if s.get("light_half_absent") or s.get("dark_half_absent") else "")
 
 
 def pc_lines(gid) -> dict | None:

@@ -55,5 +55,12 @@
  "226_8": {"low": [["icons/set-ds2-pc.png", 663.75, 913.0]]},
  "226_12": {"low": [["icons/set-cloudcity-pc.png", 676.75, 616.75]], "sphere": "Premium"},
  "226_13": {"rings": ["episode1"]},
- "226_27": {"sphere": "Tatooine", "rings": ["episode1"]}
+ "226_27": {"sphere": "Tatooine", "rings": ["episode1"]},
+ "221_48": {"low": [["box:icons/col-clone-army.png", 977.5, 603]]},
+ "221_53": {"low": [["box:icons/col-clone-army.png", 977.5, 603]]},
+ "221_54": {"low": [["box:icons/col-clone-army.png", 977.5, 603]]},
+ "221_63": {"low": [["box:icons/col-clone-army.png", 977.5, 603]]},
+ "221_74": {"low": [["box:icons/col-clone-army.png", 977.5, 603]]},
+ "227_13": {"low": [["box:icons/col-separatist.png", 55, 156]]},
+ "205_6": {"rings": ["episode1"]}
 }
