@@ -6615,7 +6615,7 @@
   ],
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
-   "each Light side icon at same Endor site. Once during",
+   "each {light-force} icon at same Endor site. Once during",
    "each of your deploy phases, may deploy one non-",
    "unique Ewok to same Endor site from Reserve",
    "Deck; reshuffle."
@@ -6755,7 +6755,7 @@
   ],
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
-   "each Light side icon at same Endor site. May deploy as",
+   "each {light-force} icon at same Endor site. May deploy as",
    "a ‘react’. May move as a ‘react’ (for free) to a",
    "battle where you have a unique (•) Ewok."
   ]
@@ -6768,7 +6768,7 @@
   ],
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
-   "each Light side icon at same Endor site. When on Endor",
+   "each {light-force} icon at same Endor site. When on Endor",
    "and present with any other Ewok, draws one",
    "battle destiny if not able to otherwise."
   ]
@@ -6909,7 +6909,7 @@
   ],
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
-   "each Light side icon at same Endor site. When opponent",
+   "each {light-force} icon at same Endor site. When opponent",
    "is losing Force from Force drains at same or",
    "adjacent Endor site, lost Force must come from",
    "Reserve Deck if possible."
@@ -7179,7 +7179,7 @@
   ],
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
-   "each Light side icon at same Endor site. When present",
+   "each {light-force} icon at same Endor site. When present",
    "at an Endor site, adds 1 to your Force drains at",
    "each Endor site where another of your Ewoks",
    "is present."
@@ -7331,7 +7331,7 @@
   ],
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
-   "each Light side icon at same Endor site. When on Endor,",
+   "each {light-force} icon at same Endor site. When on Endor,",
    "adds 1 to total battle destiny wherever you have",
    "any Ewok at an Endor site."
   ]
@@ -7356,7 +7356,7 @@
   ],
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
-   "each Light side icon at same Endor site. When on",
+   "each {light-force} icon at same Endor site. When on",
    "Endor, adds 1 to total weapon destiny whenever",
    "you have any Ewok using an Ewok weapon at an",
    "Endor site."
@@ -7513,7 +7513,7 @@
  "8_25": {
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
-   "each Light side icon at same Endor site. Where present,",
+   "each {light-force} icon at same Endor site. Where present,",
    "may substitute for a character just selected to be",
    "attacked by a creature. When attacking or being",
    "attacked, power +2 and may add one destiny."
@@ -7603,7 +7603,7 @@
   ],
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
-   "each Light side icon at same Endor site. When on",
+   "each {light-force} icon at same Endor site. When on",
    "Endor, adds 1 to your Force generation at each",
    "Endor site with an Ewok present."
   ]

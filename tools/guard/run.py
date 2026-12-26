@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """The check before a Rev goes out: every card before and after, the changes sorted by kind, samples of every kind to look at.
 
-    python3 tools/guard/run.py BEFORE_CHECKOUT AFTER_CHECKOUT OUTDIR [--n 4]
+    python3 tools/guard/run.py BEFORE_CHECKOUT AFTER_CHECKOUT OUTDIR [--n 4] [--one]
 
 BEFORE_CHECKOUT: `git worktree add /tmp/before origin/main`. Writes OUTDIR/table.md (goes into the pull request), kinds.json and
 sheets/<kind>.webp: before | after | the real card, for some cards of each kind. Announced kinds: tests/guard/expected.json of the
-revision after. Exit code 1 when a kind of change was not announced. About 25 minutes for 8,700 pages on two cores."""
+revision after. --one: one process at a time (little memory).
+Exit code 1 when a kind of change was not announced. About 25 minutes for 8,700 pages on two cores."""
 import hashlib, json, random, re, subprocess, sys
 from pathlib import Path
 
@@ -18,13 +19,22 @@ def listing(repo, out, n):
     return out / (f"html_{n}.json" if git("status", "--porcelain", "-uno") else f"html_{git('rev-parse', '--short=12', 'HEAD')}.json")
 
 
+ONE = "--one" in sys.argv
+
+
+def go(*a):
+    p = subprocess.Popen([sys.executable, *map(str, a)])
+    if ONE: p.wait()
+    return p
+
+
 def both(mode, before, after, out, *keys):
     if mode == "html":
         F = [listing(before, out, "a"), listing(after, out, "b")]
-        P = [subprocess.Popen([sys.executable, str(HERE / "layout.py"), mode, str(r), str(f)]) for r, f in zip((before, after), F) if not f.exists() or re.search("_[ab]$", f.stem)]
+        P = [go(HERE / "layout.py", mode, r, f) for r, f in zip((before, after), F) if not f.exists() or re.search("_[ab]$", f.stem)]
         if any([p.wait() for p in P]): sys.exit("html failed")
         return [json.load(open(f, encoding="utf-8")) for f in F]
-    P = [subprocess.Popen([sys.executable, str(HERE / "layout.py"), mode, str(r), str(out / f"{mode}_{n}.json"), *map(str, keys)]) for r, n in ((before, "a"), (after, "b"))]
+    P = [go(HERE / "layout.py", mode, r, out / f"{mode}_{n}.json", *keys) for r, n in ((before, "a"), (after, "b"))]
     if any([p.wait() for p in P]): sys.exit(f"{mode} failed")
     return [json.load(open(out / f"{mode}_{n}.json", encoding="utf-8")) for n in "ab"]
 
@@ -84,7 +94,7 @@ def sheets(before, after, out, n):
 
 
 def main():
-    v = sys.argv[1:]; n = int(v.pop(v.index("--n") + 1)) if "--n" in v else 4; v = [x for x in v if x != "--n"]
+    v = sys.argv[1:]; n = int(v.pop(v.index("--n") + 1)) if "--n" in v else 4; v = [x for x in v if x not in ("--n", "--one")]
     before, after, out = Path(v[0]).resolve(), Path(v[1]).resolve(), Path(v[2]).resolve(); out.mkdir(parents=True, exist_ok=True)
     A, B = both("html", before, after, out); D = sorted(k for k in set(A) | set(B) if A.get(k) != B.get(k)); (out / "keys.json").write_text(json.dumps(D))
     print(len(B), "pages,", len(D), "differ")

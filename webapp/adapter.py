@@ -425,6 +425,8 @@ def gemp_to_spec(c: dict) -> dict:
         spec["back_labels"] = {k: b.get(k) for k in BACK_LABEL_KEYS if b.get(k) != spec.get(k)}
     if not c.get("legacy") and spec.get("game_text"):
         spec["game_text"] = pc_italics(spec["game_text"], c.get("gempId"))
+        if spec.get("game_text_back"):   # rev 113
+            spec["game_text_back"] = pc_italics(spec["game_text_back"], f"{c.get('gempId')}_BACK")
         if str(c.get("set") or "").isdigit() and int(c["set"]) >= 200:   # rev 109: the PC's senators bold it as Decipher's do
             spec["game_text"] = re.sub(r"(?<![*\w])(Agendas?)(?=:)", r"*\1*", spec["game_text"])
     pr = dc_printed_data().get(str(c.get("gempId") or "")) if not c.get("legacy") else None
@@ -589,7 +591,7 @@ def _gemp_to_spec(c: dict) -> dict:
         # Reflections II combo cards print no lore box: the art runs from the title bar to a raised banner and the text
         # box grows by the same amount (Evader & Monnok, Do, Or Do Not & Wise Advice)
         spec["no_lore_box"] = True; spec["text_grow_scan"] = True
-        spec["text_grow"] = 290 if typ == "Defensive Shield" else 276   # #62: the PC raises banner and text box 276 px (138 at 745) on both sides
+        spec["text_grow"] = 290 if typ == "Defensive Shield" and c.get("legacy") else 276   # #62: the PC raises banner and text box 276 px (138 at 745) on both sides
         if typ in ("Defensive Shield", "Effect", "Interrupt"):   # #62: Effect and Interrupt combos too (the PC keeps the Effect frame's own window edges)
             spec["grow_keep_frame"] = True   # shield combos keep the shield frame (A Useless Gesture & Death Star Sentry)
     if pc_era:

@@ -73,7 +73,8 @@ class CharacterPlaces(unittest.TestCase):
         d = json.loads((ROOT / "gempdata/pc_italics.json").read_text())
         for g in d:
             if g[0] != "_":
-                self.assertRegex(card(g)["game_text"].replace("\n", " "), "_" + re.escape(d[g][0]), g)
+                c = card(g.removesuffix("_BACK")); c = c["back"] if g.endswith("_BACK") else c
+                self.assertRegex(c["game_text"].replace("\n", " "), "_" + re.escape(d[g][0]), g)
 
     def test_gold_ring_leans_the_other_way(self):
         self.assertIn("rotate(33)", render.set_mark_html("pc:0", 0, 0, 76)); self.assertIn("rotate(-34)", render.set_mark_html("pc:12", 0, 0, 76))

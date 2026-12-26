@@ -38,6 +38,7 @@
  "220_9": {"low": [["icons/set-anh-pc.png", 663.75, 860.75]], "sphere": "Premium"},
  "221_44": {"low": [["icons/set-tatooine-pc.png", 673.75, 774.75]]},
  "221_49": {"low": [["icons/set-se-pc.png", 673.75, 774.75]]},
+ "221_67": {"low": [["box:icons/col-clone-army.png", 680, 621]]},
  "222_14": {"low": [["icons/set-hoth-pc.png", 680.5, 621.0]], "sphere": "Special Edition"},
  "222_30": {"low": [["icons/set-hoth-pc.png", 680.5, 621.0]], "sphere": "Special Edition"},
  "223_2": {"sphere": "", "low": [["icons/set-jabbaspalace-pc.png", 663.75, 814.0]]},
