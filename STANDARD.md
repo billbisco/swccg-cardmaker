@@ -2264,3 +2264,35 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     Prize (a Dark Side card on the Light frame, `LIGHT_FRAME`), 227_23, and the systems Geonosis and Utapau, whose data had both sides' texts in one
     box. The editor shows both sides.
   - Small places: power value of Light starfighters, ROAR's value, legal line of Dark weapons and devices (1-2 px of 745).
+- Rev 113 (2026-12-26, swccg-guild/work#64, #65; from the live check of #52 to #61): **Defensive Shields and Objectives on the measured plates; what the
+  live check still found.**
+  - **Shields** (22 PC pictures, 24 scans): the plate, places and small discs of the Effects of their side, as weapons and devices have since Rev 110.
+    `frames/*-shield-fit.png`; the PC's line breaks of all 22. Decipher's own shields are teal, not the PC's cyan (`*-shield-print.png`). Four of
+    them print their explanation in italics (13_4, 13_30, 13_72, 13_86); "(Immune to Alter.)" is upright on every Decipher card looked at.
+  - **Objectives, both sides** (27 PC pictures, 24 scans): frames were 0.6 % too small, the title 6 px low, the Light metal 15 % too bright
+    (`objective*-fit.png`, `tools/pc_characters/tone_frame.py`). The legal line of Light Objectives is white, the PC's and Decipher's. Hunt For The
+    Droid General has its Clone Army icon on both sides (`pc_discs.json`, "box:").
+  - **Legal line of the PC's cards**, now measured by its two ends (a shift alone had locked on to the wrong letter): characters 6 % longer, on
+    Dark ones 35 px further right; the ® as large as the ©.
+  - **The figure 1** in game text has the room of the other figures ("Use 1 Force"), PC and Decipher (`wide_one`).
+  - **Set numbers inside a text** no longer push their line down.
+  - **Starships:** Y-wing, X-wing and B-wing Assault Squadron have their row of nine icons at full size and the lower text box (`make_squadron_frame.py`);
+    printed ships with three icons show them at full size; numbers after MANEUVER; two-figure numbers (10, 13) close together; the slant of nine PC titles
+    (upright: Blockade Support Ship, Rogue One, Dreadnaught; italic: Hound's Tooth, Falleen's Fist, Slave I, Intimidator, Persecutor, Acclamator).
+  - **Characters:** R2-D2 and Artoo (print) have the destiny oval 8 px further right; Chewbacca (2_3) his title; IG-88 his icon boxes; Decipher's star
+    is the eight-pointed one everywhere. Executor and Flagship Executor: number centred in the destiny circle, HYPERSPEED's value in its box.
+  - **The name under the frame** of the PC's Virtual Set cards is Arial Narrow Bold (`PCCap`), measured on 1,057 pictures; ours was the stat face,
+    stretched, and 3 % too wide. The (AI) / (ALT) stamp has the same face, oblique (`PC_LABELS_113`). Virtual Blocks keep theirs.
+  - **Nine Ewoks** (Chief Chirpa, Logray, Romba ...) print the Light Side Force icon where our text said "Light side icon" (`printed_icons.json`).
+  - **Cards without a lore box** (365 pages, each looked at with its picture): the two combo shields (223_7, 223_49) and the carbonite captives (200_16,
+    205_14) have the window corners, the legal line and the picture's place of the other combos; before, the frame was sheared by hand, with a black
+    notch beside Luke, a black strip under the picture and stat words outside their boxes. The captives' text has the PC's gaps between paragraphs
+    (`pc_lines.json` "gaps"). Eject! Eject! and He Is Not Ready (Virtual Blocks) showed the lore box of the printing their picture comes from
+    (`SCAN_HAS_LORE`). On PC and Decipher combos the picture runs 12 px on under the frame (`art_bleed`).
+  - **Guard for the picture** (`tools/guard/art.py`): builds every card with its picture and finds a straight edge across the window (the source card's frame
+    or banner) or an opening the picture does not fill. Known cases with their reason: `tests/guard/art_known.json`.
+  - **Pictures that brought the source card's frame along** (`gempdata/art_inset.json`): ten cards of the two-player sets (101, 104) and 15 Virtual Block
+    cards made from such pictures; The Falcon, Junkyard Garbage (`server.SCAN_RECT`). A New Secret Base and the back of Save You It Can have their text
+    box one line higher, as on the PC's cards.
+  - **Banner of ships and vehicles** (PC and Decipher): 0.91 of our former width, 3-8 px higher; the longest end 50 px before the box does (`ctype_room`).
+    Four ship classes worded as on the PC's card.

@@ -334,6 +334,22 @@ def scan_path(gid: str, face: str = "front") -> Path | None:
     return None
 
 
+# rev 113: The Falcon, Junkyard Garbage is one picture with boxes floating on it: the part free of boxes (x0, y0, x1, y1 of 745 x 1039)
+SCAN_RECT = {"204_35": (109, 262, 651, 600), "204_35^AI": (109, 262, 651, 600), "204_35/back": (112, 262, 654, 600)}
+
+
+ART_INSET = {k: v for k, v in adapter._gempdata("art_inset.json").items() if not k.startswith("_")}
+
+
+def scan_art(gid: str, p, face: str = "front") -> dict:
+    r = SCAN_RECT.get(gid + ("/back" if face == "back" else "")) or (SCAN_RECT.get(gid.split("^")[0] + "/back") if face == "back" else None)
+    if not r:
+        i = ART_INSET.get(gid) if face == "front" else None
+        return {"src": str(p), "inset": i} if i else {"src": str(p)}
+    k = Image.open(p).size[0] / 745
+    return {"src": str(p), "rect": [v * k for v in r]}
+
+
 def resolve_art(spec: dict, face: str = "front", split: bool = False) -> dict | None:
     """`split` (rev 77): a picture of a two-picture window: an upload comes whole (render.split_art frames it with
     spec split.fit1 / fit2 in its own side of the stripe)."""
@@ -349,7 +365,7 @@ def resolve_art(spec: dict, face: str = "front", split: bool = False) -> dict | 
         gid = a.get("gempId") or spec.get("gempId")
         if a["kind"] == "scan":
             p = scan_path(gid, "back") if gid else None
-            return {"src": str(p)} if p else None   # render.py maps the frame and cuts the window, as for a front scan
+            return scan_art(gid, p, "back") if p else None   # render.py maps the frame and cuts the window, as for a front scan
         return resolve_art(dict(spec, art=a))
     a = spec.get("art") or {}
     kind = a.get("kind") or ("library" if ART_MANIFEST.get(spec.get("gempId") or "", {}).get("status") == "ok" else "scan")
@@ -413,7 +429,7 @@ def resolve_art(spec: dict, face: str = "front", split: bool = False) -> dict | 
                 # (master frame 144..1487 x 144..2075 -> 745x1039 face: x*0.5-35, y*0.5-36), scaled to this scan
                 w, h = Image.open(p).size; k = w / 745
                 return {"src": str(p), "bbox": [37 * k, 36 * k, 708.5 * k, 1001.5 * k]}
-            return {"src": str(p)}   # the card's own scan: render.py maps the frame and cuts the window
+            return scan_art(gid, p)   # the card's own scan: render.py maps the frame and cuts the window
     return None
 
 

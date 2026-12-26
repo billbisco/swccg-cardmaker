@@ -238,6 +238,7 @@ LEGACY_SHIELD_FADE = {'1000d_L6077', '1000d_L6595', '1000d_L6369', '1000d_L5981'
 UNDERCOVER_FRAME = {"7_48", "215_20", "110_1", "1009_L5394", "223_32", "206_4", "2_107"}   # printed on the opponent's frame
 LEGACY_NOLORE = {"1004_L5987", "1008_L5896", "1004_L5505", "1004_L6345"}   # Virtual Block cards printed without a lore box (Uncharted Settlements; rev 95: Scoundrel's Luck, Eject! Eject!, He Is Not Ready)
 CAPTIVE_ART = {"200_16", "205_14"}
+SCAN_HAS_LORE = {"1004_L5505", "1004_L6345"}   # rev 113: printed without a lore box, but the picture we have is another printing with one
 LIGHT_FRAME = {"205_14_BACK"}   # rev 112: Luke, seized by Vader: a Dark Side card on the Light frame
 CAPTIVE_NOART = {"10_42", "1006_L5620"}   # Jabba's Prize: no art window
 SHIP_NAMES: set = set()   # unique starship/vehicle proper names (from the italic titles; filled by the server)
@@ -425,6 +426,8 @@ def gemp_to_spec(c: dict) -> dict:
         spec["back_labels"] = {k: b.get(k) for k in BACK_LABEL_KEYS if b.get(k) != spec.get(k)}
     if not c.get("legacy") and spec.get("game_text"):
         spec["game_text"] = pc_italics(spec["game_text"], c.get("gempId"))
+        if spec.get("game_text_back"):   # rev 113
+            spec["game_text_back"] = pc_italics(spec["game_text_back"], f"{c.get('gempId')}_BACK")
         if str(c.get("set") or "").isdigit() and int(c["set"]) >= 200:   # rev 109: the PC's senators bold it as Decipher's do
             spec["game_text"] = re.sub(r"(?<![*\w])(Agendas?)(?=:)", r"*\1*", spec["game_text"])
     pr = dc_printed_data().get(str(c.get("gempId") or "")) if not c.get("legacy") else None
@@ -584,12 +587,12 @@ def _gemp_to_spec(c: dict) -> dict:
     if c.get("gempId") in CAPTIVE_ART:   # carbonite captives (The Mythrol, Luke Skywalker, The Emperor's Prize): printed
         # on the Light character frame with no lore box; the art runs down to a raised stat bar over a tall text box
         spec["side_frame"] = "Light"
-        spec["no_lore_box"] = True; spec["text_grow"] = 330; spec["text_grow_scan"] = True; spec["grow_keep_frame"] = True
+        spec["no_lore_box"] = True; spec["text_grow"] = 339; spec["text_grow_scan"] = True; spec["grow_keep_frame"] = True
     if not spec["lore"].strip() and (" & " in title or c.get("gempId") in LEGACY_NOLORE) and typ in ("Interrupt", "Effect", "Defensive Shield"):
         # Reflections II combo cards print no lore box: the art runs from the title bar to a raised banner and the text
         # box grows by the same amount (Evader & Monnok, Do, Or Do Not & Wise Advice)
         spec["no_lore_box"] = True; spec["text_grow_scan"] = True
-        spec["text_grow"] = 290 if typ == "Defensive Shield" else 276   # #62: the PC raises banner and text box 276 px (138 at 745) on both sides
+        spec["text_grow"] = 290 if typ == "Defensive Shield" and c.get("legacy") else 276   # #62: the PC raises banner and text box 276 px (138 at 745) on both sides
         if typ in ("Defensive Shield", "Effect", "Interrupt"):   # #62: Effect and Interrupt combos too (the PC keeps the Effect frame's own window edges)
             spec["grow_keep_frame"] = True   # shield combos keep the shield frame (A Useless Gesture & Death Star Sentry)
     if pc_era:
@@ -995,8 +998,10 @@ def spec_to_card(spec: dict, build_vs) -> dict:
             card["pc_lines"] = pc_lines(spec.get("gempId"))   # rev 111
             if card.get("back") and card["pc_lines"]:   # rev 112: an Objective's other side
                 card["back"]["pc_lines"] = {"game_text": card["pc_lines"].get("game_text_back")}
-            if len((card["pc_lines"] or {}).get("game_text") or ()) == 6 and card["template"] in ("ls-effect", "ds-effect", "ls-interrupt", "ds-interrupt") and not card.get("text_grow"):
-                card["text_grow"] = 64; card["grow_keep_frame"] = True   # six lines: the PC raises banner and text box one line (Tallon Roll, 200_105)
+                if len(card["pc_lines"].get("game_text_back") or ()) > 10:   # rev 113: eleven lines raise the box by one (We Need Luke Skywalker)
+                    card["back"]["text_grow"] = 64
+            if (len((card["pc_lines"] or {}).get("game_text") or ()) == 6 or spec.get("gempId") == "201_8") and card["template"] in ("ls-effect", "ds-effect", "ls-interrupt", "ds-interrupt") and not card.get("text_grow"):
+                card["text_grow"] = 64; card["grow_keep_frame"] = True   # six lines: the PC raises banner and text box one line (Tallon Roll, 200_105); A New Secret Base has it with five
         if spec.get("low_discs"):
             card["low_discs"] = spec["low_discs"]
         _pr = decipher_print(spec, card) and (spec.get("language") or "en") == "en"
@@ -1128,6 +1133,8 @@ def spec_to_card(spec: dict, build_vs) -> dict:
     if card.get("back") and isinstance(spec.get("back_labels"), dict):   # rev 112
         b = spec_to_card({**{k: v for k, v in spec.items() if k not in ("back_labels", "title_back", "game_text_back", "destiny_back", "caption_back")}, "_art": None, **spec["back_labels"]}, build_vs)
         card["back"].update({k: b.get(k) for k in BACK_LABEL_KEYS})
+    if card.get("no_lore_box") and str(spec.get("gempId") or "").split("^")[0] in SCAN_HAS_LORE and (spec.get("art") or {}).get("kind") in (None, "scan"):
+        card["scan_has_lore"] = True
     if isinstance(spec.get("back_card"), dict) and not card.get("back"):   # rev 112: the back is a card of its own; a front key it lacks is emptied, not inherited
         b = spec_to_card(dict(spec["back_card"], _art=None, language=spec.get("language")), build_vs); b.pop("art", None); b.pop("id", None)
         card["back"] = {**{k: None for k in card if k not in ("id", "art")}, **b}

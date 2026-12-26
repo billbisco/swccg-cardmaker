@@ -33,8 +33,8 @@ class PcPrint(unittest.TestCase):
                 c = card(g); h = render.build_html(c)
                 self.assertIsNotNone(render.pc_disc_places(c))
                 for img, x, y in e.get("low", []):
-                    self.assertTrue((render.ASSETS / img).exists(), img)
-                    self.assertIn(f"left:{2 * x + 71 - 40:g}px;top:{2 * y + 73 - 40:g}px", h)
+                    self.assertTrue((render.ASSETS / img.removeprefix("box:")).exists(), img)
+                    self.assertIn(f"left:{2 * x + 71 - (r := 28 if img.startswith('box:') else 40):g}px;top:{2 * y + 73 - r:g}px", h)
 
     def test_added_icons_stand_low(self):
         for g, s in {"223_2": "jabbaspalace", "224_16": "anh", "220_7": "anh"}.items():   # Wuher, Han Solo, Millennium Falcon
@@ -59,6 +59,7 @@ class PcPrint(unittest.TestCase):
         for g, e in data("pc_lines").items():
             c = card(g)
             for k in e:
+                if k == "gaps": continue   # rev 113: px after a paragraph, not lines
                 if not render.pc_line_hint((c["back"]["game_text"] if k == "game_text_back" else c.get(k)) or "", c["pc_lines"].get(k))[1]: bad.append((g, k))
         self.assertEqual(bad, [])
 
@@ -76,12 +77,63 @@ class PcPrint(unittest.TestCase):
 
     def test_double_destiny_has_its_frame(self):
         for g in ("201_6", "219_28", "204_1", "2_14", "6_3"):
-            self.assertIn(render.data_uri(render.ASSETS / render.DOUBLE_DESTINY["frame"][0]), render.build_html(card(g)), g)
+            f = "frames/ls-character-droid-double-print.png" if card(g).get("decipher_print") else render.DOUBLE_DESTINY["frame"][0]   # rev 113
+            self.assertIn(render.data_uri(render.ASSETS / f), render.build_html(card(g)), g)
 
     def test_set_number_in_a_text_is_small(self):
         for w in re.findall(r'class="insm"[^>]*>\s*<svg[^>]*width="(\d+)"', render.build_html(card("217_50"))):
             self.assertLess(int(w), 100)
         self.assertEqual(len(re.findall('class="insm"', render.build_html(card("217_50")).split("</style>")[1])), 2)
+
+
+class ShieldsObjectives(unittest.TestCase):
+    """Rev 113 (#64, #65) and what the live check of #52-#61 found."""
+    T = lambda self, kind, t: dict(render.TEMPLATES[t], **render.OWN_PLACES[(kind, t)])
+
+    def test_own_frames(self):
+        for k, t, f in (("pc", "ls-shield-dc", "ls-shield-fit"), ("print", "ds-shield-dc", "ds-shield-print"), ("pc", "objective", "objective-fit"), ("print", "objective-ls", "objective-ls-fit")):
+            self.assertEqual(self.T(k, t)["frame"][0], f"frames/{f}.png")
+
+    def test_legal_line(self):   # its two ends, not a shift: a shift locks on to the wrong letter
+        for t in ("ls-character-rebel", "ls-character-alien", "ds-character-imperial", "ds-character-alien", "ds-character-droid-dc", "objective", "objective-ls"):
+            q = self.T("pc", t); self.assertEqual(q["copy_size"], 25.9, t); self.assertTrue(1433 <= q["copyright"][0] + 18 <= 1442, t)
+
+    def test_three_icons_full_size(self):   # Trade Federation Battleship, Home One
+        for g in ("12_184", "9_74"):
+            t = self.T("print", card(g)["template"]); self.assertEqual(len(t["icon_slots"]), 3, g)
+
+    def test_squadron_row(self):
+        for g in ("2_74", "7_150", "9_65"):
+            h = render.build_html(card(g)); self.assertIn(render.data_uri(render.ASSETS / "frames/ls-starship-squadron.png"), h, g); self.assertEqual(h.count("width:98px;height:98px"), 3, g)
+
+    def test_ship_titles_lean_as_the_pc_prints_them(self):   # read off all 112 pictures
+        for g, t in {"200_129": "•Blockade Support Ship", "206_7^AI": "•Rogue One", "200_135": "•_Hound’s Tooth_", "214_5": "•_Intimidator_ & •_Persecutor_", "214_9": "•_Steadfast_"}.items():
+            self.assertEqual(card(g)["title"], t)
+
+    def test_name_under_the_frame(self):
+        self.assertIn("font-family:PCCap;font-size:58.0px", render.build_html(card("225_38")))
+        self.assertNotIn("font-family:PCCap;font-size:58.0px", render.build_html(card("1002_L5692")))
+
+    def test_ship_banners(self):
+        for (k, t) in ((k, f"{s}-{t}") for k in ("pc", "print") for s in ("ls", "ds") for t in ("starship-starfighter", "vehicle")):
+            self.assertEqual(self.T(k, t)["ctype_room"], 100, t); self.assertLess(self.T(k, t)["ctype_spacing"], 1)
+        self.assertEqual(card("200_59")["card_type"], "CAPITAL: _ACCLAMATOR_-CLASS ASSAULT SHIP"); self.assertEqual(card("206_14")["card_type"], "STARFIGHTER: TIE ADVANCED x1")
+
+    def test_raised_boxes(self):   # one line higher on the PC's own card
+        self.assertEqual(card("201_8")["text_grow"], 64); self.assertEqual(card("211_36")["back"]["text_grow"], 64); self.assertNotIn("text_grow", card("208_25")["back"])
+
+    def test_wide_one(self):
+        self.assertEqual(render.wide_one('Use 1 <b a="1">Force</b>', .1, .2), 'Use <span style="margin:0 0.2em 0 0.1em">1</span> <b a="1">Force</b>')
+
+        self.assertIn("<text>17</text>", render.wide_one("<svg><text>17</text></svg> 1", .1, .2))   # not in a drawn set number
+
+    def test_virtual_block_objectives_keep_their_frame(self):
+        for g, f in (("1002_L5692", "objective-ls"), ("1001_L6396", "objective")):
+            self.assertIn(render.data_uri(render.ASSETS / f"frames/{f}.png"), render.build_html(card(g)), g)
+
+    def test_clone_army_icon(self):
+        for f in (card("221_67"), {**card("221_67"), **card("221_67")["back"]}): self.assertEqual(f["low_discs"][0][0], "box:icons/col-clone-army.png")
+
 
 
 if __name__ == "__main__":

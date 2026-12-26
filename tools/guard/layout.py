@@ -32,7 +32,7 @@ MEASURE = """() => {
   return out; }"""
 
 
-def setup(repo: str):
+def setup(repo: str, online: bool = False):
     """The repository at `repo`, its pages pointing at the asset files instead of carrying them."""
     tmp = tempfile.mkdtemp(prefix="guard_")
     os.environ.update(CARDMAKER_OUT=tmp, CARDMAKER_DATA=tmp + "/d", CARDMAKER_NO_CACHE="1")
@@ -40,7 +40,7 @@ def setup(repo: str):
     import urllib.request
 
     def offline(*a, **k): raise OSError("offline")
-    urllib.request.urlopen = offline
+    if not online: urllib.request.urlopen = offline
     from PIL import Image
     save = Image.Image.save
 
@@ -61,12 +61,15 @@ def setup(repo: str):
     return adapter, build_vs, render, server, repo, tmp
 
 
-def cards(adapter, build_vs, server, want=None):
-    """key, era, card for every card and version (era: pc, print, blocks = Virtual Blocks, remaster)."""
-    def faces(key, era, c):
-        c = dict(c); c.pop("art", None); b = c.pop("back", None); c["id"] = "g-" + re.sub(r"[^\w-]", "_", key)
-        yield key, era, c
-        if b: yield key + "/back", era, {**c, **{k: v for k, v in b.items() if k not in ("art", "id")}, "id": c["id"] + "b"}
+def cards(adapter, build_vs, server, want=None, art=None):
+    """key, era, card for every card and version (era: pc, print, blocks = Virtual Blocks, remaster). `art`(card id, spec, has a back) -> (front, back)
+    picture, as the server finds them; without it the windows stay empty."""
+    def faces(key, era, c, pics=None):
+        c = dict(c); own = c.pop("art", None); b = c.pop("back", None); c["id"] = "g-" + re.sub(r"[^\w-]", "_", key)
+        if art and era == "remaster": pics = (own, (b or {}).get("art"))
+        pics = pics or (None, None)
+        yield key, era, dict(c, art=pics[0]) if pics[0] else c
+        if b: yield key + "/back", era, {**c, **{k: v for k, v in b.items() if k not in ("art", "id")}, "id": c["id"] + "b", **({"art": pics[1]} if pics[1] else {})}
     hit = lambda k: want is None or k in want or k + "/back" in want
     for g, c in server.CARDS.items():
         for v in [None] + list(server.LEGACY_VERSIONS.get(g, [])):
@@ -76,9 +79,11 @@ def cards(adapter, build_vs, server, want=None):
                 s = adapter.gemp_to_spec(c)
                 if v: adapter.apply_version(s, v, labels=adapter.pc_labels_for(c))
                 d = adapter.spec_to_card(dict(s, _art=None), build_vs)
+                pics = art(g, s, bool(d.get("back"))) if art else None
+                if pics and pics[0]: d = adapter.spec_to_card(dict(s, _art=pics[0], _art_kind=(s.get("art") or {}).get("kind")), build_vs)
             except Exception as e:
                 yield k, "error", repr(e)[:120]; continue
-            yield from faces(k, "print" if d.get("decipher_print") else "blocks" if d.get("pc_type") or c.get("legacy") else "pc", d)
+            yield from faces(k, "print" if d.get("decipher_print") else "blocks" if d.get("pc_type") or c.get("legacy") else "pc", d, pics)
     for p in sorted(glob.glob("cards/vs*/*.json")):
         m = re.match(r"cards/vs(\w+)/(\d+b?)\.json", p)
         if m and hit(f"vs{m[1]}/{m[2]}"):
