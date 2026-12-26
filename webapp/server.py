@@ -14,7 +14,7 @@ Endpoints (all JSON unless noted):
                                               | {"kind": "none"}
                         spec.set_symbol = "data:image/png;base64,..." (optional, lower icon slot)
 
-Rendering runs render.py in one long-lived headless Chromium on a worker thread (Playwright's sync API is not
+Rendering runs render.py in one headless Chromium, with a fresh page for each card, on a worker thread (Playwright's sync API is not
 thread-safe), so requests are served one at a time. Previews are cached by spec hash.
 """
 from __future__ import annotations
@@ -448,35 +448,77 @@ def resolve_set_symbol(spec: dict) -> str | None:
 JOBS: "queue.Queue[tuple]" = queue.Queue()
 
 
+BROWSER_IDLE_S = 300      # nobody asked for a card for so long: the browser is closed (about 200 MB); the next card waits about a second more
+BROWSER_RENDERS = 200     # a fresh browser now and then
+
+
+def give_back_memory():
+    """Pictures are taken apart in threads, and glibc keeps the freed memory for each of them."""
+    if LIBC:
+        LIBC.malloc_trim(0)
+
+
+def _libc():
+    try:
+        import ctypes
+        c = ctypes.CDLL("libc.so.6")
+        c.mallopt(-8, 2)   # M_ARENA_MAX: two pools instead of eight per processor
+        c.malloc_trim   # noqa: B018
+        return c
+    except (OSError, AttributeError):   # not Linux with glibc
+        return None
+
+
+LIBC = _libc()
+
+
 def worker():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = pg = None
+        b = None
         n = 0
+
+        def close():
+            nonlocal b
+            try:
+                b and b.close()
+            except Exception:   # noqa: BLE001
+                pass
+            b = None
+
         while True:
-            card, done = JOBS.get()
+            try:
+                card, done = JOBS.get(timeout=BROWSER_IDLE_S if b else None)
+            except queue.Empty:
+                close(); give_back_memory()
+                continue
             for attempt in (1, 2):   # a crashed / closed browser is relaunched once, then the job is retried
+                pg = None
                 try:
-                    if pg is None or n >= 400:   # fresh browser every 400 renders (Chromium memory grows)
-                        try:
-                            b and b.close()
-                        except Exception:   # noqa: BLE001
-                            pass
-                        b = p.chromium.launch(args=["--disable-dev-shm-usage"])
-                        pg = b.new_page(viewport={"width": render.W, "height": render.H}, device_scale_factor=1); n = 0
+                    if b is None or n >= BROWSER_RENDERS:
+                        close()
+                        b = p.chromium.launch(args=["--disable-dev-shm-usage"]); n = 0
                     land = render.is_wide(render.TEMPLATES[card["template"]])
-                    pg.set_viewport_size({"width": render.H, "height": render.W} if land else {"width": render.W, "height": render.H})
+                    # a page of its own for each card: one page for many keeps the memory of all of them, about 15 MB a card
+                    pg = b.new_page(viewport={"width": render.H, "height": render.W} if land else {"width": render.W, "height": render.H}, device_scale_factor=1)
                     done["img"] = render.screenshot_card(card, pg); done["land"] = land; n += 1
                     done.pop("err", None)
                     break
                 except Exception as e:   # noqa: BLE001
                     done["err"] = f"{type(e).__name__}: {e}"; traceback.print_exc()
                     if any(w in str(e).lower() for w in ("crash", "closed", "timeout")):   # a timed-out page is relaunched too (it crashed the next jobs)
-                        pg = None; continue
+                        close(); pg = None; continue
                     break
+                finally:
+                    try:
+                        pg and pg.close()
+                    except Exception:   # noqa: BLE001
+                        close()
             for tmp in render.OUT.glob(f"_*{card['id']}*"):   # per-card crops / frames: not kept (disk)
                 tmp.unlink(missing_ok=True)
             done["ev"].set()
+            card = done = None   # or the last picture stays in memory until the next one
+            give_back_memory()
 
 
 threading.Thread(target=worker, daemon=True).start()
