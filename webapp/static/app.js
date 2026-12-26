@@ -121,7 +121,7 @@ function readForm() {
   if (s.deploy === "" && s.forfeit === "") { delete s.deploy; delete s.forfeit; }
   // rev 77: two-sided Objectives — which face to preview / export, and the back face's picture
   delete s.art_back_kind;
-  if (s.slip_type === "Objective") {
+  if (s.slip_type === "Objective" || s.back_card) {   // rev 112: also a card that flips into another card (The Mythrol)
     s.face = fd.get("face") === "back" ? "back" : "front";
     const ab = fd.get("art_back_kind") || "scan";
     if (ab === "upload" && spec.art_back && spec.art_back.kind === "upload") s.art_back = spec.art_back;   // from an imported card JSON
@@ -253,9 +253,10 @@ function writeForm(s, data) {
 }
 
 function layoutFor(s) {
-  const loc = isLoc(s), obj = s.slip_type === "Objective", ch = s.slip_type === "Character";
+  const loc = isLoc(s), obj = s.slip_type === "Objective", two = obj || !!s.back_card, ch = s.slip_type === "Character";
   document.querySelectorAll(".loconly").forEach(e => e.hidden = !loc);
-  document.querySelectorAll(".objonly").forEach(e => e.hidden = !obj);
+  document.querySelectorAll(".objonly").forEach(e => e.hidden = !two);
+  document.querySelectorAll(".objtext").forEach(e => e.hidden = !obj);
   $(".loclight").hidden = loc; $(".locdark").hidden = !loc;
   $(".aff").style.visibility = ch ? "visible" : "hidden";
   $(".wideonly").hidden = !WIDE_OK(s);

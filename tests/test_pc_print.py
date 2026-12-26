@@ -15,7 +15,14 @@ def data(name):
     return {k: v for k, v in json.loads((ROOT / f"gempdata/{name}.json").read_text(encoding="utf-8")).items() if k != "_doc"}
 
 
+def spec(gid):
+    """A card's spec; "..._BACK": that of the whole card on its other side."""
+    return adapter.gemp_to_spec(server.CARDS[gid[:-5]])["back_card"] if gid.endswith("_BACK") else adapter.gemp_to_spec(server.CARDS[gid])
+
+
 def card(gid):
+    if gid.endswith("_BACK"):
+        return adapter.spec_to_card(dict(spec(gid), _art=None), build_vs)
     return adapter.spec_to_card(dict(adapter.gemp_to_spec(server.CARDS[gid]), _art=None), build_vs)
 
 
@@ -42,7 +49,7 @@ class PcPrint(unittest.TestCase):
 
     def test_words_are_on_the_card(self):
         for g, e in data("pc_printed").items():
-            s = adapter.gemp_to_spec(server.CARDS[g])
+            s = spec(g)
             for k, v in e.items():
                 for r in [v] if isinstance(v, str) else [b for _, b in v]:
                     with self.subTest(g): self.assertIn(r[:60], s[k])
@@ -52,8 +59,16 @@ class PcPrint(unittest.TestCase):
         for g, e in data("pc_lines").items():
             c = card(g)
             for k in e:
-                if not render.pc_line_hint(c.get(k) or "", c["pc_lines"].get(k))[1]: bad.append((g, k))
+                if not render.pc_line_hint((c["back"]["game_text"] if k == "game_text_back" else c.get(k)) or "", c["pc_lines"].get(k))[1]: bad.append((g, k))
         self.assertEqual(bad, [])
+
+    def test_other_sides(self):
+        w = {g: adapter.spec_to_card(dict(adapter.gemp_to_spec(server.CARDS[g]), _art=None), build_vs)["back"] for g in ("205_14", "200_16", "204_35", "204_35^AI", "227_23", "226_12", "211_36", "208_26")}
+        self.assertEqual({g: b["template"] for g, b in w.items() if "template" in b}, {"205_14": "ls-character-rebel", "200_16": "ls-character-alien", "204_35": "ls-vehicle", "204_35^AI": "ls-vehicle", "227_23": "ls-effect"})
+        self.assertTrue(w["205_14"]["game_text"].startswith("*Immediately* ‘thaw’ Luke")); self.assertFalse(w["205_14"]["no_lore_box"])
+        self.assertIn("Alter may not be played", w["226_12"]["game_text"]); self.assertNotIn("Sense", w["226_12"]["game_text"])
+        self.assertEqual((w["211_36"]["labels"][0]["text"], w["211_36"]["errata_mark"]), ("Save You It Can", "E1"))
+        self.assertEqual(w["208_26"]["labels"][0]["text"], "All Wings Report In"); self.assertIn("Unsalvageable", w["204_35^AI"]["game_text"])
 
     def test_raised_letters(self):
         self.assertIn("1{sup:ST} Marker", card("222_27")["game_text"]); self.assertNotIn("^", card("223_10")["game_text"])

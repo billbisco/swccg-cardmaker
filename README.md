@@ -66,6 +66,18 @@ recreations of real printings stay as printed.
 `python3 -m unittest tests.test_text_fit` lays out the shortest, a typical and the longest card of each text-fit family
 and checks that nothing leaves its box, that the size is the PC's, and that the manual size fields still work.
 
+### Before a Rev goes out: the layout guard
+
+`tests/test_layout_guard.py` measures a sample of 418 cards (every template in every era) in the browser and compares it with the
+stored layout `tests/guard/baseline.json.gz`: no icon may disappear, no text may change its size, no paragraph may lose its indent.
+A Rev that changes the look does this:
+
+1. List the kinds of change it is meant to make, with reason and number of cards, in `tests/guard/expected.json`.
+2. `git worktree add /tmp/before origin/main && python3 tools/guard/run.py /tmp/before . /tmp/guard` builds all 8,700 pages before
+   and after and sorts what changed by kind. It ends with an error at a kind that is not in the list.
+3. Look at `/tmp/guard/sheets/<kind>.webp` (before, after, the real card). A kind nobody can explain stops the pull request.
+4. Put `/tmp/guard/table.md` into the pull request and store the new layout: `python3 tools/guard/baseline.py --accept`.
+
 ## Deploying to swccg.com
 
 On the VPS, `/opt/swccg-cardmaker` is a git checkout. Merge to `main`, then run one command:
