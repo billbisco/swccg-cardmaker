@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE))
 import render, build_vs, adapter   # noqa: E402
+from render_cache import RenderCache   # noqa: E402
 from PIL import Image   # noqa: E402
 
 DATA = Path(os.environ.get("CARDMAKER_DATA", "/tmp/cardmaker-data")); DATA.mkdir(parents=True, exist_ok=True)
@@ -465,7 +466,7 @@ def worker():
 threading.Thread(target=worker, daemon=True).start()
 
 
-# render cache entries are only valid for the code that made them: a deploy changes this and old entries are ignored
+# render cache entries are only valid for the code that made them: a deploy changes this and old entries are deleted
 def _code_version() -> str:
     """Hash of everything a render depends on besides its spec: code, frames, icons, fonts, text settings."""
     h = hashlib.sha1()
@@ -476,6 +477,7 @@ def _code_version() -> str:
 
 
 CODE_VERSION = _code_version()
+RENDERS = RenderCache(CACHE, CODE_VERSION)
 COMMIT = (ROOT / "BUILD_COMMIT").read_text().strip() if (ROOT / "BUILD_COMMIT").exists() else None   # written by deploy.sh
 
 
@@ -484,10 +486,10 @@ LAST_BOXES: dict = {}
 
 def render_spec(spec: dict, size: str, fmt: str) -> tuple[bytes, str]:
     key = hashlib.sha1(json.dumps([CODE_VERSION, spec, size, fmt], sort_keys=True).encode()).hexdigest()
-    cp = CACHE / f"r-{key}.{fmt}"; bp = CACHE / f"r-{key}.boxes.json"
-    if cp.exists():
-        LAST_BOXES[threading.get_ident()] = json.loads(bp.read_text()) if bp.exists() else {}
-        return cp.read_bytes(), fmt
+    hit = RENDERS.get(key, fmt)
+    if hit:
+        LAST_BOXES[threading.get_ident()] = hit[1]
+        return hit[0], fmt
     s = dict(spec)
     art_ok = True
     keep_art = False
@@ -545,7 +547,7 @@ def render_spec(spec: dict, size: str, fmt: str) -> tuple[bytes, str]:
         im.save(buf, "WEBP", quality=88 if size == "preview" else 95)
     data = buf.getvalue()
     if art_ok and not os.environ.get("CARDMAKER_NO_CACHE"):   # QA sweeps render thousands of cards: no cache writes
-        cp.write_bytes(data); bp.write_text(json.dumps(boxes))
+        RENDERS.put(key, fmt, data, boxes)
     return data, fmt
 
 
@@ -687,5 +689,7 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8790
+    print(f"render cache: {RENDERS.clean() / 1e6:.0f} MB of old pictures deleted, {RENDERS.size / 1e6:.0f} MB kept, "
+          f"limit {RENDERS.limit / 1e6:.0f} MB", flush=True)
     print(f"cardmaker on :{port}, {len(CARDS)} cards, {len(ART_MANIFEST)} in art manifest", flush=True)
     ThreadingHTTPServer(("0.0.0.0", port), H).serve_forever()
