@@ -45,7 +45,7 @@
  "106_5": {"why": "in the picture itself", "at": [[0.053, "column"]]},
  "5_55": {"why": "in the picture itself", "at": [[0.189, "column"], [0.273, "column"], [0.289, "column"]]},
  "204_27^AI": {"why": "the source card's rim at the foot or side of the window, 3-4 %: sites, swccg-guild/work#66", "at": [[0.969, "row"], [0.014, "column"]]},
- "204_29^AI": {"why": "the source card's rim at the foot or side of the window, 3-4 %: sites, swccg-guild/work#66", "at": [[0.968, "row"]]},
+ "204_29^AI": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.785, "row"], [0.98, "row"]]},
  "206_4^AI": {"why": "in the picture itself", "at": [[0.748, "column"], [0.784, "column"]]},
  "3_12": {"why": "in the picture itself", "at": [[0.484, "column"], [0.872, "column"]]},
  "211_41": {"why": "the source card's rim at the foot or side of the window, 3-4 %: sites, swccg-guild/work#66", "at": [[0.983, "row"], [0.015, "column"], [0.025, "column"], [0.062, "column"], [0.082, "column"], [0.111, "column"]]},
@@ -112,7 +112,7 @@
  "216_33": {"why": "the source card's rim at the foot or side of the window, 3-4 %: sites, swccg-guild/work#66", "at": [[0.963, "row"], [0.014, "column"]]},
  "217_26": {"why": "in the picture itself", "at": [[0.895, "column"], [0.945, "column"]]},
  "217_27": {"why": "in the picture itself", "at": [[0.351, "column"]]},
- "217_27^AI": {"why": "hairline at the window's rim, 1-4 %", "at": [[0.037, "column"]]},
+ "217_27^AI": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.785, "row"], [0.98, "row"]]},
  "217_52^ALT": {"why": "hairline at the window's rim, 1-4 %", "at": [[0.99, "column"]]},
  "219_43": {"why": "in the picture itself", "at": [[0.743, "row"]]},
  "221_43": {"why": "in the picture itself", "at": [[0.778, "column"]]},
@@ -885,5 +885,14 @@
  "vs9/43": {"why": "in the picture itself", "at": [[0.11, "column"]]},
  "vs9/49": {"why": "hairline at the window's rim, 1-4 %; approved slip or remaster", "at": [[0.013, "row"]]},
  "vs9/50": {"why": "in the picture itself", "at": [[0.719, "column"], [0.836, "column"], [0.885, "column"]]},
- "vsDS/15": {"why": "in the picture itself", "at": [[0.872, "row"], [0.895, "row"]]}
+ "vsDS/15": {"why": "in the picture itself", "at": [[0.872, "row"], [0.895, "row"]]},
+ "210_1^AI": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.98, "row"]]},
+ "216_25^AI": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.785, "row"], [0.98, "row"]]},
+ "216_26^AI": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.785, "row"], [0.98, "row"]]},
+ "216_43^AI": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.783, "row"], [0.98, "row"]]},
+ "217_34^ALT": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.98, "row"]]},
+ "219_31^ALT": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.785, "row"], [0.98, "row"]]},
+ "208_49^AI": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.782, "row"], [0.857, "row"], [0.871, "row"], [0.967, "row"], [0.979, "row"]]},
+ "209_50^AI": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.783, "row"], [0.857, "row"], [0.871, "row"], [0.967, "row"]]},
+ "216_4^AI": {"why": "full-art site: the published picture's own bar and box, under ours at the same place", "at": [[0.783, "row"], [0.857, "row"], [0.871, "row"], [0.967, "row"]]}
 }
