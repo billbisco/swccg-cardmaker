@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE))
 import render, build_vs, adapter   # noqa: E402
+from render_cache import RenderCache   # noqa: E402
 from PIL import Image   # noqa: E402
 
 DATA = Path(os.environ.get("CARDMAKER_DATA", "/tmp/cardmaker-data")); DATA.mkdir(parents=True, exist_ok=True)
@@ -333,6 +334,22 @@ def scan_path(gid: str, face: str = "front") -> Path | None:
     return None
 
 
+# rev 113: The Falcon, Junkyard Garbage is one picture with boxes floating on it: the part free of boxes (x0, y0, x1, y1 of 745 x 1039)
+SCAN_RECT = {"204_35": (109, 262, 651, 600), "204_35^AI": (109, 262, 651, 600), "204_35/back": (112, 262, 654, 600)}
+
+
+ART_INSET = {k: v for k, v in adapter._gempdata("art_inset.json").items() if not k.startswith("_")}
+
+
+def scan_art(gid: str, p, face: str = "front") -> dict:
+    r = SCAN_RECT.get(gid + ("/back" if face == "back" else "")) or (SCAN_RECT.get(gid.split("^")[0] + "/back") if face == "back" else None)
+    if not r:
+        i = ART_INSET.get(gid) if face == "front" else None
+        return {"src": str(p), "inset": i} if i else {"src": str(p)}
+    k = Image.open(p).size[0] / 745
+    return {"src": str(p), "rect": [v * k for v in r]}
+
+
 def resolve_art(spec: dict, face: str = "front", split: bool = False) -> dict | None:
     """`split` (rev 77): a picture of a two-picture window: an upload comes whole (render.split_art frames it with
     spec split.fit1 / fit2 in its own side of the stripe)."""
@@ -348,7 +365,7 @@ def resolve_art(spec: dict, face: str = "front", split: bool = False) -> dict | 
         gid = a.get("gempId") or spec.get("gempId")
         if a["kind"] == "scan":
             p = scan_path(gid, "back") if gid else None
-            return {"src": str(p)} if p else None   # render.py maps the frame and cuts the window, as for a front scan
+            return scan_art(gid, p, "back") if p else None   # render.py maps the frame and cuts the window, as for a front scan
         return resolve_art(dict(spec, art=a))
     a = spec.get("art") or {}
     kind = a.get("kind") or ("library" if ART_MANIFEST.get(spec.get("gempId") or "", {}).get("status") == "ok" else "scan")
@@ -412,7 +429,7 @@ def resolve_art(spec: dict, face: str = "front", split: bool = False) -> dict | 
                 # (master frame 144..1487 x 144..2075 -> 745x1039 face: x*0.5-35, y*0.5-36), scaled to this scan
                 w, h = Image.open(p).size; k = w / 745
                 return {"src": str(p), "bbox": [37 * k, 36 * k, 708.5 * k, 1001.5 * k]}
-            return {"src": str(p)}   # the card's own scan: render.py maps the frame and cuts the window
+            return scan_art(gid, p)   # the card's own scan: render.py maps the frame and cuts the window
     return None
 
 
@@ -465,7 +482,7 @@ def worker():
 threading.Thread(target=worker, daemon=True).start()
 
 
-# render cache entries are only valid for the code that made them: a deploy changes this and old entries are ignored
+# render cache entries are only valid for the code that made them: a deploy changes this and old entries are deleted
 def _code_version() -> str:
     """Hash of everything a render depends on besides its spec: code, frames, icons, fonts, text settings."""
     h = hashlib.sha1()
@@ -476,6 +493,7 @@ def _code_version() -> str:
 
 
 CODE_VERSION = _code_version()
+RENDERS = RenderCache(CACHE, CODE_VERSION)
 COMMIT = (ROOT / "BUILD_COMMIT").read_text().strip() if (ROOT / "BUILD_COMMIT").exists() else None   # written by deploy.sh
 
 
@@ -484,10 +502,10 @@ LAST_BOXES: dict = {}
 
 def render_spec(spec: dict, size: str, fmt: str) -> tuple[bytes, str]:
     key = hashlib.sha1(json.dumps([CODE_VERSION, spec, size, fmt], sort_keys=True).encode()).hexdigest()
-    cp = CACHE / f"r-{key}.{fmt}"; bp = CACHE / f"r-{key}.boxes.json"
-    if cp.exists():
-        LAST_BOXES[threading.get_ident()] = json.loads(bp.read_text()) if bp.exists() else {}
-        return cp.read_bytes(), fmt
+    hit = RENDERS.get(key, fmt)
+    if hit:
+        LAST_BOXES[threading.get_ident()] = hit[1]
+        return hit[0], fmt
     s = dict(spec)
     art_ok = True
     keep_art = False
@@ -545,7 +563,7 @@ def render_spec(spec: dict, size: str, fmt: str) -> tuple[bytes, str]:
         im.save(buf, "WEBP", quality=88 if size == "preview" else 95)
     data = buf.getvalue()
     if art_ok and not os.environ.get("CARDMAKER_NO_CACHE"):   # QA sweeps render thousands of cards: no cache writes
-        cp.write_bytes(data); bp.write_text(json.dumps(boxes))
+        RENDERS.put(key, fmt, data, boxes)
     return data, fmt
 
 
@@ -687,5 +705,7 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8790
+    print(f"render cache: {RENDERS.clean() / 1e6:.0f} MB of old pictures deleted, {RENDERS.size / 1e6:.0f} MB kept, "
+          f"limit {RENDERS.limit / 1e6:.0f} MB", flush=True)
     print(f"cardmaker on :{port}, {len(CARDS)} cards, {len(ART_MANIFEST)} in art manifest", flush=True)
     ThreadingHTTPServer(("0.0.0.0", port), H).serve_forever()

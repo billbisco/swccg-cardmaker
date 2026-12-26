@@ -2284,3 +2284,15 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **The name under the frame** of the PC's Virtual Set cards is Arial Narrow Bold (`PCCap`), measured on 1,057 pictures; ours was the stat face,
     stretched, and 3 % too wide. The (AI) / (ALT) stamp has the same face, oblique (`PC_LABELS_113`). Virtual Blocks keep theirs.
   - **Nine Ewoks** (Chief Chirpa, Logray, Romba ...) print the Light Side Force icon where our text said "Light side icon" (`printed_icons.json`).
+  - **Cards without a lore box** (365 pages, each looked at with its picture): the two combo shields (223_7, 223_49) and the carbonite captives (200_16,
+    205_14) have the window corners, the legal line and the picture's place of the other combos; before, the frame was sheared by hand, with a black
+    notch beside Luke, a black strip under the picture and stat words outside their boxes. The captives' text has the PC's gaps between paragraphs
+    (`pc_lines.json` "gaps"). Eject! Eject! and He Is Not Ready (Virtual Blocks) showed the lore box of the printing their picture comes from
+    (`SCAN_HAS_LORE`). On PC and Decipher combos the picture runs 12 px on under the frame (`art_bleed`).
+  - **Guard for the picture** (`tools/guard/art.py`): builds every card with its picture and finds a straight edge across the window (the source card's frame
+    or banner) or an opening the picture does not fill. Known cases with their reason: `tests/guard/art_known.json`.
+  - **Pictures that brought the source card's frame along** (`gempdata/art_inset.json`): ten cards of the two-player sets (101, 104) and 15 Virtual Block
+    cards made from such pictures; The Falcon, Junkyard Garbage (`server.SCAN_RECT`). A New Secret Base and the back of Save You It Can have their text
+    box one line higher, as on the PC's cards.
+  - **Banner of ships and vehicles** (PC and Decipher): 0.91 of our former width, 3-8 px higher; the longest end 50 px before the box does (`ctype_room`).
+    Four ship classes worded as on the PC's card.

@@ -34,5 +34,44 @@ class LayoutGuard(unittest.TestCase):
         self.assertIn("text larger: lore", compare.kinds(c, b))
 
 
+class PictureInItsWindow(unittest.TestCase):
+    """Rev 113: the cut ends inside the art window (tools/guard/art.py runs this over all cards, with the network)."""
+
+    def test_a_banner_in_the_window_is_seen(self):
+        import numpy as np, art
+        rng = np.random.default_rng(1); im = rng.integers(0, 90, (760, 1140, 3)).astype(np.uint8); seen = np.ones((760, 1140), bool)
+        self.assertEqual(art.edges(im, seen), [])
+        im[480:560, 20:1120] = 200   # the source card's banner
+        self.assertEqual([k for _, k in art.edges(im, seen)], ["row", "row"])
+
+    def test_an_opening_past_the_picture_is_seen(self):
+        import numpy as np, art
+        drawn, hole = np.zeros((2220, 1632), bool), np.zeros((2220, 1632), bool); drawn[380:1100, 250:1380] = True; hole[380:1124, 250:1380] = True
+        self.assertEqual(art.gaps(drawn, hole), [(24, "foot: opening runs past the picture")]); hole[1100:] = False
+        self.assertEqual(art.gaps(drawn, hole), [])
+
+    def test_a_listed_card_is_only_excused_for_its_own_edge(self):
+        import art
+        k = art.known()["1_244"]; self.assertFalse(art.fresh(k, k["at"])); self.assertTrue(art.fresh(k, k["at"] + [[.63, "row"]])); self.assertTrue(art.fresh(None, [[.63, "row"]]))
+
+    def test_combo_cards_cut_the_raised_window(self):
+        """A card without a lore box, drawn from a picture of itself: the picture's own banner must not come along."""
+        import tempfile
+        import numpy as np, art
+        from PIL import Image
+        sys.path[:0] = [str(REPO), str(REPO / "webapp")]; import adapter, build_vs, render, server
+        out, render.OUT = render.OUT, Path(tempfile.mkdtemp()); self.addCleanup(setattr, render, "OUT", out)
+        for g in ("223_7", "223_49", "200_122", "200_16", "205_14"):
+            q = dict(adapter.gemp_to_spec(server.CARDS[g])); src = Path(tempfile.mkdtemp()) / "scan.png"
+            a = np.random.default_rng(2).integers(0, 90, (1039, 745, 3)).astype(np.uint8); a[36:145] = 190
+            grow = adapter.spec_to_card(dict(q, _art=None), build_vs)["text_grow"]; foot = round((render.TEMPLATES[adapter.spec_to_card(dict(q, _art=None), build_vs)["template"]]["art"][1] + 770 - grow - 72.5) / 2) + 6
+            a[foot:foot + 40] = 200; Image.fromarray(a).save(src)
+            c = adapter.spec_to_card(dict(q, _art={"src": str(src)}), build_vs); c["id"] = "t-" + g; old = render.data_uri
+            render.data_uri = lambda p, *a, **k: f"file://{Path(p).resolve()}?x"
+            try: p = art.picture(render.build_html(c))
+            finally: render.data_uri = old
+            self.assertEqual([e for e in art.edges(*p[:2]) if e[1] == "row"] + p[2], [], g)
+
+
 if __name__ == "__main__":
     unittest.main()

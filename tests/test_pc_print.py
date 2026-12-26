@@ -59,6 +59,7 @@ class PcPrint(unittest.TestCase):
         for g, e in data("pc_lines").items():
             c = card(g)
             for k in e:
+                if k == "gaps": continue   # rev 113: px after a paragraph, not lines
                 if not render.pc_line_hint((c["back"]["game_text"] if k == "game_text_back" else c.get(k)) or "", c["pc_lines"].get(k))[1]: bad.append((g, k))
         self.assertEqual(bad, [])
 
@@ -112,6 +113,14 @@ class ShieldsObjectives(unittest.TestCase):
     def test_name_under_the_frame(self):
         self.assertIn("font-family:PCCap;font-size:58.0px", render.build_html(card("225_38")))
         self.assertNotIn("font-family:PCCap;font-size:58.0px", render.build_html(card("1002_L5692")))
+
+    def test_ship_banners(self):
+        for (k, t) in ((k, f"{s}-{t}") for k in ("pc", "print") for s in ("ls", "ds") for t in ("starship-starfighter", "vehicle")):
+            self.assertEqual(self.T(k, t)["ctype_room"], 100, t); self.assertLess(self.T(k, t)["ctype_spacing"], 1)
+        self.assertEqual(card("200_59")["card_type"], "CAPITAL: _ACCLAMATOR_-CLASS ASSAULT SHIP"); self.assertEqual(card("206_14")["card_type"], "STARFIGHTER: TIE ADVANCED x1")
+
+    def test_raised_boxes(self):   # one line higher on the PC's own card
+        self.assertEqual(card("201_8")["text_grow"], 64); self.assertEqual(card("211_36")["back"]["text_grow"], 64); self.assertNotIn("text_grow", card("208_25")["back"])
 
     def test_wide_one(self):
         self.assertEqual(render.wide_one('Use 1 <b a="1">Force</b>', .1, .2), 'Use <span style="margin:0 0.2em 0 0.1em">1</span> <b a="1">Force</b>')

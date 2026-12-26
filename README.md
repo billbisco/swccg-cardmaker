@@ -75,6 +75,8 @@ A Rev that changes the look does this:
 1. List the kinds of change it is meant to make, with reason and number of cards, in `tests/guard/expected.json`.
 2. `git worktree add /tmp/before origin/main && python3 tools/guard/run.py /tmp/before . /tmp/guard` builds all 8,700 pages before
    and after and sorts what changed by kind. It ends with an error at a kind that is not in the list.
+   Then `python3 tools/guard/art.py . /tmp/guard/art.json --sheet x`: the same cards with their pictures (network, about an hour); it
+   finds a cut that brings the source card's frame or banner along, and an opening the picture does not fill.
 3. Look at `/tmp/guard/sheets/<kind>.webp` (before, after, the real card). A kind nobody can explain stops the pull request.
 4. Put `/tmp/guard/table.md` into the pull request and store the new layout: `python3 tools/guard/baseline.py --accept`.
 

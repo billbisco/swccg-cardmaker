@@ -832,6 +832,15 @@ def pc_reg(html: str) -> str:
     return html.replace("®", '<span style="font-size:1.62em;line-height:0;position:relative;top:.23em">®</span>') if str(card_ctx.get("set_mark") or "").startswith("pc:") and not card_ctx.get("pc_type") else html
 
 
+def pc_gaps(html: str, card: dict, own_breaks) -> str:
+    """Rev 113: the few px the PC leaves after a paragraph on its captives (pc_lines.json "gaps": [[after line, px], ...])."""
+    g = dict((card.get("pc_lines") or {}).get("gaps") or []) if own_breaks else {}
+    if not g:
+        return html
+    p = html.split('<br class="pb">')
+    return "".join(x + ('<br class="pb">' if i < len(p) - 1 else "") + (f'<span style="display:block;height:{g[i + 1]}px"></span>' if i + 1 in g else "") for i, x in enumerate(p))
+
+
 def pc_one(html: str, own_breaks) -> str:
     """Only where the card's own line breaks are known: elsewhere a wider 1 could push a word to the next line."""
     return wide_one(html, .05, .075) if own_breaks and str(card_ctx.get("set_mark") or "").startswith("pc:") and not card_ctx.get("pc_type") and card_ctx.get("lang") != "ja" else html
@@ -1167,6 +1176,18 @@ def _edge_trim(idx, n):
     return np.concatenate(runs)
 
 
+ART_BLEED = 12
+
+
+def art_bleed(p: Path, w: int, h: int, trim: int) -> str:
+    """Rev 113: the picture without its outer `trim` px, where the source card's own rim may show, at full size again and going on for 12 px
+    under the frame: no hairline of black or of the other frame."""
+    import numpy as np
+    a = np.asarray(Image.open(p).convert("RGB").resize((w, h), Image.LANCZOS))[trim:h - trim, trim:w - trim]
+    a = np.asarray(Image.fromarray(a).resize((w, h), Image.LANCZOS))
+    Image.fromarray(np.pad(a, ((ART_BLEED, ART_BLEED), (ART_BLEED, ART_BLEED), (0, 0)), mode="edge")).save(p); return data_uri(p)
+
+
 def art_crop(card: dict, win=None, tag: str = "") -> str:
     """Crop the art window out of a Decipher scan (any size: the silver frame is located, then mapped)."""
     src = Path(card["art"]["src"])
@@ -1248,6 +1269,10 @@ def art_crop(card: dict, win=None, tag: str = "") -> str:
             hh, ww = box[3] - box[1], box[2] - box[0]
             box = [box[0] + int(ww * 0.03), box[1], box[2] - int(ww * 0.03), box[3] - int(hh * 0.06)]
     crop = im.crop(tuple(box))
+    if card["art"].get("inset"):   # rev 113: the source card's own frame (gempdata/art_inset.json); the picture keeps its shape
+        l_, t_, r_, b_ = card["art"]["inset"]; w_, h_ = crop.size; k_ = min(1 - l_ - r_, 1 - t_ - b_)
+        x_ = (l_ + (1 - l_ - r_ - k_) / 2) * w_; y_ = (t_ + (1 - t_ - b_ - k_) / 2) * h_
+        crop = crop.crop((round(x_), round(y_), round(x_ + k_ * w_), round(y_ + k_ * h_)))
     crop = crop.resize((aw, ah), Image.LANCZOS)
     if TEMPLATES[card["template"]].get("system"):
         # the scan's own printed bars sit a little off the template's: hide them under a starfield band cloned
@@ -1584,7 +1609,7 @@ def combo_lobes(G, wtop):
             yc = cy + (R * R - dx * dx) ** 0.5
             ys = int(250 + (max(0, 90 * 90 - dx * dx)) ** 0.5) + 4   # below the disc / destiny ring (centre y ~250, r ~90)
             col = src[ys:ys + 120, x, :3].astype(int)
-            red = np.nonzero((col[:, 0] - col[:, 1]) > 60)[0]
+            red = np.nonzero(col.max(1) - col.min(1) > 60)[0]   # the coloured margin (red; rev 113: also the shields' teal)
             if not len(red):
                 continue
             yb = ys + int(red[0])
@@ -1684,7 +1709,7 @@ def grown_frame(card: dict, t: dict, fr: Path, fx: int, fy: int):
         scx, scy, ssz = COMBO_SPHERE[t["combo_corners"]]
         t["expansion_ring"] = (scx - ssz // 2, scy - ssz // 2); t["expansion_size"] = ssz; t["expansion_bare"] = True
         t["expansion_halo"] = COMBO_SPHERE_HALO[t["combo_corners"]]
-        t["copyright"] = (t.get("copyright_x", 1404), COMBO_COPYRIGHT_CY - ah // 2, 36, ah)
+        t["copyright"] = (t.get("copyright_x", 1404), t.get("combo_cy", COMBO_COPYRIGHT_CY) - ah // 2, 36, ah)
     if card.get("no_lore_box") and t.get("nolore_disc"):   # #62: the PC sets the Episode I disc in the left margin by the window top
         t["_nolore_disc"] = t["nolore_disc"]
     if "card_type" in t:
@@ -2956,6 +2981,13 @@ for _a, _fr in (("ls-weapon", (140, 138)), ("ds-weapon", (143, 141)), ("ls-devic
             _g = dc_template(dict(_g, expansion_ring=_b["expansion_ring"]), {"dc_sphere": DC_PRINT[f"{_a[:2]}-effect"]["dc_sphere"]})
         OWN_PLACES[(_k, _a)] = dict(_g, **{"frame": (f"frames/{_a.removesuffix('-dc') if 'shield' in _a else _a}-{'print' if 'shield' in _a and _k == 'print' else 'fit'}.png",) + _fr, **LOW_PLACES.get((_k, _a), {})})
 
+# rev 113 (#57-#59): the banner of ships and vehicles is set tight, 0.91 of our width: 48 banners on PC pictures, 16 on scans; the longest
+# (HEAVILY-MODIFIED LIGHT FREIGHTER) end 48 px before the box does
+for (_k, _a), _dy in {("pc", "ls-starship-starfighter"): 5, ("pc", "ds-starship-starfighter"): 8, ("pc", "ls-vehicle"): 8, ("pc", "ds-vehicle"): 8,
+                      ("print", "ls-starship-starfighter"): 5, ("print", "ds-starship-starfighter"): 3, ("print", "ls-vehicle"): 7, ("print", "ds-vehicle"): 3}.items():
+    _x, _y, _w, _h = OWN_PLACES[(_k, _a)]["card_type"]   # it also stood that many px too low
+    OWN_PLACES[(_k, _a)].update(ctype_spacing=0.5 if _k == "pc" else 0.7, ctype_room=100, card_type=(_x - (5 if _k == "pc" else 0), _y - _dy, _w, _h))
+
 # rev 113 (#65): Objectives, front and back: frames 0.6 % too small, title 6 px low, our Light metal 15 % too bright (tools/pc_characters/tone_frame.py).
 # The legal line of Light Objectives is white, the PC's and Decipher's.
 for _a, _fr, _o in (("objective-ls", (-13, -8), {"pc": {"copyright": (1424, 387, 36, 886), "copy_art_dy": 4, "title": (381, 192, 878, 95), "destiny": (1326, 197, 111, 113), "game_text": (307, 1356, 1085, 646), "fit": {"box": (305, 1351, 1054, 651)}},
@@ -3107,6 +3139,9 @@ def build_html(card: dict) -> str:
         t = dict(t, **DOUBLE_DESTINY)
         if card.get("decipher_print"):   # rev 113: Decipher's oval stands 8 px further right (R2-D2, Artoo)
             t = dict(t, frame=("frames/ls-character-droid-double-print.png", 145, 138), destiny_oval=(1162, 202, 278, 114))
+    if card.get("no_lore_box") and not t.get("combo_corners") and not card.get("captive_noart") and str(card.get("set_mark") or "").startswith("pc:"):
+        # rev 113: the PC's combo shields (223_7, 223_49) and carbonite captives (200_16, 205_14): the window corners of the other combos
+        t = dict(t, combo_corners="dark" if card["template"].startswith("ds-") else "light", **({"combo_cy": 772} if "stats_y" in t else {}))
     if card.get("squadron_row") and card.get("decipher_print") and card["template"] == "ls-starship-starfighter":
         t = dict(t, **SQUADRON)
     if card.get("disc2") and card["template"] in TWO_DISC and not card.get("pc_type"):
@@ -3191,6 +3226,8 @@ def build_html(card: dict) -> str:
             fr, t, fx, fy = nolore_frame(card, t, fr, fx, fy)
         elif card.get("text_grow"):
             y0_ = t.get("stats_y"); fr, t, fx, fy = grown_frame(card, t, fr, fx, fy)
+            if y0_ and card.get("no_lore_box"):   # rev 113: the boxes are read off the frame file, where they have not moved
+                t["_stats_y0"] = y0_; t["_artwin"] = t["_artwin"][:3] + (t["_artwin"][3] + 24,)
             if card.get("_pc_raised") and y0_:
                 t["_stats_y0"] = y0_
                 t["_artwin"] = t["_artwin"][:3] + (t["_artwin"][3] + 24,)   # the character frames' window runs a little past the art box
@@ -3245,11 +3282,15 @@ def build_html(card: dict) -> str:
     elif art and t.get("_artwin"):   # reshaped window (tall slips): the art fills it, under the frame
         wx, wy, ww, wh = t["_artwin"]
         if card.get("no_lore_box") and card["art"].get("rect"):
-            parts.append(f'<img src="{art_crop(card, t["_artwin"], "-rect")}" style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px">')
-        elif card.get("no_lore_box") and card.get("text_grow_scan"):
+            src_ = art_crop(card, t["_artwin"], "-rect")
+            if not card.get("pc_type") and not card.get("dc_top") and not str(card.get("set_mark") or "").startswith("vb:"):   # rev 113: no black line at the window's top
+                src_ = art_bleed(OUT / f"_art_{card['id']}-rect.png", ww, wh, 0); wx, wy, ww, wh = wx - ART_BLEED, wy - ART_BLEED, ww + 2 * ART_BLEED, wh + 2 * ART_BLEED
+            parts.append(f'<img src="{src_}" style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px">')
+        elif card.get("no_lore_box") and card.get("text_grow_scan") or card.get("text_grow") == 64 and str(card.get("set_mark") or "").startswith("pc:") and not card["art"].get("rect"):
+            # (rev 113: the PC's six-line Effects too: their picture's window ends one line higher, as ours)
             # the card's own (no-lore) scan: its art already sits in this raised window — map the window itself
             card_ = card
-            if t.get("combo_corners") and not card["art"].get("bbox"):
+            if (t.get("combo_corners") or card.get("text_grow") == 64) and not card["art"].get("bbox"):
                 # rev 84: the combo scans (res.starwarsccg.org, wiki) are Holotable faces — 745 x 1039 or scaled down
                 # (354 x 492) — with the card body at (37, 36)..(708.5, 1001.5) of 745: map by that, not by the silver
                 # frame's bbox (found 3-4 % small on the 354 px GIFs: the printed frame and copyright showed in the window)
@@ -3260,7 +3301,13 @@ def build_html(card: dict) -> str:
                 if wi_ and abs((hi_ / wi_) / (1039 / 745) - 1) < 0.012:
                     k_ = wi_ / 745
                     card_ = dict(card, art=dict(card["art"], bbox=(37 * k_, 36 * k_ * (hi_ / wi_) / (1039 / 745), 708.5 * k_, 1001.5 * k_ * (hi_ / wi_) / (1039 / 745))))
-            parts.append(f'<img src="{art_crop(card_, t["_artwin"], "-nolore")}" style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px">')
+            # rev 113: Eject! Eject! and He Is Not Ready (Virtual Blocks): the only picture we have is of a printing WITH a lore box, so
+            # the cut is that printing's own window
+            cut_ = (wx + 6, ay + 4, ww - 12, ah - 8) if card.get("scan_has_lore") else t["_artwin"]
+            src_ = art_crop(card_, cut_, "-nolore")
+            if card.get("decipher_print") or str(card.get("set_mark") or "").startswith("pc:"):   # the approved slips and remasters keep theirs
+                src_ = art_bleed(OUT / f"_art_{card['id']}-nolore.png", ww, wh, 12 if card.get("decipher_print") else 4); wx, wy, ww, wh = wx - ART_BLEED, wy - ART_BLEED, ww + 2 * ART_BLEED, wh + 2 * ART_BLEED
+            parts.append(f'<img src="{src_}" style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px">')
         else:
             parts.append(f'<div style="position:absolute;left:{wx}px;top:{wy}px;width:{ww}px;height:{wh}px;overflow:hidden">'
                          f'<img src="{art}" style="position:absolute;left:0;top:{0 if card.get("pc_type") or card.get("art_keep_top") else (wh - ah) // 2}px;width:{aw}px;height:{ah}px"></div>')
@@ -3519,7 +3566,7 @@ def build_html(card: dict) -> str:
         parts.append(f'<img src="{data_uri(ASSETS / ICON_FILES[card["stat_icon"]])}" style="position:absolute;left:{sx0 - 100}px;top:{t["stats_y"] - 14}px;width:96px;height:96px">')
     sec('banner')
     if "card_type" in t and card.get("card_type"):
-        parts.append(f'<div class="ctype" style="position:absolute;{box("card_type")}"><span class="ct">{esc_i(card["card_type"])}</span></div>')
+        parts.append(f'<div class="ctype"{f' data-room="{t["ctype_room"]}"' if t.get("ctype_room") else ""} style="position:absolute;{box("card_type")}"><span class="ct">{esc_i(card["card_type"])}</span></div>')
     if card.get("banner_icon") and "banner_icon" in t:
         bx, by = t["banner_icon"]
         if ICON_FILES[card["banner_icon"]].startswith("icons/col-"):   # framed icon (Setup): drawn at box size
@@ -3576,9 +3623,9 @@ def build_html(card: dict) -> str:
                 x_, y_, w_, h_ = f_["box"]; up_ = int(card.get("text_grow") or 0)
                 st_ = f"left:{x_}px;top:{y_ - up_}px;width:{w_}px;height:{h_ + up_}px"
                 if f_.get("size"): st_ += f";font-size:{f_['size']}px;line-height:{f_['lh']}px"
-                parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}{nw_}">{pc_one(game_text_html(gtx_), nw_)}</div>')
+                parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}{nw_}">{pc_gaps(pc_one(game_text_html(gtx_), nw_), card, nw_)}</div>')
             else:
-                parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}{nw_}">{pc_one(game_text_html(gtx_), nw_)}</div>')
+                parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}{nw_}">{pc_gaps(pc_one(game_text_html(gtx_), nw_), card, nw_)}</div>')
     # deploy / forfeit
     if card.get("deploy") not in (None, "") and "deploy" not in t and "game_text" in t and not t.get("wide"):
         # a card type whose frame has no deploy/forfeit boxes but the printing has them (artillery: Ewok Catapult):
@@ -4140,8 +4187,10 @@ def build_html(card: dict) -> str:
         const sp = el.querySelector('.ct'); if (!sp) continue;
         sp.style.display = 'inline-block';
         let ls = parseFloat(getComputedStyle(el).letterSpacing) || 0;
-        while (sp.offsetWidth > el.clientWidth - 24 && ls > 0) { ls -= 0.5; el.style.letterSpacing = ls + 'px'; }
-        if (sp.offsetWidth > el.clientWidth - 24) { sp.style.transform = 'scaleX(' + ((el.clientWidth - 24) / sp.offsetWidth) + ')'; }
+        const room = el.clientWidth - (+el.dataset.room || 24);
+        while (sp.offsetWidth > room && ls > 0) { ls -= 0.5; el.style.letterSpacing = ls + 'px'; }
+        if (sp.offsetWidth > room) { sp.style.transform = 'scaleX(' + (room / sp.offsetWidth) + ')';
+          if (el.dataset.room && sp.offsetWidth > el.clientWidth) sp.style.marginLeft = ((el.clientWidth - sp.offsetWidth) / 2) + 'px'; }   // rev 113: stays centred
       }
       // Text fit (Bill 2026-11-01): the largest size that fits, the way Decipher and the PC squeeze long text in.
       // Start at the box's standard size (the printed one: Obi-Wan's Journal's 62 px / 64 px lines); at each size
