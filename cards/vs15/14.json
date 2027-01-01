@@ -1,6 +1,7 @@
 {
  "number": "14",
  "side": "Light",
+ "frame_wear": "interrupt:foot",
  "slip_type": "Effect",
  "card_type": "EFFECT",
  "title": "•Insurrection",

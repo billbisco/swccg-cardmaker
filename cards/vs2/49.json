@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["The Jawa who shot R2-D2 with an ionization gun", "called to his companions, ‘Utinni!’, the Jawa word for", "“come here!”"],
  "number": "49",
  "side": "Dark",
  "slip_type": "Used Interrupt",

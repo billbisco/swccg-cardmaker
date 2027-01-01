@@ -1,6 +1,8 @@
 {
+ "lore_lines": ["Every Gungan that died on the battle plains gave", "Amidala and her troops that much more time to capture", "the Viceroy."],
  "number": "14",
  "side": "Light",
+ "frame_wear": "interrupt:foot",
  "slip_type": "Effect",
  "card_type": "EFFECT",
  "title": "•Wesa Ready To Do Our-sa Part",

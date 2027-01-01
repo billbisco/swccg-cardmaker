@@ -1,4 +1,6 @@
 {
+ "lore_lines": ["The lightsaber is an extremely versatile weapon,", "making a Jedi a rather difficult opponent to slow down.", "“This is impossible!”"],
+ "expansion_style": "slip",
  "id": "vs17-05",
  "number": "05",
  "virtual_set": 17,

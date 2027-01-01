@@ -1,6 +1,7 @@
 {
  "number": "19",
  "side": "Light",
+ "frame_wear": "device:foot",
  "slip_type": "Character Weapon",
  "card_type": "CHARACTER WEAPON",
  "title": "•Luke’s Hunting Rifle",

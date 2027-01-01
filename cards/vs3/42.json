@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["The Death Star has many terminals coupled to the", "main reactor for power distribution throughout the immense", "space station."],
  "id": "vs3-42-reactor-terminal",
  "number": "42",
  "virtual_set": 3,

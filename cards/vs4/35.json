@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["A reactor core explosion in a destroyed AT-AT causes", "a plasma release which shatters its armor, showering the", "immediate area with molten projectiles."],
  "number": "35",
  "side": "Dark",
  "slip_type": "Used Interrupt",

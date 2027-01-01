@@ -9,7 +9,7 @@
  "deploy": null,
  "forfeit": null,
  "game_text": "While opponent has total influence > 5 here, your Sense and Alter destiny draws are +2. {ovs:12} Laser Gate is immune to Sabotage.",
- "game_text_lines": "While opponent has total influence > 5 here, your Sense and Alter destiny draws are +2. {ovs:12} Laser Gate is immune to Sabotage.",
+ "game_text_lines": "While opponent has total influence > 5 here, your Sense and Alter destiny draws are +2.\n{ovs:12} Laser Gate is immune to Sabotage.",
  "dark_text_lines": "While you occupy two non-Death Star battlegrounds and your total influence here is > 5,\nyou lose no Force to Visage Of The Emperor.",
  "light_force": false,
  "dark_force": true,

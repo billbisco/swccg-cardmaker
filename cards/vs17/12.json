@@ -1,4 +1,6 @@
 {
+ "lore_lines": ["A shining example of Imperial honor and bravery.", "Female."],
+ "expansion_style": "slip",
  "id": "vs17-12",
  "virtual_set": 17,
  "number": "12",

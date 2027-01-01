@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Stormtrooper utility belts contain basic tools such as", "a grappling hook to grab onto protrusions. The hook can also", "be used to ensnare escaping targets."],
  "id": "vs3-10-grappling-hook",
  "number": "10",
  "virtual_set": 3,

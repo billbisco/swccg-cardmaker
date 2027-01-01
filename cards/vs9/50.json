@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Darth Sidious’ command was merciless and direct.", "He left no room for misinterpretation."],
  "number": "50",
  "side": "Dark",
  "slip_type": "Effect",

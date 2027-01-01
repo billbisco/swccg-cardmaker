@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["The Guidenhouser ejection seat has saved many", "pilots from their exploding starships. However, system", "malfunctions have sometimes caused spontaneous ejection."],
  "id": "vs3-08-eject-eject",
  "number": "08",
  "virtual_set": 3,

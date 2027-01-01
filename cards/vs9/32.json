@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["The Empire uses short-range fighters and patrol", "craft to maintain a presence in every system within its scope", "of power."],
  "number": "32",
  "side": "Dark",
  "slip_type": "Effect",

@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["The high command of the Emperor’s fleet is selected", "as much for loyalty and obedience as for martial skills. A wise", "admiral knows better than to question Palpatine."],
  "number": "30",
  "side": "Dark",
  "slip_type": "Effect",

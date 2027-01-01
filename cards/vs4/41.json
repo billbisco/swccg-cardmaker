@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Tusken Raiders, Jawas and other desert dwellers", "believe that krayt dragon bones possess mystical powers that", "can bring good or bad luck."],
  "number": "41",
  "side": "Dark",
  "slip_type": "Effect",

@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Vader used his mastery of the Force to levitate", "objects from around the room. This calculated attack was", "designed to break Luke’s spirit as well as his body."],
  "number": "43",
  "side": "Dark",
  "slip_type": "Used Interrupt",

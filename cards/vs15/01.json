@@ -3,6 +3,7 @@
  "number": "01",
  "virtual_set": 15,
  "side": "Light",
+ "frame_wear": "interrupt:foot",
  "stats": [],
  "deploy": null,
  "forfeit": null,

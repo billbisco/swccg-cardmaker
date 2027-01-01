@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Elegant sword of pure energy. “This is the weapon", "of a Jedi Knight. Not as clumsy or as random as a blaster.”", "A lightsaber can be dangerous to an unskilled user."],
  "number": "12",
  "side": "Light",
  "slip_type": "Character Weapon",

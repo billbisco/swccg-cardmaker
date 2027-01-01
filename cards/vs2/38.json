@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Jawas travel in packs for protection. They use", "ambush tactics against unwary droids in the canyons of the", "Jundland Wastes. “Aeeeyaa!”"],
  "number": "38",
  "side": "Dark",
  "slip_type": "Effect",

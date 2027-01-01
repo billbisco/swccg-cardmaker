@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["A Jedi seeks nonviolent solutions to problems, but", "may fight to preserve the existence of life. An apprentice", "must learn which battles to fight and which to avoid."],
  "number": "24",
  "side": "Light",
  "slip_type": "Effect",

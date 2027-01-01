@@ -39,5 +39,6 @@
  "id": "vs14-07",
  "virtual_set": 14,
  "side": "Light",
+ "frame_wear": "vehicle:foot",
  "game_text_lines": "May add 2 pilots. Chewie deploys -3 aboard. If\n_Falcon_ is about to use hyperspeed, draw destiny; if\ndestiny < 3, hyperspeed = 0 this turn. Immune to\nattrition < 4 if Han or Chewie piloting (< 9 if both)."
 }

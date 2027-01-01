@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Part of limited production run of TIE defenders.", "Testing of the prototype defender indicated the need for a more", "powerful hyperdrive, which was added for this production model."],
  "number": "59",
  "side": "Dark",
  "slip_type": "Starfighter",

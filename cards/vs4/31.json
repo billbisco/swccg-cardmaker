@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["“Imperial troops have entered the base! Imperial", "troops have entered—”"],
  "number": "31",
  "side": "Dark",
  "slip_type": "Immediate Effect",

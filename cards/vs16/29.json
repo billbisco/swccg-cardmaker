@@ -11,7 +11,7 @@
  "deploy": null,
  "forfeit": null,
  "game_text": "May not be deployed if your Senate on table. If you just deployed a Jedi Council Member here, may take any one card into hand from Used Pile; reshuffle.",
- "game_text_lines": "May not be deployed if your Senate on table. If you just deployed a Jedi Council Member here, may take any one card into hand from Used Pile; reshuffle.",
+ "game_text_lines": "May not be deployed if your Senate on table. If you just deployed a Jedi Council Member here,\nmay take any one card into hand from Used Pile; reshuffle.",
  "dark_text": "If your non-battleground site on table with no related locations (or if you do not control a battleground site), {ovs:9} Wipe Them Out, All Of Them is suspended.",
  "dark_text_lines": "If your non-battleground site on table with no related locations (or if you do not control a\nbattleground site), {ovs:9} Wipe Them Out, All Of Them is suspended.",
  "light_force": true,

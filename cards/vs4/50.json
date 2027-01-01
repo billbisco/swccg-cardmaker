@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Sly, carnivorous beast which stalks the snow-packed tundra.", "Wampas frequently drag their prey to an ice cave for storage.", "They always prefer to devour their victims alive."],
  "number": "50",
  "side": "Dark",
  "slip_type": "Creature",

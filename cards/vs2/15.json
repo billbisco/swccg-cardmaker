@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Tatoo I and Tatoo II, twin suns of Tatooine, create a", "harsh desert environment, but provide spectacular sunsets.", "At night, many dangers emerge from the shadows."],
  "number": "15",
  "side": "Light",
  "slip_type": "Effect",
