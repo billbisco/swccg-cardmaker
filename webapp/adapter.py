@@ -564,6 +564,9 @@ def _gemp_to_spec(c: dict) -> dict:
             # the Virtual Defensive Shields reuse their original card's frame (QA vs the Holotable scans, 2026-10-15):
             # Episode I-style red→cyan with the green swirl (Affect Mind (V), After Her! (V)), else Decipher's cyan
             spec["shield_style"] = "fade" if c.get("gempId") in LEGACY_SHIELD_FADE else "decipher"
+        mix = PAINT_MIX.get(str(c.get("gempId") or "")) or {}   # rev 116: the slip's frame runs into the paint of the card underneath
+        if mix.get("paint_mix"):
+            spec["paint_mix"] = mix["paint_mix"]
     if not spec.get("expansion"):   # PC virtual cards print the base card's expansion sphere (Blockade Support Ship: Coruscant)
         for i in icons:
             nm = {"Reflections 2": "Reflections II", "Reflections 3": "Reflections III", "Premium": "Premium"}.get(i, i)
@@ -1244,6 +1247,9 @@ def _gempdata(name: str) -> dict:
     import json
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", name), encoding="utf-8") as fh:
         return json.load(fh)
+
+
+PAINT_MIX = _gempdata("paint_mix.json")   # rev 116
 
 
 def pc_lines(gid) -> dict | None:

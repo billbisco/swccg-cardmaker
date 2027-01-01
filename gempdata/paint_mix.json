@@ -1,0 +1,359 @@
+{
+ "_doc": "Virtual Block cards whose frame runs into the paint of the card they were laid over (paint_mix.py, STANDARD rev 116). Read off the full-card slips (\"slip\": the wiki's file) and the PC's pictures of the whole card.",
+ "1000d_L6256": {
+  "paint_mix": "red:side",
+  "title": "•Do They Have A Code Clearance? (Coruscant) (V)",
+  "slip": "VB6-21-Do_They_Have_A_Code_Clearance_Cor.png"
+ },
+ "1000d_L6482": {
+  "paint_mix": "red:side",
+  "title": "•Leave Them To Me (Death Star II) (V)",
+  "slip": "VB6-23-Leave_Them_To_Me_Death_Star_II.png"
+ },
+ "1000d_L6770": {
+  "paint_mix": "red:side",
+  "title": "•You Cannot Hide Forever (Death Star II) (V)",
+  "slip": "VB6-30-You_Cannot_Hide_Forever_Death_Star_II.png"
+ },
+ "1006_L6512": {
+  "paint_mix": "red:slab",
+  "title": "•Marquand In Blizzard 6",
+  "slip": "VB6-58-Marquand_In_Blizzard_6.png"
+ },
+ "1006_L6297": {
+  "paint_mix": "red:side",
+  "title": "•Fett's Blaster Rifle",
+  "slip": "VB6-59-Fetts_Blaster_Rifle.png"
+ },
+ "1007_L6338": {
+  "paint_mix": "red:side",
+  "title": "•Grievous' Lightsabers",
+  "slip": "VB7-01-Grievous_Lightsabers.png"
+ },
+ "1007_L6126": {
+  "paint_mix": "red:slab",
+  "title": "•Black 5",
+  "slip": "VB7-03-Black_5.png"
+ },
+ "1008_L6694": {
+  "paint_mix": "red:side",
+  "title": "•The Modal Nodes' Ommni Box",
+  "slip": "VB8-02-The_Modal_Nodes_Ommni_Box.png"
+ },
+ "1009_L6260": {
+  "paint_mix": "red:side",
+  "title": "•Dooku's Lightsaber",
+  "slip": "VB9-01-Dookus_Lightsaber_Dark.png"
+ },
+ "1004_L6316": {
+  "paint_mix": "red:side",
+  "title": "•Galen's Lightsaber",
+  "slip": "VB4-63-Galens_Lightsaber.png"
+ },
+ "1008_L6693": {
+  "paint_mix": "teal:side",
+  "title": "•The Inner Circle",
+  "slip": "VB8-06-The_Inner_Circle.png"
+ },
+ "1000d_L6541": {
+  "paint_mix": "red:side",
+  "title": "•No Escape (Premium) (V)",
+  "slip": "VB6-25-No_Escape_Premium.png"
+ },
+ "1000d_L5778": {
+  "paint_mix": "red:half:effect",
+  "title": "•Ounee Ta (Premium) (V)",
+  "slip": "VB6-74-Ounee_Ta_Premium.png"
+ },
+ "1000d_L5970": {
+  "paint_mix": "red:half:effect",
+  "title": "•There is Another",
+  "slip": "VB8-00-There_Is_Another.png"
+ },
+ "1007_L5800": {
+  "paint_mix": "teal:half:shield",
+  "title": "•Planetary Shiel",
+  "slip": "VB7-04-Planetary_Shiel.png"
+ },
+ "1006_L6153": {
+  "paint_mix": "red:side",
+  "title": "•Cad Bane",
+  "slip": "VB6-01-Cad_Bane.png"
+ },
+ "1006_L6142": {
+  "paint_mix": "red:side",
+  "title": "•Boba Fett, Relentless Bounty Hunter",
+  "slip": "VB6-05-Boba_Fett_Relentless_Bounty_Hunter.png"
+ },
+ "1006_L6165": {
+  "paint_mix": "green:edge",
+  "title": "•Carnor Jax, Royal Guard",
+  "slip": "VB6-07-Carnor_Jax_Royal_Guard.png"
+ },
+ "1006_L6523": {
+  "paint_mix": "red:side",
+  "title": "•Moff Tarkin, Death Star Commandant",
+  "slip": "VB6-14-Moff_Tarkin_Death_Star_Commandant.png"
+ },
+ "1006_L6567": {
+  "paint_mix": "red:side",
+  "title": "•P-13 & •P-14",
+  "slip": "VB6-15-P_13_P_14.png"
+ },
+ "1006_L6579": {
+  "paint_mix": "red:side",
+  "title": "•Probot",
+  "slip": "VB6-17-Probot.png"
+ },
+ "1007_L6117": {
+  "paint_mix": "red:side",
+  "title": "•Battle Droid Squad",
+  "slip": "VB7-03-Battle_Droid_Squad.png"
+ },
+ "1007_L6520": {
+  "paint_mix": "grey:slant",
+  "title": "•Mercenary Slavers",
+  "slip": "VB7-04-Mercenary_Slavers.png"
+ },
+ "1007_L6761": {
+  "paint_mix": "grey:slant",
+  "title": "•Where Are You Taking This ... Thing?",
+  "slip": "VB7-05-Where_Are_You_Taking_This_Thing.png"
+ },
+ "1008_L6108": {
+  "paint_mix": "red:side",
+  "title": "•Aurra Sing, Deadly Assassin",
+  "slip": "VB8-01-Aurra_Sing_Deadly_Assassin.png"
+ },
+ "1008_L6440": {
+  "paint_mix": "red:side",
+  "title": "•Jango Fett, The Assassin",
+  "slip": "VB8-01-Jango_Fett_The_Assassin.png"
+ },
+ "1008_L6441": {
+  "paint_mix": "red:side",
+  "title": "•Jango Fett, The Assassin (AI)",
+  "slip": "VB8-01-Jango_Fett_The_Assassin.png"
+ },
+ "1008_L6503": {
+  "paint_mix": "red:side",
+  "title": "•Luuke",
+  "slip": "VB8-01-Luuke.png"
+ },
+ "1008_L6141": {
+  "paint_mix": "red:side",
+  "title": "•Boba Fett, Prepared Hunter",
+  "slip": "VB8-02-Boba_Fett_Prepared_Hunter.png"
+ },
+ "1008_L6337": {
+  "paint_mix": "red:side",
+  "title": "•Greedo with Blaster Pistol",
+  "slip": "VB8-02-Greedo_with_Blaster_Pistol.png"
+ },
+ "1008_L6465": {
+  "paint_mix": "red:side",
+  "title": "•Ket Maliss, Shadow Killer",
+  "slip": "VB8-03-Ket_Maliss_Shadow_Killer.png"
+ },
+ "1008_L6777": {
+  "paint_mix": "grey:slant",
+  "title": "•You'll Be Dead!",
+  "slip": "VB8-03-Youll_Be_Dead.png"
+ },
+ "1007_L6779": {
+  "paint_mix": "red:side",
+  "title": "•Ysanne Isard",
+  "slip": "VB7-03-Ysanne_Isard.png"
+ },
+ "1006_L5875": {
+  "paint_mix": "green:half-sharp:weapon",
+  "title": "Rogue Squadron X-wing",
+  "slip": "VB6-34-Rogue_Squadron_X_wing.png"
+ },
+ "1006_L6224": {
+  "paint_mix": "red:side",
+  "title": "•Darth Vader, Betrayer Of The Jedi",
+  "slip": "VB6-10-Darth_Vader_Betrayer_Of_The_Jedi.png"
+ },
+ "1005_L6498": {
+  "paint_mix": "red:side",
+  "title": "•Lord Sidious",
+  "slip": "VB5-08-Lord_Sidious.png"
+ },
+ "1000d_L5681": {
+  "paint_mix": "red:half:interrupt",
+  "title": "•Let's Keep A Little Optimism Here (Death Star II) (V)",
+  "slip": "VB6-72-Lets_Keep_A_Little_Optimism_Here_DS_II.png"
+ },
+ "1006_L5915": {
+  "paint_mix": "red:half:interrupt",
+  "title": "•Snowspeeder Garrison",
+  "slip": "VB6-114-Snowspeeder_Garrison.png"
+ },
+ "1008_L5515": {
+  "paint_mix": "red:half:interrupt",
+  "title": "•Errant Venture",
+  "slip": "VB8-02-Errant_Venture.png"
+ },
+ "1008_L5516": {
+  "paint_mix": "red:half:interrupt",
+  "title": "•Errant Venture (AI)",
+  "slip": "VB8-02-Errant_Venture.png"
+ },
+ "1008_L5557": {
+  "paint_mix": "red:blade:interrupt",
+  "title": "•Guardian's Lightsaber",
+  "slip": "VB8-01-Guardians_Lightsaber.png"
+ },
+ "1006_L5561": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Han Solo, Courageous Smuggler",
+  "slip": "VB6-64-Han_Solo_Courageous_Smuggler.png"
+ },
+ "1007_L5389": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Booster Terrik",
+  "slip": "VB7-02-Booster_Terrik.png"
+ },
+ "1007_L5700": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Luke Skywalker, Rebel Hero",
+  "slip": "VB7-01-Luke_Skywalker_Rebel_Hero.png"
+ },
+ "1007_L5809": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Princess Leia, Lost Scion",
+  "slip": "VB7-01-Princess_Leia_Lost_Scion.png"
+ },
+ "1006_L5544": {
+  "paint_mix": "bright-red:corner",
+  "title": "•General Solomahal",
+  "slip": "VB6-22-General_Solomahal.png"
+ },
+ "1007_L5727": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Master Kenobi",
+  "slip": "VB7-01-Master_Kenobi.png"
+ },
+ "1005_L5929": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Supreme Chancellor Palpatine",
+  "slip": "VB5-53-Supreme_Chancellor_Palpatine.png"
+ },
+ "1008_L5415": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Chewbacca, Walking Carpet",
+  "slip": "VB8-02-Chewbacca_Walking_Carpet.png"
+ },
+ "1005_L5906": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Senator Padme Amidala",
+  "slip": "VB5-52-Senator_Padme_Amidala.png"
+ },
+ "1005_L5429": {
+  "paint_mix": "bright-red:corner",
+  "title": "Clone Trooper",
+  "slip": "VB5-38E-Clone_Trooper.png"
+ },
+ "1005_L6040": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Yoda, Great Warrior",
+  "slip": "VB5-56E-Yoda_Great_Warrior.png"
+ },
+ "1006_L5675": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Leia, Optimistic Leader",
+  "slip": "VB6-67-Leia_Optimistic_Leader.png"
+ },
+ "1008_L5562": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Han Solo, Innocent Scoundrel",
+  "slip": "VB8-01-Han_Solo_Innocent_Scoundrel.png"
+ },
+ "1008_L5663": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Lando Calrissian, Unlikely Hero",
+  "slip": "VB8-03-Lando_Calrissian_Unlikely_Hero.png"
+ },
+ "1007_L5822": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Rahm Kota, Blind Jedi",
+  "slip": "VB7-02-Rahm_Kota_Blind_Jedi.png"
+ },
+ "1007_L5944": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Tarfful, Wookiee Insurgent",
+  "slip": "VB7-03-Tarfful_Wookiee_Insurgent.png"
+ },
+ "1006_L5702": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Luke Skywalker, Strong In The Force",
+  "slip": "VB6-67-Luke_Skywalker_Strong_In_The_Force.png"
+ },
+ "1006_L5770": {
+  "paint_mix": "bright-red:corner",
+  "title": "•Obi-Wan, Crazy Wizard",
+  "slip": "VB6-68-Obi_Wan_Crazy_Wizard.png"
+ },
+ "1005_L5506": {
+  "paint_mix": "red:blade:interrupt",
+  "title": "Elegant Lightsaber",
+  "slip": "VB5-86-Elegant_Lightsaber.png"
+ },
+ "1007_L5406": {
+  "paint_mix": "green:corner-wide",
+  "title": "•Captain Yutani With Blaster Cannon",
+  "slip": "VB7-03-Captain_Yutani_With_Blaster_Cannon.png"
+ },
+ "1007_L6052": {
+  "paint_mix": "white:bare:character-rebel",
+  "title": "•Yub Yub, Commander",
+  "slip": "VB7-05-Yub_Yub_Commander.png"
+ },
+ "1009_L5375": {
+  "paint_mix": "white:bare:character-rebel",
+  "title": "•Begun, The Clone War Has",
+  "slip": "VB9-04-Begun_The_Clone_War_Has.png"
+ },
+ "1007_L5831": {
+  "paint_mix": "white:bare:character-rebel",
+  "title": "•Rebel Gunrunner",
+  "slip": "VB7-04-Rebel_Gunrunner.png"
+ },
+ "1000d_L6067": {
+  "paint_mix": "red:side",
+  "title": "Abyss (V)"
+ },
+ "1000d_L6234": {
+  "paint_mix": "red:side",
+  "title": "•Death Star Sentry (V)"
+ },
+ "1000d_L6292": {
+  "paint_mix": "red:side",
+  "title": "•Fanfare (Tatooine) (V)"
+ },
+ "1000d_L6393": {
+  "paint_mix": "red:side",
+  "title": "•Imperial Detention"
+ },
+ "1000d_L5411": {
+  "paint_mix": "red:half",
+  "title": "Chasm (V)"
+ },
+ "1000d_L5491": {
+  "paint_mix": "red:half",
+  "title": "•Don't Do That Again (Tatooine) (V)"
+ },
+ "1000d_L5912": {
+  "paint_mix": "red:half",
+  "title": "•Simple Tricks And Nonsense"
+ },
+ "1000d_L5965": {
+  "paint_mix": "red:half",
+  "title": "•The Professor (V)"
+ },
+ "1000d_L6037": {
+  "paint_mix": "red:half",
+  "title": "•Yavin Sentry (V)"
+ }
+}

@@ -105,6 +105,17 @@
           <label class="file">Your own pilot flag <input type="file" id="podFlagFile" accept="image/*"></label>
           <p class="hint">The flag fills the window between the podracer icon and the title (about 4 : 3, wider than tall).</p>
         </div>
+        <div class="mixonly grid2" hidden>
+          <label>Paint mixed in from another card <select name="mix_paint"></select></label>
+          <label class="mixshape">Where <select name="mix_shape"></select></label>
+          <label class="mixunder">Scratches of the card underneath <select name="mix_under">
+            <option value="">None</option><option value="effect">Effect</option><option value="interrupt">Interrupt</option><option value="weapon">Weapon</option>
+            <option value="device">Device</option><option value="shield">Defensive Shield</option><option value="character-rebel">Character</option></select></label>
+        </div>
+        <label class="mixshieldonly" hidden>Shield paint <select name="shield_paint">
+          <option value="">Teal</option>
+          <option value="blue">Blue (Virtual Sets 13 to 16)</option>
+        </select></label>
         <label class="shieldonly" hidden>Shield frame <select name="shield_style">
           <option value="decipher">Decipher (cyan / Dark cyan)</option>
           <option value="fade">Virtual fade (red → cyan)</option>

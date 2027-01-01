@@ -53,6 +53,18 @@ and checks the art against the printed card:
 python3 legacy_version_image.py --card 1210_124 --version PC-E1 --out VB1-123-Faithful_Service-PC-E1-cardmaker.png
 ```
 
+## Frames with another paint mixed in
+
+A green weapon with red down its right side is not a fault of the print. Where a Players Committee slip turned a card into another type, its
+frame runs into the paint of the card underneath (Elegant Lightsaber lies on a red Interrupt). Published cards open with it. For a card of your own:
+
+- **Editor:** *Paint mixed in from another card* (which paint) and *Where* (which shape), below the card type. Light Defensive Shields also have
+  *Shield paint*: teal, or the blue of Virtual Sets 13 to 16.
+- **API:** `"paint_mix": "red:blade"` in the spec (paint, colon, shape; the shape may be left out; a third word, `"red:blade:interrupt"`, gives the margin the scratches of the card underneath), `"shield_paint": "blue"`.
+  `GET /api/options` lists every paint and shape of each side under `paint_mix`.
+- To find the variation of a slip: which paint stands at the right edge beside the picture, and how far does it reach? `paint_mix.py` names a slip for
+  every shape. Add a card's choice to `gempdata/paint_mix.json` (Virtual Blocks) or `cards/vsN/NN.json` (Original Virtual Sets).
+
 ## Decipher's text-only errata (Decipher Errata versions)
 
 Decipher published some errata only as text (Glossary Version 2.0, November 1998; Glossary Supplement, 29 January

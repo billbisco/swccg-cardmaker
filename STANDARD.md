@@ -1901,7 +1901,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Simple Tricks And Nonsense (V)** is a full-card slip on Decipher's Light Defensive Shield frame with red sweeps at the
     upper and lower right, and the shield disc. The era fade frame (Effect top half: green Effect disc, red frame) was
     wrong for it. New card key `"shield_style": "slip"` → template `ls-shield-dc-slip` = `ls-shield-dc` with
-    `frames/ls-shield-slip.png` (`make_shield_slip.py`: the frame's cyan paint tinted where the registered slip is red).
+    `frames/ls-shield-slip.png` (since rev 116 drawn by `paint_mix.py`, in the slip's blue).
   - Transcription fixes: He Is Not Ready (V) has no uniqueness dot (slip, PC face and wiki agree), and its Immune to Alter
     icon sits on its own line; Rebel Cell - Hidden Landing Site (V) Dark text keeps "Limit one copy on table."; One-Arm (V)
     "Wampas are [Selective Creature]" (was `{presence}`, the orange droid icon).
@@ -2310,3 +2310,23 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     names in bold on Epic Duel. The remasters and the Virtual Blocks keep their frame.
   - **The Falcon, Junkyard Garbage:** six lines at full size (62 px; ours had shrunk to 46): the PC raises banner, boxes, icons and scomp link by
     124 px. No other card outside the locations has small text for this reason (4,533 pages searched).
+- Rev 116 (2027-01-01; Bill: "we can't have a card that's supposed to be like a green background with red mixed in, only green"):
+  **the paint of the card underneath.** All 712 remasters laid over their slips and compared by hue.
+  - **Why a green card has red in it.** A slip that turns a card into another type is laid over that card, whose right margin stays visible
+    beside the picture. The PC let the slip's frame run into that margin's paint: Elegant Lightsaber (weapon, green) lies on Inconsequential
+    Barriers (Interrupt, red). 72 full-card slips of 2008 to 2013 do so: character over Effect, weapon over Effect, ship over Effect, shield over
+    Effect, and the other way round Effect over character (grey or white in the red), X-wing over a weapon (green in the blue), Effect over shield
+    (teal in the red). Slips that keep the type are plain, and so are ours.
+  - **A named variation, not a repair of single cards** (`paint_mix.py`): `paint_mix` = the other paint ("red", "bright-red", "green", "blue", "teal",
+    "grey" on Dark, "white" on Light) and, behind a colon, where it lies: on Dark frames "side", "slab", "edge", "slant", "glow", "cut", on Light ones
+    "corner", "corner-wide", "blade", "half", "half-sharp", "sweep", "bare". Each shape is measured on slips and named after them in the file. Only
+    the paint changes colour; silver, boxes and scuffs stay. On Light weapons, devices, Effects and shields the scratches of the card underneath show
+    in its paint: a third word names that card's type ("red:blade:interrupt"), measured on 13 slips. Editor: "Paint mixed in from another card"; API: `/api/options` lists the choices.
+  - **Published cards pick theirs:** six in `cards/vs16`, `cards/vs17`; 73 Virtual Block cards in `gempdata/paint_mix.json`, each
+    compared with the PC's own picture of the whole card (nine shields were found on those pictures only). Not in the card data, so not built: the shields Wipe Them Out, All Of Them (Coruscant)
+    and Another Pathetic Lifeform (Coruscant). Your Insight Serves You Well (Death Star II) has it on the slip, not on the PC's later picture,
+    which is the one we draw.
+  - **Blue Light shields** (`shield_paint`: "blue"): Chasm, Ultimatum and Simple Tricks And Nonsense (Virtual Sets 13 and 16) are blue on their slips;
+    the shields of 2002 to 2006 are teal. `frames/ls-shield-slip.png` and its script are gone; "shield_style": "slip" now means blue with red sweeps.
+  - **Measured and left as it is:** the slips of Virtual Sets 1 to 12 look browner (Light boxes) and greyer (Dark characters) as a whole. That
+    is the colour conversion of those sheets; the same frames on the sheets of Sets 14 to 17 have our colours.

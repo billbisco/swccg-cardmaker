@@ -71,6 +71,10 @@ function readForm() {
                    "title_back", "game_text_back", "caption", "credit_strip", "number", "parsec", "credits", "copyright", "style", "shield_style", "margin_left", "margin_right", "expansion_style", "errata_mark", "border", "language", "podracer_flag"]) {
     const v = fd.get(k); if (v !== null) s[k] = v;
   }
+  // rev 116: the paint of another kind of card mixed into the frame, "red:cut" (paint_mix.py)
+  { const p = fd.get("mix_paint"), w = fd.get("mix_shape"); const u = fd.get("mix_under") || ""; if (p) s.paint_mix = (p + ":" + (w || "") + ":" + u).replace(/:+$/, ""); else if (p !== null) delete s.paint_mix; }
+  if (fd.get("shield_paint")) s.shield_paint = fd.get("shield_paint"); else delete s.shield_paint;
+  delete s.mix_paint; delete s.mix_shape; delete s.mix_under;
   if (s.language === "en") delete s.language;   // rev 77: printing language (lang_ja.py); English is the default
   // maker's mark (swccg-guild/work#1306): " · swccg.com 2026" (+ " · ES") at the end of the legal line; off by default
   if (fd.get("maker_mark")) {
@@ -252,7 +256,21 @@ function writeForm(s, data) {
   layoutFor(s);
 }
 
+function mixUI(s) {   // rev 116: paints and shapes of the card's side; kept when the other side has them too
+  const side = s.side === "Dark" ? "Dark" : "Light", c = (opts.paint_mix || {})[side]; if (!c) return;
+  const [p, w, u] = String(s.paint_mix || "").split(":");
+  const fill = (el, first, rows, v) => { el.innerHTML = ""; for (const [k, t] of [["", first], ...rows]) { const o = document.createElement("option"); o.value = k; o.textContent = t; el.appendChild(o); }
+    el.value = rows.some(r => r[0] === v) ? v : ""; };
+  fill(form.elements.mix_paint, "None", c.paints, p); fill(form.elements.mix_shape, "As usual", c.shapes, w);
+  form.elements.mix_under.value = u || ""; $(".mixunder").hidden = side !== "Light" || !p;
+  $(".mixonly").hidden = !/Character|Effect|Interrupt|Weapon|Device|Star|Vehicle|Shield/.test(s.slip_type || "") || !!s.wide;
+  $(".mixshape").style.visibility = p ? "visible" : "hidden";
+  $(".mixshieldonly").hidden = !(side === "Light" && /Shield/.test(s.slip_type || ""));
+  form.elements.shield_paint.value = s.shield_paint || "";
+}
+
 function layoutFor(s) {
+  mixUI(s);
   const loc = isLoc(s), obj = s.slip_type === "Objective", two = obj || !!s.back_card, ch = s.slip_type === "Character";
   document.querySelectorAll(".loconly").forEach(e => e.hidden = !loc);
   document.querySelectorAll(".objonly").forEach(e => e.hidden = !two);

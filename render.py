@@ -8,6 +8,7 @@ from __future__ import annotations
 import base64, json, os, re, sys
 from pathlib import Path
 from PIL import Image
+import paint_mix
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
@@ -2434,9 +2435,9 @@ DC_PRINT: dict = {
                    # sphere's tail falls below the disc ring's at r 17-18 even with the gold's blur added)
                    "dc_system_ep1_sphere": 62},
 }
-# swccg-guild/work#1412: the VS16 full-card slip (Simple Tricks And Nonsense (V)) prints Decipher's Light shield frame with
-# red sweeps at the upper and lower right (make_shield_slip.py; card key "shield_style": "slip"): same plate, boxes and pieces
-TEMPLATES["ls-shield-dc-slip"] = dict(TEMPLATES["ls-shield-dc"], frame=("frames/ls-shield-slip.png", 148, 142))
+# swccg-guild/work#1412: the VS16 full-card slip (Simple Tricks And Nonsense (V)) prints Decipher's Light shield frame in
+# blue with red sweeps at the upper and lower right (card key "shield_style": "slip"; paint_mix.py): same plate, boxes and pieces
+TEMPLATES["ls-shield-dc-slip"] = dict(TEMPLATES["ls-shield-dc"])
 GT_BOX_PC["ls-shield-dc-slip"] = GT_BOX_PC["ls-shield-dc"]
 PC_GROW_TEMPLATES.add("ls-shield-dc-slip")
 DC_PRINT["ls-shield-dc-slip"] = DC_PRINT["ls-shield-dc"]
@@ -3354,6 +3355,12 @@ def build_html(card: dict) -> str:
     elif art:
         parts.append(f'<img src="{art}" style="position:absolute;left:{ax}px;top:{ay}px;width:{aw}px;height:{ah}px">')
     sec(None)
+    if not t.get("landscape") and not t.get("system") and not t.get("wide"):   # rev 116
+        blue_ = card.get("shield_paint") == "blue" and card["template"].startswith("ls-shield")
+        if blue_:
+            fr = paint_mix.shield(fr, "blue", OUT)
+        if card.get("paint_mix"):
+            fr = paint_mix.frame(fr, fx, fy, card["template"], card["paint_mix"], OUT, "blue" if blue_ else "", TEMPLATES, ASSETS)
     parts.append(f'<img src="{data_uri(fr)}" style="position:absolute;left:{fx}px;top:{fy}px">')
     if card.get("foil"):   # rev 77: Reflections foil printing
         parts.append(foil_html(fr, fx, fy, [t[k] for k in ("lore", "game_text", "ls_text", "ds_text")

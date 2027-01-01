@@ -26,7 +26,7 @@ from urllib.parse import urlparse, parse_qs
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE))
-import render, build_vs, adapter   # noqa: E402
+import render, build_vs, adapter, paint_mix   # noqa: E402
 from render_cache import RenderCache   # noqa: E402
 from PIL import Image   # noqa: E402
 
@@ -610,6 +610,7 @@ def render_spec(spec: dict, size: str, fmt: str) -> tuple[bytes, str]:
 
 
 OPTIONS = {
+    "paint_mix": paint_mix.choices(),   # rev 116: the paint of another kind of card mixed into the frame
     "sides": ["Light", "Dark"],
     "slip_types": ["Character", "Effect", "Immediate Effect", "Used Interrupt", "Lost Interrupt", "Used Or Lost Interrupt",
                    "Starting Interrupt", "Character Weapon", "Starship Weapon", "Device", "Starfighter", "Starship",
