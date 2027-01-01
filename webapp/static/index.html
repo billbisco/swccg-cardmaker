@@ -112,6 +112,18 @@
             <option value="">None</option><option value="effect">Effect</option><option value="interrupt">Interrupt</option><option value="weapon">Weapon</option>
             <option value="device">Device</option><option value="shield">Defensive Shield</option><option value="character-rebel">Character</option></select></label>
         </div>
+        <label class="wearonly" hidden>Scratches of the frame <select name="frame_wear">
+          <option value="">This card type's own</option>
+          <option value="effect">Effect</option>
+          <option value="interrupt">Interrupt</option>
+          <option value="interrupt:foot">Interrupt, lower half</option>
+          <option value="weapon">Weapon</option>
+          <option value="device">Device</option>
+          <option value="device:foot">Device, lower half</option>
+          <option value="starship-starfighter">Starship</option>
+          <option value="vehicle">Vehicle</option>
+          <option value="vehicle:foot">Vehicle, lower half</option>
+        </select></label>
         <label class="mixshieldonly" hidden>Shield paint <select name="shield_paint">
           <option value="">Teal</option>
           <option value="blue">Blue (Virtual Sets 13 to 16)</option>
@@ -228,6 +240,7 @@
         <p class="hint">Bottom black strip: blank on Decipher cards; some Players Committee cards print text here.</p>
         <div class="grid3">
           <label>Strip, left <input name="caption"></label>
+          <label>Strip colour <select name="caption_color"><option value="">White</option><option value="#f5d04a">Yellow (first slips of Virtual Set 11)</option></select></label>
           <label>Strip, right <input name="credit_strip"></label>
           <label>Card number <input name="number" maxlength="6"></label>
         </div>

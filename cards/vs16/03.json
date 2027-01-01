@@ -1,4 +1,6 @@
 {
+ "lore_lines": ["Adopted by Bail Organa. Former senator of Alderaan. Natural", "*leader*. Helped steal the Death Star plans. A key figure in", "the Rebel Alliance."],
+ "expansion_style": "slip",
  "id": "vs16-03",
  "virtual_set": 16,
  "number": "03",

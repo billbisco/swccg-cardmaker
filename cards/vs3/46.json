@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Captives sent to the Kessel spice mines spend the", "rest of their lives digging for glitterstim, a spice sold", "throughout the galaxy by smugglers and crime lords."],
  "id": "vs3-46-spice-mines-of-kessel",
  "number": "46",
  "virtual_set": 3,

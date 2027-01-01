@@ -34,6 +34,8 @@ SET_KEY = {"A New Hope": "anh", "Hoth": "hoth", "Dagobah": "dagobah", "Cloud Cit
 def expansion_icon(exp, style="decipher"):
     if not exp:
         return None
+    if style == "slip" and (k := re.search(r"set-(\w+?)-", SET_ICON.get(exp) or "")) and (ROOT / f"assets/icons/set-{k[1]}-slip.png").exists():
+        return f"icons/set-{k[1]}-slip.png"   # rev 117: as the full-card slips of Virtual Sets 14 to 17 print them
     if style == "pc" and SET_KEY.get(exp) and (ROOT / f"assets/icons/set-{SET_KEY[exp]}-pc.png").exists():
         return f"icons/set-{SET_KEY[exp]}-pc.png"
     return SET_ICON.get(exp, None)
@@ -205,7 +207,7 @@ def convert(c: dict, vs) -> dict:
         card["disc"] = "sith"            # VS17 Galen: the Darth Maul face disc printed on the slip (cut from the slip, 300 dpi)
     if "jedi" in (c.get("affiliation") or "").lower() and c["side"] == "Light":
         card["disc"] = "jedi-light"      # Yoda: Rebel frame with the Jedi Master blade disc (Bardez has no Light Jedi disc)
-    for k in ("paint_mix", "shield_paint", "caption_drop", "number_drop", "credit_strip", "text_grow", "ring_icons", "frame_tint", "frame_style", "text_lines", "light_force_count", "dark_force_count", "invert_text", "margin_right_top", "margin_right_at", "no_lore_box", "text_grow_scan", "grow_keep_frame", "side_frame", "captive_noart", "squadron_row", "squadron_scomp", "light_half_absent", "dark_half_absent", "stat_icon", "credit_bottom", "margin_left", "margin_right", "credits", "set_mark", "margin_icon", "banner_icon", "layout", "extras", "lore_align", "lore_indent", "dark_text", "light_icons", "dark_icons", "light_force", "dark_force"):
+    for k in ("paint_mix", "shield_paint", "frame_wear", "caption_color", "slip_marks", "lore_lines", "caption_drop", "number_drop", "credit_strip", "text_grow", "ring_icons", "frame_tint", "frame_style", "text_lines", "light_force_count", "dark_force_count", "invert_text", "margin_right_top", "margin_right_at", "no_lore_box", "text_grow_scan", "grow_keep_frame", "side_frame", "captive_noart", "squadron_row", "squadron_scomp", "light_half_absent", "dark_half_absent", "stat_icon", "credit_bottom", "margin_left", "margin_right", "credits", "set_mark", "margin_icon", "banner_icon", "layout", "extras", "lore_align", "lore_indent", "dark_text", "light_icons", "dark_icons", "light_force", "dark_force"):
         if c.get(k) is not None and c.get(k) != "":
             card[k] = c[k]
     if t in ("loc-site", "loc-system"):
@@ -227,7 +229,10 @@ def convert(c: dict, vs) -> dict:
             card["copyright_ink"] = "#fff"   # printed white on the purple
         if t.endswith("admirals-order"):
             card["art_scan"] = True          # the picture is the printed scan, which carries the line and the Episode I disc
+        if t == "loc-site":
+            card["slip_marks"] = c.get("slip_marks") or ("left" if isinstance(vs, int) and vs >= 13 else "right")   # rev 117
         if t == "loc-system":
+            card["slip_marks"] = c.get("slip_marks") or "system"
             card["copyright_split"] = True   # Lucasfilm left, Decipher right
             card["draw_system_ring"] = True
     for k in ("maker_mark", "maker_mark_text", "maker_mark_year", "maker_mark_lang"):   # swccg-guild/work#1306

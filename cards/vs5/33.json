@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["275 gunners manning 60 turbolaser batteries provide", "a wide firing arc. Even so, asteroids are a challenge due to", "the sluggish recharge rates of the high-powered blasters."],
  "number": "33",
  "side": "Dark",
  "slip_type": "Used Interrupt",

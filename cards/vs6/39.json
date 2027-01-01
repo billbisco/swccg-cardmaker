@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Imperial data transmissions depict Rebel incursions as", "terrorist acts. The Alliance is portrayed as a danger to civilians", "of the Empire."],
  "number": "39",
  "side": "Dark",
  "slip_type": "Immediate Effect",

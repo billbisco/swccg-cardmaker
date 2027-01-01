@@ -2330,3 +2330,26 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     the shields of 2002 to 2006 are teal. `frames/ls-shield-slip.png` and its script are gone; "shield_style": "slip" now means blue with red sweeps.
   - **Measured and left as it is:** the slips of Virtual Sets 1 to 12 look browner (Light boxes) and greyer (Dark characters) as a whole. That
     is the colour conversion of those sheets; the same frames on the sheets of Sets 14 to 17 have our colours.
+- Rev 117 (2027-01-01): **marks, discs and scratches where the slips have them.** Found in the same comparison; the remasters only,
+  except where a card of your own asks for it.
+  - **Scratches of a sister frame** (`frame_wear`, also in the editor): in Virtual Sets 14 to 17 the PC drew some Effects on the scratched frame of the
+    Interrupt, weapons on that of the device, starships on that of the vehicle. 15 cards name theirs in `cards/vsN`; "interrupt:foot" = only the half below
+    the picture, because a half slip leaves the top of the printed card as it is.
+  - **Icon column** (`slip_icon_column`, 20 cards): boxes keep their size; before, a third box or a disc shrank the whole column (Alderaan Consular Ship) or
+    the Episode I disc stood in a box. The disc is free: above the boxes in Virtual Set 15, small above the set mark in Virtual Set 16. On seven
+    Effects, Interrupts, weapons and devices of Virtual Set 16 it was missing.
+  - **Sites** (32): set mark, Episode I disc and credit in the margin left of the picture as on the full-card slips of Virtual Sets 13 to 17 (`slip_marks`
+    "left"), at the right end of the text box on the two older half slips ("right"); ours stood at the top right, where the PC's later sites have them.
+    Carida's grabber stands in its bar; Redemption: Command Post has its icons in the slip's order; Coruscant: Senate Landing Platform its second
+    Light Side Force icon; Yavin 4: Jedi Academy its credit; three texts of Virtual Set 16 run over two lines instead of one tiny one.
+  - **Systems** (3): text from the left in the slips' size, set mark and disc beside the box; the copyright line stands above it.
+  - **Virtual Set 17:** its diamond is 100 px wide, as on all 23 slips (ours 66).
+  - **Colour of the margin line** (`caption_color`, also in the editor): the first slips of Virtual Set 11 (December 2005) print title and number in the
+    black margin in yellow, "#f5d04a". Without the key it is white, as on every later slip.
+  - **Spheres of the full-card slips** (`expansion_style`: "slip", 34 cards of Virtual Sets 14, 16 and 17): a full-card slip covers the printed sphere and has the PC's own
+    brighter one in a silver ring (Coruscant pink and yellow, A New Hope and Dagobah light). Cut from the slips, `icons/set-*-slip.png`. Half slips leave the
+    printed sphere, and so do we.
+  - **Lore breaks as printed** (`lore_lines`): 638 remasters with lore laid out and compared with the lines read off the printed cards (or the full-card slip): 166 broke
+    a line elsewhere ("... slow down. “This / is impossible!”"). They now have the printed breaks, four excepted whose printed line does not fit our box (Insignificant Rebellion, Captain Verrack, Rebel Leadership, One-Arm). For 128
+    cards no printed lines are on record.
+  - Black 2 (V), Virtual Set 0: the lore as the PC's card prints it ("Mithel’s young son, Rejlii").

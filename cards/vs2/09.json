@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["A pair of dice dangling above the _Millennium Falcon’s_", "cockpit, for luck. “I’ve never seen anything to make me", "believe there’s one, all-powerful Force controlling everything.”"],
  "number": "9",
  "side": "Light",
  "slip_type": "Used Interrupt",

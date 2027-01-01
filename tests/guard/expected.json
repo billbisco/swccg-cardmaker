@@ -1,7 +1,91 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
+ "icon LOST": {
+  "why": "rev 117, the remasters only: the box round an Episode I or Death Star II disc: the slips print the disc free (8 cards)",
+  "max": 8
+ },
+ "icon moved: set_mark": {
+  "why": "rev 117, the remasters only: the set mark in the slip's place and size: sites and systems, the diamond of Virtual Set 17, cards with a full icon column",
+  "max": 79
+ },
+ "icon smaller: set_mark": {
+  "why": "rev 117, the remasters only: the set mark in the slip's place and size: sites and systems, the diamond of Virtual Set 17, cards with a full icon column",
+  "max": 37
+ },
+ "icon larger: set_mark": {
+  "why": "rev 117, the remasters only: the set mark in the slip's place and size: sites and systems, the diamond of Virtual Set 17, cards with a full icon column",
+  "max": 34
+ },
+ "icon moved: icons": {
+  "why": "rev 117, the remasters only: icon column at full size, discs free, as on the slips",
+  "max": 25
+ },
+ "icon smaller: icons": {
+  "why": "rev 117, the remasters only: icon column at full size, discs free, as on the slips",
+  "max": 16
+ },
  "frame: another one": {
-  "why": "rev 116: the paint of the card underneath mixed into the frame (6 Original Virtual Set cards, 73 Virtual Block cards with their published versions); three Light shields of Virtual Sets 13 and 16 blue",
-  "max": 260
+  "why": "rev 117, the remasters only: the scratches of a sister frame, as on the slips of Virtual Sets 14 to 17",
+  "max": 13
+ },
+ "icon larger: icons": {
+  "why": "rev 117, the remasters only: icon column at full size, discs free, as on the slips",
+  "max": 9
+ },
+ "icon gained": {
+  "why": "rev 117, the remasters only: the Episode I disc on seven Effects, Interrupts, weapons and devices of Virtual Set 16",
+  "max": 7
+ },
+ "text moved: location_text": {
+  "why": "rev 117, the remasters only: systems in the slips' text size, set from the left; three texts on two lines",
+  "max": 6
+ },
+ "text moved: title": {
+  "why": "rev 117, the remasters only: systems with three lines: the bar 64 px higher",
+  "max": 5
+ },
+ "text moved: copyright": {
+  "why": "rev 117, the remasters only: systems: the line above the bars, clear of the set mark",
+  "max": 3
+ },
+ "text larger: location_text": {
+  "why": "rev 117, the remasters only: systems in the slips' text size, set from the left; three texts on two lines",
+  "max": 3
+ },
+ "text moved: parsec": {
+  "why": "rev 117, the remasters only: systems with three lines: the bar 64 px higher",
+  "max": 2
+ },
+ "text larger: credits": {
+  "why": "rev 117, the remasters only: credits of sites in the slips' size and place",
+  "max": 2
+ },
+ "text moved: credits": {
+  "why": "rev 117, the remasters only: credits of sites in the slips' size and place",
+  "max": 2
+ },
+ "text gained: credits": {
+  "why": "rev 117, the remasters only: credits of sites in the slips' size and place",
+  "max": 1
+ },
+ "line breaks: lore": {
+  "why": "rev 117, the remasters only: the lore breaks where the printed card of that lore breaks, as on the slips",
+  "max": 151
+ },
+ "line count: lore": {
+  "why": "rev 117, the remasters only: the lore breaks where the printed card of that lore breaks, as on the slips",
+  "max": 6
+ },
+ "icon replaced: expansion": {
+  "why": "rev 117, the remasters only: the expansion sphere as the slips of Virtual Sets 14 to 17 print it",
+  "max": 34
+ },
+ "words: lore": {
+  "why": "rev 117: the lore of Black 2 (V) in the words of its card",
+  "max": 1
+ },
+ "icon moved: location_text": {
+  "why": "rev 117, the remasters only: a site text on two lines takes its set sphere along",
+  "max": 1
  }
 }

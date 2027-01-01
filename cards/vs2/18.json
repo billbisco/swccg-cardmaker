@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Rebels rely on hidden ‘cells’ of undercover operatives.", "Striking from hidden bases, troops or starfighters can arrive in", "a battle zone at any time."],
  "number": "18",
  "side": "Light",
  "slip_type": "Lost Interrupt",

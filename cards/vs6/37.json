@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Gamblers are vulnerable to bribery, extortion and", "other forms of manipulation. Their notorious dealings can be", "easily taken advantage of."],
  "number": "37",
  "side": "Dark",
  "slip_type": "Immediate Effect",

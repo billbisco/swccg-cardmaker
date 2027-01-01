@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["One of the most profitable occupations in the galaxy", "is hunting down and capturing wanted beings. The more", "notable the quarry, the more profitable the venture."],
  "number": "26",
  "side": "Dark",
  "slip_type": "Immediate Effect",

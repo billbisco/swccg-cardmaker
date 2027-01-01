@@ -1,6 +1,9 @@
 {
+ "lore_lines": ["Optimized for diplomatic missions with sensor-proof", "pods that have ejection capabilities. Easily identified by its", "red coloration."],
+ "expansion_style": "slip",
  "number": "11",
  "side": "Light",
+ "frame_wear": "vehicle",
  "slip_type": "Starship",
  "card_type": "STARFIGHTER: CORELLIAN REPUBLIC CRUISER",
  "title": "•Obi-Wan In _Radiant VII_",

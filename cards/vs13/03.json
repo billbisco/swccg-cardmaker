@@ -1,6 +1,7 @@
 {
  "number": "03",
  "side": "Light",
+ "light_force_count": 2,
  "slip_type": "Site",
  "card_type": "•CORUSCANT: SENATE LANDING PLATFORM",
  "title": "•Coruscant: Senate Landing Platform",

@@ -12,12 +12,7 @@
  "dark_text": "While _Redemption_ is at a system you do not occupy, you may only deploy spies here.",
  "light_force": true,
  "dark_force": false,
- "light_icons": [
-  "scomp",
-  "mobile",
-  "starship",
-  "interior"
- ],
+ "light_icons": ["scomp", "starship", "mobile", "interior"],
  "dark_icons": [
   "scomp",
   "mobile",

@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Wookiees have been known to dislocate more than", "just arms."],
  "number": "25",
  "side": "Light",
  "slip_type": "Used Interrupt",

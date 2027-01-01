@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["The Imperial Navy boasts the best communications", "network in the galaxy. Sophisticated control technology", "allows the Empire to dispatch armed forces without delay."],
  "number": "16",
  "side": "Dark",
  "slip_type": "Used Interrupt",

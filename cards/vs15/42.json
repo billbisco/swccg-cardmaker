@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Enclosed armored transport adapted for hot climates", "by replacing tertiary weapons systems with additional Sienar", "_z23_ heat dissipation units."],
  "number": "42",
  "side": "Dark",
  "slip_type": "Combat Vehicle",

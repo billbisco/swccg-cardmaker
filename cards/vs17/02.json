@@ -1,4 +1,6 @@
 {
+ "expansion_style": "slip",
+ "frame_wear": "interrupt",
  "id": "vs17-02",
  "number": "02",
  "virtual_set": 17,

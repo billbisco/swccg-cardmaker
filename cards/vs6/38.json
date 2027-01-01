@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["To Imperial command personnel: The Rebellion must", "be crushed! Minor acts of sedition are to be ignored. The", "destruction of the Alliance is your primary goal."],
  "number": "38",
  "side": "Dark",
  "slip_type": "Effect",

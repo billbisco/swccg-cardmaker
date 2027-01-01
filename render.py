@@ -7,7 +7,7 @@ card area at half scale with a ~37 px black border, so one render serves both.
 from __future__ import annotations
 import base64, json, os, re, sys
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 import paint_mix
 
 ROOT = Path(__file__).resolve().parent
@@ -1915,6 +1915,11 @@ def loc_frame(card: dict, t: dict) -> Path:
                     b = b.rotate(180)
                 canvas.alpha_composite(b, (fx + cx - 50, fy + (by if light else dby)))
                 continue
+            if name == "grabber" and card.get("slip_marks"):   # rev 117: in the bar like the others (Carida (V)); ours stood out of it
+                b = box.copy(); ic = Image.open(LOC / LOC_ICON_FILES[name]).convert("RGBA"); b.alpha_composite(ic, ((b.width - ic.width) // 2, (b.height - ic.height) // 2))
+                b = b.resize((100, 94), Image.LANCZOS)
+                canvas.alpha_composite(b if light else b.rotate(180), (fx + cx - 50, fy + (by if light else dby)))
+                continue
             y = (ly - DL) if light else (dy + DD)
             b = box if light else box.rotate(180)
             canvas.alpha_composite(b, (fx + cx - 55, fy + y))
@@ -1967,6 +1972,10 @@ def sys_frame(card: dict, t: dict) -> Path:
         import numpy as np, lang_ja
         fa = np.array(sframe); lang_ja.system_frame_rows(fa, fa.copy())
         sframe = Image.fromarray(fa, "RGBA")
+    elif t.get("sys_grow"):   # rev 117: the Light half only
+        import numpy as np
+        G = t["sys_grow"]; fa = np.array(sframe); old = fa.copy(); fa[1549 - G:1687 - G] = old[1549:1687]; fa[1687 - G:1687] = old[1720:1720 + G]
+        sframe = Image.fromarray(fa, "RGBA")
     canvas.alpha_composite(sframe, (fx, fy))
     for half, light in (("light", True), ("dark", False)):
         # a system that prints one half only (Death Star: no Light Side bar or text): open the other half to the art
@@ -1999,7 +2008,7 @@ def sys_frame(card: dict, t: dict) -> Path:
     return p
 
 
-def loc_text_div(card: dict, light: bool, x, y, w, h, pre: str, ja: bool, system: bool = False) -> str:
+def loc_text_div(card: dict, light: bool, x, y, w, h, pre: str, ja: bool, system: bool = False, css: str = "") -> str:
     """A location half's text box (Light: game_text, Dark: dark_text, turned 180° by its CSS). rev 83: a Japanese half
     with printed line breaks is set at Takara's size for those lines, not fitted."""
     cls, key = ("ltext", "game_text") if light else ("dtext", "dark_text")
@@ -2008,7 +2017,7 @@ def loc_text_div(card: dict, light: bool, x, y, w, h, pre: str, ja: bool, system
         ll = lang_ja.loc_lines(card, light, w, game_text_html, system)
         if ll:
             return f'<div class="{cls}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px{ll[0]}">{ll[1]}</div>'
-    return (f'<div class="{cls} fit{pre}"{fit_attrs(card, "game_text")} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px">'
+    return (f'<div class="{cls} fit{pre}"{fit_attrs(card, "game_text")} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px{css}">'
             f'<span>{game_text_html(card[key])}</span></div>')
 
 
@@ -3132,6 +3141,76 @@ DC_TOP = {"creature": "creature-dc", "ds-character-droid": "ds-character-droid-d
           "ls-shield-fade": "ls-effect", "ds-shield-fade": "ds-effect", "ls-shield-dc-slip": "ls-shield-dc"}
 
 
+# rev 117: where the slips of the Original Virtual Sets print their marks on a site, seen from the card's own side: on the 2008-09
+# full-card slips (Virtual Sets 13 to 17) in the margin left of the picture, the Episode I disc below the set mark and the credit
+# above and below both; on the two half slips before them (VS4 #10, VS12 #9) at the right end of the text box.
+# Master px, 30 slips: set mark centre (197, 1026) +-6, 68 px; Episode I centre (199, 1146), 50 px; credit 46 px italic.
+SITE_SLIP_MARKS = {"left": {"set_icon_abs": (163, 992), "set_icon_size": 68, "site_ep1": (170, 1116, 56), "site_credit": (197, 430, 980, 1076, 1410, 46)},
+                   "right": {"set_icon_abs": (1986, 1368), "set_icon_size": 68}}
+# Systems (VS13 #1, VS16 #15 and #27): set mark right of the text box, the other disc above it, the text from the left in the slips' 62 px;
+# three lines raise the bar by 64 px. The printed line, whose lower half the slip covers, stands above the bars.
+SYSTEM_SLIP = {"set_icon_abs": (1410, 1968), "set_icon_size": 72, "site_ep1": (1418, 1870, 56)}
+
+
+def system_slip(t: dict, lines: int) -> dict:
+    t = dict(t, **SYSTEM_SLIP); G = 64 if lines > 2 else 0
+    for k in ("ls_bar", "ls_parsec"): x, y, w, h = t[k]; t[k] = (x, y - G, w, h)
+    for k in ("ls_icon", "ls_force"): x, y = t[k]; t[k] = (x, y - G)
+    x, y, w, h = t["ls_text"]; t["ls_text"] = (x, y - G - 10, w, h + G)
+    if t.get("dc_split"): t["dc_split"] = [(x, 1440) for x, _ in t["dc_split"]]
+    return dict(t, sys_grow=G, sys_text=";font-size:62px;line-height:63px;text-align:left;justify-content:flex-start")
+
+
+def worn_as(template: str, other: str, t: dict) -> Path:
+    """rev 117: the slips of Virtual Sets 14 to 17 draw some cards on the frame of a sister type of the same paint (an Effect with the scratches
+    of the Interrupt, a weapon with those of the device, a starship with those of the vehicle). Returns the template's frame with the
+    other one's wear; the type disc stays its own."""
+    fr, fx, fy = t["frame"]; other, _, part = other.partition(":"); o = TEMPLATES.get(f"{template[:2]}-{other}")   # "interrupt:foot": below the picture only (a half slip)
+    if not o:
+        return ASSETS / fr
+    dst = OUT / f"_frame_wear-{template}-{other}{part}.png"
+    if not dst.exists():
+        import numpy as np
+        a, b = (Image.new("RGBA", (1632, 2220)) for _ in "ab")
+        own = Image.open(ASSETS / fr).convert("RGBA"); a.alpha_composite(own, (fx, fy)); f2, x2, y2 = o["frame"]; b.alpha_composite(Image.open(ASSETS / f2).convert("RGBA"), (x2, y2))
+        m = Image.new("L", (1632, 2220), 0); d = ImageDraw.Draw(m); d.ellipse((150, 145, 390, 385), fill=255); m = m.filter(ImageFilter.GaussianBlur(3))
+        if part == "foot": m.paste(255, (0, 0, 1632, 1462))
+        b.paste(a, (0, 0), m); tmp = dst.with_suffix(f".{os.getpid()}.tmp")
+        b.crop((fx, fy, fx + own.width, fy + own.height)).save(tmp, "PNG"); tmp.replace(dst)
+    return dst
+
+
+def slip_icon_column(icons: list, template: str) -> tuple | None:
+    """rev 117: the icon column of a remaster as its slip has it, where ours had shrunk the boxes or put a disc into one (19 slips): boxes
+    at full size, the last one on its foot and the others above it; a disc stands free, above the boxes when it comes first (Virtual
+    Set 15), small above the set mark when it comes last (Virtual Set 16). -> discs, boxes, their places, the set mark; None = no change."""
+    own = [i for i in icons if i not in ("episode1", "ds2")]; disc = [i for i in icons if i not in own]
+    ship = "starship" in template or "vehicle" in template; char = "character" in template
+    tall = [158 if own.count("warrior") > 1 else 0]; n = len(own) - (1 if tall[0] else 0)
+    if not disc and not (n > (3 if char and tall[0] == 0 and template.startswith("ds") else 2)):
+        return None
+    f = {"episode1": "icons/ep1-disc.png", "ds2": "icons/set-ds2-decipher.png"}
+    if not (ship or char):   # Interrupts, Effects, weapons, devices: under the margin's foot
+        cx = 1427 if template.startswith("ls") else 1419; cy = 1896 if template.startswith("ls") else 1912
+        return [(f[disc[0]], cx - 27, cy - 27, 54, 54)], [], [], (cx - 34, cy + 64, 68)
+    x0 = 1359 if ship else 1351; cx = x0 + 45; top = 1684 if ship else 1654; places = []; D = []
+    pack = [i for i in own if i != "warrior"] if tall[0] else own
+    if tall[0]:
+        pack = list(own); k = pack.index("warrior"); del pack[k:k + 2]; pack.insert(k, "warrior2")
+    if n > 2 or ship or tall[0]:   # on the foot, 98 px apart
+        y = 1972 if ship else 1944
+        for i in reversed(pack):
+            h = 158 if i == "warrior2" else 90; y -= h; places.insert(0, (x0, y)); y -= 8
+    else:
+        places = [(x0, top + 101 * i) for i in range(n)]
+    if disc and icons[0] in disc:
+        D = [(f[disc[0]], cx - 36, (1630 if ship else 1560) - 36, 72, 72)]
+    elif disc:
+        d = 54 if disc[0] == "episode1" else 70
+        D = [(f[disc[0]], cx - d / 2, 1916 - d / 2, d, d)]
+    return D, own, places, (cx - 35, 1977 if ship else 1966, 70)
+
+
 def build_html(card: dict) -> str:
     two = {"ls-character-alien": "ls-character-rebel", "ls-character-alien-rebel": "ls-character-rebel", "ds-character-alien": "ds-character-imperial"}.get(card["template"])
     if two and not card.get("pc_type") and (card.get("disc2") or card["template"] == "ls-character-alien-rebel"):
@@ -3151,6 +3230,10 @@ def build_html(card: dict) -> str:
             t = dict(t, title_ink="#000")   # Decipher and the PC print creature titles in black
         elif card["template"] == "ds-admirals-order":
             t = dict(t, dc_sphere=(1415, 414, 56))   # over the scan's own (Nothing Can Get Through Our Shield), clear of its Episode I disc
+        if card["template"] == "loc-site" and card.get("slip_marks") in SITE_SLIP_MARKS:   # rev 117
+            t = dict(t, **SITE_SLIP_MARKS[card["slip_marks"]])
+        if card["template"] == "loc-system" and card.get("slip_marks"):
+            t = system_slip(t, str(card.get("game_text") or "").count("\n") + 1)
     elif card.get("decipher_print") and DC_PRINT.get(card["template"]):
         t = dc_template(t, {k: v for k, v in DC_PRINT[card["template"]].items() if k != "ep1"})   # rev 84: sphere and copyright line where Decipher printed them
         if DC_PRINT[card["template"]].get("ep1") and "episode1" in (card.get("ring_icons") or []):
@@ -3242,6 +3325,8 @@ def build_html(card: dict) -> str:
     else:
         fr, fx, fy = t["frame"]
         fr = ASSETS / fr
+        if card.get("frame_wear"):   # rev 117
+            fr = worn_as(card["template"], card["frame_wear"], t)
         if card.get("decipher_print") and t.get("decipher_tone"):
             fr = decipher_toned(fr, *t["decipher_tone"])   # Rev 84: Decipher's ink on the Effect / Interrupt frames
         if t.get("nolore_grow") and card.get("no_lore_box") and not card.get("text_grow"):
@@ -3453,7 +3538,7 @@ def build_html(card: dict) -> str:
         sec('location_text')
         if not LA:
             x, y, w, h = t["ls_text"]
-            parts.append(loc_text_div(card, True, x, y, w, h, pre, ja, system=True))
+            parts.append(loc_text_div(card, True, x, y, w, h, pre, ja, system=True, css=t.get("sys_text", "")))
         if not DA:
             x, y, w, h = t["ds_text"]
             parts.append(loc_text_div(card, False, x, y, w, h, pre, ja, system=True))
@@ -3722,6 +3807,11 @@ def build_html(card: dict) -> str:
         sx, sy = t["scomp"]
         parts.append(f'<img src="{data_uri(ASSETS / "icons/scomp-ship.png")}" style="position:absolute;left:{sx}px;top:{sy}px">')
     sec('icons')
+    slip_col = slip_icon_column(icons, card["template"]) if card.get("dc_top") and icons and not t.get("landscape") and not t.get("system") else None
+    if slip_col:   # rev 117
+        for f_, x_, y_, w_, h_ in slip_col[0]:
+            parts.append(f'<img src="{data_uri(ASSETS / f_)}" style="position:absolute;left:{x_:g}px;top:{y_:g}px;width:{w_:g}px;height:{h_:g}px{";border-radius:50%" if "disc" in f_ or "set-" in f_ else ""}{";box-shadow:0 0 0 3px #a9a79f" if "disc" in f_ else ""}">')
+        icons = slip_col[1]; card["_set_icon_override"] = slip_col[3]
     # icon slots
     # two Warrior icons share one tall box on the printed cards (IG-88): "warrior","warrior" → "warrior2" (89×158);
     # Premiere (no expansion symbol) printed them as two separate boxes (Tonnika Sisters)
@@ -3759,6 +3849,8 @@ def build_html(card: dict) -> str:
         card["_set_icon_override"] = (t["set_icon_abs"][0] + int((ss - ss * k) / 2), int(y), int(ss * k))
     else:
         sizes = [1.0] * len(packed)
+    if slip_col and icons:
+        slots = slip_col[2]; sizes = [1.0] * len(slots); card["_set_icon_override"] = slip_col[3]
     _pcc = pc_icon_column(icons, list(t["icon_slots"]), str(card.get("title") or "")) if icons and t.get("icon_slots") and "character" in card["template"] \
         and str(card.get("set_mark") or "").startswith("pc:") and not card.get("pc_type") and not card.get("dc_top") else None
     if _pcc:   # rev 108
@@ -3807,7 +3899,12 @@ def build_html(card: dict) -> str:
         ss = t.get("set_icon_size", 76)
         if card.get("_set_icon_override"):
             x, y, ss = card["_set_icon_override"]
-        parts.append(f'<img src="{data_uri(sym)}" style="position:absolute;left:{x}px;top:{y}px;width:{ss}px;height:{ss}px">')
+        if card.get("virtual_set") == 17 and card.get("dc_top") and not card.get("set_icon_file"):   # rev 117: the diamond of Virtual Set 17 is wider than the
+            # spheres of the other sets and the slips print it at that size (23 slips): 100 px wide, hanging over the frame's foot
+            cx_, cy_ = next((c for k, c in (("character", (1404, 2006)), ("starship", (1418, 2014)), ("vehicle", (1418, 2014)), ("objective-ls", (1433, 2008)), ("objective", (1440, 2022)),
+                                            ("epic", (1444, 2010)), ("loc-", (197, 1026))) if k in card["template"]), (1430, 2002))
+            ss = 100; x, y = cx_ - ss // 2, cy_ - ss // 2
+        parts.append(f'<img src="{data_uri(sym)}" style="position:absolute;left:{x}px;top:{y}px;width:{ss}px;height:{ss}px{";transform:rotate(90deg)" if ss == 100 and t.get("site_ep1") else ""}">')
     sec('expansion')
     # expansion-set icon of the base Decipher card, in the ring right of the lore box (a slip never changes the top half)
     pcd = pc_disc_places(card)
@@ -3824,7 +3921,10 @@ def build_html(card: dict) -> str:
         if t.get("expansion_halo"):   # rev 84: the frame's ring round the combo sphere (Light: red paint; Dark: lighter rim)
             hc_, hp_ = t["expansion_halo"]
             parts.append(f'<div style="position:absolute;left:{x - hp_}px;top:{y - hp_}px;width:{sz + 2 * hp_}px;height:{sz + 2 * hp_}px;border-radius:50%;background:{hc_}"></div>')
-        if t.get("dc_sphere") and (card.get("decipher_print") or card.get("dc_top")):
+        if str(card["expansion_icon"]).endswith("-slip.png"):   # rev 117: the slip's own brighter sphere in its silver ring
+            cx_, cy_ = (t["dc_sphere"] if t.get("dc_sphere") and card.get("dc_top") else (x + sz / 2, y + sz / 2))[:2]; d_ = 54 if card.get("virtual_set") == 14 else 62
+            parts.append(f'<img src="{data_uri(ASSETS / card["expansion_icon"])}" style="position:absolute;left:{cx_ - d_ / 2:g}px;top:{cy_ - d_ / 2:g}px;width:{d_}px;height:{d_}px;border-radius:50%;box-shadow:0 0 0 1px #2b2b2b, 0 0 0 5px #b4afb3">')
+        elif t.get("dc_sphere") and (card.get("decipher_print") or card.get("dc_top")):
             # rev 84: Decipher's printed sphere: the disc (its own dark rim included) in a hole only 1 px wider, the
             # frame's light bevel showing round it (measured on 120 printed scans, see DC_PRINT)
             cx_, cy_, d_ = t["dc_sphere"]
@@ -4046,7 +4146,10 @@ def build_html(card: dict) -> str:
         sx_, sy_ = t["set_icon_abs"]; sz_ = t.get("set_icon_size", 60)
         for k, ic in enumerate(card["icons"]):   # margin discs the slip prints beside the set sphere (Episode I); rev 100: on sites inwards (half the disc was off the card)
             f_ = ICON_FILES.get(ic) or ((f"icons/set-{ic[4:]}-decipher.png" if (ASSETS / f"icons/set-{ic[4:]}-decipher.png").exists() else f"icons/set-{ic[4:]}-grainy.png") if ic.startswith("set:") else None)
-            if f_:
+            if f_ and t.get("site_ep1"):   # rev 117: in the slip's place
+                ex_, ey_, ez_ = t["site_ep1"]
+                parts.append(f'<img src="{data_uri(ASSETS / f_)}" style="position:absolute;left:{ex_}px;top:{ey_}px;width:{ez_}px;height:{ez_}px;border-radius:50%">')
+            elif f_:
                 parts.append(f'<img src="{data_uri(ASSETS / f_)}" style="position:absolute;left:{sx_}px;top:{sy_ - (k + 1) * (sz_ + 14) * (-1 if t.get('landscape') else 1)}px;width:{sz_}px;height:{sz_}px">')
     sec('caption')
     # bottom strip in the black border: title (as the slip prints it) left, card number right
@@ -4080,9 +4183,17 @@ def build_html(card: dict) -> str:
     if "game_text" not in t and (card.get("margin_left") or card.get("margin_right")) and t.get("landscape"):
         # locations: the slips print the credits up the left margin between the two bars (Carida (V)), reading top-down
         a_, b_ = (card.get("margin_left") or "").replace("\n", " "), (card.get("margin_right") or "").replace("\n", " ")
-        parts.append(f'<div style="position:absolute;left:{t.get("credit_x", 186)}px;top:430px;width:44px;height:760px;display:flex;align-items:center;justify-content:center">'
-                     f'<div style="flex-shrink:0;width:760px;transform:rotate(90deg);display:flex;justify-content:space-between;font-family:AGCn;font-style:italic;font-size:36px;color:#000;white-space:nowrap">'
-                     f'<span>{esc(a_)}</span><span>{esc(b_)}</span></div></div>')
+        if t.get("site_credit"):   # rev 117: one half above the set mark, the other below it, each in the slip's 46 px or as large as fits
+            cx_, y0_, y1_, y2_, y3_, fs_ = t["site_credit"]
+            if "episode1" in (card.get("icons") or []): y2_ = 1180
+            for tx_, ya_, yb_, al_ in ((a_, y0_, y1_, "flex-end"), (b_, y2_, y3_, "flex-start")):
+                f_ = min(fs_, (yb_ - ya_) / max(1.0, .36 * len(tx_))); h_ = yb_ - ya_
+                parts.append(f'<div style="position:absolute;left:{cx_ - h_ / 2:g}px;top:{(ya_ + yb_) / 2 - 24:g}px;width:{h_}px;height:48px;transform:rotate(90deg);display:flex;align-items:center;justify-content:{al_};'
+                             f'font-family:AGCn;font-style:italic;font-size:{f_:.1f}px;color:#000;white-space:nowrap">{esc(tx_)}</div>')
+        else:
+            parts.append(f'<div style="position:absolute;left:{t.get("credit_x", 186)}px;top:430px;width:44px;height:760px;display:flex;align-items:center;justify-content:center">'
+                         f'<div style="flex-shrink:0;width:760px;transform:rotate(90deg);display:flex;justify-content:space-between;font-family:AGCn;font-style:italic;font-size:36px;color:#000;white-space:nowrap">'
+                         f'<span>{esc(a_)}</span><span>{esc(b_)}</span></div></div>')
     sec('caption')
     if card.get("credit_strip"):   # a credit printed in the black caption strip, right, before the number (Watto (V), VS16)
         parts.append(f'<div style="position:absolute;right:{1632 - 1240}px;top:{cy + 4}px;height:48px;line-height:48px;font-family:AGCn;font-style:italic;'
@@ -4227,6 +4338,8 @@ def build_html(card: dict) -> str:
     .dccopy .dctat{{font-size:{DC_COPY_TAT["size"]}px;letter-spacing:{DC_COPY_TAT["ls"]}px}}
     .dccopy .dctat .cr{{width:{DC_COPY_TAT["ring_w"]}px;height:{DC_COPY_TAT["ring_h"]}px;border-width:{DC_COPY_TAT["ring_b"]}px;font-size:{DC_COPY_TAT["ring_letter"]}px;line-height:{DC_COPY_TAT["ring_h"] - 2 * DC_COPY_TAT["ring_b"]}px;vertical-align:{DC_COPY_TAT["ring_va"]}px}}
     """
+    if re.fullmatch(r"#[0-9a-fA-F]{6}", str(card.get("caption_color") or "")):   # rev 117: the first slips of Virtual Set 11 (December 2005) print the margin line in yellow (#f5d04a)
+        css += f'\n    .cap, .num {{color:{card["caption_color"]}}}'
     if card.get("lang") == "ja":
         import lang_ja
         css += lang_ja.css(card, t)

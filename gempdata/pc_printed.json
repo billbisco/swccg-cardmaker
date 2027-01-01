@@ -1,6 +1,7 @@
 {
  "_doc": "What a Players Committee card of Virtual Sets 0-27 prints where the card data has other words: card id (\"_BACK\": the other side of a card that flips into a whole card) -> {\"game_text\" / \"lore\": the whole text as printed, or [[data, as printed], ...]}. Found by reading every portrait card's picture by program and comparing it word for word with the data; each difference read by eye (rev 111). adapter.pc_printed",
  "200_11": {"game_text": [["‘breaks cover’", "“breaks cover”"], ["> target’s ability", "> ability"]]},
+ "200_127": {"lore": "TIE/ln assigned to pilot DS-61-2. Has 27 ‘flames’ on cockpit, one for each Rebel kill. Control yoke has a holo of Mithel’s young son, Rejlii."},
  "200_20": {"game_text": [["may ▲ Darklighter Spin", "may ▲ one Darklighter Spin"]]},
  "200_43": {"game_text": [["both simultaneously; reshuffle. May not be suspended {alter}", "both simultaneously. May not be suspended. {alter}"]]},
  "200_44": {"game_text": [["if not able to otherwise", "if unable to otherwise"], ["(except Profundity)", "(except _Profundity_)"]]},

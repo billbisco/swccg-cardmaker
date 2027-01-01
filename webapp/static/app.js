@@ -74,6 +74,8 @@ function readForm() {
   // rev 116: the paint of another kind of card mixed into the frame, "red:cut" (paint_mix.py)
   { const p = fd.get("mix_paint"), w = fd.get("mix_shape"); const u = fd.get("mix_under") || ""; if (p) s.paint_mix = (p + ":" + (w || "") + ":" + u).replace(/:+$/, ""); else if (p !== null) delete s.paint_mix; }
   if (fd.get("shield_paint")) s.shield_paint = fd.get("shield_paint"); else delete s.shield_paint;
+  if (fd.get("frame_wear")) s.frame_wear = fd.get("frame_wear"); else delete s.frame_wear;   // rev 117
+  if (fd.get("caption_color")) s.caption_color = fd.get("caption_color"); else delete s.caption_color;
   delete s.mix_paint; delete s.mix_shape; delete s.mix_under;
   if (s.language === "en") delete s.language;   // rev 77: printing language (lang_ja.py); English is the default
   // maker's mark (swccg-guild/work#1306): " · swccg.com 2026" (+ " · ES") at the end of the legal line; off by default
@@ -266,6 +268,10 @@ function mixUI(s) {   // rev 116: paints and shapes of the card's side; kept whe
   $(".mixonly").hidden = !/Character|Effect|Interrupt|Weapon|Device|Star|Vehicle|Shield/.test(s.slip_type || "") || !!s.wide;
   $(".mixshape").style.visibility = p ? "visible" : "hidden";
   $(".mixshieldonly").hidden = !(side === "Light" && /Shield/.test(s.slip_type || ""));
+  { const el = form.elements.frame_wear, kin = [/Effect|Interrupt/, /Weapon|Device/, /Star|Vehicle|Capital/].find(k => k.test(s.slip_type || "") && !/Shield/.test(s.slip_type));
+    for (const o of el.options) o.hidden = !!o.value && !(kin && kin.test(o.textContent));
+    $(".wearonly").hidden = side !== "Light" || !kin; el.value = s.frame_wear || ""; }
+  form.elements.caption_color.value = s.caption_color || "";
   form.elements.shield_paint.value = s.shield_paint || "";
 }
 

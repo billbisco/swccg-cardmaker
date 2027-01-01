@@ -62,6 +62,9 @@ frame runs into the paint of the card underneath (Elegant Lightsaber lies on a r
   *Shield paint*: teal, or the blue of Virtual Sets 13 to 16.
 - **API:** `"paint_mix": "red:blade"` in the spec (paint, colon, shape; the shape may be left out; a third word, `"red:blade:interrupt"`, gives the margin the scratches of the card underneath), `"shield_paint": "blue"`.
   `GET /api/options` lists every paint and shape of each side under `paint_mix`.
+- **Scratches:** some slips of Virtual Sets 14 to 17 have the scratches of a sister frame, an Effect those of the Interrupt for example. Editor: *Scratches
+  of the frame* (Light cards); API: `"frame_wear": "interrupt"`, or `"interrupt:foot"` for the lower half only.
+- **Yellow margin line** of the first slips of Virtual Set 11: *Strip colour*, or `"caption_color": "#f5d04a"`.
 - To find the variation of a slip: which paint stands at the right edge beside the picture, and how far does it reach? `paint_mix.py` names a slip for
   every shape. Add a card's choice to `gempdata/paint_mix.json` (Virtual Blocks) or `cards/vsN/NN.json` (Original Virtual Sets).
 

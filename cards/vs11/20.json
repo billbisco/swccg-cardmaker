@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Keeping supply routes clear allows rapid distribution", "of resources to where they are most required."],
  "number": "20",
  "side": "Dark",
  "slip_type": "Effect",
