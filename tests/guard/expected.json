@@ -5,7 +5,7 @@
  "frame: another one": {"why": "Epic Events on the Objectives' measured plate with their own disc; The Falcon, Junkyard Garbage: six lines at full size, boxes and icons 124 px higher, as on the PC's card", "max": 24},
  "text moved: copyright": {"why": "the PC's legal line: its place depends on the wording and the kind of card (295 pictures); Epic Events on the Objectives' measured plate with their own disc", "max": 476},
  "text moved: destiny": {"why": "Epic Events on the Objectives' measured plate with their own disc", "max": 30},
- "line breaks: text": {"why": "Decipher's Epic Events in Decipher's text face and line breaks, as on the scans", "max": 5},
+ "line breaks: text": {"why": "Decipher's Epic Events in Decipher's text face and line breaks, as on the scans; lines follow the corrected words", "max": 60},
  "stroke: text": {"why": "Decipher's Epic Events in Decipher's text face and line breaks, as on the scans", "max": 12},
  "text moved: text": {"why": "Epic Events on the Objectives' measured plate with their own disc; The Falcon, Junkyard Garbage: six lines at full size, boxes and icons 124 px higher, as on the PC's card", "max": 17},
  "text moved: title": {"why": "Epic Events on the Objectives' measured plate with their own disc", "max": 30},
@@ -23,5 +23,6 @@
  "text larger: copyright": {"why": "Epic Events on the Objectives' measured plate with their own disc", "max": 18},
  "typeface: text": {"why": "Tracked Fleet: Supremacy in italics", "max": 1},
  "text smaller: text": {"why": "Attack Run: 53 px with its fifteen printed lines", "max": 1},
- "words: text": {"why": "3_115 and 5_129 worded as printed", "max": 2}
+ "words: text": {"why": "3_115 and 5_129 worded as printed; game texts read on the scan of the card", "max": 60},
+ "words: lore": {"why": "lore read on the scan of the card; misprints of the Reflections Gold playtest cards as printed", "max": 90}
 }

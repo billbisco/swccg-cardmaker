@@ -150,7 +150,7 @@
    "by 1 for both players."
   ],
   "lore": [
-   "Male Bith musician . Plays Fizz (Dorenian Beshniquel)",
+   "Male Bith musician. Plays Fizzz (Dorenian Beshniquel)",
    "in Figrin D’an’s band. Frustrated by sentients, especially",
    "humans, he prefers to work with droids."
   ]
@@ -534,8 +534,8 @@
    "You may retrieve 1 Force whenever you deploy a",
    "matching operative to the Subjugated planet. Your",
    "matching operatives on that planet are each forfeit",
-   "+2 and, when at the same site as an Imperial or AT-AT",
-   ", are each power +2. When you have at least one",
+   "+2 and, when at same site as an Imperial or AT-AT,",
+   "are each power +2. When you have at least one",
    "matching operative in a battle on the Subjugated",
    "planet, you may add one battle destiny.",
    "Flip this card if you do not occupy at least two",
@@ -571,7 +571,7 @@
    "While this side up, during your move phase, may use",
    "3 Force to take Luke into hand from a location you",
    "control (cards on Luke go to owner’s Used Pile). Luke’s",
-   "Jedi Test are suspended (not lost) whenever Luke",
+   "Jedi Tests are suspended (not lost) whenever Luke",
    "not on table. Luke may ignore location deployment",
    "restrictions. Opponent may not play Sense or Alter.",
    "Place out of play if you Force drain at Dagobah or if",
@@ -934,11 +934,11 @@
   "game_text_back": [
    "While this side up, your Force generation is +1 at each",
    "system you control with a smuggler. Opponent’s Force",
-   "generation at non-battleground locations is limited to 1. When",
+   "generation at non-battlegrounds is limited to 1. When",
    "you have two or more smugglers in a battle, add one",
    "battle destiny. Each of your smugglers is forfeit +2.",
    "Once during each turn, may play one interrupt from",
-   "Lost Pile as if from hand (then place that card out of play). Sense,",
+   "Lost Pile (then place that card out of play). Sense,",
    "Alter, and Keep Your Eyes Open may not be played.",
    "Flip this card if you do not occupy two battlegrounds",
    "(unless you have completed two Kessel Runs)."
@@ -1156,10 +1156,10 @@
    "Credits Will Do Fine."
   ],
   "game_text_back": [
-   "While this side up, your unique ( • ) Republic characters",
+   "While this side up, your unique (•) Republic characters",
    "are power +1 and forfeit +2. Aliens may not have",
    "their deploy cost modified and Imperials deploy +1 to",
-   "Tatooine sites. Whenever you draw battle destiny (unless canceled), may",
+   "Tatooine sites. Whenever you draw battle destiny, may",
    "retrieve 1 Force (Force retrieved in this way may be",
    "taken into hand.) While Queen’s Royal Starship at a",
    "planet system, once during each of opponent’s control",
@@ -2776,9 +2776,9 @@
  },
  "9_11": {
   "lore": [
-   "Self-taught marksman and *Scout* from a rural region",
+   "Self-taught marksman and scout from a rural region",
    "of Chandrila. Inspired by Mon Mothma to join the Alliance.",
-   "Newly recruited into Madine’s commandos as a field technician."
+   "Newly recruited into Madine’s commandos as field technician."
   ],
   "game_text": [
    "Adds 1 to each of his character weapon destiny",
@@ -4177,7 +4177,7 @@
    "Landspeed = 2. Allows your other scouts present",
    "at same exterior site to move with him (using",
    "landspeed = 2) for free. Adds 1 to immunity to",
-   "attrition of all your scouts present at same",
+   "attrition of all of your scouts present at same",
    "exterior site who have immunity."
   ]
  },
@@ -5200,7 +5200,7 @@
   ],
   "game_text": [
    "Adds 3 to power of anything he pilots. When",
-   "in a battle, may target one opponent’s character",
+   "in battle, may target one opponent’s character",
    "present. Draw destiny. Target ‘choked’ (lost) if",
    "destiny > ability. Immune to attrition < 5."
   ]
@@ -6756,7 +6756,7 @@
   "game_text": [
    "Deploys only on Endor. Power and forfeit +1 for",
    "each {light-force} icon at same Endor site. May deploy as",
-   "a ‘react’. May move as a ‘react’ (for free) to a",
+   "a ‘react.’ May move as a ‘react’ (for free) to a",
    "battle where you have a unique (•) Ewok."
   ]
  },
@@ -6802,7 +6802,7 @@
  "6_13": {
   "lore": [
    "Aggressive, serpent-like colonizers. Found on many",
-   "jungle and forest planets. Have poison stinger that they use",
+   "jungle and forest planets. Have a poison stinger that they use",
    "when defending themselves."
   ],
   "game_text": [
@@ -8371,9 +8371,9 @@
  },
  "1_172": {
   "lore": [
-   "Thug. *Smuggler*. Twisted ‘doctor’. Disfigured by",
+   "Thug. Smuggler. Twisted ‘doctor.’ Disfigured by",
    "blaster. Has death sentence in over 12 systems. Notorious",
-   "partner of Ponda Baba. Aliases: Dr. Cornelius and Rooboo."
+   "partner of Ponda Baba. Aliases: Dr. Cornelius and Roofoo."
   ],
   "game_text": [
    "The not-so-good doctor may immediately",
@@ -8967,7 +8967,7 @@
  },
  "6_115": {
   "lore": [
-   "Several different types if Nikto were sold to Jabba",
+   "Several different types of Nikto were sold to Jabba",
    "by slavers. Compete with Weequay to prove themselves the",
    "stronger species."
   ],
@@ -9487,7 +9487,7 @@
  },
  "6_131": {
   "lore": [
-   "To maintain religious practices, Weequay hunters",
+   "To maintain their religious practices, Weequay hunters",
    "capture banthas. The beasts are then sacrificed as part of a",
    "battle ceremony. Tusken Raiders tend not to appreciate this."
   ],
@@ -9514,7 +9514,7 @@
  },
  "6_134": {
   "lore": [
-   "Whipids originate from Toola in the Kaelta system, a",
+   "Whiphids originate from Toola in the Kaelta system, a",
    "planet extremely distant from its sun. Accustomed to hunting",
    "for prey in the near dark and the bitter cold."
   ],
@@ -9547,7 +9547,7 @@
   "game_text": [
    "Deploys only on Tatooine. Power +2 when",
    "defending a battle or when with another",
-   "Weequay in battle. Adds 3 to power of any skiff",
+   "Weequay in a battle. Adds 3 to power of any skiff",
    "he drives."
   ]
  },
@@ -9891,7 +9891,7 @@
  },
  "3_15": {
   "lore": [
-   "Programmed to pilot sublight tactical courses. R5 units",
+   "Programmed to plot sublight tactical courses. R5 units",
    "are in high demand for combat starships. R5-M2 helped plan",
    "evacuation routes from Echo Base. Owned by Shawn Valdez."
   ],
@@ -9920,7 +9920,7 @@
    "Deploys -2 on Endor. Adds 1 to attrition against",
    "opponent for each Ewok in battle at same site. If",
    "just lost from table during battle, may go to Used",
-   "Pile. At same and related sites, Cloud city icon, Jabba’s Palace icon, and Endor icon",
+   "Pile. At same and related sites, {set:cloudcity}, {set:jabbaspalace} and {set:endor}",
    "characters are immune to Bad Feeling Have I."
   ]
  },
@@ -10397,7 +10397,7 @@
  },
  "14_90": {
   "lore": [
-   "Security battle droid was assigned guard duty at",
+   "Security battle droid assigned to guard duty at",
    "Theed Palace. His shift can only be ended by a blaster shot."
   ],
   "game_text": [
@@ -11539,7 +11539,7 @@
  },
  "9_51": {
   "lore": [
-   "At the Battle of Endor, Rebel starships fought to",
+   "At the Battle of Endor, Rebel starfighters fought to",
    "defend key capital starships, such as the Redemption."
   ],
   "game_text": [
@@ -12055,7 +12055,7 @@
   "lore": [
    "AT-ATs are nearly impervious to infantry fire, but",
    "occasionally a blaster bolt hits between the plating. It’s one",
-   "shot in a million, but such odds are a familiar to the Rebellion."
+   "shot in a million, but such odds are familiar to the Rebellion."
   ],
   "game_text": [
    "Add X to one weapon destiny (before weapon",
@@ -12561,8 +12561,8 @@
   ],
   "game_text": [
    "During your control phase, use 1 Force to move any",
-   "one of your {set:cloudcity} icon characters of ability > 1 to any {set:jabbaspalace} icon",
-   "location where you have presence. If moving to",
+   "one of your {set:cloudcity} characters of ability > 1 to any",
+   "{set:jabbaspalace} location where you have presence. If moving to",
    "any Jabba’s Palace site, this movement is free and",
    "you do not need presence."
   ]
@@ -16975,7 +16975,7 @@
    "Deploy at outermost marker. All characters present",
    "at same exterior site are missing. Each turn, during",
    "your control phase, storm moves to next marker,",
-   "reversing direction at innermost marker. Mobile",
+   "reversing direction if at innermost marker. Mobile",
    "Effect lost when moved beyond outermost marker."
   ]
  },
@@ -17174,7 +17174,7 @@
    "can quickly escalate supply delays."
   ],
   "game_text": [
-   "Use 3 Force to deploy on opponent’s side of",
+   "Use 3 Force to deploy on opponent’s side of the",
    "table. All opponent’s TIEs are deploy +1."
   ]
  },
@@ -17477,7 +17477,7 @@
   "game_text": [
    "Deploy on your side of table. Once per turn, you may",
    "cancel a Force drain by placing here from hand any",
-   "non-unique starfighter. Starfighters may deploy",
+   "non-unique starfighter. Starfighters may deploy from",
    "here as if from hand (if Effect canceled by opponent,",
    "any starfighters here may immediately deploy for free)."
   ]
@@ -18376,7 +18376,7 @@
   ],
   "game_text": [
    "Deploy on your Blockade Flagship (may not deploy",
-   "on a site). Whenever you initiate a battle at a related",
+   "on a site). Whenever you initiate battle at a related",
    "planet site where you have a battle droid, you may",
    "activate 2 Force or retrieve 1 Force."
   ]
@@ -19031,7 +19031,7 @@
    "Deploy on an interior site that has a Scomp link.",
    "While you occupy this site, once per battle you may",
    "deploy a non-unique Imperial starship as a ‘react’",
-   "(for free if starfighter) to the related system from",
+   "(for free if a starfighter) to the related system from",
    "Reserve Deck; reshuffle. (Immune to Alter.)"
   ]
  },
@@ -20968,7 +20968,7 @@
    "Use 2 Force to deploy on your Ewok (free on Ewok",
    "Spearman). Adds 1 to power. May target a character",
    "or creature using 1 Force. Both players draw destiny.",
-   "Target’s power or ferocity for remainder of turn = 0",
+   "Target’s power or ferocity = 0 for remainder of turn",
    "if your destiny + Ewok’s power > opponent’s destiny."
   ]
  },
@@ -21166,7 +21166,7 @@
  },
  "6_89": {
   "lore": [
-   "Easily obtained by the Rebellion. Many are copies of the",
+   "Easily obtained by the Rebellion. Many are copies of",
    "BlasTech DL-18 design. Plentiful on Tatooine. Used for",
    "suppressive fire."
   ],
@@ -21628,7 +21628,7 @@
  },
  "6_175": {
   "lore": [
-   "Originally at area-effect weapon. Modified by Dengar",
+   "Originally an area-effect weapon. Modified by Dengar",
    "to concentrate on one target. Induces an extended period",
    "of unconsciousness."
   ],
@@ -22050,7 +22050,7 @@
   "game_text": [
    "Deploy on a bomber: When present during a Force",
    "drain, may target a related interior site. Draw destiny.",
-   "Site ‘collapsed’ if destiny > 4. OR May fire in a Bombing",
+   "Site ‘collapsed’ if destiny > 4. OR May fire in Bombing",
    "Run battle. Draw destiny. All characters, starships and",
    "vehicles with that destiny number at same site are lost."
   ]
@@ -22135,7 +22135,7 @@
  "6_179": {
   "lore": [
    "Strictly regulated. Dangerously unstable. Explosive",
-   "baradium core. Class-A type has blast radius of 20 meters.",
+   "baradium core. Class-A type has a blast radius of 20 meters.",
    "Can be programmed with a very sensitive deadman’s switch."
   ],
   "game_text": [
@@ -23929,7 +23929,7 @@
    "prisoner activity. Modified for Bossk’s Trandoshan physiology."
   ],
   "game_text": [
-   "May add 1 pilot (must be smuggler or bounty",
+   "May add 1 pilot (must be a smuggler or bounty",
    "hunter), 6 passengers and 1 vehicle. Immune to",
    "attrition < 4 if Bossk piloting. Deploys and moves",
    "like a starfighter. Has ship-docking capability."
@@ -24399,7 +24399,7 @@
  "1_304": {
   "lore": [
    "TIE or Twin Ion Engine. TIE/ln model is Empire’s most",
-   "common fighter. Quick and maneuverable. Solar-panel wings",
+   "common fighter. Quick and maneuverable. Solar panel wings",
    "supplement power generator. Built by Sienar Fleet Systems."
   ],
   "game_text": [
@@ -25148,7 +25148,7 @@
  },
  "8_174": {
   "lore": [
-   "*Enclosed*. Assigned to the task of searching for potential",
+   "Enclosed. Assigned the task of searching for potential",
    "Rebel traps. Modified to help cover more territory to",
    "accomplish this task."
   ],
