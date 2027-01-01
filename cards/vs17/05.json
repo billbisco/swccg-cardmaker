@@ -3,6 +3,7 @@
  "number": "05",
  "virtual_set": 17,
  "side": "Light",
+ "paint_mix": "red:blade:interrupt",
  "slip_type": "Character Weapon",
  "card_type": "CHARACTER WEAPON",
  "title": "Elegant Lightsaber",

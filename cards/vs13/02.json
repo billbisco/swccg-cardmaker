@@ -1,6 +1,7 @@
 {
  "number": "02",
  "side": "Light",
+ "shield_paint": "blue",
  "slip_type": "Defensive Shield",
  "card_type": "DEFENSIVE SHIELD",
  "title": "Chasm",
