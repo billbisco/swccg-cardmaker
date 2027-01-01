@@ -263,7 +263,9 @@
   "gametext": "Save all characters, weapons, and devices aboard any just-lost capital starship. Relocate them to any planet site.",
   "_page": "Escape Pod",
   "_image": "Premiere-L-escapepod-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Capital starships have emergency escape pods. Equipped with food, water, flares, medpacs, hunting blaster and tracking beacon. (R2-D2 deactivated this one's beacon).",
+  "_scan": "Premiere-L-escapepod-hires.webp"
  },
  "1_81": {
   "gametext": "If any pilot (or permanent pilot) is defending a battle alone at a system, add one battle destiny. OR If Luke is defending a battle alone at a system, add 1 to power and add one battle destiny.",
@@ -331,7 +333,7 @@
   "_label": "printed"
  },
  "1_106": {
-  "gametext": "If opponent outnumbers you in total characters and starships on table, use 1 Force to draw destiny. That number of Rebel Troopers and/or Y-Wings, may be retrieved from Lost Pile.",
+  "gametext": "If opponent outnumbers you in total characters and starships on table, use 1 Force to draw destiny. That number of Rebel Troopers and/or Y-wings may be retrieved from Lost Pile.",
   "_page": "Rebel Reinforcements",
   "_scan": "Premiere-L-rebelreinforcements-hires.webp"
  },
@@ -496,7 +498,9 @@
   "gametext": "The not-so-good doctor may immediately 'operate' on any hit or Disarmed character at same site. 'Patient' is immediately lost. Adds 2 to power of any starship he pilots.",
   "_page": "Dr. Evazan",
   "_image": "Premiere-D-drevazan-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Version 2.0)"
+  "_label": "Decipher final (Glossary Version 2.0)",
+  "lore": "Thug. Smuggler. Twisted 'doctor.' Disfigured by blaster. Has death sentence in over 12 systems. Notorious partner of Ponda Baba. Aliases: Dr. Cornelius and Roofoo.",
+  "_scan": "Premiere-D-drevazan-hires.webp"
  },
  "1_173": {
   "gametext": "Adds 3 to power of any starship he pilots. On Black 2, also adds 1 to maneuver and may draw one battle destiny if not able to otherwise.",
@@ -566,7 +570,7 @@
   "_page": "M'iiyoom Onith",
   "_image": "Premiere-D-miiyoomonith-decipher-archive.gif",
   "_label": "printed",
-  "lore": "Female H'nemthe, a species whose females ritually kill their mates. Stranded on Tatooine due to questionable passage tax. Razor-sharp tongue. M'iiyoom means, 'nightlily'.",
+  "lore": "Female H'nemthe, a species whose females ritually kill their mates. Stranded on Tatooine due to questionable passage tax. Razor-sharp tongue. M'iiyoom means, 'nightlily.'",
   "_scan": "Premiere-D-miiyoomonith-hires.webp"
  },
  "1_188": {
@@ -752,7 +756,9 @@
   "gametext": "Unless Tarkin is aboard, save all characters, weapons and devices aboard any just-lost capital starship. Relocate them to any one planet site or to one of your capital starships.",
   "_page": "Evacuate?",
   "_image": "Premiere-D-evacuate-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Escape pods are on many starships allowing those in peril to flee, an act considered cowardly by Imperial officers. 'We've analyzed their attack, sir, and there is a danger...'",
+  "_scan": "Premiere-D-evacuate-hires.webp"
  },
  "1_247": {
   "gametext": "Strikes at Dune Sea, Jundland Wastes, Beggar's Canyon, Lars' Moisture Farm, Jawa Camp, or Mos Eisley. Target one opponent's character at that site. Draw destiny. Target lost if destiny > ability.",
@@ -1845,10 +1851,11 @@
   "_scan": "Hoth-L-r2sensorarray-hires.webp"
  },
  "3_32": {
-  "gametext": "Use 4 Force to deploy on your side of table. A non-droid character you just lost may be placed here instead of Lost Pile. Holds 1 'patient' at a time. During your deploy phase, may use X Force to bring 'patient' to hand, where X = deploy cost of 'patient'.",
+  "gametext": "Use 4 Force to deploy on your side of table. A non-droid character you just lost may be placed here instead of Lost Pile. Holds 1 'patient' at a time. During your deploy phase, may use X Force to bring 'patient' to hand, where X = deploy cost of 'patient.'",
   "_page": "Bacta Tank",
   "_image": "Hoth-L-bactatank-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "_scan": "Hoth-L-bactatank-hires.webp"
  },
  "3_33": {
   "gametext": "If you have a character with a weapon at same site as any creature (except Space Slug), deploy on that creature during any deploy phase. Creature is Disarmed (each time ferocity is calculated, draw destiny, subtract that amount). (Immune to Control.)",
@@ -1954,7 +1961,9 @@
   "gametext": "Use 2 Force to deploy on any warrior. May 'throw' at same or adjacent site. Draw destiny. All characters, weapons and devices with that destiny number at that site are lost. (Only your warrior is lost if destiny = 0.) Concussion Grenade also lost.",
   "_page": "Concussion Grenade",
   "_image": "Hoth-L-concussiongrenade-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Version 2.0)"
+  "_label": "Decipher final (Glossary Version 2.0)",
+  "lore": "Mier-Lang V-59 grenade. Blows stuff up.",
+  "_scan": "Hoth-L-concussiongrenade-hires.webp"
  },
  "3_74": {
   "gametext": "Use 2 Force to deploy on any T-47. May target using 1 Force. Draw destiny. Character hit if destiny -1 > ability. Vehicle hit if destiny +2 > armor or maneuver.",
@@ -2096,7 +2105,7 @@
   "_label": "Decipher final (Glossary Version 2.0)"
  },
  "3_110": {
-  "lore": "'Excuse me sir, might I in--'",
+  "lore": "'Excuse me sir, might I in–'",
   "_page": "Silence Is Golden",
   "_scan": "Hoth-D-silenceisgolden-hires.webp"
  },
@@ -2319,7 +2328,8 @@
  "4_27": {
   "lore": "'You said you wanted to be around when I made a mistake; well, this could be it, sweetheart.'",
   "_page": "Never Tell Me The Odds",
-  "_scan": "Dagobah-L-nevertellmetheodds-hires.webp"
+  "_scan": "Dagobah-L-nevertellmetheodds-hires.webp",
+  "gametext": "Insert in opponent's Reserve Deck. When Effect reaches top it is lost, and up to the three lowest destiny numbers of each player's characters on table are totaled. Player with lower total loses Force equal to the difference. (Immune to Alter.)"
  },
  "4_29": {
   "gametext": "Use 4 Force to deploy at any site if opponent is generating at least 3 Force more than you. At that site, adjacent sites and same site as Obi-Wan, players activate Force only if they have presence.",
@@ -2629,11 +2639,11 @@
   "_scan": "Dagobah-D-defensivefire-hires.webp"
  },
  "4_142": {
-  "gametext": "During your control phase, glance at opponent's hand and target one non-Interrupt card you find there that has a deploy cost < total number of [Light Side Force] icons on table. Opponent must deploy target by the end of your next turn, or it is lost.",
+  "gametext": "During your control phase, glance at opponent's hand and target one non-Interrupt card you find there that has a deploy cost < total number of [Dark Side Force] icons on table. Opponent must deploy target by the end of your next turn, or it is lost.",
   "_page": "Frustration",
   "_image": "Dagobah-D-frustration-decipher-archive.gif",
   "_label": "printed",
-  "_1306": "[Light Side Force] icon as printed (swccg-guild/work#1306)"
+  "_scan": "Dagobah-D-frustration-decipher-card.png"
  },
  "4_143": {
   "gametext": "USED: Cancel Transmission Terminated. LOST: Search your Used Pile and take one Imperial or Visage Of The Emperor into hand. Shuffle, cut and replace.",
@@ -2676,7 +2686,8 @@
  "4_168": {
   "lore": "Controlled by state-of-the-art voice-activated X10-D computers. Internal sensors and security systems monitor prisoner activity. Modified for Bossk's Trandoshan physiology.",
   "_page": "Hound's Tooth",
-  "_scan": "Dagobah-D-houndstooth-hires.webp"
+  "_scan": "Dagobah-D-houndstooth-hires.webp",
+  "gametext": "May add 1 pilot (must be a smuggler or bounty hunter), 6 passengers and 1 vehicle. Immune to attrition < 4 if Bossk piloting. Deploys and moves like a starfighter. Has ship-docking capability."
  },
  "4_169": {
   "gametext": "May add 1 pilot (must be a smuggler or bounty hunter) and 2 passengers. Maneuver +3 and immune to attrition < 3 if IG-88 piloting. Ion Cannon may deploy here.",
@@ -3200,7 +3211,7 @@
   "_scan": "CC-D-cloudcityincinerator-hires.webp"
  },
  "5_173": {
-  "gametext": "Dark: During your move phase, you may move free between here and any Cloud City site. Light: If you control, Force drain +1 here.",
+  "gametext": "Dark: During your move phase, you may move free between here and any Cloud CIty site. Light: If you control, Force drain +1 here.",
   "_page": "Cloud City: Upper Plaza Corridor (Dark)",
   "_scan": "CC-D-cloudcityupperplazacorridor-hires.webp"
  },
@@ -3260,7 +3271,9 @@
   "gametext": "Adds 2 to power of any starship she pilots. Adds 2 to deploy cost of each opponent's male Imperial when that Imperial is deploying to same or adjacent site.",
   "_page": "H'nemthe",
   "_image": "JabbasPalace-L-hnemthe-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Version 2.0)"
+  "_label": "Decipher final (Glossary Version 2.0)",
+  "lore": "Starfaring explorers, H'nemthe have a reputation for being sly and unforgiving. Many abandoned their homeworld after the Empire invaded. The females ritually kill their mates.",
+  "_scan": "JP-L-hnemthe-hires.webp"
  },
  "6_22": {
   "lore": "Jawa leader. Seeking to peacefully settle a long-standing disagreement with his rival, Wittin. Wants Jabba to mediate their talks.",
@@ -3304,12 +3317,14 @@
  "6_36": {
   "gametext": "Deploys only on Tatooine. Jawa weapons deploy free on R'kik; when firing one, may add up to 3 to total weapon destiny just drawn. When he is playing Dune Sea Sabacc and wins, he wins double.",
   "_page": "R'kik D'nec, Hero Of The Dune Sea",
-  "_scan": "JP-L-rkikdnecheroofthedunesea-hires.webp"
+  "_scan": "JP-L-rkikdnecheroofthedunesea-hires.webp",
+  "lore": "A tribe of Tusken Raiders, a herd of angry banthas, a raging krayt dragon and R'kik. Minutes later, the Jawa emerged from the Dune Sea, a bantha tusk over his shoulder."
  },
  "6_40": {
   "gametext": "Subtracts 2 from forfeit of each opponent's pilot at same site. Prevents characters from moving to or from same or adjacent site using Elis Helrot or Nabrun Leids.",
   "_page": "Sic-Six",
-  "_scan": "JP-L-sicsix-hires.webp"
+  "_scan": "JP-L-sicsix-hires.webp",
+  "lore": "Gifted engineers, Sic-Six believe their technology is superior. Have a poison stinger. Spin vast and intricate webs which create a hazard for landing starships. Avoided by pilots."
  },
  "6_41": {
   "gametext": "May deploy as a 'react'. Power +2 under 'nighttime conditions'. When at a site, if opponent cancels Nightfall on the related system, causes Effect to go to Used Pile and may retrieve 2 Force.",
@@ -3388,7 +3403,8 @@
  "6_72": {
   "gametext": "Once per game, target one non-unique character on table. Draw destiny. If destiny < X, retrieve X Force, where X = the number of copies of that card you have on table. (Immune to Sense.) OR Search your Reserve Deck and take a non-unique alien into hand; reshuffle.",
   "_page": "Nar Shaddaa Wind Chimes",
-  "_scan": "JP-L-narshaddaawindchimes-hires.webp"
+  "_scan": "JP-L-narshaddaawindchimes-hires.webp",
+  "lore": "One of the few possessions Jabba brought with him from Nar Shaddaa, the smuggler's moon orbiting Nal Hutta. A symbol of renewal in Hutt society."
  },
  "6_74": {
   "gametext": "During a battle or attack, place out of play one non-droid character, creature or creature vehicle from your Lost Pile. Add its destiny number to your total power. OR Search your Reserve Deck, take Fallen Portal or Blast The Door, Kid! into hand and reshuffle.",
@@ -3427,7 +3443,9 @@
   "gametext": "Use 1 Force to deploy on any alien warrior (free if on Tatooine). May target for free. Draw destiny. Character is forfeit -2 for remainder of turn if destiny +2 > ability.",
   "_page": "Mos Eisley Blaster",
   "_image": "JabbasPalace-L-moseisleyblaster-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Easily obtained by the Rebellion. Many are copies of BlasTech DL-18 design. Plentiful on Tatooine. Used for suppressive fire.",
+  "_scan": "JP-L-moseisleyblaster-hires.webp"
  },
  "6_90": {
   "gametext": "Use 3 Force to deploy on any alien warrior. Adds 1 to power. May target using 1 Force. Both players draw destiny. Target immediately excluded from battle if warrior's power + your destiny > target's power + opponent's destiny.",
@@ -3526,7 +3544,8 @@
  "6_112": {
   "gametext": "Deploys only on Tatooine. Power +2 when with Barada or when defending a battle at a Jabba's Palace site. During a battle at same site, may forfeit a transport vehicle present to satisfy all remaining battle damage and attrition against you.",
   "_page": "Klaatu",
-  "_scan": "JP-D-klaatu-hires.webp"
+  "_scan": "JP-D-klaatu-hires.webp",
+  "lore": "Kadas'sa'Nikto. Barada's main assistant. In charge of repairing Jabba's skiffs. Gambler. Always tries to make it back to the palace to watch the rancor get fed."
  },
  "6_116": {
   "gametext": "Power +3 when present with your musician. When present at start of a battle, may cause one opponent's character of ability < X to move away for free (or that character is immediately lost), where X = the number of your musicians present.",
@@ -3567,12 +3586,14 @@
  "6_130": {
   "gametext": "Deploys only on Tatooine. Deploy -1 to same site as any Weequay. When at same site as any Weequay (except Weequay Guards), may draw one battle destiny if not able to otherwise.",
   "_page": "Weequay Guard",
-  "_scan": "JP-D-weequayguard-hires.webp"
+  "_scan": "JP-D-weequayguard-hires.webp",
+  "lore": "Weequay are extremely fierce warriors. Species name means, “follower of Quay.” Very religious. Communicate through pheromones. Smell really bad."
  },
  "6_131": {
   "gametext": "Deploys only on Tatooine. When present at start of battle, may sacrifice (lose) one of your banthas present; adds 2 to power of each Weequay there for remainder of turn. (May not sacrifice if Tusken Raiders present outnumber Weequay present.)",
   "_page": "Weequay Hunter",
-  "_scan": "JP-D-weequayhunter-hires.webp"
+  "_scan": "JP-D-weequayhunter-hires.webp",
+  "lore": "To maintain their religious practices, Weequay hunters capture banthas. The beasts are then sacrificed as part of a battle ceremony. Tusken Raiders tend not to appreciate this."
  },
  "6_132": {
   "gametext": "Deploys only on Tatooine. May fire one weapon during your control phase (at double use of the Force). May use 2 Force to 'assassinate' any character 'hit' by Weequay Marksman (victim is immediately lost).",
@@ -3583,14 +3604,15 @@
   "_1306": "lore/stat read off the printed face (swccg-guild/work#1306)"
  },
  "6_133": {
-  "gametext": "Deploys only on Tatooine. Power +2 when defending a battle or when with another Weequay in battle. Adds 3 to power of any skiff he drives.",
+  "gametext": "Deploys only on Tatooine. Power +2 when defending a battle or when with another Weequay in a battle. Adds 3 to power of any skiff he drives.",
   "_page": "Weequay Skiff Master",
   "_scan": "JP-D-weequayskiffmaster-hires.webp"
  },
  "6_134": {
-  "gametext": "Power +2 on Hoth. Forfeit +2 under nighttime conditions. When at a site, if opponent cancels Sunsdown on the related system, causes Effect to go to Used Pile and may retrieve 2 Force.",
+  "gametext": "Power +2 on Hoth. Forfeit +2 under “nighttime conditions.” When at a site, if opponent cancels Sunsdown on the related system, causes Effect to go to Used Pile and may retrieve 2 Force.",
   "_page": "Whiphid",
-  "_scan": "JP-D-whiphid-hires.webp"
+  "_scan": "JP-D-whiphid-hires.webp",
+  "lore": "Whiphids originate from Toola in the Kaelta system, a planet extremely distant from its sun. Accustomed to hunting for prey in the near dark and the bitter cold."
  },
  "6_135": {
   "gametext": "Deploys only on Tatooine. Your Jawa Pack is not unique (•), is doubled, deploys free (or for 6 Force from each player) and cumulatively affects your Jawas' forfeit. While at Audience Chamber or Jawa Camp, all your other Jawas are power +2.",
@@ -3750,7 +3772,9 @@
   "gametext": "Use 2 Force to deploy on Dengar, 5 on any other bounty hunter. May target a non-droid character using 3 Force. Draw destiny. Character immediately captured if destiny +3 > ability.",
   "_page": "Dengar's Modified Riot Gun",
   "_image": "JP-D-dengarsmodifiedriotgun-decipher-archive.gif",
-  "_label": "Decipher final (Glossary Version 2.0)"
+  "_label": "Decipher final (Glossary Version 2.0)",
+  "lore": "Originally an area-effect weapon. Modified by Dengar to concentrate on one target. Induces an extended period of unconsciousness.",
+  "_scan": "JP-D-dengarsmodifiedriotgun-hires.webp"
  },
  "6_176": {
   "gametext": "Use 4 Force to deploy on Jabba's Sail Barge or a sandcrawler; it is power +3 and immune to attrition < 5. Your warrior present, if aboard, may target using 2 Force. Draw destiny. Vehicle hit if destiny +2 > armor or maneuver.",
@@ -3773,7 +3797,8 @@
  "6_179": {
   "gametext": "Use 3 Force to deploy on any bounty hunter. When collecting a bounty, adds 3 to Force retrieved. Also, may 'detonate' at same site. Draw three destiny. All cards (except Effects) with any of those destiny numbers at that site are lost. Thermal Detonator also lost.",
   "_page": "Thermal Detonator",
-  "_scan": "JP-D-thermaldetonator-hires.webp"
+  "_scan": "JP-D-thermaldetonator-hires.webp",
+  "lore": "Strictly regulated. Dangerously unstable. Explosive baradium core. Class-A type has a blast radius of 20 meters. Can be programmed with a very sensitive deadman's switch."
  },
  "6_180": {
   "gametext": "Use 3 Force to deploy on any alien warrior. Adds 1 to power. May target using 1 Force. Both players draw destiny. Target immediately excluded from battle if warrior's power + your destiny > target's power + opponent's destiny.",
@@ -3880,7 +3905,7 @@
   "_label": "printed"
  },
  "7_73": {
-  "gametext": "Deploy on your side of table. Once per turn, you may cancel a Force drain by placing here from hand any non-unique starfighter. Starfighters may deploy here as if from hand (if Effect canceled by opponent, any starfighters here may immediately deploy for free).",
+  "gametext": "Deploy on your side of table. Once per turn, you may cancel a Force drain by placing here from hand any non-unique starfighter. Starfighters may deploy from here as if from hand (if Effect canceled by opponent, any starfighters here may immediately deploy for free).",
   "_page": "Rebel Fleet",
   "_scan": "SE-L-rebelfleet-hires.webp"
  },
@@ -3895,7 +3920,7 @@
   "_scan": "SE-L-tatooinecelebration-hires.webp"
  },
  "7_79": {
-  "gametext": "Deploy on your side of table. While no Rebels are at any Jabba's Palace sites, at all such sites: Imperials are deploy +2, Bo Shuda may not be canceled, Expand the Empire is canceled and your non-unique aliens are each forfeit +1. (Immune to Alter.)",
+  "gametext": "Deploy on your side of table. While no Rebels are at any Jabba's Palace sites, at all such sites: Imperials are deploy +2, Bo Shuda may not be canceled, Expand The Empire is canceled and your non-unique aliens are each forfeit +1. (Immune to Alter.)",
   "_page": "Uh-oh!",
   "_scan": "SE-L-uhoh-hires.webp"
  },
@@ -3975,9 +4000,10 @@
   "_scan": "SE-L-swamp-hires.webp"
  },
  "7_135": {
-  "gametext": "Dantooine Base Operations: Deploy Dantooine system. {While} this side up, once during each of your deploy phases, may deploy from Reserve Deck to Dantooine one _site_ or non-unique Rebel; reshuffle. At Dantooine locations, each Imperial is deploy +2. {Flip} this card if Rebels control at least three Dantooine sites and opponent controls no Dantooine locations. {Place} out of play if Dantooine is “blown away.” More Dangerous Than You Realize: {While} this side up, opponent's Force drains are -1. At Dantooine locations, each Imperial is deploy +2. Your squadrons may deploy to Dantooine (deploy cost = squadron's power -3), are immune to attrition < 4 and may draw one battle destiny if not able to otherwise. Your Force drains are +1 at systems where you have a squadron present. {Flip} this card if opponent controls at least two Dantooine locations. {Place} out of play if Dantooine is “blown away.”",
+  "gametext": "Dantooine Base Operations: Deploy Dantooine system. {While} this side up, once during each of your deploy phases, may deploy from Reserve Deck to Dantooine one site or non-unique Rebel; reshuffle. At Dantooine locations, each Imperial is deploy +2. {Flip} this card if Rebels control at least three Dantooine sites and opponent controls no Dantooine locations. {Place} out of play if Dantooine is “blown away.” More Dangerous Than You Realize: {While} this side up, opponent's Force drains are -1. At Dantooine locations, each Imperial is deploy +2. Your squadrons may deploy to Dantooine (deploy cost = squadron's power -3), are immune to attrition < 4 and may draw one battle destiny if not able to otherwise. Your Force drains are +1 at systems where you have a squadron present. {Flip} this card if opponent controls at least two Dantooine locations. {Place} out of play if Dantooine is “blown away.”",
   "_label": "read off the printed face (PRINTED_SEEN)",
-  "_page": "Dantooine Base Operations / More Dangerous Than You Realize"
+  "_page": "Dantooine Base Operations / More Dangerous Than You Realize",
+  "_scan": "SE-L-dantooinebaseoperations-hires.webp"
  },
  "7_136": {
   "gametext": "Hidden Base: Deploy Rendezvous Point. Place a planet system (with a parsec number from 1 to 8) from Reserve Deck face down on your side of table (not in play); that card indicates the planet where your “Hidden Base” is located. {While} this side up, once during each of your deploy phases, may deploy one system from Reserve Deck; reshuffle. Opponent loses no more than 1 Force from each of your Force drains at systems and sectors. {Flip} this card any time after the system matching your “Hidden Base” indicator has been deployed. Systems Will Slip Through Your Fingers: {While} this side up, to draw a card from Force Pile, opponent must first use 1 Force. For each battleground system you control, you may cancel one opponent's Force drain (limit twice per turn). You may not deploy any systems. At each system opponent occupies during any draw phase, opponent may 'probe' there by placing one card from hand face down beneath that system. {Place} out of play if “Hidden Base” system is 'probed;' Dark Side places 'probe' cards in Used Pile (and may retrieve 1 Force for each Probe Droid used to 'probe').",
@@ -4345,7 +4371,9 @@
   "gametext": "When firing a character weapon, adds 1 to each weapon destiny draw. When Janse fires an A280 Sharpshooter Rifle at a character at an adjacent site and is using Sorry About The Mess, it is a Used Interrupt.",
   "_page": "Corporal Janse",
   "_image": "Endor-L-corporaljanse-decipher-archive.gif",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Sharpshooter from Ukio. Recently joined the Alliance. Former BlasTech employee who evaluated new weapon designs. Served as a scout on hunting expeditions.",
+  "_scan": "Endor-L-corporaljanse-hires.webp"
  },
  "8_7": {
   "gametext": "When present at an exterior battleground site with your other scout, adds 2 (or 1 if Goo Nee Tay on table) to deploy cost of opponent's characters, vehicles and starships to same site.",
@@ -4366,7 +4394,8 @@
  "8_31": {
   "lore": "Against his programming to impersonate a deity. Worshiped by the Ewoks. 'Aaaahhhhh-uuuuhhhhh. Aaaahhhhh-uuuuhhhhh. Aaaahhhhh-uuuuhhhhh.'",
   "_page": "Threepio (Endor)",
-  "_scan": "Endor-L-threepio-hires.webp"
+  "_scan": "Endor-L-threepio-hires.webp",
+  "gametext": "Deploys -2 on Endor. Adds 1 to attrition against opponent for each Ewok in battle at same site. If just lost from table during battle, may go to Used Pile. At same and related sites, [Cloud City], [Jabba's Palace] and [Endor] characters are immune to Bad Feeling Have I."
  },
  "8_43": {
   "gametext": "Deploy on Bunker. During your control phase, if you control Bunker with a Rebel, attempt to 'blow away' Bunker as follows: Charges! Come On, Come On!: Draw two destiny. Add 3 to total for each Explosive Charge on Bunker. Move! Move! Move!: If total destiny > 12, your characters here may relocate to Back Door for free, Bunker and Landing Platform (if on table) are 'blown away,' opponent loses 8 Force and this card is lost.",
@@ -4512,7 +4541,8 @@
  "9_13": {
   "gametext": "Deploys -2 aboard Falcon. Adds 3 to power of anything he pilots. When piloting a freighter, adds 1 to maneuver and draws one battle destiny if not able to otherwise. When he attempts to 'blow away' Death Star II, adds 2 to total.",
   "_page": "General Calrissian",
-  "_scan": "DS2-L-generalcalrissian-hires.webp"
+  "_scan": "DS2-L-generalcalrissian-hires.webp",
+  "lore": "Leader. Gambler. Fair pilot. Lando was given the rank of general for 'a little maneuver' at the Battle of Taanab. Willing to lead Rebel starfighters in a crazy attack."
  },
  "9_14": {
   "gametext": "Deploys -2 aboard your Star Cruiser or to same location as your admiral. Adds 1 to power of anything he pilots. Adds 1 to power and forfeit of each of your A-wings at same and related locations.",
@@ -4805,7 +4835,8 @@
  "9_152": {
   "lore": "Patrol ship. Modified for optimal crisis response time. Veteran crew experienced at monitoring shipping lanes and Imperial port traffic.",
   "_page": "Accuser",
-  "_scan": "DS2-D-accuser-hires.webp"
+  "_scan": "DS2-D-accuser-hires.webp",
+  "gametext": "May deploy -3 as a 'react.' May add 6 pilots, 8 passengers, 2 vehicles and 4 TIEs. Has ship-docking capability. Permanent pilot provides ability of 1."
  },
  "9_156": {
   "gametext": "May add 1 pilot and 4 passengers. Permanent pilot provides ability of 2. Emperor deploys for free aboard. While Emperor aboard, immune to attrition and adds one battle destiny.",
@@ -5228,7 +5259,7 @@
   "_scan": "Ref3-L-nabootheedpalacegeneratorcore-hires.webp"
  },
  "13_37": {
-  "gametext": "Plays on table. At each opponent's • site, your Rebels are each deploy -2 and your Force generation is +1.",
+  "gametext": "Plays on table. At each opponent's <> site, your Rebels are each deploy -2 and your Force generation is +1.",
   "_page": "Ounee Ta (Reflections III)",
   "_scan": "Ref3-L-ouneeta-hires.webp"
  },
@@ -5385,13 +5416,16 @@
  "14_65": {
   "gametext": "Deploy on your Gungan. May target a character for free. Draw destiny. If destiny > defense value, character is power -4 for remainder of turn. At the end of a battle here, may place this electropole on top of Reserve Deck.",
   "_page": "Electropole",
-  "_scan": "Theed-L-electropole-hires.webp"
+  "_scan": "Theed-L-electropole-hires.webp",
+  "lore": "Gungan weapon that is very similar to the force pike. Used to control crowds, wild animals, and the occasional battle droid."
  },
  "14_66": {
   "gametext": "Use 1 Force to deploy on your N-1 starfighter. May target a starship using 1 Force. Draw destiny. Target hit if destiny > defense value. While on Bravo Fighter and you are attempting to 'blow away' Blockade Flagship, adds 2 to your total.",
-  "_page": "Proton Torpedoes",
+  "_page": "Proton Torpedoes (Theed Palace)",
   "_image": "Theed-L-protontorpedoes-printed-scan.png",
-  "_label": "printed"
+  "_label": "printed",
+  "lore": "Mainstay weapon of Naboo Defense Fighters, Anakin Skywalker used them to surprising effect, as soon as he found the trigger.",
+  "_scan": "Theed-L-protontorpedoes-hires.webp"
  },
  "14_69": {
   "gametext": "While at Theed Palace Hallway, opponent's characters may not move from here. Once per game may take Halt! into hand from Reserve Deck; reshuffle.",
@@ -5544,12 +5578,12 @@
   "_scan": "EP-L-hanwithheavyblasterpistol-hires.webp"
  },
  "109_4": {
-  "gametext": "Quiet Mining Colony: Deploy Bespin system and one Cloud City battleground site. {While} this side up, once during each of your deploy phases, may use 1 Force to deploy a site (or cloud sector) to Bespin from your Reserve Deck; reshuffle. Opponent loses no more than 1 Force from each of your Force drains at Bespin locations. {Flip} this card if opponent controls no Bespin locations and you control Bespin: Cloud City and at least two Cloud City sites (one if Lando or Lobot on Cloud City). {Place} out of play if Bespin is 'blown away'. Independent Operation: {While} this side up, your aliens, cloud cars and [Independent Starship] starships are immune to attrition < 4. At each Bespin location you control with an alien, your Force drains may not be modified or canceled by opponent. Your [Independent Starship] starships are deploy -1. Once during each of your deploy phases, you may deploy one docking bay from Reserve Deck; reshuffle. {Flip} this card if opponent controls Bespin system (or three Cloud City sites and/or Bespin cloud sectors). {Place} out of play if Bespin is 'blown away'.",
+  "gametext": "Quiet Mining Colony: Deploy Bespin system and one Cloud City battleground site. {While} this side up, once during each of your deploy phases, may use 1 Force to deploy a site (or cloud sector) to Bespin from your Reserve Deck; reshuffle. Opponent loses no more than 1 Force from each of your Force drains at Bespin locations. {Flip} this card if opponent controls no Bespin locations and you control Bespin: Cloud City and at least two Cloud City sites (one if Lando or Lobot on Cloud City). {Place} out of play if Bespin is “blown away.” Independent Operation: {While} this side up, your aliens, cloud cars and [Independent Starship] starships are immune to attrition < 4. At each Bespin location you control with an alien, your Force drains may not be modified or canceled by opponent. Your [Independent Starship] starships are deploy -1. Once during each of your deploy phases, you may deploy one docking bay from Reserve Deck; reshuffle. {Flip} this card if opponent controls Bespin system (or three Cloud City sites and/or Bespin cloud sectors). {Place} out of play if Bespin is “blown away.”",
   "_page": "Quiet Mining Colony / Independent Operation",
   "_scan": "ECC-L-quietminingcolony-hires.webp"
  },
  "109_12": {
-  "gametext": "This Deal Is Getting Worse All The Time: Deploy one Cloud City battleground site. May deploy Secret Plans and/or All Wrapped Up. {While} this side up, once during each of your deploy phases, may take Bespin system, Bespin: Cloud City, Dark Deal or Cloud City Occupation into hand from Reserve Deck; reshuffle. Your [Cloud City], [Jabba's Palace] and [Special Edition] characters are immune to Goo Nee Tay when deploying to Bespin locations. {Flip} this card if Dark Deal on table and you occupy Bespin system and Bespin: Cloud City. Pray I Don't Alter It Any Further: {While} this side up, Surreptitious Glance may not cancel Dark Deal. The Planet That It's Farthest From is suspended if targeting Bespin. Opponent loses 8 Force when you play All Too Easy. At each Bespin location you control with an Imperial, your Force drains may not be modified by opponent. If you have an alien/Imperial pair in battle, your total battle destiny is +2 (or +4 if alien is an Ugnaught). {Flip} this card if Dark Deal is canceled, if opponent controls Bespin system or if Bespin is 'blown away.'",
+  "gametext": "This Deal Is Getting Worse All The Time: Deploy one Cloud City battleground site. May deploy Secret Plans and/or All Wrapped Up. {While} this side up, once during each of your deploy phases, may take Bespin system, Bespin: Cloud City, Dark Deal or Cloud City Occupation into hand from Reserve Deck; reshuffle. Your [Cloud City], [Jabba's Palace] and [Special Edition] characters are immune to Goo Nee Tay when deploying to Bespin locations. {Flip} this card if Dark Deal on table and you occupy Bespin system and Bespin: Cloud City. Pray I Don't Alter It Any Further: {While} this side up, Surreptitious Glance may not cancel Dark Deal. The Planet That It's Farthest From is suspended if targeting Bespin. Opponent loses 8 Force when you play All Too Easy. At each Bespin location you control with an Imperial, your Force drains may not be modified by opponent. If you have an alien/Imperial pair in battle, your total battle destiny is +2 (or +4 if alien is an Ugnaught). {Flip} this card if Dark Deal is canceled, if opponent controls Bespin system or if Bespin is “blown away.”",
   "_page": "This Deal Is Getting Worse All The Time / Pray I Don't Alter It Any Further",
   "_scan": "ECC-D-thisdealisgettingworseallthetime-hires.webp"
  },
@@ -5564,7 +5598,7 @@
   "_scan": "EJP-L-seethreepio-hires.webp"
  },
  "110_4": {
-  "gametext": "You Can Either Profit By This...: Deploy Tatooine: Jabba's Palace and Audience Chamber (with Han frozen there; he may not be moved while frozen). Opponent may deploy up to two aliens to Audience Chamber. {While} this side up, opponent may not Force drain at Audience Chamber and you may not Force drain at Tatooine locations. You may not play Frozen Assets. Luke, R2-D2 and C-3PO are deploy -2 at Jabba's Palace sites (Master Luke deploys for free instead). {Flip} this card if Han is on Tatooine and not a captive. {Place} out of play if Tatooine is 'blown away.' Or Be Destroyed: {Immediately} retrieve 5 Force (or 10 if Han has power < 4) once per game. {While} this side up, cancels game text of Bad Feeling Have I. Your unpiloted starfighters may deploy to exterior Tatooine locations. During your control phase, opponent loses 1 Force for each battleground location occupied by Han, Luke, Leia, Chewie or your Lando. {Flip} this card if Han is captured or not on table. {Place} out of play if Tatooine is 'blown away.'",
+  "gametext": "You Can Either Profit By This...: Deploy Tatooine: Jabba's Palace and Audience Chamber (with Han frozen there; he may not be moved while frozen). Opponent may deploy up to two aliens to Audience Chamber. {While} this side up, opponent may not Force drain at Audience Chamber and you may not Force drain at Tatooine locations. You may not play Frozen Assets. Luke, R2-D2 and C-3PO are deploy -2 at Jabba's Palace sites (Master Luke deploys for free instead). {Flip} this card if Han is on Tatooine and not a captive. {Place} out of play if Tatooine is “blown away.” Or Be Destroyed: {Immediately} retrieve 5 Force (or 10 if Han has power < 4) once per game. {While} this side up, cancels game text of Bad Feeling Have I. Your unpiloted starfighters may deploy to exterior Tatooine locations. During your control phase, opponent loses 1 Force for each battleground location occupied by Han, Luke, Leia, Chewie or your Lando. {Flip} this card if Han is captured or not on table. {Place} out of play if Tatooine is “blown away.”",
   "_page": "You Can Either Profit By This... / Or Be Destroyed",
   "_scan": "EJP-L-youcaneitherprofitbythis-hires.webp"
  },
@@ -5623,8 +5657,8 @@
   "_scan": "Endor-L-lieutenantpage-hires.webp"
  },
  "3_2": {
-  "lore": "An expert Scout originally from Kal'Shebbol in the Kathol sector. Served with Bren Derlin for many years. Patrols the outer perimeter of Echo Base.",
-  "_page": "•Cal Alder",
+  "lore": "An expert scout originally from Kal'Shebbol in the Kathol sector. Served with Bren Derlin for many years. Patrols the outer perimeter of Echo Base.",
+  "_page": "Cal Alder",
   "_scan": "Hoth-L-calalder-hires.webp"
  },
  "2_1": {
@@ -5768,7 +5802,7 @@
   "_scan": "JP-L-yoxgit-hires.webp"
  },
  "14_93": {
-  "gametext": "Deploy on your Blockade Flagship (may not deploy on a site). Whenever you initiate a battle at a related planet site where you have a battle droid, you may activate 2 Force or retrieve 1 Force.",
+  "gametext": "Deploy on your Blockade Flagship (may not deploy on a site). Whenever you initiate battle at a related planet site where you have a battle droid, you may activate 2 Force or retrieve 1 Force.",
   "_page": "Activate The Droids",
   "_scan": "Theed-D-activatethedroids-hires.webp"
  },
@@ -5823,7 +5857,7 @@
   "_scan": "SE-L-mindwhatyouhavelearned-hires.webp"
  },
  "111_6": {
-  "gametext": "Set Your Course For Alderaan: Deploy Death Star and Alderaan systems and Docking Bay 327. {For} remainder of game, Revolution is canceled and Commence Primary Ignition may target only Alderaan, Yavin 4, Hoth or a Subjugated planet. {While} this side up, once during each of your deploy phases, may take one card with 'Death Star' in title into hand from Reserve Deck; reshuffle. You may not Force drain at Alderaan system. At Death Star sites, your Force drains and battle damage against you are canceled. {Flip} this card if Alderaan is 'blown away.' The Ultimate Power In The Universe: {While} this side up, once during each of your deploy phases, may deploy one battleground system from Reserve Deck; reshuffle. Your Star Destroyers deploy -2 (or -1 if Victory-class) to Death Star system. Your Force drains at battleground systems where you have a Star Destroyer are each +1 (or +2 if that Star Destroyer is Imperial- or Super-class). If Yavin 4 system is 'blown away,' adds 3 to Force lost for each opponent's Yavin 4 site. {Place} out of play if Death Star is 'blown away.'",
+  "gametext": "Set Your Course For Alderaan: Deploy Death Star and Alderaan systems and Docking Bay 327. {For} remainder of game, Revolution is canceled and Commence Primary Ignition may target only Alderaan, Yavin 4, Hoth or a Subjugated planet. {While} this side up, once during each of your deploy phases, may take one card with “Death Star” in title into hand from Reserve Deck; reshuffle. You may not Force drain at Alderaan system. At Death Star sites, your Force drains and battle damage against you are canceled. {Flip} this card if Alderaan is “blown away.” The Ultimate Power In The Universe: {While} this side up, once during each of your deploy phases, may deploy one battleground system from Reserve Deck; reshuffle. Your Star Destroyers deploy -2 (or -1 if Victory-class) to Death Star system. Your Force drains at battleground systems where you have a Star Destroyer are each +1 (or +2 if that Star Destroyer is Imperial- or Super-class). If Yavin 4 system is “blown away,” adds 3 to Force lost for each opponent's Yavin 4 site. {Place} out of play if Death Star is “blown away.”",
   "_page": "Set Your Course For Alderaan / The Ultimate Power In The Universe",
   "_scan": "TA-D-setyourcourseforalderaan-hires.webp"
  },
@@ -5930,5 +5964,354 @@
   "gametext": "During your control phase, fire your AT-AT Cannon (if within range of the Main Power Generators) as follows: Prepare To Target The Main Generator: Draw destiny. Maximum Firepower!: If (destiny + X + Y) > 8, Main Power Generators site is 'blown away' and this card is lost. Otherwise, this card is used. X = ability of one of AT-AT's pilots. Y = total Hoth sites you control.",
   "_page": "Target The Main Generator",
   "_scan": "Hoth-D-targetthemaingenerator-hires.webp"
+ },
+ "7_300": {
+  "gametext": "Ralltiir Operations: Deploy Ralltiir system. {While} this side up, once during each of your deploy phases, may deploy from Reserve Deck to Ralltiir one site or non-unique Imperial; reshuffle. At Ralltiir locations, each Rebel is deploy +2. {Flip} this card if Imperials control at least three Ralltiir sites and opponent controls no Ralltiir locations. {Place} out of play if Ralltiir is “blown away.” In The Hands Of The Empire: {While} this side up, opponent's Force drains are -1. At Ralltiir locations, each Rebel is deploy +2. At all locations, add X to your total battle destiny, where X = number of Ralltiir locations your Imperials occupy. Once during each of your control phases, you may use 2 Force to take any one card into hand from Reserve Deck; reshuffle. {Flip} this card if opponent controls at least two Ralltiir locations. {Place} out of play if Ralltiir is “blown away.”",
+  "_page": "Ralltiir Operations / In The Hands Of The Empire",
+  "_scan": "SE-D-ralltiiroperations-hires.webp"
+ },
+ "8_167": {
+  "gametext": "Endor Operations: Deploy Endor system, Bunker and Landing Platform. {While} this side up, once during each of your control phases, may take one Ominous Rumors or Establish Secret Base into hand from Reserve Deck; reshuffle. {Flip} this card if Ominous Rumors and Establish Secret Base are both on table. {Place} out of play if an Endor location is “blown away.” Imperial Outpost: {While} this side up, at each Endor site where you have a biker scout or a piloted AT-ST, your Force drains may not be modified or canceled by opponent, except by a 'react.' Opponent draws no more than one battle destiny in each battle. Your AT-STs are immune to attrition < 3. Once during each of your draw phases, you may retrieve one biker scout. {Flip} this card if Ominous Rumors and Establish Secret Base are not both on table. {Place} out of play if an Endor location is “blown away.”",
+  "_page": "Endor Operations / Imperial Outpost",
+  "_scan": "Endor-D-endoroperations-hires.webp"
+ },
+ "14_52": {
+  "gametext": "We Have A Plan: Deploy Theed Palace Throne Room, Theed Palace Hallway, and Theed Palace Courtyard. {For} remainder of game, you may not deploy cards with ability except [Episode I] Jedi, aliens, [Episode I] vehicles, Republic characters, and [Republic] starships. Your Destiny is suspended. You lose no Force to Vengeance Of The Dark Prince. {While} this side up, you may not deploy characters to interior Naboo sites. Once per turn, may activate 1 Force. {Flip} this card if you control Theed Palace Throne Room (with Amidala there). They Will Be Lost And Confused: {While} this side up, you lose no more than 2 Force to any Force drain. Your [Republic] starships are power +2 and immunity to attrition of [Trade Federation] starships is canceled. If opponent just drew a battle destiny greater than three, you may use 1 Force to cancel that battle destiny. During your control phase, opponent loses 2 Force for each battleground site you control with Amidala or Panaka. {Flip} this card if opponent controls Theed Palace Throne Room.",
+  "_page": "We Have A Plan / They Will Be Lost And Confused",
+  "_scan": "Theed-L-wehaveaplan-hires.webp"
+ },
+ "111_4": {
+  "gametext": "Massassi Base Operations: Deploy Yavin 4 system and Yavin 4: Docking Bay. {For} remainder of game, you may not play Revolution or Force drain at Yavin 4 sites or sectors. {While} this side up, you generate no more than 1 Force from each Yavin 4 site. Once during each of your deploy phases, may deploy one Yavin 4 site from Reserve Deck; reshuffle. Each Imperial is deploy +2 to Yavin 4. {Flip} this card if you control three Yavin 4 sites and opponent controls fewer than three Yavin 4 sites. {Place} out of play if Yavin 4 is “blown away.” One In A Million: {While} this side up, may deploy Death Star system without completing Death Star Plans. Once during each of your deploy phases, may take one Rebel Tech, Death Star system, Attack Run or Proton Torpedoes into hand from Reserve Deck; reshuffle. Your total power is +3 in battles at systems. If Death Star is “blown away,” adds 3 to Force lost for each opponent's Death Star site and, for remainder of game, your Force drains at battleground systems where you have a starfighter present with a pilot character aboard are each +2.",
+  "_page": "Massassi Base Operations / One In A Million",
+  "_scan": "TA-L-massassibaseoperations-hires.webp"
+ },
+ "1_34": {
+  "lore": "Hand-held device that can remotely command restraining bolt. Each caller can be keyed to specific bolt. Used by many species. Also called “restraining bolt activators.”",
+  "_page": "Caller",
+  "_scan": "Premiere-L-caller-hires.webp"
+ },
+ "1_240": {
+  "lore": "A Dark Lord's presence 'motivates' Imperial troops. 'See to it personally, Commander.'",
+  "_page": "Dark Jedi Presence",
+  "_scan": "Premiere-D-darkjedipresence-hires.webp"
+ },
+ "4_136": {
+  "gametext": "USED: Examine the cards in opponent's Force pile. Reorder however you wish and replace. LOST: Search your Reserve Deck and take one Dark Forces into hand. Shuffle, cut and replace.",
+  "_page": "A Dangerous Time",
+  "_scan": "Dagobah-D-adangeroustime-hires.webp"
+ },
+ "5_115": {
+  "lore": "'Perhaps you think you're being treated unfairly?' “No.” 'Good. It would be unfortunate if I had to leave a garrison here.'",
+  "_page": "Dark Deal",
+  "_scan": "CC-D-darkdeal-hires.webp"
+ },
+ "6_6": {
+  "lore": "Hunchbacked scavengers. Found in separate groups throughout the galaxy. Good at finding missing items. Make excellent gun runners. Some work with the Rebellion.",
+  "_page": "Baragwin",
+  "_scan": "JP-L-baragwin-hires.webp"
+ },
+ "6_9": {
+  "lore": "Short, intelligent and selfish. Their enhanced vision and smell make them outstanding thieves. Communicate with pheromones and high-pitched squeaks.",
+  "_page": "Chadra-Fan",
+  "_scan": "JP-L-chadrafan-hires.webp"
+ },
+ "7_175": {
+  "gametext": "Adds 3 to power of anything he pilots. When in battle, may target one opponent's character present. Draw destiny. Target 'choked' (lost) if destiny > ability. Immune to attrition < 5.",
+  "_page": "Darth Vader, Dark Lord Of The Sith",
+  "_scan": "SE-D-darthvaderdarklordofthesith-hires.webp"
+ },
+ "8_4": {
+  "lore": "Alderaanian slicer and technician. Trained by Brooks Carlson to serve as a scout for Alliance commandos. She gets nervous when General Solo tries to hotwire something.",
+  "_page": "Corporal Beezer",
+  "_scan": "Endor-L-corporalbeezer-hires.webp"
+ },
+ "9_11": {
+  "lore": "Self-taught marksman and scout from a rural region of Chandrila. Inspired by Mon Mothma to join the Alliance. Newly recruited into Madine's commandos as field technician.",
+  "_page": "Corporal Midge",
+  "_scan": "DS2-L-corporalmidge-hires.webp"
+ },
+ "14_53": {
+  "lore": "Ric Olié's starfighter at the Battle of Naboo. Control configuration modified by Ric himself.",
+  "_page": "Bravo 1",
+  "_scan": "Theed-L-bravo1-hires.webp"
+ },
+ "14_54": {
+  "lore": "Starfighter assigned to Officer Dolphe at the Battle of Naboo. Damaged when the Trade Federation first invaded his planet, but Dolphe was able to make the necessary repairs.",
+  "_page": "Bravo 2",
+  "_scan": "Theed-L-bravo2-hires.webp"
+ },
+ "14_57": {
+  "lore": "Ellberger's starfighter at the Battle of Naboo has excellent evasion capabilities, and can remain a threat to its target for as long as possible.",
+  "_page": "Bravo 5",
+  "_scan": "Theed-L-bravo5-hires.webp"
+ },
+ "102_6": {
+  "gametext": "Deploy on your side of table. When Surprise Assault is played, may use 1 Force to add one destiny to your total. Also, when Sense or Alter is played, may use X Force to exclude X Jedi from being the “highest-ability character.”",
+  "_page": "Dark Forces",
+  "_scan": "Jedi-D-darkforces-hires.webp"
+ },
+ "2_7": {
+  "lore": "Male Bith musician. Plays Fizzz (Dorenian Beshniquel) in Figrin D'an's band. Frustrated by sentients, especially humans, he prefers to work with droids.",
+  "_page": "Doikk Na'ts",
+  "_scan": "ANH-L-doikknats-hires.webp"
+ },
+ "6_13": {
+  "lore": "Aggressive, serpent-like colonizers. Found on many jungle and forest planets. Have a poison stinger that they use when defending themselves.",
+  "_page": "Florn Lamproid",
+  "_scan": "JP-L-flornlamproid-hires.webp"
+ },
+ "7_176": {
+  "lore": "Rodian musician. Plays slitherhorn. Grew up in the streets of Mos Eisley. “Frocked” Jawas and stole ronto steaks as a child. Information broker. Was part of the Shawpee gang.",
+  "_page": "Dodo Bodonawieedo",
+  "_scan": "SE-D-dodobodonawieedo-hires.webp"
+ },
+ "8_68": {
+  "gametext": "Light: Force drain -1 here. To move your starship to here from Sullust, Rendezvous Point or Haven requires -1 Force. Dark: If you have no Imperials on Endor, Force drain -1 here.",
+  "_page": "Endor (Light)",
+  "_scan": "Endor-L-endor-hires.webp"
+ },
+ "8_10": {
+  "lore": "Rebel troopers receive scout training that helps them to survive combat in harsh environments. Often protect 'specialists' while they accomplish mission tasks.",
+  "_page": "Endor Scout Trooper",
+  "_scan": "Endor-L-endorscouttrooper-hires.webp"
+ },
+ "8_89": {
+  "gametext": "Use 2 Force to deploy on your Ewok (free on Ewok Spearman). Adds 1 to power. May target a character or creature using 1 Force. Both players draw destiny. Target's power or ferocity = 0 for remainder of turn if your destiny + Ewok's power > opponent's destiny.",
+  "_page": "Ewok Spear",
+  "_scan": "Endor-L-ewokspear-hires.webp"
+ },
+ "8_122": {
+  "gametext": "Deploy on an interior site that has a Scomp link. While you occupy this site, once per battle you may deploy a non-unique Imperial starship as a 'react' (for free if a starfighter) to the related system from Reserve Deck; reshuffle. (Immune to Alter.)",
+  "_page": "Early Warning Network",
+  "_scan": "Endor-D-earlywarningnetwork-hires.webp"
+ },
+ "9_146": {
+  "gametext": "Dark: Deploys only if Capacitors on table. You may deploy That Thing's Operational from Reserve Deck; reshuffle. Ominous Rumors is suspended. Light: When attempting to 'blow away' Death Star II, add 1 to total destiny for each of your piloted starfighters here.",
+  "_page": "Death Star II: Reactor Core",
+  "_scan": "DS2-D-deathstariireactorcore-hires.webp"
+ },
+ "9_93": {
+  "gametext": "Each starfighter that fires a weapon in battle is power +3 for remainder of battle. Once per turn, you may cancel and redraw your starship weapon destiny just drawn. At sites related to systems you occupy, your characters who have immunity to attrition each add 2 to immunity and 1 to each of that character's weapon destiny draws.",
+  "_page": "Fighter Cover",
+  "_scan": "DS2-D-fightercover-hires.webp"
+ },
+ "106_4": {
+  "lore": "Gold Squadron had the best Y-wing pilots in the Alliance. Led by Jon ‘Dutch’ Vander. First wave of starfighters to assault the Death Star. Many were lost in the Battle of Yavin.",
+  "_page": "Gold Squadron Y-wing",
+  "_scan": "OTSD-L-goldsquadronywing-hires.webp"
+ },
+ "1_99": {
+  "gametext": "If opponent just deployed a character, sacrifice (out of play) from table, one of your characters with the same power (even a captured character). You may retrieve Force from Lost Pile equal to your sacrificed character's forfeit value.",
+  "_page": "Noble Sacrifice",
+  "_scan": "Premiere-L-noblesacrifice-hires.webp"
+ },
+ "2_34": {
+  "gametext": "Use 3 Force to deploy on opponent's side of the table. All opponent's TIEs are deploy +1.",
+  "_page": "Logistical Delay",
+  "_scan": "ANH-L-logisticaldelay-hires.webp"
+ },
+ "3_37": {
+  "gametext": "Deploy at outermost marker. All characters present at same exterior site are missing. Each turn, during your control phase, storm moves to next marker, reversing direction if at innermost marker. Mobile Effect lost when moved beyond outermost marker.",
+  "_page": "Ice Storm",
+  "_scan": "Hoth-L-icestorm-hires.webp"
+ },
+ "3_45": {
+  "lore": "AT-ATs are nearly impervious to infantry fire, but occasionally a blaster bolt hits between the plating. It's one shot in a million, but such odds are familiar to the Rebellion.",
+  "_page": "Lucky Shot",
+  "_scan": "Hoth-L-luckyshot-hires.webp"
+ },
+ "6_115": {
+  "lore": "Several different types of Nikto were sold to Jabba by slavers. Compete with Weequay to prove themselves the stronger species.",
+  "_page": "Nikto",
+  "_scan": "JP-D-nikto-hires.webp"
+ },
+ "9_51": {
+  "lore": "At the Battle of Endor, Rebel starfighters fought to defend key capital starships, such as the Redemption.",
+  "_page": "Heading For The Medical Frigate",
+  "_scan": "DS2-L-headingforthemedicalfrigate-hires.webp"
+ },
+ "14_15": {
+  "lore": "Bravo Squadron pilot who assisted in the attack at the Battle of Naboo. Tactical expert of capital starship shield capabilities.",
+  "_page": "Lieutenant Arven Wendik",
+  "_scan": "Theed-L-lieutenantarvenwendik-hires.webp"
+ },
+ "109_3": {
+  "lore": "Smuggler, gambler and leader. 'Yeah. I'm responsible these days. It's the price you pay for being successful.'",
+  "_page": "Lando With Blaster Pistol",
+  "_scan": "ECC-L-landowithblasterpistol-hires.webp"
+ },
+ "1_24": {
+  "gametext": "While aboard any starfighter, adds 1 to power, maneuver and hyperspeed.",
+  "_page": "R2-X2 (Artoo-Extoo)",
+  "_scan": "Premiere-L-r2x2-hires.webp"
+ },
+ "1_58": {
+  "gametext": "Deploy on Alderaan. Target one Rebel at Tatooine. When target reaches Utinni Effect, retrieve one lost Force for each Force-Attuned character you have on table, two for each Force-Sensitive or Jedi. Lose Utinni Effect.",
+  "_page": "Our Most Desperate Hour",
+  "_scan": "Premiere-L-ourmostdesperatehour-hires.webp"
+ },
+ "3_15": {
+  "lore": "Programmed to plot sublight tactical courses. R5 units are in high demand for combat starships. R5-M2 helped plan evacuation routes from Echo Base. Owned by Shawn Valdez.",
+  "_page": "R5-M2 (Arfive-Emmtoo)",
+  "_scan": "Hoth-L-r5m2arfiveemmtoo-hires.webp"
+ },
+ "4_179": {
+  "gametext": "Deploy on a bomber: When present during a Force drain, may target a related interior site. Draw destiny. Site 'collapsed' if destiny > 4. OR May fire in Bombing Run battle. Draw destiny. All characters, starships and vehicles with that destiny number at same site are lost.",
+  "_page": "Proton Bombs",
+  "_scan": "Dagobah-D-protonbombs-hires.webp"
+ },
+ "5_66": {
+  "gametext": "During your control phase, use 1 Force to move any one of your [Cloud City] characters of ability > 1 to any [Jabba's Palace] location where you have presence. If moving to any Jabba's Palace site, this movement is free and you do not need presence.",
+  "_page": "Rendezvous Point On Tatooine",
+  "_scan": "CC-L-rendezvouspointontatooine-hires.webp"
+ },
+ "6_30": {
+  "lore": "Squat, floppy-eared food lovers, Ortolans come from the frigid planet Orto. Communicate above the auditory range of most species.",
+  "_page": "Ortolan",
+  "_scan": "JP-L-ortolan-hires.webp"
+ },
+ "8_27": {
+  "gametext": "Landspeed = 2. Allows your other scouts present at same exterior site to move with him (using landspeed = 2) for free. Adds 1 to immunity to attrition of all of your scouts present at same exterior site who have immunity.",
+  "_page": "Sergeant Brooks Carlson",
+  "_scan": "Endor-L-sergeantbrookscarlson-hires.webp",
+  "lore": "Veteran pathfinder. Defected with General Madine. Recruited as a scout for the newly-formed commando unit."
+ },
+ "8_28": {
+  "lore": "Corellian scout who served as point man for General Solo's strike team. Recruited by General Madine for the Alliance commando unit.",
+  "_page": "Sergeant Bruckman",
+  "_scan": "Endor-L-sergeantbruckman-hires.webp"
+ },
+ "14_90": {
+  "lore": "Security battle droid assigned to guard duty at Theed Palace. His shift can only be ended by a blaster shot.",
+  "_page": "SSA-306",
+  "_scan": "Theed-D-ssa306-hires.webp"
+ },
+ "1_306": {
+  "lore": "TIE advanced x1 prototype. First of a limited production run leading to the development of the TIE interceptor. At Vader's insistence a hyperdrive was installed.",
+  "_page": "Vader's Custom TIE",
+  "_scan": "Premiere-D-vaderscustomtie-hires.webp"
+ },
+ "8_173": {
+  "lore": "AT-ST assigned to coordinate battle activities with the Endor biker scout detachment. Enclosed. First saw battle in Kashyyyk forests.",
+  "_page": "Tempest Scout 2",
+  "_scan": "Endor-D-tempestscout2-hires.webp",
+  "gametext": "Deploy -1 to Endor. May add 2 pilots or passengers. May move as a 'react.' Immune to attrition < 3 when Marquand piloting. Your scouts may move here as a 'react.'"
+ },
+ "8_174": {
+  "lore": "Enclosed. Assigned the task of searching for potential Rebel traps. Modified to help cover more territory to accomplish this task.",
+  "_page": "Tempest Scout 3",
+  "_scan": "Endor-D-tempestscout3-hires.webp"
+ },
+ "12_84": {
+  "gametext": "Light: Your movement from here using hyperspeed requires -1 Force Dark: Unless your [Trade Federation] or [Independent Starship] starship here, you may not draw more than one battle destiny here.",
+  "_page": "Tatooine (Light) (Coruscant)",
+  "_scan": "Cor-L-tatooine-hires.webp"
+ },
+ "106_8": {
+  "gametext": "Light: If you control, Force drain +1 here (+2 if a Vaporator present). Dark: If you control, with a Tusken Raider present, Force drain +1 here.",
+  "_page": "Tatooine: Jundland Wastes (Official Tournament Sealed Deck)",
+  "_scan": "OTSD-L-tatooinejundlandwastes-hires.webp"
+ },
+ "10_50": {
+  "gametext": "Deploy on any planet system. At related sites: nighttime conditions are in effect; non-creature vehicles are power = 0, maneuever = 0, and landspeed = 0; spies deploy -1; and in battles there both sides add one destiny to power only.",
+  "_page": "Sunsdown & Too Cold For Speeders",
+  "_scan": "Ref2-D-sunsdown&toocoldforspeeders-hires.webp"
+ },
+ "3_142": {
+  "lore": "'Steady. Hey! Steady girl. Hey, what's the matter? You smell something?'",
+  "_page": "Yaggle Gakkle",
+  "_scan": "Hoth-D-yagglegakkle-hires.webp"
+ },
+ "9_141": {
+  "gametext": "If opponent's character present with Emperor was just lost, lose 1 Force to place that character out of play. OR Release frozen Luke at your Throne Room (Luke may not be battled until end of your next turn). OR Cancel NOOOOOOOOOOOO!",
+  "_page": "Young Fool",
+  "_scan": "DS2-D-youngfool-hires.webp"
+ },
+ "1_30": {
+  "gametext": "May move to an adjacent site as a 'react.'",
+  "_page": "Shistavanen Wolfman",
+  "_scan": "Premiere-L-shistavanenwolfman-hires.webp"
+ },
+ "1_249": {
+  "lore": "As is often the case with a hasty plan, a quick, heroic escape from the Death Star was temporarily thwarted by the magnetically sealed door in the trash compactor.",
+  "_page": "Imperial Barrier",
+  "_scan": "Premiere-D-imperialbarrier-hires.webp"
+ },
+ "1_263": {
+  "lore": "Weapons like lightsabers, turbolasers and blasters, run on powerful energy cells or generators. Occasionally, these cells overheat causing the weapon to unexpectedly explode.",
+  "_page": "Overload",
+  "_scan": "Premiere-D-overload-hires.webp"
+ },
+ "1_304": {
+  "lore": "TIE or Twin Ion Engine. TIE/ln model is Empire's most common fighter. Quick and maneuverable. Solar panel wings supplement power generator. Built by Sienar Fleet Systems.",
+  "_page": "TIE Fighter",
+  "_scan": "Premiere-D-tiefighter-hires.webp"
+ },
+ "8_11": {
+  "gametext": "Deploys only on Endor. Power and forfeit +1 for each [Light Side Force] icon at same Endor site. May deploy as a 'react.' May move as a 'react' (for free) to a battle where you have a unique (•) Ewok.",
+  "_page": "Ewok Sentry",
+  "_scan": "Endor-L-ewoksentry-hires.webp"
+ },
+ "8_83": {
+  "gametext": "May add 1 pilot and 1 passenger. May move as a 'react.' When piloted, vehicle and scouts aboard are immune to attrition < 4. Pilot's power = 0. If lost, characters aboard may 'jump off' (disembark).",
+  "_page": "Speeder Bike",
+  "_scan": "Endor-L-speederbike-hires.webp"
+ },
+ "8_146": {
+  "gametext": "USED: If opponent's card present with your vehicle of landspeed > 2 has just begun to move as a 'react,' cancel that 'react.' LOST: Select one opponent's vehicle present with your vehicle of landspeed > 2 to be power = 0 for remainder of turn.",
+  "_page": "Hot Pursuit",
+  "_scan": "Endor-D-hotpursuit-hires.webp"
+ },
+ "8_105": {
+  "gametext": "Adds 1 to total power for each of your troopers present at same site. When on Endor, subtracts 1 from total for Deactivate The Shield Generator and your troopers are forfeit +1 on Endor. When at Bunker, allows Imperials to deploy there as a 'react.'",
+  "_page": "Major Hewex",
+  "_scan": "Endor-D-majorhewex-hires.webp"
+ },
+ "8_179": {
+  "gametext": "Deploy on your biker scout, or use 2 Force to deploy on your other warrior. May deploy as a 'react.' May target a character or creature using 1 Force (for free if fired by your spy or scout). Draw destiny. Target hit if destiny > defense value.",
+  "_page": "Scout Blaster",
+  "_scan": "Endor-D-scoutblaster-hires.webp"
+ },
+ "8_169": {
+  "gametext": "May add 1 pilot and 1 passenger. May move as a 'react.' When piloted, vehicle and scouts aboard are immune to attrition < 4. Pilot's power = 0. If lost, characters aboard may 'jump off' (disembark).",
+  "_page": "Speeder Bike (Dark)",
+  "_scan": "Endor-D-speederbike-hires.webp"
+ },
+ "8_176": {
+  "gametext": "May add 1 pilot or passenger. May move as a 'react.' Permanent pilot provides ability of 1. Adds 1 to your total power in battle at same site for each of your other piloted combat vehicles present.",
+  "_page": "Tempest Scout 5",
+  "_scan": "Endor-D-tempestscout5-hires.webp"
+ },
+ "8_177": {
+  "gametext": "May deploy -2 as a 'react.' May move as a 'react' for free. Permanent pilots provide total ability of 2.",
+  "_page": "Tempest Scout 6",
+  "_scan": "Endor-D-tempestscout6-hires.webp"
+ },
+ "9_161": {
+  "gametext": "Deploys for free to any mobile system. May deploy with a pilot as a 'react.' May add 1 pilot. Any starship cannon may deploy aboard. Immune to attrition < 4 when Yorr piloting.",
+  "_page": "Onyx 2",
+  "_scan": "DS2-D-onyx2-hires.webp"
+ },
+ "9_172": {
+  "gametext": "Deploys -2 to Endor, Death Star II or same location as Thrawn. May deploy as a 'react.' Permanent pilots provide total ability of 3. Power +3 at Endor or when Emperor is at same or related location.",
+  "_page": "The Emperor's Shield",
+  "_scan": "DS2-D-theemperorsshield-hires.webp"
+ },
+ "9_173": {
+  "gametext": "Deploys -2 to Coruscant or Death Star II. May deploy as a 'react.' Permanent pilots provide total ability of 3. Power +3 at Coruscant or when Emperor is at same or related location.",
+  "_page": "The Emperor's Sword",
+  "_scan": "DS2-D-theemperorssword-hires.webp"
+ },
+ "101_2": {
+  "gametext": "Must deploy on Tatooine, but may move elsewhere. May not be deployed if two or more of opponent's unique (•) characters on table. Your warriors at same site as Luke, or adjacent sites, are forfeit +1.",
+  "_page": "Luke",
+  "_scan": "P2P-L-luke-decipher-card.png",
+  "lore": "Raised by guardians Owen and Beru Lars on a moisture farm on Tatooine, where Owen wanted him to stay. Nicknamed ‘Wormie’ by childhood friends Camie and Fixer."
+ },
+ "104_7": {
+  "gametext": "If Veers is at an exterior Hoth site, use 2 Force to search your Reserve Deck and take one AT-AT into your hand. Shuffle, cut and replace. OR If you have AT-ATs at three different Hoth sites, your Force drains are +2 at Hoth locations this turn.",
+  "_page": "Walker Garrison",
+  "_scan": "ESB2P-D-walkergarrison-decipher-card.png",
+  "lore": "When efficiently deployed, a squadron of AT-ATs can quickly take control of a wide area, making it easy for Imperial forces to dominate a planet."
  }
 }

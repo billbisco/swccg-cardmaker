@@ -463,7 +463,7 @@
     "type": "Character",
     "destiny": "2",
     "gametext": "",
-    "lore": "Electronics expert who assisted in the analysis of the Death Star data supplied by R2-D2. Former imperial engineer who defected from the Star Destroyer Avenger.",
+    "lore": "Electronics expert who assisted in the analysis of the Death Star data supplied by R2-D2. Former Imperial engineer who defected from the Star Destroyer Avenger.",
     "icons": [
      "Reflections Gold"
     ],
@@ -754,7 +754,7 @@
     "type": "Character",
     "destiny": "3",
     "gametext": "",
-    "lore": "\"No, no. Mesa stay. Mesa called Jar Jar Binks. Mesa your humble servant.\"",
+    "lore": "\"No, no. Mesa stay. Mesa culled Jar Jar Binks. Mesa your humble servant.\"",
     "icons": [
      "Episode I",
      "Reflections Gold"
@@ -1197,7 +1197,7 @@
     "type": "Character",
     "destiny": "1",
     "gametext": "",
-    "lore": "\"I’m captain of the Millennium Falcon. Chewie tells me you’re looking for passage to the Alderaan system.\"",
+    "lore": "\"I’m captain of the Millenium Falcon. Chewie tells me you’re looking for passage to the Alderaan system.\"",
     "icons": [
      "Reflections Gold"
     ],
@@ -1345,7 +1345,7 @@
     "type": "Character",
     "destiny": "3",
     "gametext": "",
-    "lore": "Rogue Squadron leader who assisted Gold Squadron One during its historic attack run on the second Death Star.",
+    "lore": "Rogue Squadron leader who assisted Gold Squadron One during it's historic attack run on the second Death Star.",
     "icons": [
      "Reflections Gold"
     ],
@@ -1421,7 +1421,7 @@
     "type": "Character",
     "destiny": "1",
     "gametext": "",
-    "lore": "\"Luke’s just not a farmer, Owen. He has too much of his father in him.\"",
+    "lore": "\"Luke’s just not a farmer Owen, he has too much of his father in him,\"",
     "icons": [
      "Reflections Gold"
     ],
@@ -1761,7 +1761,7 @@
     "title": "•Beggar & Revolution",
     "type": "Effect",
     "destiny": "3",
-    "gametext": "Use 3 Force to deploy on any location. Rotate the location so that the icons and game texts switch direction. (If Expand the Empire present, it also switches.) If Effect later canceled, location rotates back again. Also, you may use any amount of Force in the opponent's Force Pile during your turns. However, if you use more than 1 of the opponent's Force in a turn, Effect is lost at the end of that turn.",
+    "gametext": "Use 3 Force to deploy on any location. Rotate the location so that icons and game texts switch direction. (If Expand the Empire present, it also switches.) If Effect later canceled, location rotates back again. Also, you may use any amount of Force in the opponent's Force Pile during your turns. However, if you use more than 1 of the opponent's Force in a turn, Effect is lost at the end of that turn.",
     "lore": "",
     "icons": [
      "Reflections Gold"
@@ -2090,7 +2090,7 @@
     "title": "Crack Shot & Quick Draw",
     "type": "Effect",
     "destiny": "2",
-    "gametext": "Deploy on table. Any card which is 'hit' may not be used to satisfy attrition. Also, once during your draw phase, you may use 2 Force to deploy a blaster from your Lost Pile (for free). (Immune to Alter.)",
+    "gametext": "Deploy on table. Any card which is 'hit' may not be used to satisfy attrition. Also, once during your draw phase, you may use 2 Force deploy a blaster from your Lost Pile (for free). (Immune to Alter.)",
     "lore": "",
     "icons": [
      "Reflections Gold"
@@ -2144,7 +2144,7 @@
     "title": "•Crash Site Memorial",
     "type": "Effect",
     "destiny": "5",
-    "gametext": "Deploy on table. You may place lost vehicles, droids, weapons and devices here instead of Lost Pile. Once each turn, during your deploy phase, you may exchange any one hand card with one card from your 'memorial'.",
+    "gametext": "Deploy on table. You may place lost vehicles, droids, weapons and devices here instead of Lost Pile. Once each turn, during your deploy phase, you may exchange any one hand card with one card from your 'memorial.'",
     "lore": "",
     "icons": [
      "Reflections Gold"
@@ -3967,7 +3967,7 @@
     "type": "Interrupt",
     "destiny": "4",
     "gametext": "",
-    "lore": "\"Don't try to blame me. I didn't ask you to turn on the thermal heater. I merely commented that it was freezing in the princess's chamber.\"",
+    "lore": "\"Don't try to blame me. I didn't ask you to turn on the thermal heater. I merely commetned that is was freesing in the princess's chamber.\"",
     "icons": [
      "Reflections Gold"
     ],
@@ -4418,7 +4418,7 @@
     "title": "Corellian Slip",
     "type": "Interrupt",
     "destiny": "4",
-    "gametext": "If opponent just initiated a Tallon Roll, add your maneuver + ability of one pilot on your targeted starfighter to your total. OR Decrease the maneuver of an opponent's starfighter by 1 for remainder of this turn.",
+    "gametext": "If opponent just initiated a Tallon Roll, add you maneuver + ability of one pilot on your targeted starfighter to your total. OR Decrease the maneuver of an opponent's starfighter by 1 for remainder of this turn.",
     "lore": "",
     "icons": [
      "Reflections Gold"
@@ -4475,7 +4475,7 @@
     "type": "Interrupt",
     "destiny": "3",
     "gametext": "",
-    "lore": "Communications droids are a low priority when the time for an attack has come.",
+    "lore": "Communications droids are a low priority during when the time for an attack has come.",
     "icons": [
      "Reflections Gold"
     ],
@@ -5044,7 +5044,7 @@
     "title": "Han's Back & Leia's Back",
     "type": "Interrupt",
     "destiny": "3",
-    "gametext": "Use 1 Force to retrieve Han or Leia from Lost Pile. OR Use 3 Force to take Han or Leia into hand from Reserve Deck; reshuffle.",
+    "gametext": "Use 1 Force to retrieve Han or Leia from Lost Pile. OR Use 3 Force to take Han or Leia into hand from Reserve deck; reshuffle.",
     "lore": "",
     "icons": [
      "Reflections Gold"
@@ -5780,7 +5780,7 @@
     "title": "Light Maneuvers & Jedi Levitation",
     "type": "Interrupt",
     "destiny": "5",
-    "gametext": "USED: Cancel Dark Maneuvers, Emergency Deployment, Lone Pilot, I Want That Ship, Defensive Fire, Rogue Asteroid or Take Evasive Action. OR Double Special Modifications until end of turn. LOST: Use X Force, where X = (7 - ability of your highest ability character on table). Search through your Used Pile and take one card into hand. Shuffle, Cut and replace.",
+    "gametext": "USED: Cancel Dark Maneuvers, Emergency Deployment, Lone Pilot, I Want That Ship, Defensive Fire, Rogue Asteroid or Take Evasive Action. OR Double Special Modifications until end of turn. LOST: Use X force, where X=(7- ability of your highest ability character on table). Search through your Used Pile and take one card into hand. Shuffle, Cut and replace.",
     "lore": "",
     "icons": [
      "Reflections Gold"
@@ -6296,7 +6296,7 @@
     "title": "Nabrun Leids & Quite A Mercenary",
     "type": "Interrupt",
     "destiny": "5",
-    "gametext": "If Elis Helrot just completed a transport, use 2 Force. Elis and all characters transported are lost. (Immune to Sense.) OR At any time (except during battle), target any or all of your characters at one site to 'transport' (relocate) to any one other site. Draw destiny. Use that much Force to 'transport' or place Interrupt in Lost Pile. OR Prevent a smuggler from moving this turn.",
+    "gametext": "If Elis Helrot just completed a transport, use 2 Force. Elis and all characters transported are lost. (Immune to Sense.) OR At any time (except during battle), target any or all of your characters at one site to 'transport' (relocate) to any one other site. Draw destiny. Use that much Force to 'transport,' or place Interrupt in Lost Pile. OR Prevent a smuggler from moving this turn.",
     "lore": "",
     "icons": [
      "Reflections Gold"
@@ -9223,7 +9223,7 @@
     "type": "Character",
     "destiny": "1",
     "gametext": "",
-    "lore": "Most feared bounty hunter in the entire galaxy. He's no good to me dead.",
+    "lore": "Most feared bounty hunter in the entire galaxy. \"He's no good to me dead.\"",
     "icons": [
      "Reflections Gold"
     ],
@@ -9447,7 +9447,7 @@
     "type": "Character",
     "destiny": "1",
     "gametext": "",
-    "lore": "Soon you will call me master.",
+    "lore": "\"Soon you will call me master.\"",
     "icons": [
      "Reflections Gold"
     ],
@@ -9807,7 +9807,7 @@
     "type": "Character",
     "destiny": "1",
     "gametext": "",
-    "lore": "That is the system and I'm sure Skywalker's with them.",
+    "lore": "\"That is the system, and I'm sure Skywalker's with them.\"",
     "icons": [
      "Reflections Gold"
     ],
@@ -9953,7 +9953,7 @@
     "type": "Character",
     "destiny": "3",
     "gametext": "",
-    "lore": "One of several Stormtroopers in charge of prisoner detail on the Death Star. Despises races such as the Wookiees and Calamarians.",
+    "lore": "One of several Stormtroopers in charge of prisoner detail on the Death Star. Despises races such as the Wookies and Calamarians.",
     "icons": [
      "Reflections Gold"
     ],
@@ -10085,7 +10085,7 @@
     "type": "Device",
     "destiny": "3",
     "gametext": "",
-    "lore": "Device used in Theed Palace to prevent a mass invasion of the Theed Palace generator core - or to split up a pair of Jedi battling the worst enemy their generation has ever seen.",
+    "lore": "Device used in Theed Palace to prevent a mass invasion of the Theed Palace generator core - or to split up a pair of Jedi battling the worse enemy their generation has ever seen.",
     "icons": [
      "Episode I",
      "Reflections Gold"
@@ -10254,7 +10254,7 @@
     "type": "Effect",
     "destiny": "5",
     "gametext": "",
-    "lore": "The Emperor is coming here?\"",
+    "lore": "\"The Emperor is coming here?\"",
     "icons": [
      "Reflections Gold"
     ],
@@ -10694,7 +10694,7 @@
     "type": "Effect",
     "destiny": "3",
     "gametext": "",
-    "lore": "With Ewoks and droids it's a very love and hate type relationship.",
+    "lore": "With Ewoks and droids, it's a very love and hate type relationship.",
     "icons": [
      "Reflections Gold"
     ],
@@ -11242,7 +11242,7 @@
     "type": "Effect",
     "destiny": "4",
     "gametext": "",
-    "lore": "The Max Rebo Band! Playing every night and whatever other time Jabba wants them to play.",
+    "lore": "The Max Rebo Band! Playing every night, and whatever other time Jabba wants them to play.",
     "icons": [
      "Reflections Gold"
     ],
@@ -11458,7 +11458,7 @@
     "type": "Effect",
     "destiny": "3",
     "gametext": "",
-    "lore": "For lunch there was a frozen tauntaun to feast on. For desert there was a warm Jedi apprentice to look forward to.",
+    "lore": "For lunch there was a frozen tauntaun to feast on. For desert, there was a warm Jedi apprentice to look forward to.",
     "icons": [
      "Reflections Gold"
     ],
@@ -11624,7 +11624,7 @@
     "type": "Effect",
     "destiny": "4",
     "gametext": "",
-    "lore": "Scrambling to repair your freighter while being chased by a fleet of Star Destroyers can take its toll on a smugglers mind. For Han Solo it brought chaos to his entire ship.",
+    "lore": "Scrambling to repair your freighter while being chased by a fleet of Star Destroyers can take its toll on a smuggler's mind. For Han Solo, it brought chaos to his entire ship.",
     "icons": [
      "Reflections Gold"
     ],
@@ -11784,7 +11784,7 @@
     "title": "Quick Reflexes & •All Wrapped Up",
     "type": "Effect",
     "destiny": "2",
-    "gametext": "Deploy on table. We Have A Prisoner plays for free and is immune to Sense. Also, whenever opponent forfeits a character, your bounty hunter present may capture that character. Also, during your draw phase, you may use 2 Force to search through your Lost Pile and take any one Hidden Weapons into hand. (Immune to Alter while you occupy three Jabba's Palace sites.)",
+    "gametext": "Deploy on table. We Have A Prisoner plays for free and is immune to Sense. Also, whenever opponent forfeits a character, your bounty hunter present may capture that character. Also, during your draw phase, you make use 2 Force to search through your Lost Pile and take any one Hidden Weapons into hand. (Immune to Alter while you occupy three Jabba's Palace sites.)",
     "lore": "",
     "icons": [
      "Reflections Gold"
@@ -12286,7 +12286,7 @@
     "type": "Effect",
     "destiny": "3",
     "gametext": "",
-    "lore": "Jawas such as Coilen are known to sell the cheapest droids at the highest prices. For Tatooine citizens it's the only droid resource they have.",
+    "lore": "Jawas such as Coilen are known to sell the cheapest droids at the highest prices. For Tatooine citizens, it's the only droid resouce they have.",
     "icons": [
      "Reflections Gold"
     ],
@@ -12453,7 +12453,7 @@
     "type": "Effect",
     "destiny": "4",
     "gametext": "",
-    "lore": "They must be dead by now. Destroy what's left of them. Hologram",
+    "lore": "\"They must be dead by now. Destroy what's left of them.\" Hologram",
     "icons": [
      "Episode I",
      "Reflections Gold"
@@ -12842,7 +12842,7 @@
     "title": "•Always Thinking With Your Stomach & •Scout Recon",
     "type": "Interrupt",
     "destiny": "5",
-    "gametext": "USED: Add 1 to landspeed of your scout at an exterior planet site for remainder of turn. OR If Igar is with Grond or Dyer in battle, draw one destiny and subtract it from opponent's attrition against you. LOST: Cancel a Force drain at an exterior planet site where opponent has no vehicles or starships. Draw destiny. If destiny > number of opponent's characters at that site, choose one of those characters to be missing.",
+    "gametext": "USED: Add 1 to landspeed of your scout at an exterior planet site for remainder of turn. OR If Igar is with Grond or Dyer in battle, draw one destiny and subtract if from opponent's attrition against you. LOST: Cancel a Force drain at an exterior planet site where opponent has no vehicles or starships. Draw destiny. If destiny > number of opponent's characters at that site, choose one of those characters to be missing.",
     "lore": "",
     "icons": [
      "Reflections Gold"
@@ -13013,7 +13013,7 @@
     "type": "Interrupt",
     "destiny": "4",
     "gametext": "",
-    "lore": "After being attacked by a one armed wampa and stranded on an ice plain Ben chose to approach Luke about his next objective.",
+    "lore": "After being attacked by a one armed wampa and stranded on an ice plain, Ben chose to approach Luke about his next objective.",
     "icons": [
      "Reflections Gold"
     ],
@@ -13129,7 +13129,7 @@
     "type": "Interrupt",
     "destiny": "4",
     "gametext": "",
-    "lore": "Fett's opportunity to capture a Jedi Knight was just too good to pass up.",
+    "lore": "Fett's oppurtunity to cature a Jedi Knight was just too good to pass up.",
     "icons": [
      "Reflections Gold"
     ],
@@ -13241,7 +13241,7 @@
     "type": "Interrupt",
     "destiny": "4",
     "gametext": "",
-    "lore": "When all else fails just fire as much as possible.",
+    "lore": "When all else fails, just fire as much as possible.",
     "icons": [
      "Reflections Gold"
     ],
@@ -13972,7 +13972,7 @@
     "type": "Interrupt",
     "destiny": "6",
     "gametext": "",
-    "lore": "After injecting so much fury into his battle with the Jedi Darth Maul was forced to play a waiting game in order to eliminate his targets.",
+    "lore": "After injecting so much fury into his battle with the Jedi, Darth Maul was forced to play a waiting game in order to eliminate his targets.",
     "icons": [
      "Episode I",
      "Reflections Gold"
@@ -14030,7 +14030,7 @@
     "type": "Interrupt",
     "destiny": "4",
     "gametext": "",
-    "lore": "Before a podrace flags of the participating pilots are raised in a salute to what usually promises to be an exciting event.",
+    "lore": "Before a podrace, flags of the participating pilots are raised in a salute to what usually promises to be an exciting event.",
     "icons": [
      "Episode I",
      "Reflections Gold"
@@ -14202,7 +14202,7 @@
     "type": "Interrupt",
     "destiny": "5",
     "gametext": "",
-    "lore": "Senator Palpatine was curious to find out more about Anakin Skywalker's past as well as his future.",
+    "lore": "Senator Palpatine was curious to find out more about Anakin Skywalker's past, as well as his future.",
     "icons": [
      "Episode I",
      "Reflections Gold"
@@ -14375,7 +14375,7 @@
     "type": "Interrupt",
     "destiny": "3",
     "gametext": "",
-    "lore": "Eliminating 3PO was the only way to keep the Empire's secret safe on Cloud City. Fortunately for them Han blamed the droid's curiosity for his disappearance.",
+    "lore": "Eliminating 3PO was the only way to keep the Empire's secret safe on Cloud City. Fortunately for them, Han blamed the droid's curiosity for his disappearance.",
     "icons": [
      "Reflections Gold"
     ],
@@ -14653,7 +14653,7 @@
     "type": "Interrupt",
     "destiny": "5",
     "gametext": "",
-    "lore": "Used as a central information resource the Imperial data network can be used to track intruders, access information or rescue damsels in distress.",
+    "lore": "Used as a central information resource, the Imperial data network can be used to track intruders, access information or rescue damsels in distress.",
     "icons": [
      "Reflections Gold"
     ],
@@ -14824,7 +14824,7 @@
     "type": "Interrupt",
     "destiny": "5",
     "gametext": "",
-    "lore": "Statistically racers that have human crews tending to them perform better than racers tended by pit droids. Most pilots however will take anything they can get.",
+    "lore": "Statistically, racers that have human crews tending to them perform better than racers tended by pit droids. Most pilots however will take anything they can get.",
     "icons": [
      "Episode I",
      "Reflections Gold"
@@ -16183,7 +16183,7 @@
     "type": "Interrupt",
     "destiny": "4",
     "gametext": "",
-    "lore": "Stormtroopers securing areas of the Death Star found evidence that intruders were aboard their battle station and that these intruders enjoyed locking droids in closets.",
+    "lore": "Stormtroopers securing areas of the Death Star found evidence that intruders were aboard their battle station, and that these intruders enjoyed locking droids in closets.",
     "icons": [
      "Reflections Gold"
     ],
@@ -17091,7 +17091,7 @@
     "title": "•Trade Federation Tactics & •We're Hit Artoo",
     "type": "Interrupt",
     "destiny": "4",
-    "gametext": "USED: Once during battle, target a participating starfighter present with your droid starfighter. Draw destiny. If destiny > target's defense value, target 'hit.' OR If opponent's starfighter was just 'hit' where your droid starfighter is present, activate up to 4 Force. LOST: During battle, add X to your total power, where X = armor of one of your <span title=\"Printed Trade Federation icon\" aria-label=\"Printed Trade Federation icon\">[Trade Federation icon]</span> starships in that battle.",
+    "gametext": "USED: Once during battle, target a participating starfighter present with your droid starfighter. Draw destiny. If destiny > target's defense value, target 'hit'. OR If opponent's starfighter was just 'hit' where your droid starfighter is present, activate up to 4 Force. LOST: During battle, add X to your total power, where X = armor of one of your <span title=\"Printed Trade Federation icon\" aria-label=\"Printed Trade Federation icon\">[Trade Federation icon]</span> starships in that battle.",
     "lore": "",
     "icons": [
      "Episode I",
@@ -17315,7 +17315,7 @@
     "type": "Interrupt",
     "destiny": "5",
     "gametext": "",
-    "lore": "There is...another...Sky...walker.",
+    "lore": "\"There is...another...Sky...walker.\"",
     "icons": [
      "Reflections Gold"
     ],
@@ -17719,7 +17719,7 @@
     "type": "Interrupt",
     "destiny": "4",
     "gametext": "",
-    "lore": "I had no choice. They arrived right before you did.",
+    "lore": "\"I had no choice. They arrived right before you did.\"",
     "icons": [
      "Reflections Gold"
     ],
@@ -17775,7 +17775,7 @@
     "type": "Interrupt",
     "destiny": "5",
     "gametext": "",
-    "lore": "Escorting Wookiees around a Death Star isn't exactly an activity you want to perform if you're trying not to be noticed.",
+    "lore": "Escorting Wookies around a Death Star isn't exactly an activity you want to perform if you're trying not to be noticed.",
     "icons": [
      "Reflections Gold"
     ],
@@ -17889,7 +17889,7 @@
     "type": "Interrupt",
     "destiny": "5",
     "gametext": "",
-    "lore": "Vader was going to make sure Luke paid the price for not giving into his anger. Having been down the same path himself he knew he would get his son to turn eventually.",
+    "lore": "Vader was going to make sure Luke paid the price for not giving into his anger. Having been down the same path himself, he knew he would get his son to turn eventually.",
     "icons": [
      "Reflections Gold"
     ],
