@@ -2,6 +2,7 @@
  "number": "09",
  "side": "Light",
  "slip_type": "Immediate Effect",
+ "grabber": false,
  "card_type": "IMMEDIATE EFFECT",
  "title": "Heroic Sacrifice",
  "caption": "Heroic Sacrifice (V)",

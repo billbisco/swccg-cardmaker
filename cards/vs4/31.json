@@ -3,6 +3,7 @@
  "number": "31",
  "side": "Dark",
  "slip_type": "Immediate Effect",
+ "grabber": false,
  "card_type": "IMMEDIATE EFFECT",
  "title": "•Breached Defenses",
  "caption": "•Breached Defenses (V)",

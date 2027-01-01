@@ -64,6 +64,8 @@ frame runs into the paint of the card underneath (Elegant Lightsaber lies on a r
   `GET /api/options` lists every paint and shape of each side under `paint_mix`.
 - **Scratches:** some slips of Virtual Sets 14 to 17 have the scratches of a sister frame, an Effect those of the Interrupt for example. Editor: *Scratches
   of the frame* (Light cards); API: `"frame_wear": "interrupt"`, or `"interrupt:foot"` for the lower half only.
+- **Tone of the frame:** the Dark characters of Virtual Sets 1 to 12 are purple-grey on their slips. Editor: *Tone of the frame* (Dark characters);
+  API: `"frame_tone": "purple-grey"`. An Epic Event printed over a Jedi Test is olive, purple below: `"frame_tone": "purple-foot"` (Light Epic Events).
 - **Yellow margin line** of the first slips of Virtual Set 11: *Strip colour*, or `"caption_color": "#f5d04a"`.
 - To find the variation of a slip: which paint stands at the right edge beside the picture, and how far does it reach? `paint_mix.py` names a slip for
   every shape. Add a card's choice to `gempdata/paint_mix.json` (Virtual Blocks) or `cards/vsN/NN.json` (Original Virtual Sets).
