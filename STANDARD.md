@@ -2328,7 +2328,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     which is the one we draw.
   - **Blue Light shields** (`shield_paint`: "blue"): Chasm, Ultimatum and Simple Tricks And Nonsense (Virtual Sets 13 and 16) are blue on their slips;
     the shields of 2002 to 2006 are teal. `frames/ls-shield-slip.png` and its script are gone; "shield_style": "slip" now means blue with red sweeps.
-  - **Measured and left as it is:** the slips of Virtual Sets 1 to 12 look browner (Light boxes) and greyer (Dark characters) as a whole. That
+  - **Measured and left as it is:** the slips of Virtual Sets 1 to 12 look browner (Light boxes) and greyer (Dark characters, since rev 118 drawn that way) as a whole. That
     is the colour conversion of those sheets; the same frames on the sheets of Sets 14 to 17 have our colours.
 - Rev 117 (2027-01-01): **marks, discs and scratches where the slips have them.** Found in the same comparison; the remasters only,
   except where a card of your own asks for it.
@@ -2353,3 +2353,12 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     a line elsewhere ("... slow down. “This / is impossible!”"). They now have the printed breaks, four excepted whose printed line does not fit our box (Insignificant Rebellion, Captain Verrack, Rebel Leadership, One-Arm). For 128
     cards no printed lines are on record.
   - Black 2 (V), Virtual Set 0: the lore as the PC's card prints it ("Mithel’s young son, Rejlii").
+- Rev 118 (2027-01-01): **the tone of a slip's frame** (`frame_tone`, also in the editor and API).
+  - **"purple-grey"**: the slips of all 66 Dark characters of Virtual Sets 1 to 12 print the frame purple-grey (Lab a* +3.2, b* -4.9 beside the text box),
+    Decipher's cards and ours blue-grey (-3.5, -7). The whole frame takes the slip's tone, not only its lower half, so the card stays one piece without a
+    seam. Shading, rims and the type disc stay. Fitted over the median of the 66 slips. The slips of Virtual Sets 14 to 17 and of the Virtual Blocks have the
+    printed tone (Virtual Set 15 a shade greener) and stay as they are.
+  - **"purple-foot"**: It Is The Future You See (V) of Virtual Set 12 is an Epic Event printed over a Jedi Test: olive frame, purple below, with the EPIC EVENT
+    bar. Ours was the purple Epic Event frame without the bar.
+  - Heroic Sacrifice (V) and Breached Defenses (V), Virtual Set 4, have no Grabber icon (`grabber`: false); their slips show none. The other 19 cards with or
+    without one agree with their slips.

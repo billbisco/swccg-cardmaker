@@ -11,6 +11,10 @@ measured on slips (745 x 1039 card: y, x where the other paint begins, x where i
 The silver, the boxes and the scuffs of the frame stay as they are; only its paint changes colour. The published cards
 name theirs in their data: cards/vsN/NN.json and gempdata/paint_mix.json (Virtual Blocks).
 
+`frame_tone`: "purple-grey" is the grey of the Dark character slips of Virtual Sets 1 to 12, where the printed cards are
+blue-grey. The whole frame takes it, so the card stays one piece. "purple-foot" is the Jedi Test frame of It Is The Future
+You See (V), Virtual Set 12, an Epic Event printed over a Jedi Test: olive, purple below.
+
 `shield_paint`: "blue" is the Light Defensive Shield of Virtual Sets 13 to 16, blue where the others are teal.
 """
 from __future__ import annotations
@@ -202,3 +206,59 @@ def shield(src, paint: str, out_dir) -> Path:
     Path(out_dir).mkdir(parents=True, exist_ok=True); tmp = dst.with_suffix(f".{id(a)}.tmp")
     Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA").save(tmp, "PNG"); tmp.replace(dst)
     return dst
+
+
+# Dark character frames in the purple-grey of the slips of Virtual Sets 1 to 12: Lab of the frame (left) -> of the slip,
+# fitted over the median of the 66 slips below the picture (residual 0.6 in a*, 1.4 in b*; median per lightness 27 to 53)
+TONE_L, TONE_A, TONE_B = (.91, -3.0), 3.3, (-1.6, .30)   # L * .91, the blue sweep darker; a* flat; part of the sweep's b* kept
+TONE_DISC = (124, 108, 72)                               # the type disc in the frame picture: centre, radius
+_M = np.array(((.4124564, .3575761, .1804375), (.2126729, .7151522, .0721750), (.0193339, .1191920, .9503041)))
+_W = _M.sum(1)
+
+
+def _lab(rgb: np.ndarray) -> np.ndarray:
+    c = rgb / 255; c = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+    f = c @ _M.T / _W; f = np.where(f > .008856, np.cbrt(f), 7.787 * f + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def _rgb(lab: np.ndarray) -> np.ndarray:
+    y = (lab[..., 0] + 16) / 116; f = np.stack([y + lab[..., 1] / 500, y, y - lab[..., 2] / 200], -1)
+    c = np.clip(np.where(f > .206893, f ** 3, (f - 16 / 116) / 7.787) * _W @ np.linalg.inv(_M).T, 0, 1)
+    return np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055) * 255
+
+
+FOOT = ((1440, (64, 52, 52)), (1620, (66, 46, 64)), (1740, (70, 42, 80)), (1850, (76, 40, 94)), (2040, (84, 35, 114)))   # y of the plate, paint on the slip
+
+
+def _store(a: np.ndarray, rgb: np.ndarray, dst: Path) -> Path:
+    out = a.copy(); out[..., :3] = np.clip(rgb + .5, 0, 255).astype(np.uint8)
+    dst.parent.mkdir(parents=True, exist_ok=True); tmp = dst.with_suffix(f".{id(a)}.tmp")
+    Image.fromarray(out, "RGBA").save(tmp, "PNG"); tmp.replace(dst)
+    return dst
+
+
+def tone(src, name: str, out_dir) -> Path:
+    """A Dark character frame in another grey: shading, rims and scratches keep their drawing, the type disc its colours."""
+    src = Path(src)
+    if name not in ("purple-grey", "purple-foot"):
+        return src
+    raw = src.read_bytes(); dst = Path(out_dir) / f"_frame_tone-{hashlib.sha1(raw + repr((name, TONE_L, TONE_A, TONE_B, FOOT)).encode()).hexdigest()[:16]}.png"
+    if dst.exists():
+        return dst
+    a = np.asarray(Image.open(src).convert("RGBA"))
+    if name == "purple-foot":
+        rgb = a[..., :3].astype(float); y = np.arange(len(a))
+        olive = np.clip((np.minimum(rgb[..., 0], rgb[..., 1]) - rgb[..., 2] - 12) / 20, 0, 1); olive[:420] = 0
+        t = np.stack([np.interp(y, [k for k, _ in FOOT], [c[j] for _, c in FOOT]) for j in range(3)], 1)[:, None, :]
+        lum = rgb @ np.array([.299, .587, .114]); k = np.clip(lum / max(np.median(lum[olive > .9]), 1), .6, 1.4)[..., None]
+        w = (olive * np.clip((y - FOOT[0][0]) / (FOOT[1][0] - FOOT[0][0]), 0, 1)[:, None])[..., None]
+        return _store(a, rgb * (1 - w) + t * k * w, dst)
+    lab = _lab(a[..., :3].astype(float)); L, A, B = lab[..., 0], lab[..., 1], lab[..., 2]
+    sweep = np.clip(-B - 7, 0, 12)                                    # the blue sweep of the printed frame is darker on the slips
+    n = np.stack([L * TONE_L[0] + sweep * TONE_L[1] / 12, np.full_like(A, TONE_A), TONE_B[0] + TONE_B[1] * B], 2)
+    n[..., 1] *= np.clip((96 - L) / 40, 0, 1); n[..., 2] *= np.clip((96 - L) / 40, 0, 1)      # the highlights stay white
+    w = np.clip((L - 6) / 10, 0, 1) * np.clip((22 - np.hypot(A, B)) / 5, 0, 1)                # not the black boxes, not the colours of the disc
+    h, wd = w.shape; yy, xx = np.ogrid[:h, :wd]
+    w = np.where((xx - TONE_DISC[0]) ** 2 + (yy - TONE_DISC[1]) ** 2 < TONE_DISC[2] ** 2, 0, w)[..., None]
+    return _store(a, _rgb(lab * (1 - w) + n * w), dst)

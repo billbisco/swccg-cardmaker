@@ -3441,6 +3441,8 @@ def build_html(card: dict) -> str:
         parts.append(f'<img src="{art}" style="position:absolute;left:{ax}px;top:{ay}px;width:{aw}px;height:{ah}px">')
     sec(None)
     if not t.get("landscape") and not t.get("system") and not t.get("wide"):   # rev 116
+        if {"purple-grey": card["template"].startswith("ds-character"), "purple-foot": card["template"] == "ls-jeditest-olive"}.get(card.get("frame_tone")):   # rev 118
+            fr = paint_mix.tone(fr, card["frame_tone"], OUT)
         blue_ = card.get("shield_paint") == "blue" and card["template"].startswith("ls-shield")
         if blue_:
             fr = paint_mix.shield(fr, "blue", OUT)

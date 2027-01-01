@@ -89,6 +89,8 @@ def template_for(c: dict) -> str:
         return "game-aid-chart"
     if st in ("mission", "critical mission"):
         return f"{side}-mission"
+    if st == "epic event" and side == "ls" and c.get("frame_tone") == "purple-foot":   # rev 118: printed over a Jedi Test
+        return "ls-jeditest-olive"
     if st == "epic event":
         return "ls-epic-event" if side == "ls" else "epic-event"
     if st == "podracer":   # rev 77: Episode I Podracers: the Effect frame with the printed straight title bar and flat lore box
@@ -207,7 +209,7 @@ def convert(c: dict, vs) -> dict:
         card["disc"] = "sith"            # VS17 Galen: the Darth Maul face disc printed on the slip (cut from the slip, 300 dpi)
     if "jedi" in (c.get("affiliation") or "").lower() and c["side"] == "Light":
         card["disc"] = "jedi-light"      # Yoda: Rebel frame with the Jedi Master blade disc (Bardez has no Light Jedi disc)
-    for k in ("paint_mix", "shield_paint", "frame_wear", "caption_color", "slip_marks", "lore_lines", "caption_drop", "number_drop", "credit_strip", "text_grow", "ring_icons", "frame_tint", "frame_style", "text_lines", "light_force_count", "dark_force_count", "invert_text", "margin_right_top", "margin_right_at", "no_lore_box", "text_grow_scan", "grow_keep_frame", "side_frame", "captive_noart", "squadron_row", "squadron_scomp", "light_half_absent", "dark_half_absent", "stat_icon", "credit_bottom", "margin_left", "margin_right", "credits", "set_mark", "margin_icon", "banner_icon", "layout", "extras", "lore_align", "lore_indent", "dark_text", "light_icons", "dark_icons", "light_force", "dark_force"):
+    for k in ("paint_mix", "shield_paint", "frame_tone", "frame_wear", "caption_color", "slip_marks", "lore_lines", "caption_drop", "number_drop", "credit_strip", "text_grow", "ring_icons", "frame_tint", "frame_style", "text_lines", "light_force_count", "dark_force_count", "invert_text", "margin_right_top", "margin_right_at", "no_lore_box", "text_grow_scan", "grow_keep_frame", "side_frame", "captive_noart", "squadron_row", "squadron_scomp", "light_half_absent", "dark_half_absent", "stat_icon", "credit_bottom", "margin_left", "margin_right", "credits", "set_mark", "margin_icon", "banner_icon", "layout", "extras", "lore_align", "lore_indent", "dark_text", "light_icons", "dark_icons", "light_force", "dark_force"):
         if c.get(k) is not None and c.get(k) != "":
             card[k] = c[k]
     if t in ("loc-site", "loc-system"):
