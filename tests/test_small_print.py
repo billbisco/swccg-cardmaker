@@ -10,7 +10,8 @@ FONTS = REPO / "assets/fonts/HolotableLegal"
 
 
 def html(gid, **more):
-    return render.build_html(adapter.spec_to_card(dict(adapter.gemp_to_spec(server.CARDS[gid]), _art=None, **more), build_vs))
+    c = server.CARDS.get(gid) or server.CARDS[server.LEGACY_ALIAS[gid]]
+    return render.build_html(adapter.spec_to_card(dict(adapter.gemp_to_spec(c), _art=None, **more), build_vs))
 
 
 class SmallPrint(unittest.TestCase):
@@ -21,11 +22,10 @@ class SmallPrint(unittest.TestCase):
         self.assertIn("LTD. &amp; TM.\u00a0 TM,", html("202_2"))   # two blanks on the PC's cards
 
     def test_credits_in_a_ring(self):
-        h = html("210_9")   # Clone Trooper: art credit
-        self.assertEqual(len(re.findall(r'class="copyin artcredit"[^>]*text-shadow:(?:[^;]*0 #000,){31}', h)), 1)
-        h = html("202_2"); self.assertRegex(h, r'text-shadow:(?:[^;]*0 #000000,){31}[^>]*>Original concept by Brian Fred')
-        self.assertRegex(html("209_47"), r"letter-spacing:-\d[^>]*>Original concept by Jan W")   # closed up, not over the set mark
-        self.assertNotRegex(html("202_2"), r"letter-spacing:-\d[^>]*>Original concept")
+        tag = lambda h, words: h[h.rindex("<div", 0, h.index(words)):h.index(words)]   # the opening tag of the line
+        self.assertEqual(tag(html("210_9"), "Image courtesy of").count("px 0 #000"), 32)   # Clone Trooper: art credit
+        t = tag(html("202_2"), "Original concept by"); self.assertEqual(t.count("px 0 #000000"), 32); self.assertNotIn("letter-spacing:-", t)
+        self.assertIn("letter-spacing:-", tag(html("209_47"), "Original concept by"))   # a long line is closed up, not set over the set mark
 
     def test_art_credit_by_frame(self):
         self.assertEqual(render.art_credit_at({"template": "objective-ls", "set_mark": "pc:9"}), render.ART_CREDIT_AT["objective-ls"])
@@ -35,7 +35,8 @@ class SmallPrint(unittest.TestCase):
     def test_words_of_the_slip(self):
         own = {k: v for k, v in json.load(open(REPO / "gempdata/slip_credits.json", encoding="utf-8")).items() if k[0] != "_"}
         for k, v in own.items():
-            self.assertEqual(adapter.PC_LABELS[k]["concept_credit"], v["concept_credit"])
+            for f, x in v.items(): self.assertEqual(adapter.PC_LABELS[k][f], x)
+        c = server.CARDS[server.LEGACY_ALIAS["601_205"]]; self.assertEqual(adapter.gemp_to_spec(c)["caption"], "•Boba Fett In _Slave I_ (V)")
 
     def test_the_fonts(self):
         from fontTools.ttLib import TTFont
@@ -51,8 +52,8 @@ class SmallPrint(unittest.TestCase):
         self.assertTrue((FONTS / "OFL.txt").exists() and (FONTS / "FONTLOG.txt").exists())
 
     def test_strip_of_the_virtual_blocks(self):
-        h = html("1210_113"); self.assertIn('data-capsx="0.976"', h)   # Theron Nett (V)
-        self.assertIn('data-capsx="0.906"', render.build_html(build_vs.convert(json.load(open(REPO / "cards/vs2/38.json", encoding="utf-8")), 2)))
+        h = html("1210_113"); self.assertNotIn("SansNarrow-Regular", h); self.assertIn('data-capsx="0.976"', h)   # Theron Nett (V)
+        self.assertIn('data-capsx="0.906"', render.build_html({**build_vs.convert(json.loads((REPO / "cards/vs2/38.json").read_text(encoding="utf-8")), 2), "art": None}))
 
 
 if __name__ == "__main__":

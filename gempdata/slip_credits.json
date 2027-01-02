@@ -1,5 +1,5 @@
 {
- "_doc": "The credit line as the Virtual Block slip prints it, where the Players Committee's later card picture (card_labels.json, a copy of GEMP's) has other words. Our cards follow the slip. Checked 2 January 2027: all 459 concept credits against the card picture and, for the Virtual Blocks, the slip.",
+ "_doc": "The credit line as the Virtual Block slip prints it, where the Players Committee's later card picture (card_labels.json, a copy of GEMP's) has other words. Our cards follow the slip. Two ship names that lean on the slip and not in the picture are here too. Checked 2 January 2027: all 459 concept credits against the card picture and, for the Virtual Blocks, the slip.",
  "1210_113": {
   "concept_credit": "Original concept by Brian H, Minnesota States 2005"
  },
@@ -17,5 +17,11 @@
  },
  "pc-legacy:6750": {
   "concept_credit": "Original concept by Blake Huffman, Justin Warren Memorial 2005"
+ },
+ "601_247": {
+  "original_title_italic": "Pulsar Skate"
+ },
+ "pc-legacy:5563": {
+  "original_title_italic": "Falcon"
  }
 }

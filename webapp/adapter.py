@@ -513,8 +513,10 @@ def _gemp_to_spec(c: dict) -> dict:
                                    **({"italic": True, "skew": 10} if it is True else {"italic_part": it} if isinstance(it, str) else {})))
             else:
                 spec["caption"] = lab["original_title"]
-                if lab.get("original_title_italic"):
-                    spec["caption_italic"] = True
+                it = lab.get("original_title_italic")
+                if it:   # rev 128: only the ship's name leans, as on the slips (•_Dominator_ (V), Boba Fett In _Slave I_ (V))
+                    it = it.rstrip(":") if isinstance(it, str) else re.sub(r"^[•◊]+|\s*\(V\)$", "", spec["caption"])
+                    spec["caption"] = spec["caption"].replace(it, f"_{it}_", 1)
         if lab.get("errata_mark"):
             if _modern:
                 spec["errata_mark"] = lab["errata_mark"]

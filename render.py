@@ -4614,7 +4614,7 @@ def build_html(card: dict) -> str:
     _sb = t.get("strip_bottom", 1560 if is_wide(t) else 2150)      # last master row the Holotable / GEMP image keeps
     strip = (f'data-top="{_st}" data-bottom="{_sb}" '
              f'data-base="{_st + card.get("caption_drop", 54 if vb_ else 52)}" data-nbase="{_st + card.get("number_drop", 61 if vb_ else 52)}" data-gap="{2 if "caption_drop" in card else 6}" '
-             f'data-capfs="{card.get("caption_size", 61.7)}" data-capsx="{card.get("caption_scale_x", 0.976 if vb_ else 0.906)}" data-numfs="{card.get("number_size", 58.0)}"')
+             f'data-capfs="{card.get("caption_size", 61.7)}" data-capsx="{card.get("caption_scale_x", (1.015 if "Regular" in fonts["PCCap"] else 0.976) if vb_ else 0.906)}" data-numfs="{card.get("number_size", 58.0)}"')
     if cap and capgrow:
         cap = cap.replace("◇", "◊")   # the slips print Decipher's non-unique diamonds as Arial's lozenge (VS13 #1)
         parts.append(f'<div class="cap capgrow" {strip} style="position:absolute;left:{card.get("caption_x", 142 if vb_ else 153)}px;top:0;width:1080px;height:0"><span class="capt" style="position:absolute;left:0{";font-style:italic" if card.get("caption_italic") else ""}">{game_text_html(cap)}</span></div>')
@@ -4796,7 +4796,7 @@ def build_html(card: dict) -> str:
     if slip_text(card):   # rev 120: the Immune marks of the slips of Virtual Sets 1 to 12 are a fifth larger; the spheres in the text of Sets 13 to 17 smaller, without a rim
         if not isinstance(card.get("virtual_set"), int) or card["virtual_set"] <= 12:
             css += """
-    .gt .noicon{width:73px;height:73px;border-width:7px;vertical-align:-22px;margin-left:2px}
+    .gt .noicon{width:73px;height:73px;border-width:7px;vertical-align:-18px;margin-left:2px}
     .gt .noicon::after{left:-9px;top:26px;width:80px;height:7px}
     .gt .nol{width:59px;height:59px;line-height:61px;font-size:54px}"""
         else:
