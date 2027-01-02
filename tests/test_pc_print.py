@@ -49,7 +49,6 @@ class PcPrint(unittest.TestCase):
     def test_rings_only_on_the_pcs_cards(self):
         for g in ("1_146", "9_109", "1007_L5580"):
             self.assertIsNone(render.pc_disc_places(card(g)), g)
-        self.assertNotIn("Brackets", render.build_html(card("1007_L5580")).split("<script")[0])
 
     def test_words_are_on_the_card(self):
         for g, e in data("pc_printed").items():

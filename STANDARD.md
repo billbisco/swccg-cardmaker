@@ -2455,3 +2455,11 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     number and no sphere (`no_sphere`). Mara Jade With Lightsaber (V) is the slip of 2008 (`1112_38o1`).
   - **The Light shields of April 2013** have the lines of their slips and their printed lore lines (Aim High, Do, Or Do Not and three more), and Sonic Bombardment (V) the printed lore, one long word over two lines
     ("¶" in `gempdata/corrections.json`); the card data had it in small words.
+- Rev 127 (2027-01-02, swccg-guild/work#2022): **the text is set in the card's own letters.** Holotable Text (lore, game text, labels, type line) was Barlow Condensed, narrowed: right in size and width, another
+  design in its shapes (Rebel Guard: an open, slanted 4; also l, t, tt, a, g, y, quotes, brackets, round dots). All characters that the cards use are drawn by us now after averages of their printings
+  (`assets/fonts/HolotableText/FONTLOG.txt`; no commercial font is used). New: `HolotableText-Stat.ttf`, the digits in the stat boxes. `HolotableText-Brackets.ttf` is gone.
+  - **Size of the game text** (`render.GT_SIZE`): the Players Committee sets 7.3 pt = 60.8 px on a 64 px pitch without tracking (675 cards of Sets 0 to 27; 62 px with -0.4 px before). Its remaster slips: 7.4 pt (`SLIP_K`).
+  - **Decipher's cards** (`DC_TEXT`, `DC_WIDER`): game text 2.3 % wider than the Players Committee's up to Cloud City, 1.0 % from Special Edition on; lore 2.7 %. Measures fitted again on the printed breaks: characters 945 px,
+    Effects and Interrupts 983 (Premiere, A New Hope) and 1020; lore 996 and 1008.
+  - **Words that Decipher never printed on a card** (errata of the 1998 Glossary) are set as the Players Committee set them (`pc_text`): Rebel Guard's stand on one line.
+  - **Stat labels** at their printed width, without the stroke and the stretching that made up for the other face.

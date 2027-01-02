@@ -124,3 +124,6 @@ if __name__=='__main__':
         barlow.derive(os.path.join(HERE,src),base,sx,t['cap'],'Holotable Text',style,w,{k:v for k,v in t.items() if k!='cap'},CL[style])
         if os.path.exists(os.path.join(HERE,style+'.json')): rest[style]=build(style,base,out)
     json.dump({k:''.join(v) for k,v in rest.items()},open(os.path.join(HERE,'from-barlow.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    import build_stat,build_pc,subprocess
+    build_stat.build(out); build_pc.main(out)
+    for t in ('make_pc_italic','make_lore_bold'): subprocess.run([sys.executable,os.path.join(HERE,'../../../../tools',t+'.py'),out],check=True)

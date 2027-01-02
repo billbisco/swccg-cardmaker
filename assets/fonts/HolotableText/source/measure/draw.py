@@ -1,7 +1,7 @@
 """Our own drawing of each letter: a short list of points (source/letters.txt), fitted to the averaged print.
 A node is  x,y  (corner)  x,y:h  x,y:v (smooth, horizontal / vertical tangent)  x,y:s (smooth, free tangent). '~' = curve to the next
 node, otherwise a straight line. x and y are expressions over the glyph's own variables and the face's constants."""
-import re,numpy as np,cv2
+import re,collections,numpy as np,cv2
 from scipy.optimize import least_squares
 U=.756   # canonical px per unit (em 63 scan px x 12 / 1000)
 def parse(txt):
@@ -23,6 +23,7 @@ def parse(txt):
         V.pop('y0',None); C=[[re.sub(r',y0(?!\d)',',0',t) for t in c] for c in C]   # the baseline is fixed
         G[name]=dict(vars=V,contours=C)
     return G
+def hl(k,d): return .62*abs(d[0])+1 if k=='h' else .62*abs(d[1])+1 if k=='v' else .42*np.hypot(*d)
 class Glyph:
     def __init__(s,g,const):
         s.v0=g['vars']; s.const=const; s.names=list(s.v0); s.C=[]; s.extra=[]   # extra: handle params (kind, init)
@@ -30,9 +31,9 @@ class Glyph:
             nodes=[];cur=[]
             for t in c:
                 if t=='~': cur[-1]['curve']=True; continue
-                xy,_,k=t.partition(':'); x,y=xy.split(','); cur.append(dict(x=compile(x,'x','eval'),y=compile(y,'y','eval'),k=k or 'c',curve=False))
+                xy,_,k=t.partition(':'); x,y=xy.split(','); cur.append(dict(sx=x,sy=y,k=k or 'c',curve=False))
             s.C.append(cur)
-        s.h=[]
+        s.code=compile('['+','.join('['+','.join('('+n['sx']+','+n['sy']+')' for n in c)+']' for c in s.C)+']','n','eval'); s.h=[]
         ev=s.nodes({**const,**s.v0})
         s.hx=[]
         for ci,c in enumerate(s.C):
@@ -47,10 +48,12 @@ class Glyph:
                         if nn['k']=='c':
                             # free handle: as an offset vector; starts towards the curve's likely corner
                             oth=m if e==0 else n; o=np.array([d[0]*.15,d[1]*.55]) if oth['k']=='h' else np.array([d[0]*.55,d[1]*.15]) if oth['k']=='v' else d*.35
-                            n['f%d'%e]=len(s.hx); s.hx+=[0. if abs(o[0])>abs(d[0])*.3 else -1.2, 0. if abs(o[1])>abs(d[1])*.3 else -1.2]   # the handle stays inside the box of the two nodes: no hooks
-                        else: n['l%d'%e]=len(s.hx); s.hx.append(np.log((.55*(abs(d[0]) if nn['k']=='h' else abs(d[1])) if nn['k'] in 'hv' else .35*L)/100+.02))
+                            n['f%d'%e]=len(s.hx); s.hx+=[-.27,-.27]   # the handle stays inside the box of the two nodes: no hooks
+                        else: n['l%d'%e]=len(s.hx); s.hx.append(0.)   # handle length: log of its share of the way (.62 of the height or width; .36 of the chord at a slanting node)
         s.nv=len(s.names); s.p0=np.r_[[s.v0[n]/100 for n in s.names],s.hx]
-    def nodes(s,env): return [np.array([[eval(n['x'],{},env),eval(n['y'],{},env)] for n in c],float) for c in s.C]
+    def nodes(s,env):
+        env=dict(env)
+        return [np.array(c,float) for c in eval(s.code,env)]
     def segs(s,p):
         env={**s.const,**{n:v*100 for n,v in zip(s.names,p)}}; h=p[s.nv:]; N=s.nodes(env); out=[]
         for c,P in zip(s.C,N):
@@ -60,14 +63,16 @@ class Glyph:
                 if not n['curve']: o.append(('L',a,b)); continue
                 def td(j,q,e):
                     nn=c[j]
+                    if nn['k']=='t':
+                        v=P[j]-P[j-1] if nn['curve'] else P[(j+1)%k]-P[j]; return v/max(1e-6,np.hypot(*v))
                     if nn['k']=='s': t=h[nn['ang']]; return np.array([np.cos(t),np.sin(t)])
                     nx=P[(j+1)%k] if e==0 else P[j-1]; d=(nx-P[j]) if e==0 else (P[j]-nx)
                     if nn['k']=='h': sg=np.sign(d[0]) or 1; return np.array([sg,0.])
                     sg=np.sign(d[1]) or 1; return np.array([0.,sg])
                 if 'f0' in n: c1=a+(b-a)*.95/(1+np.exp(-2*np.array(h[n['f0']:n['f0']+2])))
-                else: c1=a+td(i,None,0)*100*np.exp(min(h[n['l0']],3))
+                else: c1=a+td(i,None,0)*hl(n['k'],b-a)*np.exp(np.clip(h[n['l0']],-1.2,.45))
                 if 'f1' in n: c2=b-(b-a)*.95/(1+np.exp(-2*np.array(h[n['f1']:n['f1']+2])))
-                else: c2=b-td((i+1)%k,None,1)*100*np.exp(min(h[n['l1']],3))
+                else: c2=b-td((i+1)%k,None,1)*hl(m['k'],b-a)*np.exp(np.clip(h[n['l1']],-1.2,.45))
                 o.append(('C',a,c1,c2,b))
             out.append(o)
         return out
@@ -154,11 +159,22 @@ def fit(g,const,f,verbose=0,p0=None,tight=1.):
     s0=G.segs(G.p0); A=[area(c) for c in s0]; side=[]
     for i in range(len(s0)):
         dep=sum(inside(A[i][1][0]+(.01,.01),A[j][1]) for j in range(len(s0)) if j!=i); side.append(1 if (A[i][0]<0)==(dep%2==0) else -1)
+    H0=np.array(Glyph(g,const).p0[nv:])
+    tie=collections.defaultdict(list); free=[]; fset=set()
+    for ci,(c,sg) in enumerate(zip(G.C,s0)):
+        for i,n in enumerate(c):
+            if not n['curve']: continue
+            m=c[(i+1)%len(c)]; q=sg[i]; cr=np.sign(np.cross(q[2]-q[1],q[4]-q[3]) if 0 else (q[2]-q[1])[0]*(q[4]-q[3])[1]-(q[2]-q[1])[1]*(q[4]-q[3])[0])*side[ci]
+            for e,nn in((0,n),(1,m)):
+                if 'f%d'%e in n: free+=[n['f%d'%e],n['f%d'%e]+1]; fset|={n['f%d'%e],n['f%d'%e]+1}
+                elif nn['k'] in 'hv' and n['k'] in 'hv' and m['k'] in 'hv': tie[(cr,nn['k'])].append(n['l%d'%e])
+                else: free.append(n['l%d'%e])
+    tie=[np.array(v) for v in tie.values() if len(v)>1]; fc=np.array([x in fset for x in free]); free=np.array(free,int)
     def res(p,skip,ns):
         s=G.segs(p[:-1]); nr=[]; P,w=samples(s,skip=skip,ns=ns,norm=nr); P=P+[0,p[-1]*100]; n=np.vstack([v*side[i] for v,_,i in nr]); e=.3*const['S']
         r=np.r_[f(P)*w, .5*np.minimum(f(P+e*n),0)*w, .5*np.maximum(f(P-e*n),0)*w]   # ink on the one side, paper on the other
         d=np.sqrt(((f.edge[:,None]-P[None])**2).sum(2).min(1)); back=.8*np.maximum(d-7,0)
-        return np.r_[r/3,back/3,.02*tight*(p[:nv]-G.p0[:nv])*10,.04*max(1,tight/3)*(p[nv:-1]-G.p0[nv:]),(p[-1]-d0)*3]
+        return np.r_[r/3,back/3,.02*tight*(p[:nv]-G.p0[:nv])*10,.15*max(1,tight/4)*(p[nv:-1]-H0),*[3*(p[nv+v]-p[nv+v].mean()) for v in tie],np.where(fc,.5,1.5)*(p[nv+free]-H0[free]),(p[-1]-d0)*3]
     Y=np.vstack([np.vstack([q[1:] if q[0]=='L' else bz(q,np.linspace(0,1,9)) for q in o]) for o in G.segs(G.p0)])[:,1]; d0=((f.box[2]-Y.min())+(f.box[3]-Y.max()))/200
     if abs(d0)>.25: d0=0.
     p=np.r_[G.p0,d0]

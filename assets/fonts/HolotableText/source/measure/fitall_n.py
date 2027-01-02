@@ -19,7 +19,9 @@ def one(a):
         from outl import width      # not met in print: the other weight's letter with this weight's strokes
         b,d=cf['from']; FB=RR.setdefault('fit'+b,None) or pickle.load(open(f'fit_{b}.pkl','rb')); RR['fit'+b]=FB; G0=Glyph(G[c],CFG[b]['const']); q=FB[c][0][:-1] if c in FB else G0.p0
         return c,(np.r_[start_from(G[c],cf['const'],G0,q,d,cf.get('skip',{}).get(c) or width(G0.segs(q))*cf.get('wr',1),cf.get('hint',{}).get(c)),0.],(0.,0.),0,0,cf['pkl'],0)
+    own=c+'@'+st in G
     import draw; draw.U=cf.get('Ux',.756)
+    if own: cf={k:v for k,v in cf.items() if k!='from'}
     try:
         f=target(R[c]['img'],0,up=cf['up'],Uy=cf['Uy'],lvl=cf.get('lvl',.5));
         if 'from' in cf:
@@ -29,14 +31,14 @@ def one(a):
                 p0=start_from(G[c],cf['const'],G0,FB[c][0][:-1] if c in FB else G0.p0,dd,f.box[1],cf.get('hint',{}).get(c)); r=fit(G[c],cf['const'],f,p0=p0,tight=ti)
                 if ti>1 and not few: r=min([r,fit(G[c],cf['const'],f,p0=r[1][:-1],tight=1.)],key=lambda r:r[2][0])
                 if best is None or r[2][0]<best[2][0]: best=r
-                if best[2][0]<2.0 and best[2][1]<8.5: break
+                if best[2][0]<(2.0 if st!="Bold" else 5.5) and best[2][1]<(8.5 if st!="Bold" else 22): break
             g,p,e=best
-        else: g,p,e=fit(G[c],cf['const'],f)
+        else: g,p,e=fit(G[c+'@'+st] if own else G[c],cf['const'],f)
         return c,(p,e,f.x0,R[c]['n'],cf['pkl'],R[c]['w'])
     except Exception as x: return c,repr(x)
 RR={}
 if __name__=='__main__':
-    st=sys.argv[1]; ch=sys.argv[2].split() if len(sys.argv)>2 else list(G)
+    st=sys.argv[1]; ch=sys.argv[2].split() if len(sys.argv)>2 else [g for g in G if '@' not in g]
     out=f'fit_{st}.pkl'
     try: F=pickle.load(open(out,'rb')) if len(sys.argv)>2 else {}
     except Exception: F={}

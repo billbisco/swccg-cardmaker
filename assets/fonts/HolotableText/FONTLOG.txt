@@ -9,42 +9,54 @@ Basic Font Information
 ----------------------
 
 Holotable Text is the text face of swccg-cardmaker (https://github.com/billbisco/swccg-cardmaker): lore (Light),
-game text (Regular) and stat labels, type banners and the copyright line (Bold). It replaces Akzidenz-Grotesk
-BQ Light Condensed, BQ Condensed and BQ Bold Condensed, commercial Berthold typefaces, so that CardMaker can be
-copied and used with no font-licence questions (swccg-guild/work#123).
+game text (Regular), stat labels, type lines and the copyright line (Bold), the digits of the stat boxes (Stat).
 
-Holotable Text is a modified version of Barlow Condensed (Copyright 2017 The Barlow Project Authors,
-https://github.com/jpt/barlow), released like it under the SIL Open Font License, Version 1.1 (OFL.txt). Barlow's
-licence is kept in source/Barlow-OFL.txt.
+Since version 2.000 its letters, digits and signs are our own drawings after the letters printed on the Star Wars CCG cards of
+Decipher (1995-2001) and the Players Committee. No outline comes from a commercial font file, from a font inside a PDF, or from
+any other digital copy of the printed faces; the shapes were measured on photographs (scans) of the cards. (Version 1 was Barlow
+Condensed, narrowed: another design. Its open 4, its a, g, t, y, round dots and slanted quotes were not the card's.)
+
+Characters that the cards do not use still come from Barlow Condensed (Copyright 2017 The Barlow Project Authors,
+https://github.com/jpt/barlow; SIL OFL 1.1, source/Barlow-OFL.txt): accents as such, currency and mathematical signs, fractions
+and ligatures, Eth, Thorn, AE and the like. source/from-barlow.json lists them for each face. An accented letter is our letter with
+Barlow's accent.
+
+The whole is licensed under the SIL Open Font License, Version 1.1 (OFL.txt).
 
 
 How it was made
 ---------------
 
-source/build.py, from the Barlow Condensed files in source/:
+1. 1,133 Decipher cards (600 dpi scans, 1497 x 2073 px) and 849 cards of the Players Committee (745 x 1039 px) whose printed lines
+   are recorded word by word (gempdata/decipher_lines.json, pc_lines.json). Each line was found in the picture, taken apart into
+   letters and matched with its text: 6,999 lines of game text, 1,984 of lore; 680 words of labels and type lines.
+2. Every character was averaged over its printings (up to 250 each for black and for white print; the rare ones from all four
+   sets of pictures together), laid on each other to a fraction of a pixel. The average has none of the paper's grain.
+3. Each character was drawn as a short list of points (source/letters.txt): corners and curves with level or upright ends, as a
+   type designer sets them. The points were then moved until the outline lay on the edge of the averaged print (half darkness).
+   Strokes of one weight share one width; curves of one letter share one roundness. Mean distance from the printed edge in
+   game text: 0.8 units of 1000 (0.05 px at 600 dpi) over 79 characters.
+4. Widths: from the distances between neighbouring letters. 5,147 words of the Players Committee's game text are as wide as ours
+   (median 1.000, half of them within 0.995-1.008). They agree with the width table read from the Players Committee's files
+   (source/pc_widths.json), which is used for Regular. Kerning: that table's pairs, checked on the print.
+5. Weight: stems at half darkness / height of the capitals: black print 0.122, white print 0.115, Players Committee 0.119; ours
+   0.119 (the mean: ink spreads, so black letters grow and white ones shrink).
 
-1. Each style starts from the Barlow Condensed weight whose strokes, once narrowed, match the face it replaces:
-   Light from Barlow Condensed Light, Regular from Medium, Bold from SemiBold.
-2. Outlines and advance widths are narrowed (Light 0.799, Regular 0.869, Bold 0.959) and scaled so the cap height
-   per em equals the replaced face's, so CardMaker's type sizes carry over unchanged (targets.json).
-3. Capitals, lowercase, digits, punctuation and the word space are then widened or narrowed as groups
-   (classes.json) so text sets to the same widths, and therefore the same line breaks, as before. Individual
-   letter widths are Barlow's own.
-4. Line metrics per em follow the replaced face (targets.json), and USE_TYPO_METRICS is off, so lines land on the
-   same baselines in CardMaker's line boxes. Kerning is Barlow's, scaled with the outlines.
-5. New names (Holotable Text Light / Regular / Bold); fixed timestamps, so the build is byte-for-byte reproducible.
+How well it fits: one line length for each kind of card explains 85 % of 5,182 printed line breaks in the game text
+(version 1, stretched: 84 %), and 90-96 % of 1,654 in the lore (version 1: 90-93 %).
 
-Measured against the PC (24 reference cards rebuilt in CardMaker, compare_pc.py): lore, game text, type banners,
-stat labels and the copyright line land in the same positions as with Akzidenz-Grotesk, and lines break in the same
-places (game text: same line count on 23 of 24 cards, 107 of 114 line ends within 12 px; the rest are measuring
-artefacts where descenders touch the next line). Pixel difference to the PC (0-255, median): copyright line 30.3
-(Akzidenz-Grotesk 34.0), stat labels 40.2 (40.3), type banners 16.0 (16.0), game text 45.8 (45.5), lore 21.4 (20.0).
-Barlow's letter shapes are not Akzidenz-Grotesk's: it is a squarer, DIN-like grotesque, its descenders are a little
-longer, and its g, y, parentheses and quotes differ visibly at large sizes.
+Where it falls short: signs that the cards print rarely (& # % in the text, ? and / in the lore) rest on one to six printings. The 9 is
+partly the 6 turned round, which is how the face draws it. Bold has small letters only from bold words in running text.
 
 
 ChangeLog
 ---------
+
+2027-01-02 (swccg-cardmaker contributors) Holotable Text Version 2.000
+- Light, Regular and Bold: all letters, digits and signs of the cards drawn anew after the print, with the printed widths.
+- New: Holotable Text Stat, the digits of the stat boxes (Holotable Numbers Extended, from TeX Gyre Heros, had other shapes).
+- PC, PCItalic and LoreBold are cut from the new faces. PCItalic is 90.5 % wide (was 91.8 %).
+- Brackets is gone: the round brackets of Regular are the card's now.
 
 2026-12-25 (swccg-cardmaker contributors) Holotable Text LoreBold Version 1.000
 - Holotable Text LoreBold (tools/make_lore_bold.py): Holotable Text Bold at 75.4 % width with the line metrics of Light, for

@@ -6,7 +6,9 @@ def sb(pk,al,field,inv,EM,cf,AS=1.0):
     R=pickle.load(open(pk,'rb')); D=pairs(pk,al,field,inv,EM); s,sp,E=solve(D); o={}; N={}
     for (a,g,b),(v,m) in D.items(): N.setdefault(a,[0,0])[1]+=m; N.setdefault(b,[0,0])[0]+=m
     for c,(r,l) in s.items():
-        f=target(R[c]['img'],0,up=cf['up'],Uy=cf['Uy'],lvl=cf['lvl']); w=R[c]['w']*12
+        try: f=target(R[c]['img'],0,up=cf['up'],Uy=cf['Uy'],lvl=cf['lvl'])
+        except IndexError: continue
+        w=R[c]['w']*12
         x0=(f.x0-w/2)/12/EM*1000; x1=x0+f.box[1]*.756/12/63*1000*63/63 if 0 else x0+ (f.box[1]*.756)/12/EM*1000
         o[c]=(l/EM*1000+x0, r/EM*1000-x1, x1-x0, N[c])
     return o,sp/EM*1000

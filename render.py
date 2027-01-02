@@ -678,7 +678,7 @@ MARGIN_DISCS = ("sidious", "skywalker", "personal-force")   # printed in the rig
 
 
 # lore typography (Bill 2026-10-13: lore must break and weigh as on the printed card) — tuned on printed 745 px scans
-LORE_CSS = {"ff": "AGLightCn", "fs": 58, "ls": 0.25, "lh": 60, "pt": 4, "ind": 60}
+LORE_CSS = {"ff": "AGLightCn", "fs": 58, "ls": 0, "lh": 60, "pt": 4, "ind": 60}
 # where the printed lore text starts and how far right it may run (card px), measured on 46 printed 745 px scans:
 # Dark frames' lore window runs to x≈1349, Light ones' to ≈1366–1378; text starts at x≈319 (Dark) / 326 (Light)
 # fitted (fit on 26 Dark / 21 Light printed cards: line counts and line ends): (text left, right limit, first-line
@@ -783,13 +783,13 @@ def lore_close_lines(html: str, text: str, width: float, indent: float, ls: floa
 # Rev 84 (Decipher text setting): game text and lore as Decipher set them on its own printings (card "decipher_print").
 # Measured on printed faces (wiki hires scans 1497 px, Decipher archive / web scans 350-367 px; the wiki's 745 px gifs of
 # Decipher cards are the PC's errata re-renders and were left out), registered to our renders by the card body:
-# x-height = ours (game text 32 px at 62, lore 30 px at 58), so the size stays; the glyphs are WIDER than Holotable Text
-# (printed line ink width / our advance width at tracking 0: game text 1.026, lore 1.044 on the hires faces), so the box is
-# set at width / k and stretched by k (scaleX), which wraps and inks like the wider face; tracking 0 (ours: -0.4 / +0.25);
+# x-height = ours (game text 32 px at 62, lore 30 px at 58), so the size stays. Since rev 127 the letters are drawn after the
+# print; Decipher's stand a little wider than the Players Committee's (k: game text 1.023 up to Cloud City, 1.010 from Special
+# Edition on; lore 1.027; 1,133 scans), so the box is set at width / k and stretched by k (scaleX); tracking 0;
 # line pitch 63.5 (game text, 29 faces 63.0-64.5) and 60.5 (lore, 20 faces); 3-line lore keeps its pitch (the box grows to
-# min_h instead of the fitter tightening it to 54). The right edge ("dw", added to the box width before the stretch) was fitted
-# on the printed line breaks of 56 text blocks (sim over the measure): characters -18, Effects / Interrupts of Premiere and
-# A New Hope -33 (their printed lines are a word shorter than Hoth's onward), others 0; lore Dark -3, Light +21.
+# min_h instead of the fitter tightening it to 54). The right edge ("dw", added to the box width before the stretch, and
+# DC_CHARACTER_W) was fitted again in rev 127 on 5,182 printed breaks of game text: characters 945 px, Effects / Interrupts of Premiere and
+# A New Hope 983 (their printed lines are a word shorter than Hoth's onward), others 1020.
 DC_TEXT_FAMILY = re.compile(r"^(ls|ds)-(character|effect|interrupt|weapon|device|starship-starfighter|vehicle|shield-dc|admirals-order)(-(?!wide)[a-z-]+)?$"
                             r"|^creature(-dc)?$|^objective(-ls)?$|^(ls-)?epic-event$|^ls-jeditest-olive$")
 # Rev 84 (2): per-template Decipher settings where the print differs from the family above (measured on printed faces:
@@ -800,17 +800,18 @@ DC_TPL = {**{k: {"size": 62, "lh": 64, "early": {"lh": 58.6}} for k in ("epic-ev
           "ls-jeditest-olive": {"size": 58.5, "lh": 58.4, "dw": -16},
           "ls-admirals-order": {"dw": -36, "lh": 64.5, "dh": 45}, "ds-admirals-order": {"dw": -36, "lh": 64.5, "dh": 45}}
 DC_TEXT = {"gt": {"k": 1.010, "k_early": 1.023, "size": 62, "lh": 63.5, "dy": 1, "dw": {"early": -36}, "stroke": {"Light": 0.2, "Dark": -0.2}},
-           "lore": {"k": 1.044, "lh": 60.5, "x": 317, "indent": 75, "dw": {"Dark": -6, "Light": 6}, "min_h": 187,
-                    "stroke": {"Light": 0.3, "Dark": -0.35}}}
-DC_CHARACTER_W = 945   # rev 127: the measure of a character's game text, both sides: explains 89 % of 2,160 printed breaks with the new letters
+           "lore": {"k": 1.027, "lh": 60.5, "x": 317, "indent": 75, "w": 1008, "w_early": 996, "min_h": 187,   # w: explains 91 to 96 % of 1,315 printed breaks
+                    "stroke": {"Light": 0, "Dark": -0.3}}}
+DC_CHARACTER_W = 945   # rev 127: the measure of a character's game text, both sides: explains 85 % of 2,163 printed breaks
 DC_WIDER = ("Premiere", "A New Hope", "Hoth", "Dagobah", "Cloud City")   # rev 127: their letters are 1.3 % wider than from Special Edition on (1,040 scans)
 DC_EARLY = ("Premiere", "A New Hope")   # sets whose Effects / Interrupts print the narrower measure
 # rev 84 (3): Reflections II's combo Effects / Interrupts (tall text box, no lore) set a wider measure: printed lines run
 # to x 1337-1349 (ours 1315-1326) on 15 faces; fitted on their printed breaks: +32 px
 DC_WIDE = {"Reflections II": 32}
-# Ink weight: printed black text (Light cards) is heavier than Holotable Text and printed white text (Dark cards, reversed
-# out of black) lighter: ink coverage printed / ours 1.04-1.08 (game text) and 1.15 (lore) on Light, 0.83-0.88 / 0.77-0.90
-# on Dark (7 hires faces). "stroke" (master px): > 0 = a text-stroke in the text colour, < 0 = in the box's black (thins).
+# Ink weight: printed black letters are 3 % heavier and white ones (reversed out of black) 3 % lighter than their mean, which our
+# face has (stem at half darkness / height of the capitals: 0.122, 0.115, the Players Committee's 0.119; rev 127).
+# "stroke" (master px): > 0 = a text-stroke in the text colour, < 0 = in the box's black (thins).
+
 
 
 # rev 108: the black stroke that thins Decipher's white lore ate its bold words (Grand Moff Tarkin: "Leader.")
@@ -982,6 +983,20 @@ def dc_gt_box(card: dict, t: dict) -> str:
     h += o.get("dh", 0)   # Admiral's Orders print seven lines at full pitch, 45 px further down than the PC's box
     return (f"left:{x}px;top:{y + p['dy']}px;width:{(w + dw) / k:.2f}px;height:{h - p['dy']}px;transform:scaleX({k});"
             f"transform-origin:left top;{fs}letter-spacing:0px;line-height:{o.get('lh', p['lh'])}px;{dc_stroke(card, t, 'gt')}")
+
+# rev 127: the places and widths of the stat words (OWN_PLACES "stat_adj") were measured with the label face of before, stretched by 1.1;
+# its advance widths (1/1000 em) turn each measured width into one for the printed letters
+LAB_FS, LAB_LS = 56.8, 0.2
+LAB_OLD = {'A': 449, 'B': 455, 'C': 450, 'D': 464, 'E': 428, 'F': 408, 'G': 455, 'H': 469, 'I': 220, 'J': 436, 'K': 469, 'L': 408, 'M': 529, 'N': 499, 'O': 459, 'P': 450, 'Q': 448, 'R': 454, 'S': 427, 'T': 445, 'U': 470, 'V': 463, 'W': 654, 'X': 453, 'Y': 449, 'Z': 399, ' ': 235, '-': 352, ':': 273, '’': 179}
+
+
+def label_k(word: str) -> float:
+    from PIL import ImageFont
+    w = [c for c in word.upper().replace("'", "’") if c in LAB_OLD]
+    if not w: return 1
+    f = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Bold.ttf"), 1000)
+    return 1.1 * sum(LAB_OLD[c] * .055 + 1.4 for c in w) / (f.getlength("".join(w)) * LAB_FS / 1000 + LAB_LS * len(w))
+
 
 _EDGE_CACHE: dict = {}
 
@@ -3577,6 +3592,7 @@ def build_html(card: dict) -> str:
         "AGMedCn": "fonts/HolotableText/HolotableText-Regular.ttf",   # was Bardez's BE Medium Condensed (label "medium"): Holotable Text Regular is cut from Barlow Medium
         "AGBoldCnA": "fonts/HolotableText/HolotableText-Bold.ttf",
         "AGCn": "fonts/HolotableText/HolotableText-Regular.ttf",
+        "AGStat": "fonts/HolotableText/HolotableText-Stat.ttf",   # rev 127: the digits of the stat boxes, drawn after the cards
         "AGMedExt": "fonts/HolotableNumbers/HolotableNumbers-Extended.otf",   # destiny, stat values, slip numbers: Holotable Numbers, from TeX Gyre Heros (GUST Font License, #124)
         "PCCap": "fonts/LiberationSansNarrow-Bold.ttf",            # Arial Narrow Bold metrics (the PC slips' caption face)
         "PCNum": "fonts/HolotableNumbers/HolotableNumbers-BoldItalic.otf",
@@ -3591,8 +3607,6 @@ def build_html(card: dict) -> str:
         fonts["PCItalic"] = "fonts/HolotableText/HolotableText-PCItalic.ttf"   # rev 109
         fonts["PCSetNum"] = "fonts/LiberationSans-Digits.ttf"   # rev 109: Arial's digits, as in the PC's set marks (same license as the Narrow)
     font_css = "\n".join(f'@font-face{{font-family:"{k}";src:url("{data_uri(ASSETS / v)}");}}' for k, v in fonts.items())
-    if "(" in str(card.get("game_text")) + str(card.get("game_text_back")) + (str(card.get("dark_text")) if pc_sites.on(card) else "") and not card.get("pc_type") and ("PCItalic" in fonts or card.get("decipher_print")):   # rev 111
-        font_css += f'\n@font-face{{font-family:"AGCn";src:url("{data_uri(ASSETS / "fonts/HolotableText/HolotableText-Brackets.ttf")}");unicode-range:U+28-29;}}'
     global W, H
     W, H = (2220, 1632) if is_wide(t) else (1632, 2220)
     if t.get("landscape"):
@@ -3922,8 +3936,7 @@ def build_html(card: dict) -> str:
             p = DC_TEXT["lore"]; k = p["k"]
             lore_, nw_ = dc_hint(card["lore"], card, "lore", card.get("lore_lines"))
             cut = 0 if nw_ else cut
-            side = "Light" if t.get("dark_text") else "Dark"
-            w_ = (rgt - p["x"] + p["dw"][side]) / k
+            w_ = p["w_early" if card.get("dc_expansion") in DC_WIDER else "w"] / k
             parts.append(f'<div class="lore fit dct" data-fit-step="1"{fit_attrs(card, "lore")} style="position:absolute;left:{p["x"]}px;top:{ly_}px;width:{w_:.2f}px;height:{max(lh_, p["min_h"])}px;'
                          f'transform:scaleX({k});transform-origin:left top;line-height:{p["lh"]}px;'
                          f'text-indent:{card.get("lore_indent", t.get("lore_indent", p["indent"]) if t.get("disc2_own") or t.get("destiny_oval") else p["indent"]) / k:.2f}px;letter-spacing:0px;{dc_stroke(card, t, "lore")}{nw_}">'
@@ -3987,7 +4000,8 @@ def build_html(card: dict) -> str:
             adj = ""
             if t.get("stat_adj"):   # rev 108: word and number where this kind of card has them (OWN_PLACES)
                 sa = t["stat_adj"]; plain_ = re.sub(r"<[^>]+>", "", str(label)).strip().upper()
-                adj = " data-la=\"%g %g %g %g\"" % (sa.get(plain_) or sa["*"]) + " data-va=\"%g %g %g %g\"" % (sa.get(f"v{min(i, 2) + 1}:{plain_}") or sa[f"v{min(i, 2) + 1}"])
+                la_ = sa.get(plain_) or sa["*"]
+                adj = " data-la=\"%g %.4g %g %g\"" % (la_[0], la_[1] * label_k(plain_), *la_[2:]) + " data-va=\"%g %g %g %g\"" % (sa.get(f"v{min(i, 2) + 1}:{plain_}") or sa[f"v{min(i, 2) + 1}"])
                 if re.fullmatch(r"\d\d", str(value)):   # rev 113: 10, 13: the two figures stand close, the word keeps its width
                     adj += ' data-two="1"'
             parts.append(f'<div class="stat"{stat_min}{adj} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:68px">'
@@ -4706,8 +4720,8 @@ def build_html(card: dict) -> str:
     .noicon::after{{content:"";position:absolute;left:-8px;top:22px;width:70px;height:6px;background:#e3000f;transform:rotate(-45deg)}}
     .nol{{position:absolute;left:0;top:0;width:50px;height:50px;line-height:52px;text-align:center;font-family:AGBoldCnA;font-size:46px;color:{ink}}}
     .stat{{display:flex;align-items:center;padding-left:{t.get("stat_pl", 16)}px;padding-bottom:6px;box-sizing:border-box}}
-    .stat .lab{{font-family:AGBoldCnA;font-size:55px;color:{t.get("stats_ink", ink)};letter-spacing:1.4px;-webkit-text-stroke:1.1px {t.get("stats_ink", ink)}}}
-    .stat .val{{white-space:nowrap;font-family:AGMedExt;font-size:63px;color:{t.get("stats_ink", ink)};margin-left:30px;-webkit-text-stroke:1.1px {t.get("stats_ink", ink)};display:inline-block;transform:scaleX(1.15);transform-origin:left center}}
+    .stat .lab{{font-family:AGBoldCnA;font-size:{LAB_FS}px;color:{t.get("stats_ink", ink)};letter-spacing:{LAB_LS}px}}   /* rev 127: drawn and spaced as printed (POWER 148 px wide, HYPERSPEED 268, capitals 40.1): no stroke, no stretching */
+    .stat .val{{white-space:nowrap;font-family:AGStat,AGMedExt;font-size:63px;color:{t.get("stats_ink", ink)};margin-left:30px;display:inline-block;transform:scaleX(1.15);transform-origin:left center}}
     .stat .val.r{{margin-left:auto;padding-left:30px;margin-right:{t.get("stat_pl", 16) + 26}px;transform-origin:right center}}
     .ctype{{font-family:AGBoldCnA;font-size:{t.get("ctype_size", 60)}px;color:{t.get("ctype_ink", ink)};letter-spacing:{t.get("ctype_spacing", 11)}px;text-align:center;line-height:{t.get("ctype_size", 60) + 1}px;white-space:nowrap{(";-webkit-text-stroke:" + str(t["ctype_stroke"]) + "px " + t.get("ctype_ink", ink)) if t.get("ctype_stroke") else ""}}}
     .deploy{{font-family:HoloTitle;font-size:70px;color:#000;display:flex;align-items:center;justify-content:center;padding-top:14px;box-sizing:border-box}}
@@ -4926,7 +4940,7 @@ def build_html(card: dict) -> str:
         const cs = getComputedStyle(st), inner = st.clientWidth - parseFloat(cs.paddingLeft);
         const vp = parseFloat(getComputedStyle(val).paddingLeft) || 0; let need = lab.offsetWidth + (val.offsetWidth - vp) * 1.15 + vp + (parseFloat(getComputedStyle(val).marginRight) || 0);
         if (val.classList.contains('r')) {   // narrow (character) boxes: the value closes up to the label and the box end first
-          const mr = parseFloat(getComputedStyle(val).marginRight) || 0, w0 = lab.offsetWidth * 1.1 + (val.offsetWidth - vp) * 1.15;
+          const mr = parseFloat(getComputedStyle(val).marginRight) || 0, w0 = lab.offsetWidth + (val.offsetWidth - vp) * 1.15;
           const slack = inner - w0 - vp - mr;
           const gmin = +(st.dataset.gmin || 28), mmin = +(st.dataset.mmin || 18);
           if (slack < 0) { const cut = Math.min(-slack, (vp - gmin) + (mr - mmin)); const a = Math.min(vp - gmin, cut / 2 + Math.max(0, cut / 2 - (mr - mmin)));
@@ -4934,8 +4948,8 @@ def build_html(card: dict) -> str:
         }
         { const vp2 = parseFloat(getComputedStyle(val).paddingLeft) || 0;
           need = lab.offsetWidth + (val.offsetWidth - vp2) * 1.15 + vp2 + (parseFloat(getComputedStyle(val).marginRight) || 0); }
-        // Decipher's stat caps are wider than AG Bold Condensed: widen the label ×1.1 (Bill: Lord Vader (V)), less if the box is tight
-        const k = Math.max(0.8, Math.min(1.1, (inner - (need - lab.offsetWidth)) / lab.offsetWidth));
+        // the label at its printed width (the letters are the card's since rev 127), less if the box is tight
+        const k = Math.max(0.8, Math.min(1, (inner - (need - lab.offsetWidth)) / lab.offsetWidth));
         { lab.style.display = 'inline-block'; lab.style.transformOrigin = 'left center'; lab.style.transform = 'scaleX(' + k.toFixed(3) + ')'; lab.style.marginRight = (-(1 - k) * lab.offsetWidth) + 'px'; }
       }
       for (const st of document.querySelectorAll('.stat')) {   // a value still too wide for its box (3333): condense it, then shrink it
@@ -4967,7 +4981,7 @@ def build_html(card: dict) -> str:
         const put = (el, a, org) => { const k = sx(el), h = 42; el.style.display = 'inline-block'; el.style.transformOrigin = org + ' center';
           el.style.transform = 'translate(' + a[0] + 'px,' + ((a[2] + a[3]) / 2).toFixed(2) + 'px) scale(' + (k * a[1]).toFixed(4) + ',' + (1 + (a[3] - a[2]) / h).toFixed(4) + ')'; };
         const two = st.dataset.two && val && lab;
-        if (two) { val.style.letterSpacing = '-7px'; va[1] *= .9; const first = st === st.parentElement.querySelector('.stat'); va[0] -= first ? 27 : 17; if (first) la[0] -= 11; lab.style.transform = 'scaleX(1.1)'; lab.style.marginRight = (.1 * lab.offsetWidth) + 'px'; }
+        if (two) { val.style.letterSpacing = '-7px'; va[1] *= .9; const first = st === st.parentElement.querySelector('.stat'); va[0] -= first ? 27 : 17; if (first) la[0] -= 11; }
         if (val && lab && !val.classList.contains('r')) va[0] += la[0] + (la[1] - 1) * lab.getBoundingClientRect().width;   // the third box: the number follows its word
         if (val) put(val, va, val.classList.contains('r') ? 'right' : 'left');
         if (!lab) continue;

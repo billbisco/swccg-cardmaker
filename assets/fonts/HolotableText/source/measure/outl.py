@@ -19,8 +19,8 @@ def orient(cs):
     return o
 def shapes(st,xs=1.0):
     G=parse(open('src/letters.txt').read()); cf=json.load(open('faces.json'))[st]; F=pickle.load(open(f'fit_{st}.pkl','rb')); o={}
-    for c in G:
-        g=Glyph(G[c],cf['const']); p=F[c][0][:-1] if c in F else start_from(G[c],cf['const'],g,g.p0,[11,8],width(g.segs(g.p0))) if c=='&' else g.p0; cs=orient(g.segs(p)); m=min(area(x)[1][:,0].min() for x in cs)
+    for c in [g for g in G if '@' not in g]:
+        g=Glyph(G.get(c+'@'+st,G[c]),cf['const']); p=F[c][0][:-1] if c in F else start_from(G[c],cf['const'],g,g.p0,{'Regular':[11,8],'Light':[27,21],'Bold':[-9,-3]}[st],width(g.segs(g.p0))) if c=='&' else start_from(G[c],cf['const'],g,g.p0,{'Light':[15,13],'Bold':[-20,-12]}[st],width(g.segs(g.p0))) if c=='#' and st!='Regular' else g.p0; cs=orient(g.segs(p)); m=min(area(x)[1][:,0].min() for x in cs)
         o[c]=[[(s[0],*[(q-[m,0])*[xs,1] for q in s[1:]]) for s in ct] for ct in cs]
     return o
 def width(cs): return max(area(x)[1][:,0].max() for x in cs)
