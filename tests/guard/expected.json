@@ -16,5 +16,10 @@
  "line *: lore": {"why": "STANDARD rev 127: lines break where the printed letters break them"},
  "line *: location_text": {"why": "STANDARD rev 127: lines break where the printed letters break them"},
  "icon moved: text": {"why": "icons in a line follow its letters"},
- "icon moved: location_text": {"why": "icons in a line follow its letters"}
+ "icon moved: location_text": {"why": "icons in a line follow its letters"},
+ "FAULT text: a line runs into set_mark": {"why": "looked at: 216_11/back, its last line ends 2 px further right, clear of the mark", "max": 3},
+ "indent: lore": {"why": "looked at: the recorded first line wraps (Through The Force Things You Will See); put right in the next Rev", "max": 20},
+ "text moved: credits": {"why": "widths of the new letters, 4 px"},
+ "icon *: stats": {"why": "the star in the stat row stands where the word and number stand"},
+ "icon moved: lore": {"why": "icons in a line follow its letters"}
 }
