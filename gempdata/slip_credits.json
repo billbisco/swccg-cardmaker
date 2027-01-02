@@ -1,0 +1,21 @@
+{
+ "_doc": "The credit line as the Virtual Block slip prints it, where the Players Committee's later card picture (card_labels.json, a copy of GEMP's) has other words. Our cards follow the slip. Checked 2 January 2027: all 459 concept credits against the card picture and, for the Virtual Blocks, the slip.",
+ "1210_113": {
+  "concept_credit": "Original concept by Brian H, Minnesota States 2005"
+ },
+ "601_103": {
+  "concept_credit": "Original concept by Joe O, Alderaan Regionals 2006"
+ },
+ "pc-legacy:5369": {
+  "concept_credit": "Original concept by Nico Kreidl, European MPC Champion 2007"
+ },
+ "pc-legacy:6165": {
+  "concept_credit": "Original concept by Ryan R., PC Volunteer Award 2009"
+ },
+ "pc-legacy:6749": {
+  "concept_credit": "Original concept by Blake Huffman, Justin Warren Memorial 2005"
+ },
+ "pc-legacy:6750": {
+  "concept_credit": "Original concept by Blake Huffman, Justin Warren Memorial 2005"
+ }
+}
