@@ -92,7 +92,7 @@ def text_div(light: bool, body: str, n: int, plate2: bool, css: str = "") -> str
 CSS = """
     .pcloc .gt-icon{transform:scale(.93)} .ltext .nol{color:#111}
     .pcloc{font-size:62px;line-height:61px;letter-spacing:-.25px} .pcloc .pln{white-space:nowrap;text-align:center}
-    .ltitle,.dtitle{font-size:52.9px;letter-spacing:3.73px;padding-top:0;line-height:1} .ltitle,.dtitle{-webkit-text-stroke:.6px currentColor} .ltitle{color:#111;transform:scaleY(1.125)} .dtitle{transform:rotate(180deg) scaleY(1.125)}
+    .ltitle,.dtitle{font-size:52.9px;letter-spacing:2.75px;padding-top:0;line-height:1} .ltitle,.dtitle{-webkit-text-stroke:.6px currentColor} .ltitle{color:#111;transform:scaleY(1.125)} .dtitle{transform:rotate(180deg) scaleY(1.125)}
     .ltitle .dot,.dtitle .dot{font-size:.8em;margin-right:-6px;margin-left:-4px;vertical-align:.02em} .pcdia{margin-right:0!important}"""
 
 # a line too long for the box is closed up; a card of nobody's own (no printed breaks) goes to two lines first, and only then gets smaller

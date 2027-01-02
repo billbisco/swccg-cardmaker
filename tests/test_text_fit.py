@@ -145,7 +145,7 @@ class TextFit(unittest.TestCase):
             card = build_vs.convert(json.load(open(ROOT / f"cards/vs{vs}/{k}.json", encoding="utf-8")), vs); card.pop("art", None)
             return card, render.build_html(card)
         self.assertIn("dccopy", html("14", 12)[1])
-        card, h = html("42", 4); self.assertTrue(card["dc_top"]); self.assertIn("font-size:81.4px;color:#000", h)   # One-Arm
+        card, h = html("42", 4); self.assertTrue(card["dc_top"]); self.assertIn("font-size:83.2px;color:#000", h)   # One-Arm
         self.assertEqual(html("38", 15)[0].get("disc2"), "ds-imperial-ring")   # Arica
         self.assertEqual(html("12", 15)[0].get("copyright_ink"), "#fff")   # Hidden Base
 

@@ -39,5 +39,9 @@ differ most), and the widened Extended strokes are about 6 % heavier than Akzide
 ChangeLog
 ---------
 
+2027-01-02 (swccg-cardmaker contributors) Holotable Numbers Destiny Version 1.000
+- New: the destiny digits, drawn by us after averages of up to 80 printed discs per digit (source/Destiny.json, source/build_destiny.py). 9 is the 6 turned
+  round, 8 is Extended's (no card of the sample prints them). Extended keeps the other characters, slip numbers and set marks.
+
 2026-11-03 (swccg-cardmaker contributors) Holotable Numbers Version 1.000
 - First release: Extended and Bold Italic.

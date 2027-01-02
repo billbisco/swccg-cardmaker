@@ -1,21 +1,5 @@
-# Holotable Title: sources
-
-Rebuild the font from what is here (no download needed):
-
-    pip install fonttools potracer opencv-python-headless numpy pillow
-    python3 build.py ../HolotableTitle-Regular.otf
-
-Re-derive the glyph images from the PC's card images (downloads ~1,200 title strips into `crops/`):
-
-    python3 fetch.py && python3 extract.py && python3 build.py ../HolotableTitle-Regular.otf
-    python3 check_width.py ../HolotableTitle-Regular.otf 0.752     # width check against the PC titles
-
-| File | What it is |
-|---|---|
-| `cards.json` | the PC Virtual cards used (gempId, side, type, title, hires URL) |
-| `glyphs/<hex>.png`, `glyphs/meta.json` | averaged glyph images: white ink, 8 px per card px, cap top row 220, baseline row 476 |
-| `pairs.json` | measured ink-to-ink gaps per letter pair (`prev|space|next`, in cap heights) |
-| `scale.json` | cap height of the canonical images in card px |
-| `spacing.json` | written by build.py: fitted side bearings, word space and kerning |
-
-See `../FONTLOG.txt` for the method and `../OFL.txt` for the licence.
+# Sources of Holotable Title 2
+- `outlines.json`, `spacing.json`, `build.py`: the drawings, side bearings and kerning, and the script that makes the font (`python3 build.py ../HolotableTitle-Regular.otf`, needs fonttools).
+- `measure/`: how the drawings were made, in this order. They read pictures of printed cards from a working folder (paths inside the scripts) and are kept as a record.
+  `talign.py` finds every letter of the printed titles; `tavg.py` averages each character over its printings; `digs.py` the same for the digits of the deploy, forfeit
+  and destiny places; `tcomb.py` joins the averages; `tdraw.py` turns them into clean outlines; `tspace.py` fits the spacing. `titles.py`, `nums.py` (with `cmpc.py`, `glyph.py`) lay our pictures over the printed ones.

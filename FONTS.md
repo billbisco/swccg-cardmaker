@@ -13,8 +13,9 @@ sources and script that rebuild it.
 | HolotableText/HolotableText-Regular.ttf | Holotable Text Regular (our own, OFL) | game text (the PC's size: 60.8 px / 64 line at 600 DPI), "medium" labels |
 | HolotableText/HolotableTextPC-Regular.ttf, -Bold.ttf | Holotable Text PC (OFL, from Holotable Text) | Virtual Legacy game text and lore (rev 74): the PC slips' Akzidenz-Grotesk BE Condensed advance widths and kerning |
 | HolotableText/HolotableText-Bold.ttf | Holotable Text Bold (our own, OFL) | stat labels, type banners, © line (landscape bottom strips) |
-| HolotableText/HolotableText-Stat.ttf | Holotable Text Stat (our own, OFL) | the digits in the stat boxes |
-| HolotableNumbers/HolotableNumbers-Extended.otf | Holotable Numbers Extended (GUST Font License, from TeX Gyre Heros) | destiny, signs beside the stat values, slip numbers, parsec numbers on systems |
+| HolotableText/HolotableText-Stat.ttf | Holotable Text Stat (our own, OFL) | the digits in the stat boxes and the parsec numbers of systems |
+| HolotableNumbers/HolotableNumbers-Destiny.otf | Holotable Numbers Destiny (our own, rev 128, GUST Font License) | the destiny digits |
+| HolotableNumbers/HolotableNumbers-Extended.otf | Holotable Numbers Extended (GUST Font License, from TeX Gyre Heros) | other characters of the destiny, signs beside the stat values, slip numbers |
 | LiberationSansNarrow-Bold.ttf | Liberation Sans Narrow Bold (metric twin of Arial Narrow Bold) | bottom-strip caption on portrait cards (the PC slips use Arial Narrow Bold) |
 | HolotableNumbers/HolotableNumbers-BoldItalic.otf | Holotable Numbers Bold Italic (GUST Font License, from TeX Gyre Heros) | bottom-strip card number (the PC's PDF sets it in Akzidenz-Grotesk BE Bold Italic) |
 | NotoSansJP/NotoSansJP-VF.ttf | Noto Sans JP variable (SIL OFL 1.1, Google / Adobe; google/fonts `ofl/notosansjp`) | Japanese printings (rev 77): titles and stat strip (800), lore and game text (500) — stands in for Takara's Morisawa-style gothics |
@@ -30,11 +31,9 @@ GNU GPL v2 with the font exception; its licence is in `assets/fonts/LiberationSa
 the slip captions in Arial Narrow Bold (a Monotype font). Liberation has identical advance widths, and at the slip
 geometry (STANDARD rev 53) its ink lands within 1 px of the PDF's.
 
-**Holotable Title** (rev 62, swccg-guild/work#118) replaces Fiorello CG Condensed, the commercial face of the
-title before. It is traced from the PC's own card titles (the PC set them in AT/PL Fiorello Condensed), shares no
-file or name with any commercial font, and is free software under the SIL Open Font License 1.1: its licence,
-FONTLOG and the sources and script that rebuild it are in `assets/fonts/HolotableTitle/`. It matches the PC's
-title widths within 1 px (Fiorello CG: 2 px). Fiorello CG is no longer in the repository.
+**Holotable Title** (rev 62, drawn anew in rev 128, swccg-guild/work#2022) is the title face of the cards, drawn by us after averages of printed titles (864 scans of
+Decipher cards, 600 pictures of the Players Committee's) and of the deploy and forfeit digits. It shares no file or name with a commercial font (SIL OFL 1.1); sources, method and accuracy are in
+`assets/fonts/HolotableTitle/`.
 
 **Holotable Text** (rev 127, swccg-guild/work#2022; first rev 64, #123) is drawn after the letters printed on the cards: averages of up to
 250 printings of each character from 1,133 scans of Decipher cards and 849 pictures of the Players Committee's, redrawn by us with clean
