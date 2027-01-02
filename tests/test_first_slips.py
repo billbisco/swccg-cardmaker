@@ -58,7 +58,7 @@ class SlipLayout(unittest.TestCase):
         for g in FIRST:
             c = card(g); self.assertTrue(not c.get("lore") or c.get("lore_lines"), g)
         for g, d in first_slips.shields().items():
-            if int(g.split("_")[1]) < 26: self.assertTrue(d.get("lore_lines") and d.get("game_text_lines"), g)
+            self.assertTrue(d.get("lore_lines") and d.get("game_text_lines"), g)
         l = adapter.slip_lines("1008_L6440", "lore", "Trade Federation *assassin* and *scout*."); self.assertEqual(1, len(l))
         self.assertEqual("13 or more cards in hand, opponent may not place", adapter.slip_lines("1001_L5819", "text", "".join(json.loads((REPO / "gempdata/slip_lines.json").read_text(encoding="utf-8"))["1001_L5819"]["text"][0]))[3])
 

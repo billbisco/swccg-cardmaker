@@ -277,7 +277,13 @@
    "version": "pc"
   },
   "shield_style": "fade",
-  "labels": []
+  "labels": [],
+  "game_text_lines": "Plays on table. Once per game, may use 1 Force to\nstack one Interrupt just played here. To play any new\nInterrupt of the same name, player must first stack it\nhere and use +1 Force for each Interrupt in stack, even\nif Interrupt is normally free.",
+  "lore_lines": [
+   "Senator Palpatine was quick to point out the",
+   "aggressions of the Trade Federation in front of the",
+   "Galactic Senate."
+  ]
  },
  "1200_27": {
   "side": "Light",
@@ -306,7 +312,12 @@
    "version": "orig"
   },
   "shield_style": "fade",
-  "labels": []
+  "labels": [],
+  "game_text_lines": "Plays on table. Whenever opponent retrieves X cards,\nopponent must first use X Force or that retrieval is\ncanceled. _(X is equal to the full amount of Force allowed to_\n_be retrieved, regardless of the number of cards in opponent’s_\n_Lost Pile.)_",
+  "lore_lines": [
+   "The destruction of a command vehicle negatively",
+   "impacts Imperial battle efficiency."
+  ]
  },
  "1200_28": {
   "side": "Light",
@@ -335,7 +346,13 @@
    "version": "orig"
   },
   "shield_style": "fade",
-  "labels": []
+  "labels": [],
+  "game_text_lines": "Plays on table. For either player to initiate a Force\ndrain, that player must first use 3 Force unless that\nplayer occupies a battleground site and a battleground\nsystem.",
+  "lore_lines": [
+   "Even though the landing of the stolen shuttle was",
+   "successful, the Rebel strike team on Endor was forced to",
+   "rethink their plans when Leia disappeared."
+  ]
  },
  "1200_29": {
   "side": "Light",
@@ -364,7 +381,12 @@
    "version": "pc"
   },
   "shield_style": "fade",
-  "labels": []
+  "labels": [],
+  "game_text_lines": "Plays on table. Sense and Alter are now Lost Interrupts.\nWhen any player makes a destiny draw for Sense or\nAlter, and that destiny draw is successful, that player\nloses 2 Force.",
+  "lore_lines": [
+   "A Jedi may choose to intervene in the natural course",
+   "of events, but must accept responsibility for the consequences."
+  ]
  },
  "1200_30": {
   "side": "Light",
@@ -393,6 +415,11 @@
    "version": "orig"
   },
   "shield_style": "fade",
-  "labels": []
+  "labels": [],
+  "game_text_lines": "Plays on table. Your Immediate Effects may plays for\nfree. Whenever opponent cancels your card with Sense\nor Alter, place that canceled card in Used Pile.",
+  "lore_lines": [
+   "The guidance of experienced Jedi allowed Luke to",
+   "confront Vader."
+  ]
  }
 }
