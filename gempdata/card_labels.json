@@ -16803,6 +16803,30 @@
    "title": "•Dexter Jettster (AI)",
    "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlock9-Light/large/dexterjettster_ai.gif",
    "original_title": "•Boss Nass (V)"
+  },
+  "pc-legacy:7401": {
+   "title": "•Wipe Them Out, All Of Them (V)",
+   "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Dark/large/wipethemoutallofthem.gif",
+   "original_title": "•Wipe Them Out, All Of Them (Reflections III) (V)",
+   "slip_mark": "D28"
+  },
+  "pc-legacy:7402": {
+   "title": "•Wipe Them Out, All Of Them (Coruscant) (V)",
+   "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Dark/large/wipethemoutallofthemv.gif",
+   "original_title": "•Wipe Them Out, All Of Them (Cor) (V)",
+   "slip_mark": "D30"
+  },
+  "pc-legacy:7403": {
+   "title": "•Another Pathetic Lifeform (V)",
+   "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Light/large/anotherpatheticlifeform.gif",
+   "original_title": "•Another Pathetic Lifeform (Ref III) (V)",
+   "slip_mark": "D37"
+  },
+  "pc-legacy:7404": {
+   "title": "•Another Pathetic Lifeform (Coruscant) (V)",
+   "image": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Light/large/anotherpatheticlifeformv.gif",
+   "original_title": "•Another Pathetic Lifeform (Cor) (V)",
+   "slip_mark": "D38"
   }
  }
 }

@@ -355,5 +355,15 @@
  "1000d_L6037": {
   "paint_mix": "red:half",
   "title": "•Yavin Sentry (V)"
+ },
+ "1000d_L7402": {
+  "paint_mix": "red:side",
+  "title": "•Wipe Them Out, All Of Them (Coruscant) (V)",
+  "slip": "VB6-28-Wipe_Them_Out_All_Of_Them_Coruscant.png"
+ },
+ "1000d_L7404": {
+  "paint_mix": "red:half:effect",
+  "title": "•Another Pathetic Lifeform (Coruscant) (V)",
+  "slip": "VB6-69-Another_Pathetic_Lifeform_Coruscant.png"
  }
 }

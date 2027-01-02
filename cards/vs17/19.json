@@ -1,4 +1,6 @@
 {
+ "lore_lines": ["One of countless elite shock troops totally loyal to the", "Emperor. Unquestioningly follow orders. Willing to sacrifice", "their lives to accomplish a mission. First-strike forces."],
+ "lore_slip": {"x": 122, "y": 160, "ind": 38, "size": 53.0, "lh": 62},
  "id": "vs17-19",
  "virtual_set": 17,
  "number": "19",

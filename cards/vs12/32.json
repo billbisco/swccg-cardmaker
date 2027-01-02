@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["The Empire often uses droids for nefarious purposes.", "Imperials compel droids to do jobs that are repugnant to", "humans. An automaton has no ethical conscience."],
  "number": "32",
  "side": "Dark",
  "slip_type": "Effect",

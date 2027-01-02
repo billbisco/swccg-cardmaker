@@ -1,4 +1,6 @@
 {
+ "text_slip": [120.0, 802.7, 62.0, 64],
+ "lore_lines": ["“No star system will dare oppose the Emperor now.”"],
  "number": "48",
  "side": "Dark",
  "slip_type": "Lost Interrupt",

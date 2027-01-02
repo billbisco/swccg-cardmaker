@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["When a wampa is wounded, the other members of its pack", "band together to repel the threat."],
  "number": "42",
  "side": "Dark",
  "slip_type": "Creature",

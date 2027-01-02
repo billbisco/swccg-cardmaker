@@ -1,4 +1,8 @@
 {
+ "text_slip": [116.0, 803.1, 62.3, 62.4],
+ "lore_lines": ["The guidance of experienced Jedi allowed Luke to", "confront Vader."],
+ "lore_slip": {"x": 122, "y": 154, "ind": 40, "size": 53.7, "lh": 58},
+ "text_grow": 68,
  "expansion_style": "slip",
  "frame_wear": "interrupt",
  "id": "vs17-02",

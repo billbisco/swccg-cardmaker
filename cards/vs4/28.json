@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["General Veers’ AT-AT. Enclosed. Equipped with highly", "sophisticated communications gear. Employs an experimental", "targeting system."],
  "number": "28",
  "side": "Dark",
  "slip_type": "Combat Vehicle",

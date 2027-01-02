@@ -683,6 +683,83 @@ def lore_line_width(line: str) -> float:
     return f.getlength(re.sub(r"[*_]|\{[^}]*\}", "", line).strip())
 
 
+# rev 120: the game text of the remasters as the slips set it: x, y (top of the first capitals) on the 745 px card and the size in master px,
+# middle values of 641 slips (Virtual Sets 1 to 12 and the shields; 13 to 15; 16 and 17). The PC set it at one size, whatever its length:
+# ours was 3 to 5 % narrower and began 3 px further right. Pitch 64, from Set 13 on 62.4. A slip that differs: card key "text_slip".
+SLIP_TEXT = {
+    "creature": ((136.5, 829.8, 60.9), None, (135, 835, 62.1)),
+    "ds-admirals-order": (None, (109, 738.3, 62.1), None),
+    "ds-character-alien": ((140, 797.9, 62.2), (137, 804.8, 62.3), (137, 803.8, 63.3)),
+    "ds-character-droid": ((140, 798, 62.2), (139, 805.8, 62.1), (137, 805.6, 63.5)),
+    "ds-character-imperial": ((140, 799, 62.2), (138, 805, 62.3), (138, 805, 62.5)),
+    "ds-device": ((121, 800.2, 62), (119, 805, 62.3), (119, 802.8, 63.8)),
+    "ds-effect": ((120, 801, 62.1), (118, 804.1, 61.9), (118, 804.3, 63.9)),
+    "ds-effect-tall": ((120, 801.2, 61.3), None, None),
+    "ds-interrupt": ((120, 800.2, 62), (118, 804.3, 62.3), (118, 804.2, 63.5)),
+    "ds-shield-fade": ((120, 801, 62), (118, 804.4, 61.6), (118, 805.8, 63.4)),
+    "ds-starship-starfighter": ((138, 832.5, 61.3), (138, 836.3, 61.2), (138, 835.2, 61.5)),
+    "ds-vehicle": ((138, 831.7, 61.9), (138, 835.7, 61.2), None),
+    "ds-weapon": ((121, 800.5, 62.3), (118, 804.4, 62.4), (118, 806, 63.7)),
+    "ls-admirals-order": (None, (123, 740.8, 62.7), None),
+    "ls-character-alien": ((143, 801, 62.2), (139, 804, 63.2), (139, 804.4, 63.6)),
+    "ls-character-alien-rebel": ((143, 801, 62.5), None, None),
+    "ls-character-droid": ((144, 801.8, 62.2), (138.2, 804.7, 62.6), (138, 803.9, 62.9)),
+    "ls-character-rebel": ((143, 800.4, 62.8), (138, 803.4, 62.7), (138, 804.2, 64)),
+    "ls-device": ((122, 798, 62), (117, 803.9, 62.3), None),
+    "ls-effect": ((119, 797.6, 62.1), (116, 801.2, 62.6), (116, 803.1, 63.9)),
+    "ls-interrupt": ((119, 797.4, 62), (117, 801.7, 62.4), (117, 802.3, 63.9)),
+    "ls-shield-dc-slip": (None, None, (118, 804.3, 63.7)),
+    "ls-shield-fade": ((122, 799, 61.9), (116, 805, 62.4), (118, 803.6, 63.6)),
+    "ls-starship-starfighter": ((146, 830.5, 61.8), (137.2, 831.3, 62.1), (137, 833.1, 63.6)),
+    "ls-vehicle": ((135.2, 830.9, 62.3), None, None),
+    "ls-weapon": ((122, 798.8, 61.9), (117, 804, 62.9), (117, 802, 63.6)),
+}
+
+
+def slip_text(card: dict) -> tuple | None:
+    """rev 120: x, y, size, line pitch (master px) of a remaster's game text as on its slip; None = set as before."""
+    vs = card.get("virtual_set"); gt = card.get("game_text") or ""
+    if not card.get("dc_top") or card.get("lang") or not gt or not card.get("slip_lines"):   # no recorded lines (a text typed in the editor): it wraps by itself
+        return None
+    era = 0 if not isinstance(vs, int) or vs <= 12 else 1 if vs <= 15 else 2
+    p = card.get("text_slip") or SLIP_TEXT.get(card["template"], (None,) * 3)[era]
+    if not p:
+        return None
+    lh = p[3] if len(p) > 3 else 64 if era == 0 else 62.4
+    return 2 * (p[0] + 35.5), 2 * (p[1] + 35.5) - int(card.get("text_grow") or 0), p[2], lh
+
+
+def _first_line_top(size: float, lh: float) -> float:
+    """From the top of a line's box to the top of its capitals, in our text face."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 1000); asc, desc = f.getmetrics()
+    return (lh + (asc - desc) / 1000 * size) / 2 + f.getbbox("E", anchor="ls")[1] / 1000 * size
+
+
+def lore_slip_html(card: dict) -> str:
+    """rev 120: the lore of a full-card slip (Virtual Sets 14 to 17), which covers the printed lore with its own: the text face instead of
+    Decipher's light one, in the slip's size, lines and place. "lore_slip": x, y (top of the first capitals), ind: px of the 745 px card;
+    size, lh: master px. Measured on each slip."""
+    p = card["lore_slip"]; sz = float(p["size"]); lh = float(p["lh"])
+    top = 2 * (p["y"] + 35.5) - _first_line_top(sz, lh)
+    x = 2 * (p["x"] + 35.5) - 2
+    return (f'<div class="lore" style="position:absolute;left:{x:g}px;top:{top:.1f}px;padding:0;white-space:nowrap;font-family:AGCn;font-size:{sz:g}px;'
+            f'line-height:{lh:g}px;letter-spacing:0;text-indent:{2 * p["ind"]:g}px">{game_text_html(pc_hint_breaks(card["lore"], card.get("lore_lines")))}</div>')
+
+
+def lore_close_lines(html: str, text: str, width: float, indent: float, ls: float) -> str:
+    """rev 120: a printed lore line that is longer than our measure (Insignificant Rebellion, Captain Verrack, Rebel Leadership, One-Arm):
+    its letters stand a little closer, as Decipher closed it up; the other lines stay as they are."""
+    H, T = html.split('<br class="pb">'), text.split("\u2029")
+    if len(T) < 2 or len(H) != len(T):
+        return html
+    for i, x in enumerate(T):
+        n = len(re.sub(r"[*_]", "", x).strip()); over = lore_line_width(x) + n * ls + (0 if i else indent) - width
+        if over > -4:
+            H[i] = f'<span style="white-space:nowrap;letter-spacing:{ls - (over + 6) / n:.2f}px">{H[i]}</span>'
+    return '<br class="pb">'.join(H)
+
+
 # Rev 84 (Decipher text setting): game text and lore as Decipher set them on its own printings (card "decipher_print").
 # Measured on printed faces (wiki hires scans 1497 px, Decipher archive / web scans 350-367 px; the wiki's 745 px gifs of
 # Decipher cards are the PC's errata re-renders and were left out), registered to our renders by the card body:
@@ -1059,7 +1136,7 @@ def game_text_html(text: str) -> str:
             sf = ASSETS / f"icons/set-{arg}-decipher.png"   # Decipher's own sphere (Bill 2026-10-14)
             if not sf.exists():
                 sf = ASSETS / f"icons/set-{arg}-grainy.png"
-            out.append(f'<img class="gt-icon" src="{data_uri(sf)}" style="{DC_SPHERE_CSS if card_ctx.get("_dc_text") else "height:56px;border-radius:50%;box-shadow:0 0 0 3px #000"}">')
+            out.append(f'<img class="gt-icon gtsphere" src="{data_uri(sf)}" style="{DC_SPHERE_CSS if card_ctx.get("_dc_text") else "height:56px;border-radius:50%;box-shadow:0 0 0 3px #000"}">')
         elif name == "icon" and arg in ICON_FILES:   # {icon:pilot}, {icon:warrior} …
             # rev 84 (inline icons): a Light card prints the Light pilot icon inline (Ellorrs Madak), as in its column
             out.append(icon_img("pilot-light" if arg == "pilot" and card_ctx.get("side") == "Light" else arg))
@@ -1670,6 +1747,8 @@ def grown_frame(card: dict, t: dict, fr: Path, fx: int, fy: int):
     gx, gy, gw, gh = t["game_text"]
     c = Image.new("RGBA", (1632, 2220), (0, 0, 0, 0)); c.alpha_composite(Image.open(fr).convert("RGBA"), (fx, fy))
     F = np.array(c); G = np.zeros_like(F)
+    if D < 0 and card.get("dc_top"):
+        return lowered_frame(card, t, F, D)
     top = (t["lore"][1] + 5) if card.get("no_lore_box") and t.get("lore") else ay
     bot = ay + ah - D
     T0, T1 = ay - 25, ay + 70                  # art window top edge with its corners
@@ -1741,6 +1820,28 @@ def grown_frame(card: dict, t: dict, fr: Path, fx: int, fy: int):
         t["stats_y"] = t["stats_y"] - D
     if "banner_icon" in t:
         t["banner_icon"] = (t["banner_icon"][0], t["banner_icon"][1] - D)
+    return p, t, 0, 0
+
+
+def lowered_frame(card: dict, t: dict, F, D: int):
+    """rev 120: a half slip whose boxes stand lower than the printed card's: the picture keeps its window; between it and the banner the
+    frame's own paint goes on (It Is The Future You See (V), over a Jedi Test). An Admiral's Order (No Questions Asked (V)) has the
+    slip's black band above its lower box."""
+    import numpy as np
+    ax, ay, aw, ah = t["art"]; gx, gy, gw, gh = t["game_text"]; d = -D; G = F.copy()
+    if "card_type" in t:
+        e = gy + 30; y1 = 1146   # in the clean paint between the window's rim and the banner's
+        G[y1 + d:e + d] = F[y1:e]; G[y1:y1 + d] = F[y1 - d:y1][::-1]
+        bar = np.rot90(F[420:1000, 168:168 + d])   # as wide as the picture: the paint of the left side, lying down
+        G[y1:y1 + d, 262:1382] = np.concatenate([bar, bar[:, ::-1]], axis=1)[:, :1120]
+    else:
+        y1, e = gy - 58, gy + 30
+        G[y1 + d:e + d] = F[y1:e]; G[y1:y1 + d] = 0
+        G[y1:y1 + d, 146:1490] = (0, 0, 0, 255); G[y1 + d:gy + d, 146:1490][F[y1:gy, 146:1490, 3] < 128] = (0, 0, 0, 255)
+    p = OUT / f"_frame_{card['id']}.png"; Image.fromarray(G).save(p)
+    t = dict(t, game_text=(gx, gy + d, gw, gh - d) if "card_type" in t else (gx, gy + d - 14, gw, gh - d + 50))
+    if "card_type" in t:
+        t["card_type"] = (t["card_type"][0], t["card_type"][1] + d, *t["card_type"][2:])
     return p, t, 0, 0
 
 
@@ -3205,7 +3306,7 @@ def system_slip(t: dict, lines: int) -> dict:
     for k in ("ls_icon", "ls_force"): x, y = t[k]; t[k] = (x, y - G)
     x, y, w, h = t["ls_text"]; t["ls_text"] = (x, y - G - 10, w, h + G)
     if t.get("dc_split"): t["dc_split"] = [(x, 1440) for x, _ in t["dc_split"]]
-    return dict(t, sys_grow=G, sys_text=";font-size:62px;line-height:63px;text-align:left;justify-content:flex-start")
+    return dict(t, sys_grow=G, sys_text=";font-size:63.5px;letter-spacing:.1px;line-height:63px;text-align:left;justify-content:flex-start")
 
 
 def worn_as(template: str, other: str, t: dict) -> Path:
@@ -3225,6 +3326,54 @@ def worn_as(template: str, other: str, t: dict) -> Path:
         b.paste(a, (0, 0), m); tmp = dst.with_suffix(f".{os.getpid()}.tmp")
         b.crop((fx, fy, fx + own.width, fy + own.height)).save(tmp, "PNG"); tmp.replace(dst)
     return dst
+
+
+# rev 120 (2027-01-01): the set mark of the remasters where the slips print it (ours stood up to 11 px of 1039 too high): centre, master px,
+# middle value of 690 slips per frame. First pair: the half slips of Virtual Sets 1 to 12 and the shields of 2006; second: Sets 13 to 16
+# (the mark is a little smaller there); third: the diamond of Set 17. A slip whose own mark stands 4 px or more elsewhere: card key "mark_at".
+SLIP_MARK_SIZE = (77, 72, 100)
+SLIP_MARK = {
+    "creature": ((1406, 2008), (1401, 1998), None),
+    "ds-admirals-order": (None, (1425, 1995), None),
+    "ds-character-alien": ((1407, 2002), (1390, 2000), None),
+    "ds-character-droid": ((1407, 2004), (1388, 2002), None),
+    "ds-character-imperial": ((1405, 2005), (1393, 2002), (1405, 2006)),
+    "ds-device": ((1431, 1993), (1431, 2001), None),
+    "ds-effect": ((1428, 1997), (1431, 2002), (1429, 2002)),
+    "ds-effect-tall": ((1432, 1997), None, None),
+    "ds-interrupt": ((1428, 1996), (1425, 2001), None),
+    "ds-shield-fade": ((1433, 1996), (1418, 1994), None),
+    "ds-starship-starfighter": ((1406, 2004), (1392, 2002), (1419, 2017)),
+    "ds-vehicle": ((1409, 2003), (1397, 2000), None),
+    "ds-weapon": ((1431, 1994), (1428, 2003), (1428, 2002)),
+    "epic-event": ((1435, 2020), None, (1441, 2005)),
+    "ls-admirals-order": ((1446, 2023), (1461, 2002), None),
+    "ls-character-alien": ((1405, 2004), (1401, 2005), None),
+    "ls-character-alien-rebel": ((1405, 2003), None, None),
+    "ls-character-droid": ((1408, 2011), (1396, 2008), None),
+    "ls-character-rebel": ((1410, 2002), (1395, 2003), (1401, 2006)),
+    "ls-device": ((1435, 2000), (1428, 2000), None),
+    "ls-effect": ((1432, 2000), (1428, 1999), (1428, 1984)),
+    "ls-interrupt": ((1434, 2000), (1429, 1995), (1431, 2002)),
+    "ls-jeditest-olive": ((1429, 2004), None, None),
+    "ls-shield-dc-slip": (None, (1430, 2001), None),
+    "ls-shield-fade": ((1436, 2000), (1428, 1994), None),
+    "ls-starship-starfighter": ((1412, 2002), (1401, 2010), None),
+    "ls-vehicle": ((1404, 2000), None, None),
+    "ls-weapon": ((1439, 2000), (1428, 2000), (1425, 2003)),
+    "objective": ((1436, 2019), (1436, 2020), (1444, 2026)),
+    "objective-ls": ((1438, 2008), (1445, 2003), (1428, 2004)),
+}
+
+
+def slip_mark(card: dict) -> tuple | None:
+    """rev 120: centre x, y and diameter of a remaster's set mark as on its slip; None = this frame was not measured."""
+    vs = card.get("virtual_set")
+    if not card.get("dc_top") or card.get("set_icon_file") or card.get("set_mark"):
+        return None
+    era = 0 if not isinstance(vs, int) or vs <= 12 else 2 if vs == 17 else 1
+    at = card.get("mark_at") or SLIP_MARK.get(card["template"], (None,) * 3)[era]
+    return (at[0], at[1], SLIP_MARK_SIZE[era]) if at else None
 
 
 def slip_icon_column(icons: list, template: str) -> tuple | None:
@@ -3660,6 +3809,8 @@ def build_html(card: dict) -> str:
             w_ += 2 * PT
         parts.append(f'<div class="lore fit pctext"{pc_fit_attrs(pcl)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;'
                      f'text-indent:{pcl.get("indent", 0) * PT:.1f}px;{st_}">{game_text_html(lrx_)}</div>')
+    elif card.get("lore") and "lore" in t and isinstance(card.get("lore_slip"), dict) and card.get("dc_top"):   # rev 120
+        parts.append(lore_slip_html(card))
     elif card.get("lore") and "lore" in t:   # wide full-art Effects print no lore (I Must Be Allowed To Speak (ALT))
         lx_, ly_, lw_, lh_ = t["lore"]
         tx0, rgt, ind, cut, lsp = t.get("lore_x") or LORE_X["Light" if t.get("dark_text") else "Dark"]
@@ -3689,7 +3840,7 @@ def build_html(card: dict) -> str:
                 ly_, i_ = t["lore_pc"]; ind = ind if i_ is None else i_
             parts.append(f'<div class="lore fit"{fit_attrs(card, "lore")} style="position:absolute;left:{tx0}px;top:{ly_}px;width:{rgt - tx0}px;height:{lh_}px;'
                          f'text-indent:{card.get("lore_indent", ind)}px;letter-spacing:{lsp}px{pcl_nw}">'
-                         f'<span style="float:right;width:{cut}px;height:58px"></span>{game_text_html(lore_)}</div>')
+                         f'<span style="float:right;width:{cut}px;height:58px"></span>{lore_close_lines(game_text_html(lore_), lore_, rgt - tx0, card.get("lore_indent", ind), lsp) if card.get("lore_lines") and card.get("dc_top") else game_text_html(lore_)}</div>')
     sec('stats')
     # stats (character)
     if ja and "stats" in t and card.get("stats"):   # rev 77: one long strip ("戦闘力６　能力値６　ダーク・ジェダイ")
@@ -3798,6 +3949,10 @@ def build_html(card: dict) -> str:
             parts.append(f'<div class="gt fit pctext{" steady" if card.get("_steady") or t.get("_text_up") else ""}"{pc_fit_attrs(pcg)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;{st_}">{game_text_html(gtx_)}</div>')
         elif ja:   # rev 77: Takara's text (printed line breaks when given: text_breaks)
             parts.append(lang_ja.gt_html(card, t, game_text_html, fit_attrs(card, "game_text")))
+        elif slip_text(card):   # rev 120
+            x_, y_, fs_, lh_ = slip_text(card)
+            parts.append(f'<div class="gt steady" style="position:absolute;left:{x_ - 2:g}px;top:{y_ - _first_line_top(fs_, lh_):.1f}px;padding:0;white-space:pre;letter-spacing:0;'
+                         f'font-size:{fs_:g}px;line-height:{lh_:g}px">{game_text_html(card["game_text"])}</div>')
         elif dc_text(card, t):   # rev 84: Decipher's own setting (wider face, pitch 63.5, measured measure)
             gtx_, nw_ = dc_hint(card["game_text"], card, "game_text")
             obj_ = " objhead" if card["template"].startswith("objective") else ""
@@ -3966,6 +4121,9 @@ def build_html(card: dict) -> str:
             cx_, cy_ = next((c for k, c in (("character", (1404, 2006)), ("starship", (1418, 2014)), ("vehicle", (1418, 2014)), ("objective-ls", (1433, 2008)), ("objective", (1440, 2022)),
                                             ("epic", (1444, 2010)), ("loc-", (197, 1026))) if k in card["template"]), (1430, 2002))
             ss = 100; x, y = cx_ - ss // 2, cy_ - ss // 2
+        sm_ = slip_mark(card) if not (slip_col and icons) or card.get("mark_at") else None   # rev 120
+        if sm_:
+            ss = sm_[2]; x, y = sm_[0] - ss / 2, sm_[1] - ss / 2
         parts.append(f'<img src="{data_uri(sym)}" style="position:absolute;left:{x}px;top:{y}px;width:{ss}px;height:{ss}px{";transform:rotate(90deg)" if ss == 100 and t.get("site_ep1") else ""}">')
     sec('expansion')
     # expansion-set icon of the base Decipher card, in the ring right of the lore box (a slip never changes the top half)
@@ -4211,10 +4369,44 @@ def build_html(card: dict) -> str:
                 top, bot = t.get("stats_y", top) - (60 if "\n" in card[key] else 10), t["deploy"][1] - 10
             # the rotated line is as long as the text; shrink the font so it fits the span (AGCn italic ≈ 0.40 em/char)
             # the slips run the credit nearly the whole span at ~46 px; the fitcredit JS shrinks it only if it would overflow
+            if card.get("dc_top") and not t.get("landscape") and not (isinstance(card.get("virtual_set"), int) and card["virtual_set"] > 12):
+                # rev 120: the half slips of Virtual Sets 1 to 12 set the credits a quarter larger than we did, black on every Light frame, the two
+                # lines of a character's left margin wide apart (measured on 44 cards); they run up beside the banner when they are long
+                from PIL import ImageFont
+                char, ship, left = "stats_y" in t and "icon_slots" in t, "starship" in card["template"], key == "margin_left"
+                txt = card[key]; txt = re.sub(r" by ", "\nby ", txt, count=1) if char and left and "\n" not in txt else txt
+                two = "\n" in txt; mid = (top + bot) / 2
+                wid = max(ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 100).getlength(l) for l in txt.split("\n")) / 100
+                fs_ = float(card.get("credit_size") or (min(54, 330 / wid) if two else min(57, (600 if left else 495) / wid)))
+                if "epic-event" in card["template"]:
+                    mid += 76 if left else 57
+                elif two:
+                    mid += (-52 if left else -71) if ship else 0 if left else 6
+                elif not left:
+                    mid -= 40; x += 18 if "card_type" in t and not char else 0
+                if t.get("dark_text") and not t.get("credit_ink"):
+                    ink = "#000"
+                if two and left and not ship:
+                    x += 18
+                av_ = 330 if two else 640
+                parts.append(f'<div class="copy" style="position:absolute;left:{x}px;top:{mid - av_ / 2:g}px;width:40px;height:{av_}px"><div class="credit" style="color:{ink};font-size:{fs_:g}px;'
+                             f'-webkit-text-stroke:.6px {ink};text-align:center;flex-shrink:0;line-height:{1.2 if two and left and not ship else 1}">{esc(txt).replace(chr(10), "<br>")}</div></div>')
+                continue
             parts.append(f'<div class="copy" style="position:absolute;left:{x}px;top:{top}px;width:40px;height:{bot - top}px">'
                          f'<div class="credit fitcredit" data-avail="{bot - top - 10}"{(' data-lines="2" data-fs="' + ('48' if ink == '#fff' and not t.get('dark_text') else '42') + '"') if chr(10) in card[key] else ''} style="color:{ink};font-size:46px">{esc(card[key]).replace(chr(10), "<br>")}</div></div>')
     sec('credits')
-    if card.get("credit_bottom") and "game_text" in t:   # a credit set under the text box (Lord Vader (V))
+    if card.get("credit_bottom") and "game_text" in t and card.get("dc_top"):   # rev 120: a quarter larger, as on all 47 slips that have one
+        gx, gy, gw, gh = t["game_text"]; cb = card["credit_bottom"]; y_ = t.get("credit_bottom_y", 2024)
+        cink = "#000" if t.get("dark_text") or card["template"].startswith("creature") else "#eee"
+        st_ = f"position:absolute;top:{y_}px;height:44px;line-height:44px;white-space:nowrap;font-family:AGCn;font-style:italic;font-size:49px;color:{cink}"
+        if isinstance(cb, list):
+            x0_ = gx - (52 if "stats_y" in t else 24); cb = (cb + [""])[:2]
+            if cb[1].startswith("Image courtesy") or cb[0].startswith("Image courtesy"):   # Black Leader (V), Virtual Set 17: in yellow, upright and bold
+                st_ = st_.replace("font-style:italic", "font-style:normal").replace("AGCn", "HoloTitle").replace(f"color:{cink}", "color:#f9c012").replace("49px", "43px")
+            parts.append(f'<div style="{st_};left:{x0_}px">{esc(cb[0])}</div><div style="{st_};font-size:{38 if "HoloT" in st_ else 46}px;right:{W - (gx + gw + 18)}px">{esc(cb[1])}</div>')
+        else:
+            parts.append(f'<div style="{st_};left:{gx - 60}px;width:{gw + 120}px;text-align:center">{esc(cb)}</div>')
+    elif card.get("credit_bottom") and "game_text" in t:   # a credit set under the text box (Lord Vader (V))
         gx, gy, gw, gh = t["game_text"]
         cink = "#000" if t.get("dark_text") else "#ddd"
         cb = card["credit_bottom"]
@@ -4430,6 +4622,14 @@ def build_html(card: dict) -> str:
     """
     if re.fullmatch(r"#[0-9a-fA-F]{6}", str(card.get("caption_color") or "")):   # rev 117: the first slips of Virtual Set 11 (December 2005) print the margin line in yellow (#f5d04a)
         css += f'\n    .cap, .num {{color:{card["caption_color"]}}}'
+    if slip_text(card):   # rev 120: the Immune marks of the slips of Virtual Sets 1 to 12 are a fifth larger; the spheres in the text of Sets 13 to 17 smaller, without a rim
+        if not isinstance(card.get("virtual_set"), int) or card["virtual_set"] <= 12:
+            css += """
+    .gt .noicon{width:73px;height:73px;border-width:7px;vertical-align:-22px;margin-left:2px}
+    .gt .noicon::after{left:-9px;top:26px;width:80px;height:7px}
+    .gt .nol{width:59px;height:59px;line-height:61px;font-size:54px}"""
+        else:
+            css += "\n    .gt img.gtsphere{height:47px!important;box-shadow:none!important;vertical-align:-4px;margin:0 5px}"
     if card.get("lang") == "ja":
         import lang_ja
         css += lang_ja.css(card, t)

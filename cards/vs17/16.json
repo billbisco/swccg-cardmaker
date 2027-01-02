@@ -1,5 +1,7 @@
 {
- "lore_lines": ["“Give yourself to the dark side. It is the only way you", "can save your friends.”"],
+ "lore_slip": {"x": 122, "y": 157, "ind": 42, "size": 55.2, "lh": 61},
+ "text_grow": 77,
+ "lore_lines": ["“Give yourself to the dark side. It is the only way", "you can save your friends.”"],
  "expansion_style": "slip",
  "id": "vs17-16",
  "number": "16",

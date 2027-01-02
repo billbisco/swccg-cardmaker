@@ -1,4 +1,6 @@
 {
+ "lore_slip": {"x": 122, "y": 156, "ind": 38, "size": 53.6, "lh": 62},
+ "lore_lines": ["Female. Jedi Council Member."],
  "expansion_style": "slip",
  "id": "vs17-07",
  "number": "07",

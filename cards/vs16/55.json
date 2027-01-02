@@ -1,4 +1,6 @@
 {
+ "text_slip": [118.0, 807.0, 63.5, 62.4],
+ "mark_at": [1415, 2002],
  "lore_lines": ["Things went from bad to worse when Luke was", "attacked by a dianoga, a parasitic predator native to the", "planet Vodran."],
  "number": "55",
  "side": "Dark",

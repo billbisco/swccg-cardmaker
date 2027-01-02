@@ -1,4 +1,5 @@
 {
+ "lore_slip": {"x": 122, "y": 158, "ind": 40, "size": 54.8, "lh": 62},
  "lore_lines": ["With only a few Jedi remaing in the galaxy,", "each confrontation between them has far reaching", "consequences. Female."],
  "expansion_style": "slip",
  "id": "vs17-06",

@@ -1,4 +1,6 @@
 {
+ "text_slip": [120.0, 797.0, 62.0, 67.6],
+ "lore_lines": ["Many Ewoks gave their lives in the Battle of Endor."],
  "number": "31",
  "side": "Dark",
  "slip_type": "Lost Interrupt",

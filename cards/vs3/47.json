@@ -1,4 +1,6 @@
 {
+ "text_slip": [140.0, 804.0, 62.2, 64],
+ "lore_lines": ["Imperial Governor of the Seswenna Sector. Conceived", "and implemented the Death Star project. A leader in the", "effort to crush the Rebellion."],
  "id": "vs3-47-tarkin",
  "number": "47",
  "virtual_set": 3,

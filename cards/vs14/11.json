@@ -1,4 +1,5 @@
 {
+ "lore_slip": {"x": 133, "y": 161, "ind": 33, "size": 51.4, "lh": 62},
  "lore_lines": ["Optimized for diplomatic missions with sensor-proof", "pods that have ejection capabilities. Easily identified by its", "red coloration."],
  "expansion_style": "slip",
  "number": "11",

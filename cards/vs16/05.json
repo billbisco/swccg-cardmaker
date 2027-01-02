@@ -1,4 +1,6 @@
 {
+ "lore_slip": {"x": 122, "y": 157, "ind": 41, "size": 53.6, "lh": 58},
+ "lore_lines": ["“Vote now! Vote now! Vote now!”"],
  "id": "vs16-05",
  "virtual_set": 16,
  "number": "05",

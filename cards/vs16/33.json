@@ -1,4 +1,6 @@
 {
+ "lore_slip": {"x": 122, "y": 158, "ind": 43, "size": 51.3, "lh": 58},
+ "lore_lines": ["Female."],
  "expansion_style": "slip",
  "id": "vs16-33",
  "number": "33",

@@ -1,4 +1,6 @@
 {
+ "lore_slip": {"x": 126, "y": 170, "ind": 0, "size": 51.5, "lh": 58},
+ "lore_lines": ["Gungan."],
  "expansion_style": "slip",
  "id": "vs16-02",
  "virtual_set": 16,

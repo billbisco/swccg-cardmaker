@@ -1,4 +1,5 @@
 {
+ "text_slip": [143.0, 800.4, 61.9, 65.8],
  "number": "17",
  "side": "Light",
  "slip_type": "Character",
@@ -41,5 +42,5 @@
  "notes": "Unique. Stats POWER 4 / ABILITY 4 / FORCE-SENSITIVE (label only); deploy 5 / forfeit 4 (as printed). Icon column: warrior. Rebel. ▲ where the stub expands; curly double quotes around “scout”; curly apostrophe in opponent’s. Margin credits on two lines each. Lore corrected: 'scout' and 'leader' BOLD, as the 745 px V25 PC remake prints them (the 350 px Endor scan is too soft to confirm). Copyright Endor 1999 SE-style, legible on V25. Modern: V25-L-orrimaarko.gif (745 px, later PC remake, same art); VB3 -pre also exists.",
  "id": "vs12-17",
  "virtual_set": 12,
- "game_text_lines": "Once per game, may ▲ a rifle and/or an Interrupt\nwith “scout” in game text. Unless Undercover,\nwhile alone at an exterior site, opponent’s weapon\ndestiny draws here are -2. Immune to attrition < 4."
+ "game_text_lines": "Once per game, may ▲ a rifle and/or an Interrupt\nwith “scout” in game text. Unless Undercover,\nwhile alone at an exterior site, opponent’s weapon\ndestiny draws here are -2. Immune to attrition\n< 4."
 }

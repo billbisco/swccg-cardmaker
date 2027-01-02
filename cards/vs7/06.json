@@ -1,4 +1,5 @@
 {
+ "text_slip": [144.0, 801.8, 63.4, 64],
  "lore_lines": ["*Smuggler*. Heavily modified Cybot Galactica LE-series", "repair droid. *Information broker.* Provides information gained", "through underworld channels to the Alliance."],
  "id": "vs7-06",
  "number": "06",

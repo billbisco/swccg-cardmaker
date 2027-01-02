@@ -1,4 +1,6 @@
 {
+ "lore_lines": ["“It’s not wise to upset a Wookiee.” “But sir, nobody", "worries about upsetting a droid.” “That’s ‘cause a droid don’t", "pull people’s arms out of their sockets when they lose.”"],
+ "lore_slip": {"x": 121, "y": 157, "ind": 42, "size": 53.6, "lh": 58},
  "expansion_style": "slip",
  "id": "vs16-14",
  "number": "14",

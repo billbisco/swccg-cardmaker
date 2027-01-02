@@ -1,4 +1,6 @@
 {
+ "lore_slip": {"x": 160, "y": 166, "ind": 0, "size": 53.6, "lh": 58},
+ "lore_lines": ["Female spy and thief."],
  "number": "62",
  "side": "Dark",
  "slip_type": "Character",
@@ -28,7 +30,7 @@
  ],
  "scomp": false,
  "affiliation": "Alien",
- "lore": "Female spy and thief.",
+ "lore": "*Female spy and thief.*",
  "destiny": "2",
  "base_page": "Tonnika Sisters",
  "art": {
