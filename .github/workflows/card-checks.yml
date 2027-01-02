@@ -1,5 +1,6 @@
 # The checks before a Rev goes out, on GitHub's machines: every test file, and the layout guard over every card before and after.
 # Runs for each pull request; by hand: Actions > Card checks > Run workflow (branch, and the revision to compare with).
+# Everything runs in /cards: GitHub's own folder is /__w/..., and two underscores in a path are italics to render.py's texts.
 # The result is on the run's summary page; the table, the kinds and the sample sheets are in its artifact "guard".
 name: Card checks
 on:
@@ -28,8 +29,8 @@ jobs:
     strategy: {fail-fast: false, max-parallel: 8, matrix: {file: "${{ fromJSON(needs.list.outputs.tests) }}"}}
     steps:
       - uses: actions/checkout@v4
-      - run: bash tools/guard/ci-setup.sh .
-      - run: python3 "tests/${{ matrix.file }}"
+      - run: bash tools/guard/ci-setup.sh . && cp -a . /cards
+      - {run: "python3 tests/${{ matrix.file }}", working-directory: /cards}
   pages:
     runs-on: ubuntu-latest
     container: {image: "mcr.microsoft.com/playwright/python:v1.56.0-noble", options: "--ipc=host"}
@@ -40,8 +41,8 @@ jobs:
         with: {path: tool}
       - uses: actions/checkout@v4
         with: {path: repo, ref: "${{ matrix.side == 'before' && env.BASE || '' }}"}
-      - run: bash tool/tools/guard/ci-setup.sh repo
-      - run: python3 tool/tools/guard/layout.py html repo html_${{ matrix.side }}.json
+      - run: bash tool/tools/guard/ci-setup.sh repo && cp -a repo /cards
+      - run: python3 tool/tools/guard/layout.py html /cards html_${{ matrix.side }}.json
       - uses: actions/upload-artifact@v4
         with: {name: "html-${{ matrix.side }}", path: "html_*.json"}
   measure:
@@ -57,11 +58,11 @@ jobs:
         with: {path: before, ref: "${{ env.BASE }}"}
       - uses: actions/download-artifact@v4
         with: {pattern: "html-*", merge-multiple: true}
-      - run: bash after/tools/guard/ci-setup.sh after
+      - run: bash after/tools/guard/ci-setup.sh after && mkdir /cards && cp -a before after /cards
       - run: python3 after/tools/guard/shards.py keys html_before.json html_after.json keys.json ${{ matrix.part }} 10
       - run: |
-          python3 after/tools/guard/layout.py measure before "a_${{ matrix.part }}.json" keys.json & A=$!
-          python3 after/tools/guard/layout.py measure after "b_${{ matrix.part }}.json" keys.json & B=$!
+          python3 after/tools/guard/layout.py measure /cards/before "a_${{ matrix.part }}.json" keys.json & A=$!
+          python3 after/tools/guard/layout.py measure /cards/after "b_${{ matrix.part }}.json" keys.json & B=$!
           wait $A && wait $B
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ matrix.part }}", path: "[ab]_*.json"}
@@ -77,8 +78,8 @@ jobs:
         with: {path: before, ref: "${{ env.BASE }}"}
       - uses: actions/download-artifact@v4
         with: {pattern: "part-*", merge-multiple: true, path: parts}
-      - run: bash after/tools/guard/ci-setup.sh after
-      - run: python3 after/tools/guard/shards.py join before after parts guard
+      - run: bash after/tools/guard/ci-setup.sh after && mkdir /cards && cp -a before after /cards
+      - run: python3 after/tools/guard/shards.py join /cards/before /cards/after parts guard
       - if: always()
         run: if [ -f guard/table.md ]; then head -c 900000 guard/table.md >> "$GITHUB_STEP_SUMMARY"; fi
       - if: always()
