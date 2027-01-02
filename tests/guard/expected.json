@@ -6,5 +6,7 @@
  "line *: text": {"why": "STANDARD: Imperial Entanglements, Systems Will Slip Through Your Fingers break as on the slip", "max": 10},
  "line *: lore": {"why": "STANDARD: recorded lore lines kept", "max": 30},
  "indent: lore": {"why": "STANDARD: recorded lore lines kept (Artoo (V), Through The Force Things You Will See)", "max": 10},
- "icon *: text": {"why": "STANDARD: icons in a slip's text move and scale with it; a pilot icon stands 13 px closer", "max": 2000}
+ "icon *: text": {"why": "STANDARD: icons in a slip's text move and scale with it; a pilot icon stands 13 px closer", "max": 2000},
+ "indent: text": {"why": "a first line with a pilot icon stands 13 px closer", "max": 400},
+ "nothing to see*": {"why": "below what the eye sees"}
 }
