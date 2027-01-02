@@ -1,0 +1,30 @@
+{
+ "_about": "Virtual Block 5 slips: 'foot' = the disc printed above the set mark, 'drop' = a disc of the data that the slip does not print (STANDARD rev 121).",
+ "1005_L6508": {
+  "foot": "episode1"
+ },
+ "1005_L5336": {
+  "foot": "episode1"
+ },
+ "1005_L6025": {
+  "foot": "episode1"
+ },
+ "1005_L6290": {
+  "foot": "episode1"
+ },
+ "1005_L6564": {
+  "drop": [
+   "sidious"
+  ]
+ },
+ "1005_L6764": {
+  "drop": [
+   "sidious"
+  ]
+ },
+ "1005_L6088": {
+  "drop": [
+   "sidious"
+  ]
+ }
+}

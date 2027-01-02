@@ -22,7 +22,7 @@ MEASURE = """() => {
   const w = document.createTreeWalker(document.getElementById('card'), 4), g = document.createRange(); let n;
   while (n = w.nextNode()) {
     const p = n.parentElement; if (!p || p.closest('svg, .noicon, style, script') || !shown(p) || !n.data.trim()) continue;
-    const f = p.closest('.fit'), key = f ? flow(f) || piece(p) : (p.closest('.title') ? 'title' : p.closest('.ctype') ? 'banner' : p.closest('.destiny') ? 'destiny' : p.closest('.stat') ? 'stats' : piece(p));
+    const f = p.closest('.fit, .setslip'), key = f ? flow(f) || piece(p) : (p.closest('.title') ? 'title' : p.closest('.ctype') ? 'banner' : p.closest('.destiny') ? 'destiny' : p.closest('.stat') ? 'stats' : piece(p));
     const c = getComputedStyle(p), T = out.txt[key] = out.txt[key] || {w: [], box: null};
     if (f) { const b = f.getBoundingClientRect(); T.box = [r1(b.left - R.left), r1(b.top - R.top), r1(b.width), r1(b.height)]; }
     const st = [c.fontFamily.split(',')[0].replace(/["']/g, ''), +c.fontWeight >= 600 ? 'b' : '', c.fontStyle === 'italic' ? 'i' : '', c.webkitTextStrokeWidth !== '0px' ? 's' + parseFloat(c.webkitTextStrokeWidth).toFixed(1) : '', c.color.replace(/ /g, '')].join('|');

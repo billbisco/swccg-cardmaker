@@ -2398,3 +2398,15 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - R5-M2: "plot sublight tactical courses", as on the scan (the card data had "pilot").
   - **Four Virtual Block shields** that the card data lacked: Wipe Them Out, All Of Them and Another Pathetic Lifeform, each (Coruscant) and (Reflections III):
     `1000d_L7401` to `L7404`, GEMP ids 1261_115 to 1261_118, with the paint of their slips.
+- Rev 121 (2027-01-01, the same rule for the Virtual Block slips of 2003 to 2014): **lines, frame wear, mark, credits and discs as on the block slips.**
+  - **Lines** (`gempdata/slip_lines.json`, 85 cards read from the slips; `slip_lines`): a block card whose words are the slip's breaks as the slip does. A half slip leaves
+    the Decipher card's lore above it, so that lore has the printed card's lines (`printed_lore_lines`: Decipher's faces and the scans under the remasters).
+    A break after a hyphen keeps the hyphen. Lore that is only a dash (the card list's "none") is no lore.
+  - **Frame wear** (`gempdata/block_wear.json`): slips drawn on the scratched frame of a sister type, as rev 117 for Sets 14 to 17; ":foot" = below the picture only (half slip).
+  - **Set mark:** black to its edge, a thin white V inside the lower edges, a plain digit (`VB_DIGITS`); it replaces rev 71's diamond, which followed small gifs.
+    The mark inside a text (`{vb:4}`) stays.
+  - **Credits:** "Original concept by ..." at the foot has a black ring and the slip's size; the margin credits of an Epic Event (Deep Hatred (V)) are white with a black ring.
+  - **Discs** (`gempdata/block_disc.json`): the Episode I disc above the set mark on four cards of Block 5; no Sidious disc on Order 66, With Thunderous Applause,
+    An Enemy Of The Republic (V), whose slips have none.
+  - **First printings** (`first_printing` in a card's data; the sheets of 2002 to 2005): the recorded lines of the first slip, in a box grown by `text_grow` for its
+    sixth and seventh line, as large as they fit.
