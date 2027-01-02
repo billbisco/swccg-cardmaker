@@ -794,7 +794,7 @@ DC_TEXT_FAMILY = re.compile(r"^(ls|ds)-(character|effect|interrupt|weapon|device
 # Objectives both faces 8, Jedi Tests 5 incl. the 1497 px A Jedi's Strength, Defensive Shields 6 and Admiral's Orders 5
 # take the family values). "size" = the box's starting size (the fitter only shrinks: Decipher's Objectives fill to 62).
 DC_TPL = {**{k: {"size": 62, "lh": 64, "early": {"lh": 58.6}} for k in ("epic-event", "ls-epic-event")},   # rev 114: eight scans; up to Cloud City on a 58.6 px pitch
-          "objective": {"size": 62, "lh": 64}, "objective-ls": {"size": 62, "lh": 64},
+          "objective": {"size": 62, "lh": 63.7}, "objective-ls": {"size": 62, "lh": 63.7},
           "ls-jeditest-olive": {"size": 57.5, "lh": 57.8, "dw": -16},
           "ls-admirals-order": {"dw": -36, "lh": 63.5, "dh": 45}, "ds-admirals-order": {"dw": -36, "lh": 63.5, "dh": 45}}
 DC_TEXT = {"gt": {"k": 1.005, "k_early": 1.018, "ws": .6, "size": 62, "lh": 63.9, "dy": 1,   # rev 128: pitch 63.9 (97 cards), blanks .6 px wider (2,843), so the letters half a per cent narrower
@@ -832,11 +832,11 @@ TEXT_MOVE = {
     "dc": {"creature-dc": (-2, 0), "ds-character-alien": (-1, 0), "ds-character-droid-dc": (-1, 0), "ds-character-imperial": (-1, 0), "ds-device": (-2.5, 0),
            "ds-effect": (-2, 1), "ds-effect-tall": (-2, 1), "ds-interrupt": (-2, 1), "ds-shield-dc": (-2, 1), "ds-starship-starfighter": (-6.5, 0), "ds-vehicle": (-6, 1.5), "ds-weapon": (-3, .5),
            "ls-character-alien": (-2, 1.5), "ls-character-droid-dc": (-2, 1.5), "ls-character-rebel": (-2, 1.5), "ls-character-alien-rebel": (-2, 1.5), "ls-device": (-2, 1),
-           "ls-effect": (-2, 5), "ls-interrupt": (-1, 6), "ls-shield-dc": (0, 1), "ls-starship-starfighter": (-1, 2), "ls-vehicle": (-4, 1.5), "ls-weapon": (-3, 0), "objective": (.5, 3.5), "ls-admirals-order": (24, 1), "ds-admirals-order": (23.5, 0), "ls-jeditest-olive": (1.5, -3)},
+           "ls-effect": (-2, 5), "ls-interrupt": (-1, 6), "ls-shield-dc": (0, 1), "ls-starship-starfighter": (-1, 2), "ls-vehicle": (-4, 1.5), "ls-weapon": (-3, 0), "objective": (.5, 2), "objective-ls": (0, -2), "epic-event": (-5.5, 0), "ls-admirals-order": (24, 1), "ds-admirals-order": (23.5, 0), "ls-jeditest-olive": (1.5, -1.5)},
     "pc": {"creature-dc-pc": (0, -3), "ds-device": (-2, -1.5), "ds-effect": (.5, -2), "ds-effect-tall": (.5, -2), "ds-interrupt": (0, -1.5), "ds-starship-starfighter": (-7, -1), "ds-vehicle": (-6, -1),
-           "ds-weapon": (-2, -2), "ls-device": (-1, -1), "ls-effect": (0, -2.5), "ls-interrupt": (-1, -2), "ls-starship-starfighter": (-5, -1), "ls-vehicle": (-4, -1), "ls-weapon": (-2, -1)},
+           "ds-weapon": (-2, -2), "ls-device": (-1, -1), "ls-effect": (0, -2.5), "ls-interrupt": (-1, -2), "ls-starship-starfighter": (0, -2), "ls-vehicle": (-4, -1), "ls-weapon": (-2, -1), "ds-shield-dc": (-2, -1), "ls-shield-dc": (-1.5, -2)},
 }
-LORE_MOVE = {"dc": {"ds-character-alien": (2, 0), "ds-character-droid-dc": (2, 0), "ds-character-imperial": (3, 0), "ls-effect": (-2, 0), "ls-interrupt": (-2, 0)}, "pc": {"ls": (-4, 1.5), "ds": (-.5, 1.5)}}
+LORE_MOVE = {"dc": {"ds-character-alien": (2, 0), "ds-character-droid-dc": (2, 0), "ds-character-imperial": (3, 0), "ls-effect": (-2, 0), "ls-interrupt": (-2, 0)}, "pc": {"ls": (-4, -.5), "ls-character-rebel": (-4, 1.5), "ls-character-alien": (-4, 1.5), "ds": (-.5, -.5), "ds-starship-starfighter": (-.5, -1.8), "ds-vehicle": (-.5, -1.8)}}
 
 
 PC_WHITE = {"gt": .5, "lore": .35, "lore_size": 60.3, "lore_ls": -.7}
