@@ -1,123 +1,23 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
- "icon LOST": {
-  "why": "as on the slips (STANDARD rev 122): the big grabber in the banner of A Useless Gesture, the boxes round a free sphere, the black frame strip of the Missions; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "frame: another one": {
-  "why": "as on the slips (STANDARD rev 122): the two stat boxes of droids on the Rebels' scratches; the Mission panel; the shields of 2013",
-  "max": 30
- },
- "icon moved: set_mark": {
-  "why": "as on the slips (STANDARD rev 122): marks of 11 block cards where their slips have them",
-  "max": 45
- },
- "icon larger: icons": {
-  "why": "as on the slips (STANDARD rev 122): three icon boxes keep their size",
-  "max": 32
- },
- "icon moved: icons": {
-  "why": "as on the slips (STANDARD rev 122): three icon boxes keep their size, the column grows upwards",
-  "max": 32
- },
- "icon moved: banner": {
-  "why": "as on the slips (STANDARD rev 122): Mission panel; small grabber of A Useless Gesture",
-  "max": 16
- },
- "text moved: banner": {
-  "why": "as on the slips (STANDARD rev 122): Mission panel",
-  "max": 12
- },
- "text moved: text": {
-  "why": "as on the slips (STANDARD rev 122): Mission panel",
-  "max": 12
- },
- "text moved: location_text": {
-  "why": "as on the slips (STANDARD rev 122): systems from the left; Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "text larger: location_text": {
-  "why": "as on the slips (STANDARD rev 122): systems in the slip's size; Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "icon replaced: icons": {
-  "why": "as on the slips (STANDARD rev 122): free Death Star II sphere (Luke Skywalker, Rebel Scout (V))",
-  "max": 6
- },
- "icon moved: margin_icon": {
-  "why": "as on the slips (STANDARD rev 122): Mission panel: Objective disc of Rebel Aces",
-  "max": 6
+ "bold gained: lore": {
+  "why": "STANDARD rev 123: half slips of the Virtual Blocks leave the printed lore: its traits are bold",
+  "max": 319
  },
  "line count: text": {
-  "why": "as on the slips (STANDARD rev 122): Mission panel: the slip's lines",
-  "max": 8
- },
- "icon replaced: text": {
-  "why": "as on the slips (STANDARD rev 122): Coruscant sphere without the black ring (Captain Verrack (V))",
-  "max": 6
- },
- "icon smaller: banner": {
-  "why": "as on the slips (STANDARD rev 122): small grabber of A Useless Gesture",
-  "max": 4
- },
- "icon gained": {
-  "why": "as on the slips (STANDARD rev 122): Kashyyyk: the printed sphere above, the Episode I disc below; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "icon larger: expansion": {
-  "why": "as on the slips (STANDARD rev 122): Kashyyyk: disc beside the box",
-  "max": 4
- },
- "icon moved: expansion": {
-  "why": "as on the slips (STANDARD rev 122): Kashyyyk: disc beside the box",
-  "max": 4
- },
- "icon moved: location_text": {
-  "why": "as on the slips (STANDARD rev 122): Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "text larger: text": {
-  "why": "as on the slips (STANDARD rev 122): Mission panel",
-  "max": 8
- },
- "text smaller: text": {
-  "why": "as on the slips (STANDARD rev 122): Mission panel",
-  "max": 6
+  "why": "STANDARD rev 123: the same: LOST: begins a line again",
+  "max": 2
  },
  "line breaks: text": {
-  "why": "as on the slips (STANDARD rev 122): Mission panel: the slip's lines",
+  "why": "STANDARD rev 123: a card whose words are not the slip's keeps its own words (no blank after a hyphen)",
   "max": 8
  },
- "text moved: title": {
-  "why": "as on the slips (STANDARD rev 122): Spaceport Docking Bay: two lines of text; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "line count: location_text": {
-  "why": "as on the slips (STANDARD rev 122): Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "line breaks: location_text": {
-  "why": "as on the slips (STANDARD rev 122): systems and Spaceport Docking Bay: the slip's lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "card new": {
-  "why": "as on the slips (STANDARD rev 122): first printings of 2002 to 2005 and the shields of 2013",
-  "max": 160
- },
  "nothing to see (under 3 px and 2.5 %)": {
-  "why": "as on the slips (STANDARD rev 122): below what the eye sees",
-  "max": 20
+  "why": "STANDARD rev 123: below what the eye sees",
+  "max": 4
  },
- "icon replaced: location_text": {
-  "why": "as on the slips (STANDARD rev 122): 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "text smaller: location_text": {
-  "why": "as on the slips (STANDARD rev 122): 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
- },
- "words: location_text": {
-  "why": "as on the slips (STANDARD rev 122): systems from the left; Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
-  "max": 60
+ "typeface: lore": {
+  "why": "STANDARD rev 123: the same, where the whole lore had a bold word already",
+  "max": 2
  }
 }

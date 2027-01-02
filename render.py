@@ -2842,6 +2842,7 @@ def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
                 n_ += len(l); tk_[wd_[n_] - 1] = "\u2029"
             return "".join(tk_)
     lt_ = lambda x: len("".join(_pc_words(x))); n_ = 0
+    whole = text   # as it came: what goes back when the lines do not fit its words
     for a_, b_ in zip(lines, lines[1:]):   # rev 121: a word broken at its hyphen ("non- / battleground", "Obi- / Wan"), the one that stands there
         n_ += lt_(a_)
         if a_.endswith("-") and len(a_.split()[-1]) > 1 and b_.split():
@@ -2858,7 +2859,7 @@ def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
             chars = lambda x: len("".join(_pc_words(x)))   # only some of the letters came through
             w_ = pc_line_words(lines, text)
             if w_ is None:
-                return text
+                return whole
             pcw = ["".join(x) for x in w_]
     text = re.sub(r"\s*[¶\n]\s*", " ", text)   # the PC ran USED: / LOST: on in one paragraph where its lines say so
     toks = re.split(r"(\s+)", text)
@@ -2898,7 +2899,7 @@ def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
             toks[i - 1] = "\u2029"
     out = "".join(toks)
     if p and not p.get("exact") and max(pc_line_width(l, p) for l in out.split("\u2029")) > p["w"] * PT + 6 * PT:
-        return text   # a line far wider than the frame (a word the PC broke, "non-" / icon): wrap by the rules
+        return whole   # a line far wider than the frame (a word the PC broke, "non-" / icon): wrap by the rules
     return out
 
 
@@ -3564,6 +3565,7 @@ def build_html(card: dict) -> str:
         "PCTextBold": "fonts/HolotableText/HolotableTextPC-Bold.ttf",   # bottom-strip number (the PC's DefensiveShields.pdf sets it in Akzidenz-Grotesk BE Bold Italic)
     }
     lore_b = "*" in (card.get("lore") or "") and not card.get("pc_type") and (card.get("decipher_print") or str(card.get("set_mark") or "").startswith("pc:"))
+    lore_b = lore_b or "*" in (card.get("lore") or "") and str(card.get("set_mark") or "").startswith("vb:") and not (card.get("pc_type") or {}).get("lore")   # rev 123
     if lore_b:
         fonts["LoreBold"] = "fonts/HolotableText/HolotableText-LoreBold.ttf"   # rev 110
     if str(card.get("set_mark") or "").startswith("pc:"):
