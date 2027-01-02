@@ -48,5 +48,10 @@
  "game_text_lines": "Deploys only to {episode1} sites. While at Jedi Council\nChamber, immune to attrition, Jedi are deploy -2\nhere, and (unless a Dark Jedi here) other Jedi\nmay treat “Jedi Council Chamber” in their game\ntext as “{episode1} battleground sites.”",
  "ring_icons": [
   "episode1"
+ ],
+ "lore_lines": [
+  "Senior *Jedi Council member*. Responsible for the",
+  "early training of Obi-Wan Kenobi. When Qui-Gon brought",
+  "Anakin before the Council, Yoda voted not to train the boy."
  ]
 }

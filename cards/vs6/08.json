@@ -24,5 +24,10 @@
  "expansion": "Cloud City",
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
  "notes": "Unique. Banner LOST INTERRUPT. No inline icons; slip text matches the stub. Lore matches the scan. Base scan only at 350 px; copyright 1997 (Cloud City) not legible here. Modern: V25-L-courageofaskywalker.gif (745 px, Virtual Set 25 remake); VB2 -pre (350) also exists, not downloaded.",
- "game_text_lines": "During battle, unless Inner Strength on table, initiate a\nduel between your participating Skywalker (except\nShmi) present and a participating Dark Jedi present.\nBoth players draw two destiny and add ability. Higher\ntotal wins. Loser is lost."
+ "game_text_lines": "During battle, unless Inner Strength on table, initiate a\nduel between your participating Skywalker (except\nShmi) present and a participating Dark Jedi present.\nBoth players draw two destiny and add ability. Higher\ntotal wins. Loser is lost.",
+ "lore_lines": [
+  "Despite being alone, trapped and desperately",
+  "outmatched, Luke continued his battle with the Dark Lord of",
+  "the Sith."
+ ]
 }

@@ -27,5 +27,9 @@
  "grabber": false,
  "game_text_lines": "Plays on table. Your Immediate Effects may play for\nfree. Whenever opponent cancels your card with Sense\nor Alter, place that canceled card in Used Pile.",
  "caption_drop": 53.8,
- "number_drop": 51.9
+ "number_drop": 51.9,
+ "lore_lines": [
+  "The guidance of experienced Jedi allowed Luke to",
+  "confront Vader."
+ ]
 }

@@ -26,5 +26,6 @@
  },
  "notes": "Unique. Printed base is a Utinni Effect; slip banner reads EFFECT, no grabber box. Inline blue wheel icon before 'starship pilots' → {independent} (stub expands 'Independent'). 'unique (•)' as printed. Slip text otherwise matches the stub. Lore matches the wiki and the scan. Premiere prints no expansion ring. Base scan only at 350 px; copyright 1995 (Premiere) not legible. Modern: Virtual Block 1 only (VB1 -pre, 350 px).",
  "grabber": false,
- "game_text_lines": "Deploy on Cantina. While all your ability on table is\nprovided by aliens and {independent} starship pilots: whenever\nyou deploy a unique (•) alien to a battleground, may\nretrieve 1 Force; and, during battle, your total power is\n+3. If opponent controls this location, this Effect lost."
+ "game_text_lines": "Deploy on Cantina. While all your ability on table is\nprovided by aliens and {independent} starship pilots: whenever\nyou deploy a unique (•) alien to a battleground, may\nretrieve 1 Force; and, during battle, your total power is\n+3. If opponent controls this location, this Effect lost.",
+ "lore_lines": ["An Imperial bureaucrat with high security clearance", "who resigned and fled in remorse after the occupation of his", "home planet, Ralltiir. Now a fugitive from the ISB."]
 }

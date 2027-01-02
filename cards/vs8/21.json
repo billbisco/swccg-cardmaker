@@ -36,5 +36,6 @@
  "game_text_lines": "Deploy on table with 12 Defensive Shields from outside\nyour deck face-down under here. Four times per game\nmay play a card from here (as if from hand). Unless\nYoda on Dagobah, each player’s ▲ or ▼ attempt (after\nthe first in a turn) allows their opponent to draw top\ncard from Reserve deck and/or activate 1 Force.",
  "ring_icons": [
   "episode1"
- ]
+ ],
+ "lore_lines": ["Being sent to dispose of two Jedi is the battle droid", "equivalent of a really bad day at the office."]
 }

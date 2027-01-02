@@ -25,5 +25,6 @@
   "modern": "src/vs12/modern/34-V13-D-imperialcodecylinder.gif"
  },
  "notes": "Non-unique (no dot). Banner USED OR STARTING INTERRUPT (printed base is a Used Interrupt). The slip runs STARTING: on in the same line as the USED: text ('…or Kessel. STARTING: If…'), so no \\n is inserted — one paragraph as printed. _Executor_ italic on the slip. ▲ / ▼ where the stub expands them; red circle-slash A → {alter} (stub 'always Immune-to-Alter Effects'). Lore corrected from scan: curly apostrophe in officer’s (wiki straight). Base scan only 350 px (Premiere: no ring icon); Premiere 1995 copyright by set (not legible). Modern: V13-D-imperialcodecylinder.gif (745 px, Virtual Set 13 remake, same lore); VB4 -pre (350) also exists, not downloaded.",
- "game_text_lines": "USED: ▲ _Executor_: Control Station, Homing Beacon, or\nKessel. STARTING: If Conference Room on table, ▼ Ord\nMantell, Death Star: War Room, There Is No Try, and two\nalways {alter} Effects (except Endor Shield or You Cannot\nHide Forever). Place this Interrupt in Lost Pile."
+ "game_text_lines": "USED: ▲ _Executor_: Control Station, Homing Beacon, or\nKessel. STARTING: If Conference Room on table, ▼ Ord\nMantell, Death Star: War Room, There Is No Try, and two\nalways {alter} Effects (except Endor Shield or You Cannot\nHide Forever). Place this Interrupt in Lost Pile.",
+ "lore_lines": ["Imperial officers are issued coded cylinders which", "access computer information via Scomp links. Each cylinder", "is coded to the officer’s own security clearance."]
 }

@@ -39,5 +39,10 @@
  "id": "vs14-01",
  "virtual_set": 14,
  "side": "Light",
- "game_text_lines": "{pilot:3}. It’s a Trap! is destiny +2. Adds one battle\ndestiny while piloting a Mon Calamari Star Cruiser.\nOnce per game, may ▼ a capital starship to a\nsystem (even as a ‘react’)."
+ "game_text_lines": "{pilot:3}. It’s a Trap! is destiny +2. Adds one battle\ndestiny while piloting a Mon Calamari Star Cruiser.\nOnce per game, may ▼ a capital starship to a\nsystem (even as a ‘react’).",
+ "lore_lines": [
+  "Mon Calamari *leader* of Rebel fleet. Master military",
+  "strategist. Early prisoner of Grand Moff Tarkin. Convinced his",
+  "people to join the Alliance."
+ ]
 }

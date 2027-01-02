@@ -38,7 +38,7 @@ class TextFit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from playwright.sync_api import sync_playwright
-        cls.pw = sync_playwright().start(); cls.browser = cls.pw.chromium.launch(args=["--disable-dev-shm-usage"])
+        cls.pw = sync_playwright().start(); cls.browser = cls.pw.chromium.launch(args=["--disable-dev-shm-usage", "--font-render-hinting=none"])
         cls.page, cls.used = None, 0
 
     @classmethod

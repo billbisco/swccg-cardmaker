@@ -95,7 +95,7 @@ def main(mode, repo, out, keys=None):
     adapter, build_vs, render, server, repo, tmp = setup(repo); O = {}; t0 = time.time(); short = lambda s: s.replace(repo + "/assets/", "").replace(tmp, "own")
     if mode == "measure":
         from playwright.sync_api import sync_playwright
-        pw = sync_playwright().start(); start = lambda: pw.chromium.launch(args=["--disable-dev-shm-usage", "--allow-file-access-from-files"]); br = start(); pg = None
+        pw = sync_playwright().start(); start = lambda: pw.chromium.launch(args=["--disable-dev-shm-usage", "--font-render-hinting=none", "--allow-file-access-from-files"]); br = start(); pg = None
 
         def look(f):
             """The page's measurements. A browser that dies (no memory) is started again: its crash says nothing about the card."""

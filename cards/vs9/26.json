@@ -25,5 +25,10 @@
  "copyright": "© LUCASFILM LTD. & TM. TM, ® & © 1998 DECIPHER INC.",
  "notes": "Unique. Banner EFFECT, no grabber box. No inline icons; slip text matches the stub (identical to its Light twin, slip 21). Lore matches the scan. Base scan only at 350 px; copyright (Special Edition form, 1998) not legible. Modern: Virtual Block 1 only (VB1 -pre, 350 px).",
  "grabber": false,
- "game_text_lines": "Deploy on table. Once per turn, if you control more\nbattlegrounds than opponent, when you lose Force to a\nForce drain, may retrieve X Force (may not be\ncanceled), where X = all bonuses to that Force drain."
+ "game_text_lines": "Deploy on table. Once per turn, if you control more\nbattlegrounds than opponent, when you lose Force to a\nForce drain, may retrieve X Force (may not be\ncanceled), where X = all bonuses to that Force drain.",
+ "lore_lines": [
+  "The intimidating power of the Empire was focused in",
+  "the core systems, allowing the Emperor to ignore minor",
+  "activities occurring on the Outer Rim."
+ ]
 }

@@ -27,5 +27,10 @@
  "grabber": false,
  "game_text_lines": "Plays on table. At each opponent’s ◇ site, your Rebels\nare each deploy -2 and your Force generation is +1.",
  "caption_drop": 53.8,
- "number_drop": 51.9
+ "number_drop": 51.9,
+ "lore_lines": [
+  "Jabba’s decadent behavior makes him susceptible to",
+  "deception. Leia and Lando exploited this weakness, posing as",
+  "Jabba’s kind of scum."
+ ]
 }

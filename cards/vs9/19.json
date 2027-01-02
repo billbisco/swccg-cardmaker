@@ -26,5 +26,6 @@
  "copyright": "© LUCASFILM LTD. & TM. TM, ® & © 2000 DECIPHER INC.",
  "notes": "Unique (•). Banner EFFECT, no grabber box. ▼ where the stub expands the phrase; red circle-slash A → {alter}. Slip text matches the stub. Lore matches the scan. Base scan only at 350 px; ring = DS2 striped sphere; copyright per DS2 convention. Modern: Virtual Block 3 only (VB3 -pre, 354 px).",
  "grabber": false,
- "game_text_lines": "Deploy on table. You may forfeit non-lightsaber\nweapons (using forfeit value = 3); place your just\nforfeited weapon in Used Pile. During your deploy\nphase, if you just deployed a vehicle or starship, may\n▼ a weapon (for free) on that vehicle or starship. {alter}"
+ "game_text_lines": "Deploy on table. You may forfeit non-lightsaber\nweapons (using forfeit value = 3); place your just\nforfeited weapon in Used Pile. During your deploy\nphase, if you just deployed a vehicle or starship, may\n▼ a weapon (for free) on that vehicle or starship. {alter}",
+ "lore_lines": ["Veteran Rebel engineers know that weapon systems", "positioned for adequate coverage are vulnerable themselves."]
 }

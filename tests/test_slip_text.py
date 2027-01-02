@@ -28,6 +28,31 @@ class SlipTextTest(unittest.TestCase):
                 n += 1; self.assertEqual(w(c["lore"]), w("".join(c["lore_lines"])), k)
         self.assertGreaterEqual(n, 290)
 
+    def test_no_remaster_leaves_its_lore_lines_to_the_browser(self):
+        import adapter
+        for k, c, v in raw():
+            if c.get("lore") and len(adapter.printed_lore_lines(c["lore"]) or []) > 1: self.assertTrue(c.get("lore_lines"), k)
+
+    def test_the_browser_keeps_the_letters_widths(self):
+        """The server's browser once rounded them, and lore broke elsewhere than here: both must start it alike, and a line is as wide as its letters."""
+        self.assertIn("--font-render-hinting=none", render.BROWSER_ARGS)
+        self.assertIn("launch(args=render.BROWSER_ARGS)", open(REPO / "webapp/server.py", encoding="utf-8").read())
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("needs playwright")
+        text = "Mara Jade posed as a dancer at Jabba’s Palace in an attempt to complete her master’s task and kill Luke."
+        with sync_playwright() as p:
+            b = p.chromium.launch(args=render.BROWSER_ARGS); g = b.new_page()
+            g.set_content(f'<style>@font-face{{font-family:L;src:url({render.data_uri(render.ASSETS / "fonts/HolotableText/HolotableText-Light.ttf")})}}</style><span style="font:57.6px L;white-space:nowrap">{text}</span>')
+            g.evaluate("() => document.fonts.ready"); w = g.evaluate("() => document.querySelector('span').getBoundingClientRect().width"); b.close()
+        self.assertAlmostEqual(w, 1615.69, delta=0.5)
+
+    def test_a_wrapped_lore_is_not_pressed_into_one_line(self):
+        t = "A lore whose recorded lines do not fit its words and which the browser wraps by itself, over two or three lines of the box."
+        self.assertEqual(render.lore_close_lines(t, t, 900, 90, 0.0), t)
+        self.assertIn("nowrap", render.lore_close_lines(t, t, 900, 90, 0.0, 44, 44))
+
     def test_tall_boxes_follow_the_slip(self):
         D = {k: c for k, c, _ in raw()}
         for k in ("17/02", "17/11", "17/16", "16/40", "16/44", "8/32", "8/21"): self.assertGreater(D[k]["text_grow"], 60, k)

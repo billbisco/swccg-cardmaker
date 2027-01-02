@@ -24,5 +24,9 @@
  "expansion": "Dagobah",
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
  "notes": "Non-unique (no dot). Slip text matches the wiki stub. Lore corrected from scan: curly double quotes and curly apostrophe (wiki has straight single quotes). Base scan only at 350 px; copyright 1997 (Dagobah) not legible at 350 px. Modern: V0-L-foundsomeoneyouhave.gif (745) used; VB2-L-foundsomeoneyouhave-pre.gif (350) also downloaded.",
- "game_text_lines": "Find one of your missing characters. OR Retrieve the\ntopmost character of your Lost Pile into hand."
+ "game_text_lines": "Find one of your missing characters. OR Retrieve the\ntopmost character of your Lost Pile into hand.",
+ "lore_lines": [
+  "“I’m looking for someone.” “Looking? Found someone",
+  "you have I would say.”"
+ ]
 }

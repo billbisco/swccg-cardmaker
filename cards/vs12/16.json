@@ -51,5 +51,6 @@
  "game_text_lines": "Deploys -1 to {episode1} locations. If you just lost Force\nto opponent’s Effect, may ▲ an {episode1} Interrupt\n(except Control) or place a card from hand under\nCredits Will Do Fine. Immune to Disarmed, You\nAre Beaten, and attrition.",
  "ring_icons": [
   "episode1"
- ]
+ ],
+ "lore_lines": ["Jedi Master currently not on the Council. Although he", "serves the Council well, there have been times when he has", "defied their wishes to pursue a path he believes is right."]
 }

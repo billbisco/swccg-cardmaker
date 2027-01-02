@@ -24,5 +24,9 @@
  "expansion": "Hoth",
  "copyright": "TM & © 1996 LUCASFILM LTD. TM, ® & © 1996 DECIPHER INC.",
  "notes": "Non-unique (no dot on the bottom strip; wiki Unrestricted). Slip banner USED INTERRUPT (the printed card is a Lost Interrupt). The crop cuts off the slip's heading (only the descenders of the letters are visible); title and caption read from the bottom strip. Lore corrected from the scan: curly double quotes “…me.” (wiki prints straight single quotes); confirmed on the 745 px V25 remake. Base scan only at 350 px. Modern: V25-L-youwillgotothedagobahsystem.gif (745) used; VB2 -pre and non-pre (350) also downloaded. Copyright 1996 (Hoth), not legible at 350 px.",
- "game_text_lines": "▼ a character, device, starship, vehicle, or weapon to\na Dagobah site (regardless of Dagobah deployment\nrestrictions). OR During your control phase, relocate\nyour character to a Dagobah site."
+ "game_text_lines": "▼ a character, device, starship, vehicle, or weapon to\na Dagobah site (regardless of Dagobah deployment\nrestrictions). OR During your control phase, relocate\nyour character to a Dagobah site.",
+ "lore_lines": [
+  "“There you will learn from Yoda, the Jedi Master who",
+  "instructed me.”"
+ ]
 }

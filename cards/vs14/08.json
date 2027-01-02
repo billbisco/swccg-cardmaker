@@ -42,5 +42,6 @@
  "virtual_set": 14,
  "side": "Light",
  "frame_wear": "vehicle:foot",
- "game_text_lines": "For each Imperial starship on table, deploys -1 (to\na minimum of 3). May add 5 pilots, 6 passengers,\n1 vehicle, and 3 starfighters. Permanent pilot\nprovides ability of 2. [Ship-docking]"
+ "game_text_lines": "For each Imperial starship on table, deploys -1 (to\na minimum of 3). May add 5 pilots, 6 passengers,\n1 vehicle, and 3 starfighters. Permanent pilot\nprovides ability of 2. [Ship-docking]",
+ "lore_lines": ["Mon Cal MC80 cruiser. Originally a civilian ship.", "Converted to military use following the liberation of Mon", "Calamari from the Empire."]
 }

@@ -35,5 +35,9 @@
  "game_text_lines": "Deploy on a site. Cancels other Secure Routes. Your\nRepublic characters may deploy here regardless of\nObjective deployment restrictions. Once per turn, if you\njust deployed a Republic character to an interior Naboo\nsite, take a non-character card from Lost Pile into hand.",
  "ring_icons": [
   "episode1"
+ ],
+ "lore_lines": [
+  "Maintaining unimpeded control of vital transportation",
+  "channels can strengthen and secure surrounding areas."
  ]
 }

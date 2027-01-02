@@ -25,5 +25,6 @@
  "notes": "Group: Everything else. Bottom-half slip: banner USED INTERRUPT, text box, VS15 sphere bottom-right; no margin credits. Curly ’ and ‘eaten,’ as printed (stub straight quotes). Slip text matches the stub. Printed Skull (Jabba's Palace, unique) is a Used Interrupt too; JP ring right of the lore box stays from the printed card. Lore matches the wiki and the scan. Base scan 350 px only; copyright JP 1998 line read off the scan. Modern: VB4-L-skull-pre.gif (350 px, Virtual Block 4).",
  "id": "vs15-28",
  "virtual_set": 15,
- "side": "Light"
+ "side": "Light",
+ "lore_lines": ["Bidlo Kwerve was involved in both the procurement", "and (posthumously) the loss of the rancor."]
 }

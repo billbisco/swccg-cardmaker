@@ -35,5 +35,10 @@
  "expansion": "Hoth",
  "copyright": "TM & © 1996 LUCASFILM LTD. TM, ® & © 1996 DECIPHER INC.",
  "notes": "Unique (•). Third stat box printed blank. Icon column: pilot. Text starts with the pilot-power icon + '2.' → {pilot:2}. Curly apostrophe in Rey’s as printed. Lore matches the scan. Base scan only 346×487. Modern: VB2 only (-pre used; non-pre also downloaded). Copyright 1996 (Hoth), not legible.",
- "game_text_lines": "{pilot:2}. While at a docking bay, power and defense\nvalue +2. Tamizander Rey’s docking bay transit\nrequires -3 Force."
+ "game_text_lines": "{pilot:2}. While at a docking bay, power and defense\nvalue +2. Tamizander Rey’s docking bay transit\nrequires -3 Force.",
+ "lore_lines": [
+  "A native of Esseles. Resigned from Esselian defense",
+  "force after the Imperial Senate was disbanded. Senior deck",
+  "officer of Echo Base responsible for docking bay operations."
+ ]
 }

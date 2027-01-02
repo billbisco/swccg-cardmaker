@@ -35,5 +35,10 @@
  "expansion": "Dagobah",
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
  "notes": "Unique. Curly apostrophe in M’Kae on slip heading and caption. Stats POWER 2 / ABILITY 2; the slip's third stat box is printed EMPTY (as on the printed card) → only two stats. Deploy 2 / forfeit 3 (as printed). Leading yellow DS pilot-power icon + '2.' → {pilot:2}; slip prints ▼ where the stub expands 'Deploy on table from Reserve Deck; reshuffle'. Curly apostrophe in owner’s. Icon column: pilot (yellow DS helmet) only, as printed. Imperial (Imperial disc). The default wiki page carries Glossary 2.0 errata; printed face = 'Warrant Officer M'Kae (Original)' (same lore/destiny/set). Dagobah-D-warrantofficermkae.gif (348 px) is the errata face (E mark) — downloaded to src/vs14/32-Dagobah-D-warrantofficermkae.gif for reference only; art.src is the 350×490 square-on decipher-archive scan. Lore corrected from scan: _Avenger_ and _Executor_ italic, curly apostrophe in ship’s. Copyright 1997 (Dagobah) barely legible. Modern: Virtual Block 2 only (VB2 -pre, 350 px).",
- "game_text_lines": "{pilot:2}. If your starship is about to be lost, may\nplace devices aboard in owner’s Used Pile. Once\nper turn, may ▼ a device that deploys on a\nstarship. Once per game, if just forfeited, may\ntake the bottom card of your Lost Pile into hand."
+ "game_text_lines": "{pilot:2}. If your starship is about to be lost, may\nplace devices aboard in owner’s Used Pile. Once\nper turn, may ▼ a device that deploys on a\nstarship. Once per game, if just forfeited, may\ntake the bottom card of your Lost Pile into hand.",
+ "lore_lines": [
+  "Hard-working _Avenger_ signal officer. Coordinates and",
+  "tests tractor beam operations. Apprises _Executor_ of his ship’s",
+  "activities and relays orders from the flagship to his captain."
+ ]
 }

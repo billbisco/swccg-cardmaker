@@ -35,5 +35,6 @@
   "modern": "src/vs8/modern/46-VB1-D-urorrurrr-pre.gif"
  },
  "notes": "Unique. Curly apostrophes in the slip heading/strip (URoRRuR’R’R); wiki title straight. Stats POWER 2 / ABILITY 1 (printed POWER 1), third box blank; deploy 3 / forfeit 4 (same as printed). Icon column empty. Alien. Curly apostrophe in opponent’s; slip text matches the stub. Lore matches the scan; 'Leader' set bold by INFERENCE (characteristic 'leader' on the wiki; base scan is 350 px only, where bold cannot be seen — e.g. 'Smuggler' on Wooof's 350 scan does not look bold either though the 745 face bolds it). Base card A New Hope (1996); copyright not legible at 350. Modern: Virtual Block 1 only (VB1 -pre, 350).",
- "game_text_lines": "Deploys only on Tatooine. While with another\nTusken Raider: opponent’s weapon destiny draws\nhere are -2; once per turn, may place a card from\nhand on Force Pile to draw top card of Reserve\nDeck; and other Tusken Raiders here are forfeit +4."
+ "game_text_lines": "Deploys only on Tatooine. While with another\nTusken Raider: opponent’s weapon destiny draws\nhere are -2; once per turn, may place a card from\nhand on Force Pile to draw top card of Reserve\nDeck; and other Tusken Raiders here are forfeit +4.",
+ "lore_lines": ["*Leader* of a Tusken Raider tribe. Unafraid of machines.", "Skilled hunter and marksman. Raids moisture farms for water.", "Roams the Jundland Wastes in search of unwary travelers."]
 }

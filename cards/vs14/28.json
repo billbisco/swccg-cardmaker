@@ -26,5 +26,6 @@
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
  "notes": "Unique. Banner EFFECT, no grabber box. Curly apostrophes in opponent’s / Character’s. No inline icons, no margin credits; slip text matches the stub. Lore corrected from scan: curly double quotes (wiki has straight single quotes). Base scan only 350 px; copyright 1997 (Dagobah) barely legible. Modern: Virtual Block 2 only (VB2 -pre, 350 px, same face as the base scan).",
  "grabber": false,
- "game_text_lines": "Use 4 Force to deploy on opponent’s non-droid, non-Jedi\nMaster character (or 2 Force on a Rebel). Character’s\ngame text is canceled and they draw one battle destiny\nif unable to otherwise. Opponent may lose three cards\nfrom hand (may not be reduced) to cancel this Effect."
+ "game_text_lines": "Use 4 Force to deploy on opponent’s non-droid, non-Jedi\nMaster character (or 2 Force on a Rebel). Character’s\ngame text is canceled and they draw one battle destiny\nif unable to otherwise. Opponent may lose three cards\nfrom hand (may not be reduced) to cancel this Effect.",
+ "lore_lines": ["“Adventure, heh. Excitement, heh. A Jedi craves not", "these things. You are reckless.”"]
 }

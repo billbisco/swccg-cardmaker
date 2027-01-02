@@ -24,5 +24,9 @@
  "expansion": "Dagobah",
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
  "notes": "Non-unique (no dot). Printed base is a Lost Interrupt (slip banner reads USED OR LOST INTERRUPT). Inline icon after 'non-' is the gold spoked wheel on a gold square = the MAINTENANCE icon per the VS5 cover ICON KEY ('references a card with a maintenance cost') → {maintenance}; the wiki stub reads 'non-Episode I character', which does not match the slip. Lore corrected from scan: 'Force' is capitalized on the printed card (wiki base page has lowercase 'force'). Base scan only at 350 px; copyright 1997 (Dagobah) not legible at 350 px. Modern: V0-L-jedilevitation.gif (745) used; VB2 -pre (350) also exists on the wiki, not downloaded.",
- "game_text_lines": "USED: If you just drew a character for destiny, take\nthat card into hand to cancel and redraw that destiny.\nLOST: Use 3 Force to retrieve a non-{maintenance} character into\nhand."
+ "game_text_lines": "USED: If you just drew a character for destiny, take\nthat card into hand to cancel and redraw that destiny.\nLOST: Use 3 Force to retrieve a non-{maintenance} character into\nhand.",
+ "lore_lines": [
+  "A Jedi can adjust the Force within and around an",
+  "object, causing it to move as the Jedi wills."
+ ]
 }

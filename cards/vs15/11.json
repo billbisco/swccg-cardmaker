@@ -28,5 +28,10 @@
   "modern": "src/vs15/modern/11-VB1-L-harvest-pre.gif"
  },
  "notes": "Group: Farming. Unique. Banner USED OR STARTING INTERRUPT (printed: Lost Interrupt). 'STARTING:' begins its own line on the slip → \\n before it (USED:/LOST: rule). Red circle-slash A → {alter}. Credits under the text box → credit_bottom. Slip text matches the stub. LORE CORRECTION: wiki uses single straight quotes; printed card has curly double quotes “…” and curly apostrophes. Base scan 350 px; SE copyright by rule. Modern: VB1 -pre only.",
- "game_text_lines": "USED: Deploy a device from under your Starting Effect.\nSTARTING: If your starting location was a Tatooine\nlocation, ▼ a farm, two devices, and two always {alter}\nEffects. Place this Interrupt in Reserve Deck."
+ "game_text_lines": "USED: Deploy a device from under your Starting Effect.\nSTARTING: If your starting location was a Tatooine\nlocation, ▼ a farm, two devices, and two always {alter}\nEffects. Place this Interrupt in Reserve Deck.",
+ "lore_lines": [
+  "“Harvest is when I need you the most. It’s only one",
+  "season more. This year we’ll make enough on the harvest that",
+  "I’ll be able to hire some more hands.”"
+ ]
 }

@@ -24,5 +24,9 @@
  "notes": "Unique (• on slip and printed title). Banner USED OR STARTING INTERRUPT (same type as the printed card). USED:/STARTING: lines separated by \\n. Slip prints ▲ / ▼ where the stub expands 'Take into hand from Reserve Deck; reshuffle' / 'Deploy on table from Reserve Deck; reshuffle'; curly double quotes around “Jedi”. Lore matches the scan. Base scan only at 350 px; copyright 1998 (Jabba's Palace). Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
  "id": "vs8-19",
  "virtual_set": 8,
- "game_text_lines": "USED: Use 1 Force to ▲ a character weapon.\nSTARTING: ▲ and/or ▼ up to three Effects of any kind\nwith “Jedi” in lore or game text. Place this Interrupt in\nReserve Deck."
+ "game_text_lines": "USED: Use 1 Force to ▲ a character weapon.\nSTARTING: ▲ and/or ▼ up to three Effects of any kind\nwith “Jedi” in lore or game text. Place this Interrupt in\nReserve Deck.",
+ "lore_lines": [
+  "With a quick motion of his hand, Luke signaled Artoo",
+  "and dramatically changed the situation."
+ ]
 }

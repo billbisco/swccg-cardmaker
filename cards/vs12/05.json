@@ -27,5 +27,9 @@
  "margin_left": "Original concept by Proofing Team",
  "margin_right": "PC Volunteer Award 2005",
  "grabber": false,
- "game_text_lines": "Deploy on table. Ben Kenobi is deploy +1. Your C-3PO,\nLando, and Rebels (except {set:ds2} Jedi) ignore location\ndeployment restrictions (and “power -1”) in their game\ntext and apply their Endor deployment modifiers at any\nlocation. Once per game, may ▼ a {ovs:3} Effect. {alter}"
+ "game_text_lines": "Deploy on table. Ben Kenobi is deploy +1. Your C-3PO,\nLando, and Rebels (except {set:ds2} Jedi) ignore location\ndeployment restrictions (and “power -1”) in their game\ntext and apply their Endor deployment modifiers at any\nlocation. Once per game, may ▼ a {ovs:3} Effect. {alter}",
+ "lore_lines": [
+  "Han’s Rebel strike team on the forest moon of Endor",
+  "was highly trained in the use of blasters and explosives."
+ ]
 }

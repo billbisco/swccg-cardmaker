@@ -27,5 +27,10 @@
  "grabber": false,
  "game_text_lines": "Plays on table. Unless a player occupies a battleground\nsite and a battleground system, that player must first\nuse 3 Force to initiate a Force drain. Suspended if\nBattle Plan on table.",
  "caption_drop": 54.0,
- "number_drop": 52.1
+ "number_drop": 52.1,
+ "lore_lines": [
+  "Administration of the Imperial installation on Endor",
+  "includes coordination of troops on the ground and tight",
+  "security provided by the Empire’s space fleet."
+ ]
 }

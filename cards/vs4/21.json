@@ -35,5 +35,10 @@
  "expansion": "Hoth",
  "copyright": "TM & © 1996 LUCASFILM LTD. TM, ® & © 1996 DECIPHER INC.",
  "notes": "Unique (•). Third stat box printed blank. Icon column: warrior (blaster on blue). Slip deploy 2 / forfeit 4 (same as printed). Curly apostrophe in opponent’s. Lore matches the scan. Base scan only at 350 px (Hoth-L-tigranjamiro.gif, the only Decipher face on the wiki, not errata-tagged). Modern: VB2 only (-pre used; non-pre also downloaded). Copyright 1996 (Hoth), not legible at 350 px.",
- "game_text_lines": "Deploys free to Dantooine, Hoth, or Yavin 4. At\nsame and related sites, opponent’s aliens and\nImperials are deploy +1."
+ "game_text_lines": "Deploys free to Dantooine, Hoth, or Yavin 4. At\nsame and related sites, opponent’s aliens and\nImperials are deploy +1.",
+ "lore_lines": [
+  "Senior logistics officer from Onderon. Left Dantooine",
+  "to serve on Yavin 4 before coming to Hoth. All personnel",
+  "entering Echo Base must report to him."
+ ]
 }

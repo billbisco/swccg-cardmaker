@@ -25,5 +25,9 @@
  "copyright": "© LUCASFILM LTD. & TM. TM, ® & © 1998 DECIPHER INC.",
  "notes": "Non-unique (no dot on slip heading, caption or printed title). Banner IMMEDIATE EFFECT with NO grabber box at its right end → grabber false (printed base is already an Immediate Effect). Curly apostrophes in opponent’s (twice). No inline icons; slip text matches the stub. Lore corrected from scan: curly apostrophe in Empire’s (wiki straight). Base scan only at 350 px; copyright line is the Special Edition form, '1998' just legible on the upscaled crop. No modern PC remake or Virtual Block image found on the wiki (modern null).",
  "grabber": false,
- "game_text_lines": "If you are about to lose Force during opponent’s control\nphase, deploy on table to reduce loss by 2. Whenever\nyou lose Force during opponent’s control phase (except\nfrom a Force drain at a battleground or your card), that\nloss is cumulatively -1 (to a minimum of 1)."
+ "game_text_lines": "If you are about to lose Force during opponent’s control\nphase, deploy on table to reduce loss by 2. Whenever\nyou lose Force during opponent’s control phase (except\nfrom a Force drain at a battleground or your card), that\nloss is cumulatively -1 (to a minimum of 1).",
+ "lore_lines": [
+  "The Empire’s ruthless tactics at times unintentionally",
+  "create support for the cause of the Rebel Alliance."
+ ]
 }

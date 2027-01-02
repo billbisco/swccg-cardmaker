@@ -27,5 +27,9 @@
  "grabber": false,
  "game_text_lines": "Plays on table. If an ‘insert’ card was just inserted or\nrevealed, it is canceled. Scanning Crew is canceled.",
  "caption_drop": 53.8,
- "number_drop": 51.9
+ "number_drop": 51.9,
+ "lore_lines": [
+  "Luke knew that while the dark side was quicker and",
+  "more seductive, eventually evil would turn on itself."
+ ]
 }

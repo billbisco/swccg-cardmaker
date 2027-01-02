@@ -24,5 +24,10 @@
  "id": "vs14-02",
  "virtual_set": 14,
  "side": "Light",
- "game_text_lines": "For remainder of turn, opponent must first use 1 Force\nto fire a weapon and opponent’s starship weapon\ndestiny draws are -1. OR During opponent’s deploy\nphase, ▼ a Rebel of ability < 3 (except an admiral)\naboard your starship."
+ "game_text_lines": "For remainder of turn, opponent must first use 1 Force\nto fire a weapon and opponent’s starship weapon\ndestiny draws are -1. OR During opponent’s deploy\nphase, ▼ a Rebel of ability < 3 (except an admiral)\naboard your starship.",
+ "lore_lines": [
+  "As their war with the Empire continued, Rebel pilots",
+  "learned ways to counter standard Imperial tactics such as the",
+  "Tallon Roll."
+ ]
 }

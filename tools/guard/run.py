@@ -47,7 +47,7 @@ from pathlib import Path
 a, v, r, s, repo, tmp = layout.setup({str(repo)!r}); want = set(json.loads({json.dumps(json.dumps(sorted(keys)))})); out = Path({str(folder)!r}); out.mkdir(parents=True, exist_ok=True)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    b = p.chromium.launch(args=["--disable-dev-shm-usage", "--allow-file-access-from-files"]); g = b.new_page(viewport=dict(width=2220, height=2220))
+    b = p.chromium.launch(args=["--disable-dev-shm-usage", "--font-render-hinting=none", "--allow-file-access-from-files"]); g = b.new_page(viewport=dict(width=2220, height=2220))
     for k, e, c in layout.cards(a, v, s, want):
         if k not in want or e == "error": continue
         f = Path(tmp) / "page.html"; f.write_text(r.build_html(c), encoding="utf-8"); g.goto(f"file://{{f}}"); g.wait_for_function("document.body.dataset.ready==='1'")

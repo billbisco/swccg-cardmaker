@@ -35,5 +35,10 @@
  "notes": "Unique. Stats POWER 2 / ABILITY 2, third box blank; deploy 1 / forfeit 3. Icon column: warrior. Alien (Jabba's Palace frame, alien disc). Slip prints ▼ where the stub expands 'Deploy on table from Reserve Deck; reshuffle'; curly double quotes around “matching” (stub straight). Lore matches the scan (no bold). Base scan only at 350 px (JP-L-laudica.gif); copyright line Hoth-style with 1998, legible on the zoomed scan. Modern: Virtual Block 3 only (VB3 -pre, 350 px; non-pre also exists, not downloaded).",
  "id": "vs8-11",
  "virtual_set": 8,
- "game_text_lines": "While Rayc Ryjerd or Tonnika Sisters on table,\npower +3. Whenever opponent Force drains at a\nnon-battleground, you may retrieve 1 Force.\nDuring your deploy phase, may ▼ an Effect with\n“matching” in game text."
+ "game_text_lines": "While Rayc Ryjerd or Tonnika Sisters on table,\npower +3. Whenever opponent Force drains at a\nnon-battleground, you may retrieve 1 Force.\nDuring your deploy phase, may ▼ an Effect with\n“matching” in game text.",
+ "lore_lines": [
+  "Corellian gun-runner. Skilled markswoman. Friends",
+  "with Brindy Truchong and the Tonnika sisters. Romantically",
+  "involved with Rayc Ryjerd, against her better judgment."
+ ]
 }

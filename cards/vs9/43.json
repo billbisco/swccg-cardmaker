@@ -37,5 +37,6 @@
  "notes": "Unique. Stats POWER 2 / ABILITY 2, third box printed blank; deploy 2 / forfeit 4. Slip text matches the stub ('(*)' in stub = printed '(•)'). Icon column: warrior. Imperial (Imperial disc; printed icon Warrior). Lore matches the wiki and the scan. Base scan only at 350 px; copyright = Endor line (1999), not legible. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
  "id": "vs9-43",
  "virtual_set": 9,
- "game_text_lines": "Your unique (•) stormtroopers are deploy -1 to\nsame site and are forfeit +1 at same and related\nlocations."
+ "game_text_lines": "Your unique (•) stormtroopers are deploy -1 to\nsame site and are forfeit +1 at same and related\nlocations.",
+ "lore_lines": ["Leader of Navy detachment assigned to guard the", "Endor control bunker. Liaison between Imperial technicians", "and command staff."]
 }

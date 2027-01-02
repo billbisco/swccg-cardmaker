@@ -51,5 +51,6 @@
  "game_text_lines": "Deploys -2 to same site as a Jedi. Mace’s game\ntext may not be canceled and he may fire one\nweapon twice per battle. Boba Fett may not add\nbattle destiny draws here. Once per game, may\n▲ Blaster Deflection. Immune to attrition.",
  "ring_icons": [
   "episode1"
- ]
+ ],
+ "lore_lines": ["Senior *Jedi Council member* who maintains rigorous", "adherence to the Code. Sent Qui-Gon to Naboo to accompany", "the Queen and learn more about the mysterious “dark warrior.”"]
 }

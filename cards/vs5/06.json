@@ -25,5 +25,6 @@
  "expansion": "Dagobah",
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
  "notes": "Unique. Slip text matches the wiki stub. Lore matches the scan. Base scan only at 350 px; copyright 1997 (Dagobah) not legible at 350 px. Modern: Virtual Block 2 only (VB2 -pre, 350 px).",
- "game_text_lines": "Deploy on table. Play with the top card of your Reserve\nDeck revealed (if possible). During your draw phase,\nplace this Effect in Used Pile and you may retrieve 1\nForce."
+ "game_text_lines": "Deploy on table. Play with the top card of your Reserve\nDeck revealed (if possible). During your draw phase,\nplace this Effect in Used Pile and you may retrieve 1\nForce.",
+ "lore_lines": ["Occasionally Han was capable of such feats, even", "without Threepio there to tell him these things."]
 }

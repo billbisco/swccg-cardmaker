@@ -39,5 +39,10 @@
   "modern": "src/vs11/modern/05-VB3-L-greensquadron1-pre.gif"
  },
  "notes": "Unique. Banner STARFIGHTER: A-WING. Stats POWER 3 / MANEUVER 5 / HYPERSPEED 4; deploy 2 / forfeit 4. Scomp-link ring → scomp true. Icon column: nav only (red square, green dome). 'Executor' italic twice on the slip; ▲ printed (stub expands it). Lore matches the scan. Base scan only at 350 px; copyright line Death Star II SE-style (2000). Modern: Virtual Block 3 only (VB3 -pre, 350 px; non-pre also exists, not downloaded).",
- "game_text_lines": "May add Green Leader as a pilot. Once per turn,\nmay ▲ Diversionary Tactics. If with _Executor_ at\nend of battle, may draw destiny; _Executor_ and\nthis starfighter lost if destiny > 5."
+ "game_text_lines": "May add Green Leader as a pilot. Once per turn,\nmay ▲ Diversionary Tactics. If with _Executor_ at\nend of battle, may draw destiny; _Executor_ and\nthis starfighter lost if destiny > 5.",
+ "lore_lines": [
+  "Constructed at Chardaan Shipyards, a zero-gravity",
+  "facility. Typically used as an escort for Y-wings or B-wings on",
+  "critical attack missions."
+ ]
 }

@@ -34,5 +34,10 @@
   "modern": "src/vs8/modern/49-VB3-D-vizam-pre.gif"
  },
  "notes": "Unique. Stats POWER 2 / ABILITY 1 (same as printed); deploy 1 / forfeit 3 (printed 3 / 3). Icon column empty. Alien. Inline black square with green blade → {lightsaber} (stub: 'lightsaber'). Lore corrected from scan: curly apostrophes (Kajain’sa’Nikto, Jabba’s ×2). Base scan only at 350 px; copyright 1998 not legible. Modern: VB3 -pre (350) only.",
- "game_text_lines": "Whenever opponent deploys a starship, vehicle, or\nweapon (including a {lightsaber}) to same or related\nlocation, you may activate 2 Force."
+ "game_text_lines": "Whenever opponent deploys a starship, vehicle, or\nweapon (including a {lightsaber}) to same or related\nlocation, you may activate 2 Force.",
+ "lore_lines": [
+  "Kajain’sa’Nikto. Keeps Jabba’s vehicles and starships",
+  "well armed. Has hidden several weapon caches on board",
+  "Jabba’s sail barge."
+ ]
 }

@@ -40,5 +40,10 @@
  "expansion": "Hoth",
  "copyright": "TM & © 1996 LUCASFILM LTD. TM, ® & © 1996 DECIPHER INC.",
  "notes": "The crop cuts off the slip's heading (only descenders visible); title taken from the bottom strip '•Commander Luke Skywalker (V)'. Icon column: pilot, warrior. Lore: the word 'leader' is printed bold on both the Decipher scan and the V0 remake (wiki has no bold) → *leader*. The 745 px Hoth-L-commanderlukeskywalker.gif is the PC Errata face (D-E1) — downloaded, not used; 350 px decipher-archive printed face used. Modern: V0-L-commanderlukeskywalker.gif (745) used; VB2 -pre (350) also downloaded. Copyright 1996 legible on the 745 face.",
- "game_text_lines": "{pilot:3}. While piloting Rogue 1, it is maneuver +2\nand Luke draws two battle destiny if unable to\notherwise. During your control phase, may ▲ a\nspeeder or a card with “T-47” in game text.\nImmune to attrition < 3."
+ "game_text_lines": "{pilot:3}. While piloting Rogue 1, it is maneuver +2\nand Luke draws two battle destiny if unable to\notherwise. During your control phase, may ▲ a\nspeeder or a card with “T-47” in game text.\nImmune to attrition < 3.",
+ "lore_lines": [
+  "Hero of Yavin. Promoted to Commander in his third",
+  "year of military training with the Alliance. Squadron flight",
+  "*leader* at Echo Base during the Battle of Hoth."
+ ]
 }

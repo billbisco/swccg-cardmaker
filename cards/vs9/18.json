@@ -24,5 +24,9 @@
  "expansion": "Endor",
  "copyright": "© LUCASFILM LTD. & TM. TM, ® & © 1999 DECIPHER INC.",
  "notes": "Unique (•). Banner LOST INTERRUPT (same as printed). ▼ where the stub expands the phrase. Slip text matches the stub. Lore: curly apostrophes (Solo’s, Alliance’s); otherwise matches. Base scan only at 350 px; copyright per Endor convention. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
- "game_text_lines": "Target a site. At same and related sites, Rebel scouts\ndeploying from hand are deploy -2 (and they may not\nbattle or move) for remainder of turn. OR ▼ a Rebel\nscout (deploy +2) to a site."
+ "game_text_lines": "Target a site. At same and related sites, Rebel scouts\ndeploying from hand are deploy -2 (and they may not\nbattle or move) for remainder of turn. OR ▼ a Rebel\nscout (deploy +2) to a site.",
+ "lore_lines": [
+  "General Solo’s strike team was made up of the",
+  "Alliance’s finest ground troops."
+ ]
 }

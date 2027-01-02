@@ -37,5 +37,10 @@
  "expansion": "Premiere Limited",
  "copyright": "TM & © 1995 LUCASFILM LTD. TM, ® & © 1995 DECIPHER INC.",
  "notes": "Sheet group: Farming. Unique. Stats POWER 1 / ABILITY 3 / FORCE-ATTUNED (label only); deploy 2 / forfeit 4 (same as printed). Curly ’ in Lars’ Vaporator, ‘crop’, “lightsaber”. No inline icons; icon column empty (set sphere only). Rebel (Rebel disc). No credits. Slip text matches the stub. Base: default page = Glossary 2.0 errata → 'Owen Lars (Original)' (Premiere; same lore/destiny). The 745 px Premiere-L-owenlars.gif is the D-E1 errata face — art only (art.src); printed face Premiere-L-owenlars-decipher-archive.gif (350×490 square-on) also downloaded. Lore matches the 745 scan; the apostrophe in Luke's prints as a straight tick (Premiere typesetting) — kept straight. Copyright 1995 legible. Modern: VB1-L-owenlars-pre.gif (350) only.",
- "game_text_lines": "Opponent activates no Force from Beru Stew.\nWhile present with Lars’ Vaporator: during your\ncontrol phase, may use 3 Force to exchange one\ncard from hand with one ‘crop’ card; cards with\n“lightsaber” in title may not deploy here."
+ "game_text_lines": "Opponent activates no Force from Beru Stew.\nWhile present with Lars’ Vaporator: during your\ncontrol phase, may use 3 Force to exchange one\ncard from hand with one ‘crop’ card; cards with\n“lightsaber” in title may not deploy here.",
+ "lore_lines": [
+  "Guardian of Luke Skywalker. Husband of Beru Lars.",
+  "Brother of Obi-Wan Kenobi. Farmer of moisture. Disapprover",
+  "of Luke's desire to leave Tatooine."
+ ]
 }

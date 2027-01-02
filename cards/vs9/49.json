@@ -25,5 +25,10 @@
  "grabber": false,
  "id": "vs9-49",
  "virtual_set": 9,
- "game_text_lines": "Deploy on a battleground site. At sites where you have a\nvehicle with armor and an Imperial general (or Imperial\ncommander), your total battle destiny is +3 and\nopponent may not draw more than two battle destiny. If\nopponent controls this site, this Effect lost."
+ "game_text_lines": "Deploy on a battleground site. At sites where you have a\nvehicle with armor and an Imperial general (or Imperial\ncommander), your total battle destiny is +3 and\nopponent may not draw more than two battle destiny. If\nopponent controls this site, this Effect lost.",
+ "lore_lines": [
+  "Imperial officers often simulate large-scale battles with",
+  "hologram games to improve their tactical ability. Those who",
+  "excel at these games often mark themselves for advancement."
+ ]
 }

@@ -36,5 +36,10 @@
  "expansion": "Jabba's Palace",
  "copyright": "TM & © 1998 LUCASFILM LTD. TM, ® & © 1998 DECIPHER INC.",
  "notes": "Unique. Curly apostrophe in heading and caption (J’Quille). Stats POWER 5 / ABILITY 1, third box blank; slip deploy 4 / forfeit 4 (printed power 4, deploy 5 / forfeit 3). Curly single quotes ‘Hoth Energy Shield Rules’ (stub straight). Icon column: warrior. Alien. Lore matches the wiki; 'spy' marked bold by the characteristic rule — inferred, 350 px scan too low-res to see weight. Base scan only at 350 px; copyright (Jabba's Palace 1998) run default. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
- "game_text_lines": "May deploy to a shielded site, and, for remainder\nof that turn, suspends ‘Hoth Energy Shield Rules’\nat his site. Once per game, when deployed to a\nsite, opponent loses 1 Force for each Light Side\ncharacter present."
+ "game_text_lines": "May deploy to a shielded site, and, for remainder\nof that turn, suspends ‘Hoth Energy Shield Rules’\nat his site. Once per game, when deployed to a\nsite, opponent loses 1 Force for each Light Side\ncharacter present.",
+ "lore_lines": [
+  "Whiphid *spy* in league with Lady Valarian. Yearns for",
+  "battle. Enjoys hearing the screams of his victims. Plotting to",
+  "kill Jabba."
+ ]
 }

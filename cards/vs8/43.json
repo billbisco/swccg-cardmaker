@@ -24,5 +24,9 @@
   "modern": "src/vs8/modern/43-VB3-D-noneshallpass-pre.gif"
  },
  "notes": "Not unique: no dot on the slip heading or strip; the printed card is Unrestricted (wiki uniqueness=Unrestricted, stub blank). Banner USED INTERRUPT (printed card also a Used Interrupt). Curly apostrophes in Jabba’s and opponent’s. No inline icons; slip text matches the stub. Lore corrected from scan: curly apostrophe in Jabba’s. Base scan only at 350 px; copyright 1998 not legible. Modern: VB3 -pre (350) only.",
- "game_text_lines": "If opponent just deployed a character (except Leia) to a\nJabba’s Palace site, use 1 Force to place that character\non bottom of opponent’s Force Pile (opponent may\ndraw two cards from Reserve Deck)."
+ "game_text_lines": "If opponent just deployed a character (except Leia) to a\nJabba’s Palace site, use 1 Force to place that character\non bottom of opponent’s Force Pile (opponent may\ndraw two cards from Reserve Deck).",
+ "lore_lines": [
+  "Jabba’s Gamorrean guards keep a watchful eye for",
+  "unwelcome guests."
+ ]
 }
