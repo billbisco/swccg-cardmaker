@@ -2428,3 +2428,6 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     as its lines need. Cut from the 600 dpi slip of Rebel Aces (`tools/slips/make_mission_slip.py`).
   - R2-D2 (Artoo-Detoo) (V), Virtual Block 1: its two stat boxes again (rev 121 had laid the Rebels' three under them).
   - Found on the way: 33 old versions of Virtual Block sites and systems record both halves in one text ("... || ..."); they stood together in one half. Each half has its own now.
+- Rev 123 (2027-01-01): **two faults of rev 121, seen when the new pictures were laid on the old ones.** (1) A line that the slip ends at a hyphen ("non- / unique") left a blank in
+  the word when the card's other words were not the slip's ("a non- unique starship"). The words now go back as they came (`pc_hint_breaks`). (2) A half slip of a Virtual Block leaves the
+  printed lore above it, and that has the traits bold (Mace Windu (V): "Jedi Council member"); ours were plain. Full-card slips print them plain, and so do we.

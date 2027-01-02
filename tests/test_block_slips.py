@@ -30,6 +30,17 @@ class BlockSlipTest(unittest.TestCase):
             if g.startswith("_"): continue
             self.assertTrue(any(f"{s}-{w.partition(':')[0]}" in render.TEMPLATES for s in ("ls", "ds")), (g, w))
 
+    def test_a_break_that_does_not_fit_leaves_the_words_alone(self):
+        t = "Deploy on table. Once per turn, may take a non-unique starship into hand."
+        self.assertEqual(render.pc_hint_breaks(t, ["Deploy on table. Once per turn, may take a non-", "unique vehicle into hand."]), t)
+        self.assertIn("non-\u2029unique", render.pc_hint_breaks(t, ["Deploy on table. Once per turn, may take a non-", "unique starship into hand."]))
+
+    def test_printed_lore_has_its_traits_bold(self):
+        lore = "Senior Jedi Council member who maintains rigorous adherence to the Code. Sent Qui-Gon to Naboo to accompany the Queen and learn more about the mysterious “dark warrior.”"
+        s = {"side": "Light", "title": "•Mace Windu", "slip_type": "Character", "affiliation": "Jedi Master", "set_mark": "vb:5", "game_text": "A.", "lore": lore, "bold_lore": False,
+             "stats": [["POWER", "6"]], "gempId": "1005_L5726", "art": {"gempId": "12_19"}}
+        self.assertIn("*Jedi Council member*", adapter.spec_to_card(s, build_vs)["lore"])
+
     def test_mark_credit_and_discs(self):
         for n in "12345678": self.assertIn(render.VB_DIGITS[n], render.set_mark_html(f"vb:{n}", 0, 0, 76))
         self.assertIn("<text", render.set_mark_html("vb:V", 0, 0, 40, slot=False))
