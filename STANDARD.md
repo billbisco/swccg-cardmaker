@@ -2437,3 +2437,10 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   (Artoo, R2-D2, Through The Force Things You Will See), and a single printed line stays one (Stop Motion). The same on the Virtual Block cards of these four.
   - **The browser** (`render.BROWSER_ARGS`): the server's Chromium 141 rounded each letter's width to whole pixels (font hinting), newer ones do not: one line of lore was 1,521 px wide
     there and 1,514.86 here. Both start with `--font-render-hinting=none` now and agree to 0.01 px, so a check here holds for the server.
+- Rev 125 (2027-01-02): **the last lines that were left to the browser.** The Dark shields of April 2013 have their printed lore lines (`gempdata/shields_2013.json`), R2-D2 (Artoo-Detoo) (V), Deep Hatred (V)
+  and the three wordings of Restore Freedom To The Galaxy their slips' (`slip_lines.json`; where a wording has no slip, the lines as they were checked). A wording of a Players Committee card whose lore is
+  longer than the one its frame was measured from takes its own lines and the width of the game text (The Mandalorian, Father Of Fett, errata of 2012: "Trade Federation / assassin and scout.").
+  - Two systems drew on the Players Committee's small card picture and showed its own bars and set mark beside ours: Kashyyyk (V) and Roche (V) take the picture of Decipher's card. Roche (V) has the two Light icons of its
+    slip; the card data has none and CardMaker had put one (`"spec"` in `gempdata/slip_layout.json`).
+  - The first printing of Liberation (V) is a back: destiny 7, not its front's 0.
+  - The Mandalorian, Father Of Fett has the Episode I disc of its published picture, which the card data lacks.

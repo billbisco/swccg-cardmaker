@@ -702,6 +702,7 @@ class H(BaseHTTPRequestHandler):
                 pc = lib_gid in PC_IDS and not sys_card
                 spec["art"] = {"kind": "library" if (lib or pc) and not sys_card else "scan", "gempId": lib_gid if (lib or pc) and not sys_card else gid, "version": "pc" if pc else "orig"}
                 if CARDS[gid].get("legacy"):
+                    spec.update(render.slip_layout.spec_of(gid))   # rev 125
                     vers = LEGACY_VERSIONS.get(gid, [])
                     extra["versions"] = [{k: v for k, v in x.items() if k != "text"} for x in vers]
                     if LEGACY_NOTES.get(gid):

@@ -53,6 +53,18 @@ class SlipLayout(unittest.TestCase):
             for n, x, y, s in d.get("slip_column") or []:
                 self.assertTrue(n in slip_layout.FREE or n in render.ICON_FILES, n); self.assertTrue(640 < x < 705 and 780 < y < 990, g)
 
+    def test_the_lines_are_in_the_data(self):   # rev 125: none left to the browser
+        for g in FIRST:
+            c = card(g); self.assertTrue(not c.get("lore") or c.get("lore_lines"), g)
+        for g, d in first_slips.shields().items():
+            if int(g.split("_")[1]) < 26: self.assertTrue(d.get("lore_lines") and d.get("game_text_lines"), g)
+        l = adapter.slip_lines("1008_L6440", "lore", "Trade Federation *assassin* and *scout*."); self.assertEqual(1, len(l))
+        self.assertEqual("13 or more cards in hand, opponent may not place", adapter.slip_lines("1001_L5819", "text", "".join(json.loads((REPO / "gempdata/slip_lines.json").read_text(encoding="utf-8"))["1001_L5819"]["text"][0]))[3])
+
+    def test_what_the_data_lacks(self):   # rev 125
+        self.assertEqual({"7"}, {str(server.OVS[g]["destiny"]) for g, d in FIRST.items() if d.get("face") == "back"})   # the 7 side of an Objective
+        self.assertEqual(2, slip_layout.spec_of("1007_L5872")["light_force_count"]); self.assertNotIn("spec", slip_layout.of("1007_L5872")); self.assertEqual({}, slip_layout.spec_of("x"))
+
     def test_mission_grows_with_its_lines(self):
         t = render.TEMPLATES["ls-mission"]
         with tempfile.TemporaryDirectory() as o:

@@ -21,7 +21,12 @@ def data() -> dict:
 
 
 def of(gid: str) -> dict:
-    return {k: v for k, v in data().get(gid or "", {}).items() if k not in ("title", "slip")}
+    return {k: v for k, v in data().get(gid or "", {}).items() if k not in ("title", "slip", "spec")}
+
+
+def spec_of(gid: str) -> dict:
+    """rev 125: what the card's data lacks and its slip shows (Light icons, the picture), for the spec that /api/card gives."""
+    return json.loads(json.dumps(data().get(gid or "", {}).get("spec") or {}))
 
 
 def column(card: dict) -> tuple | None:
