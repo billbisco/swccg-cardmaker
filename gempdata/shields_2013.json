@@ -36,6 +36,11 @@
    1386,
    1603,
    67
+  ],
+  "lore_lines": [
+   "With the Republic groaning under the weight of its",
+   "own bureaucracy, senators accuse, bicker, and fight to further",
+   "their own agendas."
   ]
  },
  "1200_20": {
@@ -66,7 +71,12 @@
   },
   "shield_style": "fade-2013",
   "labels": [],
-  "game_text_lines": "Plays on table. Unless Battle Plan on table, for either\nplayer to initiate a Force drain, that player must first\nuse 3 Force unless that player occupies a battleground\nsite and a battleground system."
+  "game_text_lines": "Plays on table. Unless Battle Plan on table, for either\nplayer to initiate a Force drain, that player must first\nuse 3 Force unless that player occupies a battleground\nsite and a battleground system.",
+  "lore_lines": [
+   "Administration of the Imperial installation on Endor",
+   "includes coordination of troops on the ground and tight",
+   "security provided by the Empire’s space fleet."
+  ]
  },
  "1200_21": {
   "side": "Dark",
@@ -96,7 +106,10 @@
   },
   "shield_style": "fade-2013",
   "labels": [],
-  "game_text_lines": "Plays on table. While you occupy a battleground and\nopponent occupies less than two battlegrounds, cancel:\nAsteroid Sanctuary, opponent’s Force drains at non-\nbattleground locations, and opponent’s Force retrieval."
+  "game_text_lines": "Plays on table. While you occupy a battleground and\nopponent occupies less than two battlegrounds, cancel:\nAsteroid Sanctuary, opponent’s Force drains at non-\nbattleground locations, and opponent’s Force retrieval.",
+  "lore_lines": [
+   "“Chewie! Come here!”"
+  ]
  },
  "1200_22": {
   "side": "Dark",
@@ -126,7 +139,12 @@
   },
   "shield_style": "fade-2013",
   "labels": [],
-  "game_text_lines": "Plays on table. Your Immediate Effects may play for\nfree. Whenever opponent cancels your card with Sense\nor Alter, place that canceled card in Used Pile."
+  "game_text_lines": "Plays on table. Your Immediate Effects may play for\nfree. Whenever opponent cancels your card with Sense\nor Alter, place that canceled card in Used Pile.",
+  "lore_lines": [
+   "The Imperial fleet keeps a tight grip on the systems",
+   "under its control. Abuses and excesses by local citizens are",
+   "not tolerated."
+  ]
  },
  "1200_23": {
   "side": "Dark",
@@ -156,7 +174,11 @@
   },
   "shield_style": "fade-2013",
   "labels": [],
-  "game_text_lines": "Plays on table. While you occupy at least three\nbattlegrounds or opponent occupies no battlegrounds,\nyou lose no more than 2 Force from each Force drain or\n‘insert’ card."
+  "game_text_lines": "Plays on table. While you occupy at least three\nbattlegrounds or opponent occupies no battlegrounds,\nyou lose no more than 2 Force from each Force drain or\n‘insert’ card.",
+  "lore_lines": [
+   "Oola had to choose between giving in to Jabba’s",
+   "constant advances or resisting him and inciting his wrath."
+  ]
  },
  "1200_24": {
   "side": "Dark",
@@ -186,7 +208,11 @@
   },
   "shield_style": "fade-2013",
   "labels": [],
-  "game_text_lines": "Plays on table. If opponent is about to retrieve X Force,\nopponent must first use X Force or that retrieval is\ncanceled. _(X is equal to the full amount of Force allowed to_\n_be retrieved, regardless of the number of cards in opponent’s_\n_Lost Pile.)_"
+  "game_text_lines": "Plays on table. If opponent is about to retrieve X Force,\nopponent must first use X Force or that retrieval is\ncanceled. _(X is equal to the full amount of Force allowed to_\n_be retrieved, regardless of the number of cards in opponent’s_\n_Lost Pile.)_",
+  "lore_lines": [
+   "Imperial computer systems are equipped with complex",
+   "algorithms designed to prevent access by unauthorized users."
+  ]
  },
  "1200_25": {
   "side": "Dark",
@@ -216,7 +242,10 @@
   },
   "shield_style": "fade-2013",
   "labels": [],
-  "game_text_lines": "Plays on table. Sense and Alter are now Lost Interrupts.\nWhen any player makes a destiny draw for Sense or\nAlter, and that destiny draw is successful, that player\nloses 2 Force."
+  "game_text_lines": "Plays on table. Sense and Alter are now Lost Interrupts.\nWhen any player makes a destiny draw for Sense or\nAlter, and that destiny draw is successful, that player\nloses 2 Force.",
+  "lore_lines": [
+   "“Always with you what cannot be done.”"
+  ]
  },
  "1200_26": {
   "side": "Light",

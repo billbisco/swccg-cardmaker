@@ -1177,6 +1177,9 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         if card.get("lore") and "*" not in card["lore"] and not (card.get("pc_type") or {}).get("lore") and printed_lore_lines(card["lore"]):
             # rev 123: a half slip leaves the printed lore, and that has its traits bold (Mace Windu (V): "Jedi Council member")
             card["lore"] = lore_bold(card["lore"], (spec.get("art") or {}).get("gempId"), card["template"], True)
+        lp_ = (card.get("pc_type") or {}).get("lore"); l_ = slip_lines(gid_, "lore", card.get("lore") or "") if lp_ else None
+        if l_:   # rev 125: another wording than the one the lore's frame was measured from: its own lines, in the width of the game text
+            card["pc_type"] = dict(card["pc_type"], lore=dict(lp_, lines=l_, w=max(lp_["w"], (card["pc_type"].get("gt") or lp_)["w"])))
         if card.get("lore") and not card.get("lore_lines") and not (card.get("pc_type") or {}).get("lore"):
             l_ = slip_lines(gid_, "lore", card["lore"]) or printed_lore_lines(card["lore"])
             if l_: card["lore_lines"] = l_

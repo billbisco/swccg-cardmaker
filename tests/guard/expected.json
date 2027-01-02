@@ -1,19 +1,15 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
+ "line breaks: text": {
+  "why": "STANDARD rev 125: R2-D2 (Artoo-Detoo) (V) as on its slip",
+  "max": 4
+ },
  "line breaks: lore": {
-  "why": "STANDARD rev 124: first lines past the cut corner closed up, as printed (Artoo, R2-D2, Through The Force Things You Will See)",
-  "max": 16
- },
- "indent: lore": {
-  "why": "STANDARD rev 124: the same",
-  "max": 5
- },
- "nothing to see (under 3 px and 2.5 %)": {
-  "why": "STANDARD rev 124: below what the eye sees",
-  "max": 345
+  "why": "STANDARD rev 125: shields of April 2013, The Mandalorian, Father Of Fett (2012)",
+  "max": 13
  },
  "line count: lore": {
-  "why": "STANDARD rev 124: Stop Motion: one line, as printed",
-  "max": 3
+  "why": "STANDARD rev 125: The Mandalorian: one line",
+  "max": 2
  }
 }

@@ -102,7 +102,7 @@ def cards(ovs: dict) -> dict:
         vs, n = d["card"].split("/"); base = f"{1100 + int(vs)}_{n.lstrip('0')}"
         c = {k: v for k, v in copy.deepcopy(ovs[base]).items() if k not in LATER}
         if d.get("face") == "back":
-            c.update(title=c.pop("title_back"), caption=c.pop("caption_back", None) or "", art=c.pop("art_back"), **{k: None for k in ("game_text_back", "game_text_back_lines")})
+            c.update(title=c.pop("title_back"), destiny=c.pop("destiny_back", None) or "7", caption=c.pop("caption_back", None) or "", art=c.pop("art_back"), **{k: None for k in ("game_text_back", "game_text_back_lines")})
         c.update({k: v for k, v in d.items() if k not in ("card", "face", "picture")}); out[g] = dict(c, gempId=g, first_of=base)
     return out
 

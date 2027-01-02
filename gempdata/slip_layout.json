@@ -204,7 +204,14 @@
     32
    ]
   ],
-  "ring_icons": []
+  "ring_icons": [],
+  "spec": {
+   "art": {
+    "kind": "library",
+    "gempId": "2_64",
+    "version": "orig"
+   }
+  }
  },
  "1007_L5872": {
   "title": "Roche (V)",
@@ -220,7 +227,15 @@
     "Unless opponent controls this system, Commence Primary",
     "Ignition may not target Roche."
    ]
-  ]
+  ],
+  "spec": {
+   "light_force_count": 2,
+   "art": {
+    "kind": "library",
+    "gempId": "7_124",
+    "version": "orig"
+   }
+  }
  },
  "1008_L5405": {
   "title": "Captain Verrack (V)",
@@ -259,5 +274,13 @@
     "Your docking bay transit from here requires 3 Force."
    ]
   ]
+ },
+ "1008_L6440": {
+  "title": "The Mandalorian, Father Of Fett",
+  "spec": {
+   "ring_icons": [
+    "episode1"
+   ]
+  }
  }
 }
