@@ -4447,6 +4447,7 @@ def build_html(card: dict) -> str:
             if part:
                 # rev 84: Decipher set the left half reading top to bottom (both halves face the card)
                 down_ = ";transform:rotate(90deg) scaleX(%g)" % DC_COPY["cond"] if dc_ and k_ == 0 and t.get("dc_split_left_down") else ""
+                if dc_ and k_ == 1 and t.get("dc_split"): down_ = ";transform:rotate(-90deg) scaleX(.906)"   # rev 129: Decipher's half is set as wide as the bar, 290 px (14 scans, Premiere to Coruscant)
                 parts.append(f'<div class="copy" style="position:absolute;left:{cx}px;top:{cy}px;width:{cw}px;height:{ch}px">'
                              f'<div class="copyin{" dccopy" if dc_ else ""}" style="color:#fff{down_}">{esc(part)}</div></div>')
     elif copy_txt and t.get("rg_copy"):
