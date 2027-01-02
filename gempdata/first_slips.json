@@ -1,4 +1,5 @@
 {
+ "_": "First printings of the Original Virtual Sets, 2002 to 2005, and the slip of Mara Jade With Lightsaber (V) of 2008 (first_slips.py): what differs from the later card of the set, `card`. Words and line breaks as on the slip; text_slip, text_grow: where the slip sets its text. STANDARD rev 122.",
  "1101_3o": {
   "card": "1/03",
   "picture": "OVS1-03-Gold_1-original-cardmaker.png",
@@ -2292,5 +2293,678 @@
   "text_grow": 87,
   "margin_left": "Original design by Michael Raveling,"
  },
- "_": "First printings of the Original Virtual Sets, 2002 to 2005 (first_slips.py): what differs from the later card of the set, `card`. Words and line breaks as on the slip; text_slip, text_grow: where the slip sets its text. STANDARD rev 122."
+ "1101_4o": {
+  "card": "1/04",
+  "picture": "OVS1-04-Hans_Heavy_Blaster_Pistol-original-cardmaker.png",
+  "number_set": "1",
+  "number": "4",
+  "game_text_lines": "Deploy on Han (except TK-422), even as a ‘react’.\nMay target a character for free. Draw destiny.\nTarget hit (opponent loses 1 Force), and its\nforfeit = 0, if destiny + 1 > defense value. May\nfire once during your control phase for 1 Force.",
+  "game_text": "Deploy on Han (except TK-422), even as a ‘react’. May target a character for free. Draw destiny. Target hit (opponent loses 1 Force), and its forfeit = 0, if destiny + 1 > defense value. May fire once during your control phase for 1 Force.",
+  "text_slip": [
+   109,
+   797.5,
+   67.7,
+   66.5
+  ]
+ },
+ "1101_8o": {
+  "card": "1/08",
+  "picture": "OVS1-08-Black_2-original-cardmaker.png",
+  "number": "",
+  "game_text_lines": "May add 1 pilot. During your deploy phase, may\ntake one Pride Of The Empire into hand from\nReserve Deck; reshuffle. Organized Attack and All\nWings Report In may not be played. Immune to\nattrition < 5 while DS-61-2 piloting.",
+  "game_text": "May add 1 pilot. During your deploy phase, may take one Pride Of The Empire into hand from Reserve Deck; reshuffle. Organized Attack and All Wings Report In may not be played. Immune to attrition < 5 while DS-61-2 piloting.",
+  "text_slip": [
+   120.5,
+   829.0,
+   66.3,
+   66.5
+  ],
+  "text_grow": 49,
+  "no_sphere": true
+ },
+ "1102_12o": {
+  "card": "2/12",
+  "picture": "OVS2-12-K_lor_slug-original-cardmaker.png",
+  "number_set": "2",
+  "number": "12",
+  "game_text_lines": "Deploy on table. Your characters present about to\nbe lost during battle (before the damage segment)\nremain in play and must be forfeited for 0 at end\nof battle. Non-Jedi characters without weapons\nare immune to Bad Feeling Have I. {alter}",
+  "game_text": "Deploy on table. Your characters present about to be lost during battle (before the damage segment) remain in play and must be forfeited for 0 at end of battle. Non-Jedi characters without weapons are immune to Bad Feeling Have I. {alter}",
+  "text_slip": [
+   107,
+   797.5,
+   67.7,
+   66.5
+  ]
+ },
+ "1102_19o": {
+  "card": "2/19",
+  "picture": "OVS2-19-Rebel_Trooper-original-cardmaker.png",
+  "number_set": "2",
+  "number": "19",
+  "game_text_lines": "Destiny +2 when drawn for weapon or battle\ndestiny. While armed with a Blaster Rifle, forfeit\n+2 and draws one battle destiny if not able to\notherwise.",
+  "game_text": "Destiny +2 when drawn for weapon or battle destiny. While armed with a Blaster Rifle, forfeit +2 and draws one battle destiny if not able to otherwise.",
+  "deploy": "1",
+  "forfeit": "2",
+  "text_slip": [
+   128.4,
+   800.5,
+   67.7,
+   66.5
+  ]
+ },
+ "1102_27o": {
+  "card": "2/27",
+  "picture": "OVS2-27-Bantha-original-cardmaker.png",
+  "number_set": "2",
+  "number": "27",
+  "game_text_lines": "May carry 2 passengers. Ability = 1/2. May move\nas a ‘react’. Each Tusken Raider present is power\n+1. Creature Vehicles do not suspend Scum and\nVillainy. During your turn, may place in Used Pile\nto ▲ Bantha Herd.",
+  "game_text": "May carry 2 passengers. Ability = 1/2. May move as a ‘react’. Each Tusken Raider present is power +1. Creature Vehicles do not suspend Scum and Villainy. During your turn, may place in Used Pile to ▲ Bantha Herd.",
+  "deploy": "1",
+  "forfeit": "3",
+  "text_slip": [
+   122.5,
+   828.5,
+   66.4,
+   66.5
+  ],
+  "text_grow": 49
+ },
+ "1102_32o1": {
+  "card": "2/32",
+  "picture": "OVS2-32-Fear_Will_Keep_Them_In_Line-PC-E1-cardmaker.png",
+  "number_set": "2",
+  "number": "32",
+  "game_text": "Deploy on Death Star. (Limit one per Death Star) During your control phase, opponent loses 2 Force for each battleground system you control with a Star Destroyer (within 2 parsecs of your Death Star)."
+ },
+ "1102_39o": {
+  "card": "2/39",
+  "picture": "OVS2-39-Kitik_Keedkak-original-cardmaker.png",
+  "number_set": "2",
+  "number": "39",
+  "game_text_lines": "You may add X to attrition in battles at same site,\nwhere X = total number of opponent’s characters\npresent. May not be aboard starships or enclosed\nvehicles.",
+  "game_text": "You may add X to attrition in battles at same site, where X = total number of opponent’s characters present. May not be aboard starships or enclosed vehicles.",
+  "deploy": "4",
+  "forfeit": "4",
+  "text_slip": [
+   122,
+   800.5,
+   65.9,
+   66.5
+  ]
+ },
+ "1102_42o": {
+  "card": "2/42",
+  "picture": "OVS2-42-Molator-original-cardmaker.png",
+  "number_set": "2",
+  "number": "42",
+  "game_text_lines": "Deploy on table. Your characters present about to\nbe lost during battle (before the damage segment)\nremain in play and must be forfeited (for 0) at end\nof battle. Characters of ability < 5 are immune to\nGoo Nee Tay. {alter}",
+  "game_text": "Deploy on table. Your characters present about to be lost during battle (before the damage segment) remain in play and must be forfeited (for 0) at end of battle. Characters of ability < 5 are immune to Goo Nee Tay. {alter}",
+  "text_slip": [
+   106.5,
+   802.0,
+   67.7,
+   66.5
+  ]
+ },
+ "1102_45o": {
+  "card": "2/45",
+  "picture": "OVS2-45-Stormtrooper-original-cardmaker.png",
+  "number_set": "2",
+  "number": "45",
+  "game_text_lines": "Destiny + 2 when drawn for weapon or battle\ndestiny. While armed with a Blaster Rifle, forfeit\n+ 2 and draws one battle destiny if not able to\notherwise.",
+  "game_text": "Destiny + 2 when drawn for weapon or battle destiny. While armed with a Blaster Rifle, forfeit + 2 and draws one battle destiny if not able to otherwise.",
+  "deploy": "1",
+  "forfeit": "2",
+  "text_slip": [
+   124.4,
+   801.0,
+   67.7,
+   66.5
+  ]
+ },
+ "1102_46o": {
+  "card": "2/46",
+  "picture": "OVS2-46-Sunsdown-original-cardmaker.png",
+  "number_set": "2",
+  "number": "46",
+  "game_text_lines": "Deploy on table. Once per game target a system.\nAt related sites, “nighttime conditions” are in\neffect and spies deploy - 2. You may not play\nDark Hours. (Immune to Alter.)",
+  "game_text": "Deploy on table. Once per game target a system. At related sites, “nighttime conditions” are in effect and spies deploy - 2. You may not play Dark Hours. (Immune to Alter.)",
+  "text_slip": [
+   106.5,
+   802.0,
+   67.7,
+   66.5
+  ]
+ },
+ "1103_20o": {
+  "card": "3/20",
+  "picture": "OVS3-20-Scanner_Techs-original-cardmaker.png",
+  "number_set": "3",
+  "number": "18",
+  "game_text_lines": "Deploy on table. Once during opponent’s move\nphase, you may use 3 Force to look at opponent’s\nhand or place a Political Effect (and all cards on\nit) in owner’s Used Pile. Opponent may not place\ncards in your Used Pile while you have fewer than\n13 cards in hand. {alter}",
+  "game_text": "Deploy on table. Once during opponent’s move phase, you may use 3 Force to look at opponent’s hand or place a Political Effect (and all cards on it) in owner’s Used Pile. Opponent may not place cards in your Used Pile while you have fewer than 13 cards in hand. {alter}",
+  "text_slip": [
+   107,
+   795.2,
+   67.7,
+   66.5
+  ],
+  "text_grow": 62
+ },
+ "1103_34o": {
+  "card": "3/34",
+  "picture": "OVS3-34-Hyperwave_Scan-original-cardmaker.png",
+  "number_set": "3",
+  "number": "36",
+  "game_text_lines": "Deploy on table. Once during opponent’s move\nphase, you may use 3 Force to look at opponent’s\nhand or place a Political Effect (and all cards on\nit) in owner’s Used Pile. Opponent may not place\ncards in your Used Pile while you have fewer than\n13 cards in hand. {alter}",
+  "game_text": "Deploy on table. Once during opponent’s move phase, you may use 3 Force to look at opponent’s hand or place a Political Effect (and all cards on it) in owner’s Used Pile. Opponent may not place cards in your Used Pile while you have fewer than 13 cards in hand. {alter}",
+  "text_slip": [
+   106.5,
+   797.8,
+   67.7,
+   66.5
+  ],
+  "text_grow": 56
+ },
+ "1103_32o": {
+  "card": "3/32",
+  "picture": "OVS3-32-Greedo-original-cardmaker.png",
+  "number_set": "3",
+  "number": "34",
+  "game_text_lines": "Once per battle, may target opponent’s smuggler\npresent at same site. Target’s game text is\ncanceled for remainder of turn. Once during your\ncontrol phase, may ▲ Oo-ta Goo-ta, Solo?.",
+  "game_text": "Once per battle, may target opponent’s smuggler present at same site. Target’s game text is canceled for remainder of turn. Once during your control phase, may ▲ Oo-ta Goo-ta, Solo?.",
+  "deploy": "1",
+  "forfeit": "4",
+  "text_slip": [
+   122,
+   800.5,
+   66.9,
+   66.5
+  ]
+ },
+ "1103_33o": {
+  "card": "3/33",
+  "picture": "OVS3-33-Hem_Dazon-original-cardmaker.png",
+  "number_set": "3",
+  "number": "35",
+  "game_text_lines": "Once during your deploy phase, may place 1 card\nfrom hand face down under Hem. Your total\nbattle destiny here is +1 for each card under\nHem. If Hem lost or missing, place cards under-\nneath him in Used Pile. During your control phase,\nmay place all cards underneath Hem in Used Pile.",
+  "game_text": "Once during your deploy phase, may place 1 card from hand face down under Hem. Your total battle destiny here is +1 for each card under Hem. If Hem lost or missing, place cards underneath him in Used Pile. During your control phase, may place all cards underneath Hem in Used Pile.",
+  "deploy": "2",
+  "forfeit": "4",
+  "stats": [
+   [
+    "POWER",
+    "2"
+   ],
+   [
+    "ABILITY",
+    "2"
+   ]
+  ],
+  "text_slip": [
+   122,
+   796.2,
+   65.3,
+   66.5
+  ],
+  "text_grow": 52
+ },
+ "1103_38o": {
+  "card": "3/38",
+  "picture": "OVS3-38-Ket_Maliss-original-cardmaker.png",
+  "number_set": "3",
+  "number": "40",
+  "game_text_lines": "Deploy on table. Once per turn, may ▲ Greedo,\nHem Dazon, Dannik Jerriko, Beedo, or Reegesk.\nDuring your deploy phase you may ▼ one\ndocking bay. While Emperor of destiny > 5 not\non table, Black Sun agents are forfeit +2 and\ndefense value +1. {alter}",
+  "game_text": "Deploy on table. Once per turn, may ▲ Greedo, Hem Dazon, Dannik Jerriko, Beedo, or Reegesk. During your deploy phase you may ▼ one docking bay. While Emperor of destiny > 5 not on table, Black Sun agents are forfeit +2 and defense value +1. {alter}",
+  "text_slip": [
+   106.5,
+   797.8,
+   67.7,
+   66.5
+  ],
+  "text_grow": 56
+ },
+ "1104_11o2b": {
+  "card": "4/11",
+  "picture": "OVS4-11b-Liberation-PC-E1-cardmaker.png",
+  "number_set": "4",
+  "number": "11b",
+  "game_text_lines": "*While* this side up, each time you must lose Force\n(except from your card, battle damage, or a Force Drain\nat a battleground) it is limited to 1. Once during each\nof your control phases, may use 2 Force to ▲ any card.\nDuring your control phase, opponent loses 1 Force for\neach marker site (except the 1st Marker) you control\nwith a speeder and a Rebel. *Flip* this card if you do\nnot control 2 exterior Hoth sites. *Place* out of play if\n1st Marker is “blown away.”",
+  "game_text": "*While* this side up, each time you must lose Force (except from your card, battle damage, or a Force Drain at a battleground) it is limited to 1. Once during each of your control phases, may use 2 Force to ▲ any card. During your control phase, opponent loses 1 Force for each marker site (except the 1st Marker) you control with a speeder and a Rebel. *Flip* this card if you do not control 2 exterior Hoth sites. *Place* out of play if 1st Marker is “blown away.”",
+  "face": "back"
+ },
+ "1104_28o": {
+  "card": "4/28",
+  "picture": "OVS4-29-Blizzard_1-original-cardmaker.png",
+  "number_set": "4",
+  "number": "29",
+  "game_text_lines": "May add 2 pilots and 8 passengers. Immune to\nattrition < 4. While in battle, just after drawing\nbattle destiny, may lose X cards from hand to\nadd X to attrition against opponent.",
+  "game_text": "May add 2 pilots and 8 passengers. Immune to attrition < 4. While in battle, just after drawing battle destiny, may lose X cards from hand to add X to attrition against opponent.",
+  "deploy": "5",
+  "forfeit": "7",
+  "text_slip": [
+   127.5,
+   832.5,
+   67.7,
+   66.5
+  ]
+ },
+ "1104_29o": {
+  "card": "4/29",
+  "picture": "OVS4-30-Blizzard_2-original-cardmaker.png",
+  "number_set": "4",
+  "number": "30",
+  "game_text_lines": "May add 1 pilot and 8 passengers. Immune to attrition\n< 4. Permanent pilot provides ability of 2. Once during\nyour control phase, may ▲ Trample or Walker Barrage.\nAdds 2 to Walker Barrage at same site, which need not\ntarget a weapon and may not randomly select Jedi.",
+  "game_text": "May add 1 pilot and 8 passengers. Immune to attrition < 4. Permanent pilot provides ability of 2. Once during your control phase, may ▲ Trample or Walker Barrage. Adds 2 to Walker Barrage at same site, which need not target a weapon and may not randomly select Jedi.",
+  "deploy": "6",
+  "forfeit": "6",
+  "text_slip": [
+   122.5,
+   828.5,
+   59.8,
+   66.5
+  ],
+  "text_grow": 49
+ },
+ "1104_40o": {
+  "card": "4/40",
+  "picture": "OVS4-40a-Imperial_Occupation-original-cardmaker.png",
+  "number_set": "4",
+  "number": "40a",
+  "game_text_lines": "_Deploy Hoth system, Ice Plains, and Main Power Generators_\n_(Light side). May deploy Imperial Decree and/or Prepare For A_\n_Surface Attack._ *For* remainder of game, you may only play\nWalker Garrison twice and AT-ATs deploy - 1 to Hoth.\nRevolution does not affect Hoth locations and you may\nnot play Colo Claw Fish.\n*While* this side up, once during your control phase, may\n▲ an AT-AT, Target The Main Generators, AT-AT Cannon,\nDeath Squadron, or Electro-Rangefinder. Opponent loses\nno Force to You May Start Your Landing.\n*Flip* this card if Main Power Generators is “blown away.”",
+  "game_text": "_Deploy Hoth system, Ice Plains, and Main Power Generators (Light side). May deploy Imperial Decree and/or Prepare For A Surface Attack._ *For* remainder of game, you may only play Walker Garrison twice and AT-ATs deploy - 1 to Hoth. Revolution does not affect Hoth locations and you may not play Colo Claw Fish. *While* this side up, once during your control phase, may ▲ an AT-AT, Target The Main Generators, AT-AT Cannon, Death Squadron, or Electro-Rangefinder. Opponent loses no Force to You May Start Your Landing. *Flip* this card if Main Power Generators is “blown away.”"
+ },
+ "1104_40ob": {
+  "card": "4/40",
+  "picture": "OVS4-40b-Imperial_Control-original-cardmaker.png",
+  "number_set": "4",
+  "number": "40b",
+  "game_text_lines": "*While* this side up, Rebel Base Occupation is canceled.\nYour Force drain bonuses may not be canceled unless\nopponent controls a Hoth location. Once during each of\nyour deploy phases, you may ▼ any marker site. Once\nper turn when you deploy an AT-AT, you may take one\ncard (except an AT-AT) from Lost Pile into hand. For\neach Imperial in a battle at the Hoth system, your total\nbattle destiny is + 1. Your AT-ATs are destiny + 1 when\ndrawn for weapon or battle destiny.",
+  "game_text": "*While* this side up, Rebel Base Occupation is canceled. Your Force drain bonuses may not be canceled unless opponent controls a Hoth location. Once during each of your deploy phases, you may ▼ any marker site. Once per turn when you deploy an AT-AT, you may take one card (except an AT-AT) from Lost Pile into hand. For each Imperial in a battle at the Hoth system, your total battle destiny is + 1. Your AT-ATs are destiny + 1 when drawn for weapon or battle destiny.",
+  "face": "back"
+ },
+ "1104_48o": {
+  "card": "4/48",
+  "picture": "OVS4-48-Stalker-original-cardmaker.png",
+  "number_set": "4",
+  "number": "48",
+  "game_text_lines": "May add 6 pilots, 8 passengers, 2 vehicles and 4\nTIEs. Has ship-docking capability. Permanent pilot\nprovides ability of 2. Once per turn, may ▼ Probe\nDroid to a related site.",
+  "game_text": "May add 6 pilots, 8 passengers, 2 vehicles and 4 TIEs. Has ship-docking capability. Permanent pilot provides ability of 2. Once per turn, may ▼ Probe Droid to a related site.",
+  "deploy": "8",
+  "forfeit": "9",
+  "text_slip": [
+   120.5,
+   833.0,
+   64.8,
+   66.5
+  ]
+ },
+ "1105_46o": {
+  "card": "5/46",
+  "picture": "OVS5-46-Punishing_One-original-cardmaker.png",
+  "number_set": "5",
+  "number": "46",
+  "game_text_lines": "May add 1 alien pilot and 1 passenger. If Dengar\npiloting, once per battle may add X to attrition,\nwhere X = printed power of one opponent’s\nstarfighters at same location. Immune to attrition\n< X while Dengar piloting.",
+  "game_text": "May add 1 alien pilot and 1 passenger. If Dengar piloting, once per battle may add X to attrition, where X = printed power of one opponent’s starfighters at same location. Immune to attrition < X while Dengar piloting.",
+  "deploy": "2",
+  "forfeit": "4",
+  "text_slip": [
+   120.5,
+   829.0,
+   66.4,
+   66.5
+  ],
+  "text_grow": 49
+ },
+ "1106_6o": {
+  "card": "6/06",
+  "picture": "OVS6-06-Civil_Disorder-original-cardmaker.png",
+  "number_set": "6",
+  "number": "6",
+  "game_text_lines": "Deploy on table. You may not play Rebel Barrier.\nWhenever you initiate a battle, you may activate 1\nForce and/or take the topmost character (without a\npermanent weapon or a maintenance cost) from your\nLost Pile into hand. Senators are deploy +2. May lose\n1 Force to cause a combat card to be lost. {alter}",
+  "game_text": "Deploy on table. You may not play Rebel Barrier. Whenever you initiate a battle, you may activate 1 Force and/or take the topmost character (without a permanent weapon or a maintenance cost) from your Lost Pile into hand. Senators are deploy +2. May lose 1 Force to cause a combat card to be lost. {alter}",
+  "text_slip": [
+   106.8,
+   795.2,
+   67.7,
+   66.5
+  ],
+  "text_grow": 62
+ },
+ "1106_18o": {
+  "card": "6/18",
+  "picture": "OVS6-18-Rebel_Planners-original-cardmaker.png",
+  "number_set": "6",
+  "number": "18",
+  "game_text": "Deploy on table. If Hidden Base on table: Once per game, may exchange Hidden Base indicator with a system under your Starting Effect, and once per turn, may deploy a system from under your Starting Effect. If Systems Will Slip Through Your Fingers on table: Once per turn, you may disregard game text which prevents a Force drain from being cancelled. (Immune to Boring Conversation Anyway and Alter)",
+  "slip_frame": "first"
+ },
+ "1106_30o": {
+  "card": "6/30",
+  "picture": "OVS6-30-Boba_Fetts_Blaster_Rifle-original-cardmaker.png",
+  "number_set": "6",
+  "number": "30",
+  "game_text_lines": "Deploy on a Boba Fett without a maintenance cost. May\ntarget a character or vehicle at same or adjacent site. Draw\ndestiny. Target captured (hit if a vehicle) if destiny +2 >\ndefense value. Opponent may not move away from this\nlocation during battles. Once per turn, may ▼ an Effect with\n“Jabba” or “bounty hunter” in lore or game text.",
+  "game_text": "Deploy on a Boba Fett without a maintenance cost. May target a character or vehicle at same or adjacent site. Draw destiny. Target captured (hit if a vehicle) if destiny +2 > defense value. Opponent may not move away from this location during battles. Once per turn, may ▼ an Effect with “Jabba” or “bounty hunter” in lore or game text.",
+  "text_slip": [
+   106.5,
+   799.0,
+   58.2,
+   62.0
+  ],
+  "text_grow": 34
+ },
+ "1106_31o": {
+  "card": "6/31",
+  "picture": "OVS6-31-Captain_Bewil-original-cardmaker.png",
+  "number_set": "6",
+  "number": "31",
+  "game_text_lines": "Once per control phase, may search your Force\nPile and take one interrupt found there into hand;\nreshuffle. During your turn, opponent’s characters\nmay not move away from Bewil. Once on each of\nyour turns, may ▼ Restricted Access.",
+  "game_text": "Once per control phase, may search your Force Pile and take one interrupt found there into hand; reshuffle. During your turn, opponent’s characters may not move away from Bewil. Once on each of your turns, may ▼ Restricted Access.",
+  "deploy": "1",
+  "forfeit": "4",
+  "text_slip": [
+   123,
+   801.0,
+   65.8,
+   66.5
+  ]
+ },
+ "1106_32o": {
+  "card": "6/32",
+  "picture": "OVS6-32-Despair-original-cardmaker.png",
+  "number_set": "6",
+  "number": "32",
+  "game_text_lines": "Deploy on table. At the same site as Jabba’s Prize\nopponent’s deploy cost is +1 and your Force drains\nare +2 (may not be canceled or modified by\nopponent). Opponent may not move during your turn\nwhile you have a frozen captive. My Favorite\nDecoration may not be placed out of play. {alter}",
+  "game_text": "Deploy on table. At the same site as Jabba’s Prize opponent’s deploy cost is +1 and your Force drains are +2 (may not be canceled or modified by opponent). Opponent may not move during your turn while you have a frozen captive. My Favorite Decoration may not be placed out of play. {alter}",
+  "text_slip": [
+   106.5,
+   797.8,
+   67.7,
+   66.5
+  ],
+  "text_grow": 56
+ },
+ "1106_47o": {
+  "card": "6/47",
+  "picture": "OVS6-47-The_Emperors_Prize-original-cardmaker.png",
+  "number_set": "6",
+  "number": "47",
+  "game_text_lines": "Deploy on Vader if Luke on table. While Vader is\npresent at a battleground site, opponent loses 1 Force\non each of their move phases. Canceled when Luke\npresent or if Bring Him Before Me/Take Your Father’s\nPlace on table.",
+  "game_text": "Deploy on Vader if Luke on table. While Vader is present at a battleground site, opponent loses 1 Force on each of their move phases. Canceled when Luke present or if Bring Him Before Me/Take Your Father’s Place on table.",
+  "text_slip": [
+   101.5,
+   802.0,
+   66.9,
+   66.5
+  ]
+ },
+ "1106_48o": {
+  "card": "6/48",
+  "picture": "OVS6-48-Vaders_Bounty-original-cardmaker.png",
+  "number_set": "6",
+  "number": "48",
+  "game_text_lines": "Deploy on table. If Boba Fett with destiny < 3 and\nVader are in a battle together, neither may be excluded\nor lost until the battle is over. _Slave I_ is destiny +2\nwhen drawn for weapon or battle destiny. Lose this\ncard to add 3 to Fett’s weapon destiny total.",
+  "game_text": "Deploy on table. If Boba Fett with destiny < 3 and Vader are in a battle together, neither may be excluded or lost until the battle is over. _Slave I_ is destiny +2 when drawn for weapon or battle destiny. Lose this card to add 3 to Fett’s weapon destiny total.",
+  "text_slip": [
+   101.5,
+   802.0,
+   65.1,
+   66.5
+  ]
+ },
+ "1107_12o": {
+  "card": "7/12",
+  "picture": "OVS7-12-Bane_Malar-original-cardmaker.png",
+  "number_set": "7",
+  "number": "12",
+  "game_text_lines": "Once per game, you may add X to a Force drain,\nwhere X = the value of X on Firepower (V). Your Force\ndrains and Force drain bonuses at same and related\nplanet sites may not be canceled. Blaster Rifle is a\n“matching weapon” for Bane. Immune to attrition < 3.",
+  "game_text": "Once per game, you may add X to a Force drain, where X = the value of X on Firepower (V). Your Force drains and Force drain bonuses at same and related planet sites may not be canceled. Blaster Rifle is a “matching weapon” for Bane. Immune to attrition < 3.",
+  "deploy": "2",
+  "forfeit": "4",
+  "text_slip": [
+   122,
+   800.5,
+   60.2,
+   65.5
+  ]
+ },
+ "1107_12o2": {
+  "card": "7/12",
+  "picture": "OVS7-12-Bane_Malar-PC-E1-cardmaker.png",
+  "number_set": "7",
+  "number": "12",
+  "game_text_lines": "Once per game, you may add X to a Force drain,\nwhere X = the value of X on Firepower (V). While\nat a battleground, your Force drains and Force\ndrain bonuses at same and related planet sites\nmay not be canceled. Blaster Rifle is a “matching\nweapon” for Bane. Immune to attrition < 3.",
+  "game_text": "Once per game, you may add X to a Force drain, where X = the value of X on Firepower (V). While at a battleground, your Force drains and Force drain bonuses at same and related planet sites may not be canceled. Blaster Rifle is a “matching weapon” for Bane. Immune to attrition < 3.",
+  "deploy": "2",
+  "forfeit": "4",
+  "text_slip": [
+   127,
+   796.8,
+   64.0,
+   65.5
+  ],
+  "text_grow": 48
+ },
+ "1108_36o": {
+  "card": "8/36",
+  "picture": "OVS8-36-Hutt_Bounty-original-cardmaker.png",
+  "number_set": "8",
+  "number": "36",
+  "game_text_lines": "Deploys on a Tatooine site where Jabba is present. While\nJabba here, at related locations: your Force generation is\n+1 and you may add one to your battle destiny draws.\nOnce per turn, you may make a character at the same\nsite as a gangster power = 0 for remainder of turn.",
+  "game_text": "Deploys on a Tatooine site where Jabba is present. While Jabba here, at related locations: your Force generation is +1 and you may add one to your battle destiny draws. Once per turn, you may make a character at the same site as a gangster power = 0 for remainder of turn.",
+  "text_slip": [
+   101.5,
+   802.0,
+   62.4,
+   65.5
+  ]
+ },
+ "1108_38o": {
+  "card": "8/38",
+  "picture": "OVS8-38-Jabbas_Sail_Barge-original-cardmaker.png",
+  "number_set": "8",
+  "number": "38",
+  "game_text_lines": "Deploys only on Tatooine. Once per turn, you may\n▼ Passenger Deck, Jabba, or Pote aboard. May add 8\npassengers. Your aliens deploy -1 aboard. Scum And\nVillainy may deploy here. Immune to attrition while\nPassenger Deck on table.",
+  "game_text": "Deploys only on Tatooine. Once per turn, you may ▼ Passenger Deck, Jabba, or Pote aboard. May add 8 passengers. Your aliens deploy -1 aboard. Scum And Villainy may deploy here. Immune to attrition while Passenger Deck on table.",
+  "deploy": "3",
+  "forfeit": "5",
+  "stats": [
+   [
+    "POWER",
+    "4"
+   ],
+   [
+    "ARMOR",
+    "5"
+   ],
+   [
+    "LANDSPEED",
+    "2"
+   ]
+  ],
+  "text_slip": [
+   122.5,
+   828.5,
+   60.8,
+   65.5
+  ],
+  "text_grow": 45
+ },
+ "1108_45o": {
+  "card": "8/45",
+  "picture": "OVS8-45-Twilek_Advisor-original-cardmaker.png",
+  "number_set": "8",
+  "number": "45",
+  "game_text_lines": "USED: Use 1 Force to deploy a unique (•) alien for free\nfrom hand or Used Pile.\nSTARTING: ▲ and/or ▼ up to four Effects of any kind\nwith “Jabba” in lore or game text. Place Interrupt in\nReserve Deck.",
+  "game_text": "USED: Use 1 Force to deploy a unique (•) alien for free from hand or Used Pile. STARTING: ▲ and/or ▼ up to four Effects of any kind with “Jabba” in lore or game text. Place Interrupt in Reserve Deck.",
+  "card_type": "USED OR STARTING INTERRUPT",
+  "slip_type": "Used Or Starting Interrupt",
+  "text_slip": [
+   107,
+   801.5,
+   64.0,
+   65.5
+  ]
+ },
+ "1108_46o": {
+  "card": "8/46",
+  "picture": "OVS8-46-URoRRuRRR-original-cardmaker.png",
+  "number_set": "8",
+  "number": "46",
+  "game_text_lines": "Deploys only on Tatooine. Once per turn, may place\na card from hand on top of your Force Pile to draw\ntop card of Reserve Deck. While on Tatooine,\nopponent’s weapon destiny draws here are -2.\nTuskens are forfeit +4 here.",
+  "game_text": "Deploys only on Tatooine. Once per turn, may place a card from hand on top of your Force Pile to draw top card of Reserve Deck. While on Tatooine, opponent’s weapon destiny draws here are -2. Tuskens are forfeit +4 here.",
+  "deploy": "2",
+  "forfeit": "5",
+  "text_slip": [
+   122,
+   800.5,
+   64.0,
+   65.5
+  ]
+ },
+ "1109_11o1": {
+  "card": "9/11",
+  "picture": "OVS9-11-I_Wonder_Who_They_Found-PC-E1-cardmaker.png",
+  "number_set": "9",
+  "number": "11",
+  "game_text": "Deploy on Han or Back Door. Immediately draw two cards from Reserve Deck. Rebels are defense value +2 and are immune to attrition < 4. Imperials deploy +1 here. May place Effect in Lost Pile to cancel the targeting of a character weapon.",
+  "slip_frame": "first"
+ },
+ "1109_24o": {
+  "card": "9/24",
+  "picture": "OVS9-24-Watch_Your_Step-original-cardmaker.png",
+  "number_set": "9",
+  "number": "24",
+  "game_text_lines": "_Deploy Corellia and one unpiloted freighter there, with a_\n_Corellian pilot aboard. May deploy Corellian Engineering_\n_Corporation and/or Leebo._\n*For* remainder of game Corellian locations are immune to No\nEscape and non-Corellians deploy +3 there. Your Force\ngeneration at Corellia system is +2. You may not play Tusken\nBreath Mask, and your starfighters are defense value +2.\n*While* this side up, once per turn, may ▲ No Questions Asked,\nKessel, or any ◊ site. You may not ‘peek’ at cards.\n*Flip* this card if you occupy Corellia system and control 2\nCorellia battleground sites.",
+  "game_text": "_Deploy Corellia and one unpiloted freighter there, with a Corellian pilot aboard. May deploy Corellian Engineering Corporation and/or Leebo._ *For* remainder of game Corellian locations are immune to No Escape and non-Corellians deploy +3 there. Your Force generation at Corellia system is +2. You may not play Tusken Breath Mask, and your starfighters are defense value +2. *While* this side up, once per turn, may ▲ No Questions Asked, Kessel, or any ◊ site. You may not ‘peek’ at cards. *Flip* this card if you occupy Corellia system and control 2 Corellia battleground sites."
+ },
+ "1109_24ob": {
+  "card": "9/24",
+  "picture": "OVS9-24-This_Place_Can_Be_A_Little_Rough-original-cardmaker.png",
+  "number_set": "9",
+  "number": "24",
+  "game_text_lines": "*While* this side up, your Corellian present with another of your\ncharacters at a site may be forfeited to satisfy all battle\ndamage and attrition against you. Replace the word “Audience\nChamber” with the word “Corellia” in Palejo Reshad’s game\ntext. Once per turn may place one card from hand on top of\nForce Pile to draw one card from Reserve Deck. You may\nactivate and retrieve 1 Force whenever you win a battle or fire\na non-repeating weapon. Once per turn you may ▼ a\nCorellian, BoShek, or Kessel Run.\n*Flip* this card if you do not occupy 2 battlegrounds (opponent\nmay retrieve any one card).",
+  "game_text": "*While* this side up, your Corellian present with another of your characters at a site may be forfeited to satisfy all battle damage and attrition against you. Replace the word “Audience Chamber” with the word “Corellia” in Palejo Reshad’s game text. Once per turn may place one card from hand on top of Force Pile to draw one card from Reserve Deck. You may activate and retrieve 1 Force whenever you win a battle or fire a non-repeating weapon. Once per turn you may ▼ a Corellian, BoShek, or Kessel Run. *Flip* this card if you do not occupy 2 battlegrounds (opponent may retrieve any one card).",
+  "face": "back"
+ },
+ "1109_26o": {
+  "card": "9/26",
+  "picture": "OVS9-26-A_Bright_Center_To_The_Universe-original-cardmaker.png",
+  "number_set": "9",
+  "number": "26",
+  "game_text_lines": "Deploy on table. While you control more battlegrounds\nthan opponent, if you just lost Force to a Force drain,\nonce per turn you may retrieve (for free, and may not be\ncanceled) X Force, where X is the total bonus associated\nwith that Force drain.",
+  "game_text": "Deploy on table. While you control more battlegrounds than opponent, if you just lost Force to a Force drain, once per turn you may retrieve (for free, and may not be canceled) X Force, where X is the total bonus associated with that Force drain.",
+  "text_slip": [
+   101.5,
+   802.0,
+   63.2,
+   65.5
+  ]
+ },
+ "1109_27o": {
+  "card": "9/27",
+  "picture": "OVS9-27-Aratech_Corporation-original-cardmaker.png",
+  "number_set": "9",
+  "number": "27",
+  "game_text_lines": "Deploy on table. During your deploy phase you may\nreveal one unique (•) Imperial pilot of ability < 3 from\nhand to take any Speeder Bike or AT-ST from Reserve\nDeck (or vice versa) and deploy both simultaneously.\nPiloted AT-STs or Speeder Bikes are power and forfeit\n+1. {alter}",
+  "game_text": "Deploy on table. During your deploy phase you may reveal one unique (•) Imperial pilot of ability < 3 from hand to take any Speeder Bike or AT-ST from Reserve Deck (or vice versa) and deploy both simultaneously. Piloted AT-STs or Speeder Bikes are power and forfeit +1. {alter}",
+  "text_slip": [
+   106.5,
+   798.2,
+   64.0,
+   65.5
+  ],
+  "text_grow": 52
+ },
+ "1109_41o": {
+  "card": "9/41",
+  "picture": "OVS9-41-Lieutenant_Renz-original-cardmaker.png",
+  "number_set": "9",
+  "number": "41",
+  "game_text_lines": "Once per game, when at a battleground site, may\nadd X to a Force drain (this Force drain may not be\nmodified or canceled), where X = the number of\nunique (•) Stormtroopers at battleground sites.",
+  "game_text": "Once per game, when at a battleground site, may add X to a Force drain (this Force drain may not be modified or canceled), where X = the number of unique (•) Stormtroopers at battleground sites.",
+  "deploy": "2",
+  "forfeit": "4",
+  "stats": [
+   [
+    "POWER",
+    "2"
+   ],
+   [
+    "ABILITY",
+    "2"
+   ]
+  ],
+  "text_slip": [
+   123,
+   801.0,
+   64.0,
+   65.5
+  ]
+ },
+ "1111_18o": {
+  "card": "11/18",
+  "picture": "OVS11-18-Emperors_Power-original-cardmaker.png",
+  "number_set": "11",
+  "number": "18",
+  "game_text_lines": "Deploy on a system (may not be relocated). Opponent’s\nForce generation bonuses here are canceled. For\nopponent to initiate battle at a location, they must use\n+X Force, where X = number of opponent’s characters\nat that location.",
+  "game_text": "Deploy on a system (may not be relocated). Opponent’s Force generation bonuses here are canceled. For opponent to initiate battle at a location, they must use +X Force, where X = number of opponent’s characters at that location.",
+  "caption_color": "#f5d04a",
+  "text_slip": [
+   106.5,
+   802.0,
+   64.0,
+   65.5
+  ]
+ },
+ "1111_29o": {
+  "card": "11/29",
+  "picture": "OVS11-29-Sim_Aloo-original-cardmaker.png",
+  "number_set": "11",
+  "number": "29",
+  "game_text_lines": "While present at a battleground site, opponent\nmust first use 2 Force to ▲ or ▼. The Used\nportion of your Interrupts play for free (any\nadditional costs from other cards must still be\npaid). Immune to attrition < 4.",
+  "game_text": "While present at a battleground site, opponent must first use 2 Force to ▲ or ▼. The Used portion of your Interrupts play for free (any additional costs from other cards must still be paid). Immune to attrition < 4.",
+  "deploy": "4",
+  "forfeit": "6",
+  "stats": [
+   [
+    "POWER",
+    "3"
+   ],
+   [
+    "ABILITY",
+    "4"
+   ],
+   [
+    "FORCE-SENSITIVE",
+    ""
+   ]
+  ],
+  "caption_color": "#f5d04a",
+  "text_slip": [
+   128,
+   801.0,
+   64.0,
+   65.5
+  ]
+ },
+ "1112_38o1": {
+  "card": "12/38",
+  "picture": "OVS12-38-Mara_Jade_With_Lightsaber-2008-cardmaker.png",
+  "number": "38",
+  "game_text_lines": "While Luke or Emperor on table, power +1 and she\nmoves for free. Permanent weapon is •Mara\nJade’s Lightsaber (may target a character or\ncreature for free; draw two destiny; target hit, and\nits forfeit = 0, if total destiny > defense value).",
+  "game_text": "While Luke or Emperor on table, power +1 and she moves for free. Permanent weapon is •Mara Jade’s Lightsaber (may target a character or creature for free; draw two destiny; target hit, and its forfeit = 0, if total destiny > defense value).",
+  "deploy": "5",
+  "forfeit": "7",
+  "title": "•Mara Jade With Lightsaber",
+  "lore": "Ordered to kill Luke Skywalker. Assumed the identity of a dancer named ‘Arica’ in order to sneak into Jabba’s palace.",
+  "lore_lines": [
+   "Ordered to kill Luke Skywalker. Assumed the identity of a",
+   "dancer named ‘Arica’ in order to sneak into Jabba’s palace."
+  ],
+  "margin_left": "",
+  "margin_right": "",
+  "margin_right_at": ""
+ }
 }

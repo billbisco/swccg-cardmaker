@@ -282,5 +282,36 @@
     "episode1"
    ]
   }
+ },
+ "1008_L5751": {
+  "title": "•Nar Shaddaa",
+  "slip": "VB8-p7-40-Nar_Shaddaa.png",
+  "spec": {
+   "margin_left": "Original concept by Jarad Konsker, New Jersey Mini Open 2011"
+  }
+ },
+ "1008_L6120": {
+  "title": "•Bespin (V)",
+  "slip": "VB8-p4-19-Bespin.png",
+  "spec": {
+   "margin_left": "Original concept by the Competitive Balance Team, PC Volunteer Award 2012",
+   "art": {
+    "kind": "library",
+    "gempId": "5_164",
+    "version": "orig"
+   }
+  }
+ },
+ "1007_L6031": {
+  "title": "•Yavin 4 (V)",
+  "slip": "VB7-04-Yavin_4.png",
+  "spec": {
+   "labels": [
+    {
+     "preset": "concept",
+     "text": "Original concept by Moderator Team, PC Volunteer Award 2011"
+    }
+   ]
+  }
  }
 }

@@ -1233,5 +1233,125 @@
    ]
   ],
   "gametext": "✶ Astromech & Protocol Droid.\nIf with Aphra, may add one destiny to attrition. If opponent's character of ability < 4 here is about to leave table, may use 1 Force; opponent loses 1 Force."
+ },
+ "1004_L5449": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 1
+ },
+ "1007_L5454": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 1
+ },
+ "1005_L5456": {
+  "lightSideIcons": 3,
+  "darkSideIcons": 0
+ },
+ "1005_L5459": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 2
+ },
+ "1003_L5512": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 1
+ },
+ "1006_L5583": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 0
+ },
+ "1002_L5585": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 0
+ },
+ "1006_L5587": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 0
+ },
+ "1005_L5643": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 1
+ },
+ "1006_L5644": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 1
+ },
+ "1008_L5751": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 1
+ },
+ "1007_L5872": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 1
+ },
+ "1008_L5946": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 2
+ },
+ "1008_L5947": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 1
+ },
+ "1001_L5948": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 1
+ },
+ "1007_L5949": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 0
+ },
+ "1007_L6031": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 1
+ },
+ "1008_L6036": {
+  "lightSideIcons": 2,
+  "darkSideIcons": 0
+ },
+ "1008_L6120": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 2
+ },
+ "1006_L6170": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 2
+ },
+ "1008_L6171": {
+  "lightSideIcons": 0,
+  "darkSideIcons": 2
+ },
+ "1007_L6235": {
+  "lightSideIcons": 0,
+  "darkSideIcons": 1
+ },
+ "1004_L6236": {
+  "lightSideIcons": 0,
+  "darkSideIcons": 1
+ },
+ "1007_L6237": {
+  "lightSideIcons": 0,
+  "darkSideIcons": 2
+ },
+ "1009_L6289": {
+  "lightSideIcons": 0,
+  "darkSideIcons": 2
+ },
+ "1009_L6326": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 2
+ },
+ "1008_L6655": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 1
+ },
+ "1006_L6681": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 2
+ },
+ "1008_L6682": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 2
+ },
+ "1008_L5588": {
+  "lightSideIcons": 1,
+  "darkSideIcons": 0
  }
 }

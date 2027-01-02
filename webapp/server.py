@@ -347,6 +347,7 @@ SCAN_RECT = {k: (88, 231, 658, 586) for k in ("204_35", "204_35^AI", "204_35/bac
 
 
 ART_INSET = {k: v for k, v in adapter._gempdata("art_inset.json").items() if not k.startswith("_")}
+SCAN_STRIP = {k: v for k, v in adapter._gempdata("scan_strip.json").items() if not k.startswith("_")}   # rev 126
 
 
 def scan_art(gid: str, p, face: str = "front") -> dict:
@@ -431,6 +432,9 @@ def resolve_art(spec: dict, face: str = "front", split: bool = False) -> dict | 
                 # landscape printed card (Maul's Double-Bladed Lightsaber): the whole card area of the 1039x745 face
                 w, h = Image.open(p).size; k = w / 1039
                 return {"src": str(p), "rect": [31 * k, 34 * k, 1007 * k, 712 * k]}
+            if spec.get("slip_type") == "System" and gid in SCAN_STRIP:   # rev 126: only the strip between the bars, free of margin lettering
+                w, h = Image.open(p).size; x0, y0, x1, y1 = SCAN_STRIP[gid]; r = [x0 * w / 350, y0 * h / 490, x1 * w / 350, y1 * h / 490]
+                return {"src": str(p), "rect": r, "strip": r, "card350": list(SCAN_STRIP[gid])}
             if spec.get("slip_type") == "System":
                 w, h = Image.open(p).size
                 if abs(h / w - 1039 / 745) < 0.01 and w >= 700:
