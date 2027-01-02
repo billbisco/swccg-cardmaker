@@ -35,5 +35,10 @@
  "expansion": "Special Edition",
  "copyright": "© LUCASFILM LTD. & TM. TM, ® & © 1998 DECIPHER INC.",
  "notes": "Group: Blockade. Not unique. Bottom-half slip. POWER 2 / ABILITY 1, third box printed blank; deploy 2 / forfeit 3; icon column: warrior only. Curly single quotes around ‘riding’ (stub straight). Imperial (Imperial disc on the base scan). LORE CORRECTION: wiki 'sometimes beaks up' → printed 'sometimes break up' (read on the 350 px scan). Base scan 350 px only; copyright SE line by rule. Modern: VB1-D-sandtrooper-pre.gif (Virtual Block 1, 350 px) — same text as this slip.",
- "game_text_lines": "Deploys only to Tatooine or any desert. Immune to\nSandwhirl. Your desert locations are destiny = 4.\nWhile ‘riding’ a dewback, power +3 and may not\nbe targeted by lightsabers."
+ "game_text_lines": "Deploys only to Tatooine or any desert. Immune to\nSandwhirl. Your desert locations are destiny = 4.\nWhile ‘riding’ a dewback, power +3 and may not\nbe targeted by lightsabers.",
+ "lore_lines": [
+  "Equipped for harsh, high-temperature environments.",
+  "Primarily assigned to search-and-destroy missions, but",
+  "sometimes break up local disputes or recover stolen droids."
+ ]
 }

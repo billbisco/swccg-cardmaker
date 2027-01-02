@@ -36,5 +36,10 @@
  "id": "vs14-06",
  "virtual_set": 14,
  "side": "Light",
- "game_text_lines": "{pilot:2}. Double Agent is a Used Interrupt. Once\nper game: may ▲ Double Agent. OR if you just\ntargeted with Double Agent, may add 2 to your\ntotal destiny. OR may target opponent’s bounty\nhunter with Double Agent instead of their spy."
+ "game_text_lines": "{pilot:2}. Double Agent is a Used Interrupt. Once\nper game: may ▲ Double Agent. OR if you just\ntargeted with Double Agent, may add 2 to your\ntotal destiny. OR may target opponent’s bounty\nhunter with Double Agent instead of their spy.",
+ "lore_lines": [
+  "Wingman of Colonel Cracken. *Spy* and *scout*. Former",
+  "agent of the Imperial Security Bureau. Defected and joined",
+  "Rebel Intelligence. Seasoned combat veteran."
+ ]
 }

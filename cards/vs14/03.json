@@ -24,5 +24,9 @@
  "id": "vs14-03",
  "virtual_set": 14,
  "side": "Light",
- "game_text_lines": "If your corvette, cruiser, and frigate are in battle\ntogether, cancel an opponent’s non-{sense} Interrupt. OR\n▼ a frigate (deploys -2) to same system as your\ncorvette and cruiser. OR ▼ a cruiser (deploys -3) to\nsame system as your corvette and frigate."
+ "game_text_lines": "If your corvette, cruiser, and frigate are in battle\ntogether, cancel an opponent’s non-{sense} Interrupt. OR\n▼ a frigate (deploys -2) to same system as your\ncorvette and cruiser. OR ▼ a cruiser (deploys -3) to\nsame system as your corvette and frigate.",
+ "lore_lines": [
+  "Alliance starfighter pilots cross-train with other",
+  "starship types to maximize combat efficiency."
+ ]
 }

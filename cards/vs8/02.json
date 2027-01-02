@@ -37,5 +37,9 @@
   "modern": "src/vs8/modern/02-VB3-L-avedluun-pre.gif"
  },
  "notes": "Unique. Stats POWER 1 / ABILITY 3 / FORCE-ATTUNED (label only); deploy 2 / forfeit 4. Icon column empty. Alien (Jabba's Palace frame, alien disc). Slip prints ▼ where the stub expands 'Deploy on table from Reserve Deck; reshuffle'. Lore matches the wiki apart from the curly apostrophe in mate’s (wiki straight). Base scan only at 350 px; copyright 1998 (Jabba's Palace) not legible on it. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
- "game_text_lines": "Deploys only on Tatooine. Adds one battle destiny\nwith Kalit. Your Jawas and sandcrawlers are\ndestiny +2. May ▼ one Jawa Camp, Sergeant\nDoallyn, or Thedit."
+ "game_text_lines": "Deploys only on Tatooine. Adds one battle destiny\nwith Kalit. Your Jawas and sandcrawlers are\ndestiny +2. May ▼ one Jawa Camp, Sergeant\nDoallyn, or Thedit.",
+ "lore_lines": [
+  "Shaman of her Jawa tribe. Mate of Kalit. Suspects",
+  "betrayal from her mate’s rival, Wittin."
+ ]
 }

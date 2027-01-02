@@ -25,5 +25,9 @@
  "expansion": "Cloud City",
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
  "notes": "Non-unique (no dot on slip heading/caption; printed Chasm is Unrestricted). Banner DEFENSIVE SHIELD (shield frame with the red Effect top edge blended in); printed base is a Cloud City Effect. No inline icons; text matches the stub. Lore matches the 350 px scan (no curly characters involved). Only a 350 px scan; copyright Cloud City 1997 by set. Modern: VSh-L-chasm-pre.gif (Virtual Shields, 350 px); non-pre also exists.",
- "game_text_lines": "Substituted battle destinies do not count against battle\ndestiny limits. If all your battle destinies were canceled\n(and not redrawn) your total battle destiny = 1. Once\nper game, may play a Defensive Shield from under your\nStarting Effect."
+ "game_text_lines": "Substituted battle destinies do not count against battle\ndestiny limits. If all your battle destinies were canceled\n(and not redrawn) your total battle destiny = 1. Once\nper game, may play a Defensive Shield from under your\nStarting Effect.",
+ "lore_lines": [
+  "At Cloud City, Luke came face to face with his own",
+  "destiny. Looking into the abyss, he made his decision."
+ ]
 }

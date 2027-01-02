@@ -24,5 +24,9 @@
  "expansion": "Cloud City",
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
  "notes": "Unique. Banner USED OR LOST INTERRUPT (printed base is a Lost Interrupt). Curly apostrophe in opponent’s; USED:/LOST: lines separated by \\n. No inline icons; slip text matches the stub. Lore matches the wiki. Base scan only at 350 px; copyright 1997 just legible. Modern: Virtual Block 2 only (VB2 -pre, 350 px).",
- "game_text_lines": "USED: Once per game, during opponent’s activate\nphase, target a location. Opponent is prevented from\ncontrolling that location (and loses senate majority if\ntarget is Galactic Senate) for remainder of turn.\nLOST: Cancel Control."
+ "game_text_lines": "USED: Once per game, during opponent’s activate\nphase, target a location. Opponent is prevented from\ncontrolling that location (and loses senate majority if\ntarget is Galactic Senate) for remainder of turn.\nLOST: Cancel Control.",
+ "lore_lines": [
+  "Eliciting fear from the opponent gives the dark side a",
+  "powerful advantage."
+ ]
 }

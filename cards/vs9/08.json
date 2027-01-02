@@ -28,5 +28,6 @@
  "margin_left": "Original concept by Brian Hollingworth",
  "margin_right": "NYC Mini-Open Winner 2005",
  "notes": "Unique. Banner EFFECT, no grabber box. Margin credits printed vertically: left 'Original concept by Brian Hollingworth', right 'NYC Mini-Open Winner 2005'. No inline icons; slip text matches the stub. Lore matches the wiki and the scan. Base scan only 350 px; copyright Special Edition line, 1998. Modern: VB2-L-entrenchment-pre.gif (350 px, Virtual Block 2); no V<N> remake.",
- "game_text_lines": "Deploy on a site. During battle here, you take the first\nweapons segment action. Your characters are defense\nvalue +1 here."
+ "game_text_lines": "Deploy on a site. During battle here, you take the first\nweapons segment action. Your characters are defense\nvalue +1 here.",
+ "lore_lines": ["As the Empire advances, Rebels retreat to fortified", "positions to marshal their resources and redeploy the troops."]
 }

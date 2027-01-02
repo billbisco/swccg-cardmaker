@@ -2431,3 +2431,9 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
 - Rev 123 (2027-01-01): **two faults of rev 121, seen when the new pictures were laid on the old ones.** (1) A line that the slip ends at a hyphen ("non- / unique") left a blank in
   the word when the card's other words were not the slip's ("a non- unique starship"). The words now go back as they came (`pc_hint_breaks`). (2) A half slip of a Virtual Block leaves the
   printed lore above it, and that has the traits bold (Mace Windu (V): "Jedi Council member"); ours were plain. Full-card slips print them plain, and so do we.
+- Rev 124 (2027-01-02): **every remaster has its printed lore lines in its own data** (`lore_lines`, 341 more cards, copied from `gempdata/decipher_lines.json`). They had been left
+  to the browser's own wrapping, which was right here and wrong on the server, where the letters come out a hair narrower (Arica (V): "attempt to / complete"). All 638 remasters
+  with lore are measured in the browser: each breaks as printed. Three first lines that ran past the cut corner were wrapped by rev 101; on a remaster they are closed up instead
+  (Artoo, R2-D2, Through The Force Things You Will See), and a single printed line stays one (Stop Motion). The same on the Virtual Block cards of these four.
+  - **The browser** (`render.BROWSER_ARGS`): the server's Chromium 141 rounded each letter's width to whole pixels (font hinting), newer ones do not: one line of lore was 1,521 px wide
+    there and 1,514.86 here. Both start with `--font-render-hinting=none` now and agree to 0.01 px, so a check here holds for the server.

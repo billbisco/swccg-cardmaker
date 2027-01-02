@@ -510,7 +510,7 @@ def worker():
                 try:
                     if b is None or n >= BROWSER_RENDERS:
                         close()
-                        b = p.chromium.launch(args=["--disable-dev-shm-usage"]); n = 0
+                        b = p.chromium.launch(args=render.BROWSER_ARGS); n = 0
                     land = render.is_wide(render.TEMPLATES[card["template"]])
                     # a page of its own for each card: one page for many keeps the memory of all of them, about 15 MB a card
                     pg = b.new_page(viewport={"width": render.H, "height": render.W} if land else {"width": render.W, "height": render.H}, device_scale_factor=1)

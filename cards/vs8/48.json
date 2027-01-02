@@ -36,5 +36,9 @@
   "modern": "src/vs8/modern/48-VB1-D-urrur-pre.gif"
  },
  "notes": "Unique. Curly apostrophes in heading/strip (Ur’Ru’r). Stats POWER 2 / ABILITY 1 (same as printed); deploy 2 / forfeit 4 (printed 2 / 2). Icon column: warrior (blue box, blaster). Alien. ▼ where the stub expands the deploy phrase; curly double quotes around “Tusken”. Lore matches the scan (no apostrophes, no bold words). Base card Special Edition (1998), SE-style line; not legible at 350. Base scan only at 350 px. Modern: Virtual Block 1 only (VB1 -pre, 350).",
- "game_text_lines": "Deploys only on Tatooine. During your deploy\nphase, if with URoRRuR’R’R, may ▼ a weapon\nwith “Tusken” in lore here; your weapon destiny\ndraws for such weapons are +2. During your\ndeploy phase, may move Ur’Ru’r as a regular move."
+ "game_text_lines": "Deploys only on Tatooine. During your deploy\nphase, if with URoRRuR’R’R, may ▼ a weapon\nwith “Tusken” in lore here; your weapon destiny\ndraws for such weapons are +2. During your\ndeploy phase, may move Ur’Ru’r as a regular move.",
+ "lore_lines": [
+  "Fierce Tusken Raider. Ransacks homes and moisture",
+  "farms on the borders of Mos Espa."
+ ]
 }

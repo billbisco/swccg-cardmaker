@@ -40,5 +40,10 @@
   "modern": null
  },
  "notes": "Imperial disc top-left. Third stat box printed blank. 'Tantive IV' is italic on the printed card. Printed game text on the scan differs from the wiki transcription (not used). Base scan only 350 px. Modern remake is Block-era only (VB1 -pre), modern=null.",
- "game_text_lines": "During your control phase, may ▲ (or lose 1\nForce to retrieve) one Local Trouble or Look Sir,\nDroids. Opponent may not fire weapons during\nLocal Trouble battles."
+ "game_text_lines": "During your control phase, may ▲ (or lose 1\nForce to retrieve) one Local Trouble or Look Sir,\nDroids. Opponent may not fire weapons during\nLocal Trouble battles.",
+ "lore_lines": [
+  "Dispatched to Tatooine to apprehend renegade droids",
+  "fleeing the _Tantive IV_. Suspected to have misgivings about",
+  "Imperial methods. Allegedly shot his commander in the back."
+ ]
 }

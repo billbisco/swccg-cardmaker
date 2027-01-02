@@ -37,5 +37,10 @@
  "expansion": "Special Edition",
  "copyright": "© LUCASFILM LTD. & TM. TM, ® & © 1998 DECIPHER INC.",
  "notes": "Unique. Stats POWER 2 / ABILITY 2, third box blank; deploy 3 / forfeit 3. DS pilot-power icon + '3.' → {pilot:3} (stub: 'Adds 3 to power of anything he pilots'). Curly apostrophe in opponent’s. Icon column top to bottom: pilot, warrior. Alien. Lore matches the wiki; 'smuggler' marked bold by the characteristic rule — inferred, the 350 px scan is too low-res to see weight. Base scan only at 350 px; copyright = Special Edition line (run default), not legible. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
- "game_text_lines": "{pilot:3}. Opponent may not target Gela Yeens (or a\nstarship he pilots) with weapons. While in battle\nwith Jabba, opponent’s characters at same site\nare power and forfeit -2."
+ "game_text_lines": "{pilot:3}. Opponent may not target Gela Yeens (or a\nstarship he pilots) with weapons. While in battle\nwith Jabba, opponent’s characters at same site\nare power and forfeit -2.",
+ "lore_lines": [
+  "Bad-tempered *smuggler*. Makes a few credits more",
+  "helping Jabba collect debts. Highly regarded for his uncanny",
+  "anticipation in battle. Searching for Debnoli."
+ ]
 }

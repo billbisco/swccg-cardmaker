@@ -24,5 +24,10 @@
  "expansion": "Dagobah",
  "copyright": "TM & © 1997 LUCASFILM LTD. TM, ® & © 1997 DECIPHER INC.",
  "notes": "Non-unique (no dot; wiki: Unrestricted). Banner STARTING EFFECT (printed card is an Effect). Two inline black-square green-blade icons ('[icon] weapons may not reset…' and 'hit by [icon] weapons') transcribed as {lightsaber} per this run's instructions (the stub expands them as 'Lightsaber weapons'; STANDARD.md rev 8 calls this glyph the Permanent Weapon icon — same glyph). Lore corrected from scan: curly apostrophe in one’s (wiki straight). Base scan only at 350 px; copyright 1997 (Dagobah) not legible. Modern: Virtual Block 2 only (VB2 -pre, 350 px).",
- "game_text_lines": "Deploy on table with 5 cards from outside your deck\nface-down under here. Three times per game, may play\na Defensive Shield from here (as if from hand). {lightsaber}\nweapons may not reset forfeit to 0. Characters hit by\n{lightsaber} weapons are forfeit = (printed forfeit -3)."
+ "game_text_lines": "Deploy on table with 5 cards from outside your deck\nface-down under here. Three times per game, may play\na Defensive Shield from here (as if from hand). {lightsaber}\nweapons may not reset forfeit to 0. Characters hit by\n{lightsaber} weapons are forfeit = (printed forfeit -3).",
+ "lore_lines": [
+  "An asteroid looming in one’s path can force a quick",
+  "decision. One must choose, but choose wisely. This pilot",
+  "chose poorly."
+ ]
 }

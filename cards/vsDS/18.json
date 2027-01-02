@@ -27,5 +27,9 @@
  "grabber": false,
  "game_text_lines": "Plays on table. If an ‘insert’ card was just inserted or\nrevealed, it is canceled.",
  "caption_drop": 49.7,
- "number_drop": 51.7
+ "number_drop": 51.7,
+ "lore_lines": [
+  "“Give yourself to the dark side. It is the only way you",
+  "can save your friends.”"
+ ]
 }

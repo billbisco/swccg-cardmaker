@@ -39,5 +39,9 @@
  "notes": "Unique. Stats POWER 3 / MANEUVER 3 / HYPERSPEED 5 (printed maneuver 4); deploy 2 / forfeit 4 (as printed); the wiki stub has deploy=4 (differs). Scomp ring printed. Icon column: astromech (red box with R2 dome), as printed. Inline red circle-slash A after 'non-' → {alter}. Curly apostrophe in owner’s. No margin credits. Lore matches the scan. Base scan 350 px; copyright not legible (Death Star II 2000 by set). Modern: VB3-L-redsquadron7-pre.gif (350 px); no V<N> remake.",
  "id": "vs12-20",
  "virtual_set": 12,
- "game_text_lines": "Heroic. May add 1 pilot. Once per game may place\na non-{alter} Effect at same system in owner’s Used\nPile. Corran Horn and Keir Santage deploy -1\naboard; if either piloting, immune to attrition < 4."
+ "game_text_lines": "Heroic. May add 1 pilot. Once per game may place\na non-{alter} Effect at same system in owner’s Used\nPile. Corran Horn and Keir Santage deploy -1\naboard; if either piloting, immune to attrition < 4.",
+ "lore_lines": [
+  "Incom starfighter flown by Keir Santage. Flew twelve",
+  "sorties against Imperial shipyards at Fondor."
+ ]
 }

@@ -25,5 +25,9 @@
  "copyright": "© LUCASFILM LTD. & TM. TM, ® & © 1999 DECIPHER INC.",
  "notes": "Unique. Banner EFFECT, no grabber box. Red circle-slash A → {alter}. Slip text matches the stub. Lore corrected from scan: curly apostrophe in Empire’s (wiki straight). Base scan only at 350 px. Copyright line not legible on the 350 px scan; set-convention form. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
  "grabber": false,
- "game_text_lines": "Deploy on table. Imperials armed with a blaster or rifle\nat battleground sites are forfeit +2 and their weapon\ndestiny draws are +1. Once per battle, if you have a\nnon-lightsaber weapon there, may use 2 Force to add 4\nto your total power. {alter}"
+ "game_text_lines": "Deploy on table. Imperials armed with a blaster or rifle\nat battleground sites are forfeit +2 and their weapon\ndestiny draws are +1. Once per battle, if you have a\nnon-lightsaber weapon there, may use 2 Force to add 4\nto your total power. {alter}",
+ "lore_lines": [
+  "Graduates of the Empire’s military academies train to",
+  "fire standard-issue weapons efficiently."
+ ]
 }

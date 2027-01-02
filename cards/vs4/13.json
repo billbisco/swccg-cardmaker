@@ -24,5 +24,9 @@
  "expansion": "Hoth",
  "copyright": "TM & © 1996 LUCASFILM LTD. TM, ® & © 1996 DECIPHER INC.",
  "notes": "Non-unique. The crop cuts off the slip's heading (only descenders visible); title from the bottom strip. Lore corrected against the scan: wiki prints 'Echo Base, this is Rogue 2. I've found them. Repeat. I've found them.' in straight single quotes; the scan prints curly double quotes, 'Repeat,' with a comma, and 'them!' with an exclamation mark before the closing quote (confirmed on the VB2 remake, same scan). Base scan only at 350 px. Modern: VB2 only (-pre used; non-pre also downloaded). Copyright 1996 (Hoth), not legible.",
- "game_text_lines": "▲ Lost In The Wilderness or a Rogue speeder. OR If\nyou occupy a site, find one of your missing characters\nthere. OR Cancel Stunning Leader. OR Cancel\nopponent’s attempt to randomly remove one or more\ncards from your hand (except with Monnok)."
+ "game_text_lines": "▲ Lost In The Wilderness or a Rogue speeder. OR If\nyou occupy a site, find one of your missing characters\nthere. OR Cancel Stunning Leader. OR Cancel\nopponent’s attempt to randomly remove one or more\ncards from your hand (except with Monnok).",
+ "lore_lines": [
+  "“Echo Base, this is Rogue 2. I’ve found them. Repeat,",
+  "I’ve found them!”"
+ ]
 }

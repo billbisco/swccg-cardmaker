@@ -44,5 +44,10 @@
  "game_text_lines": "May ‘fly’ (landspeed = 2). Once per game, may\ntarget up to two opponent’s droids present; owner\nmust place targets in Used Pile or lose 4 Force.\nWhile aboard an {episode1} starship, it is power +3 and\nimmune to attrition < 4 (or adds 2 to immunity).",
  "ring_icons": [
   "episode1"
+ ],
+ "lore_lines": [
+  "Starship maintenance droid within the Naboo droid",
+  "pool. Personally responsible for saving Amidala’s starship and",
+  "getting her to Tatooine."
  ]
 }

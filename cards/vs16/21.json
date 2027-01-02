@@ -48,5 +48,10 @@
  "game_text_lines": "*Agenda:* taxation. Deploys -2 to Coruscant or\nKashyyyk. At end of your deploy phase, if with\na Wookiee on Kashyyyk and you have 8 or more\ncards in hand, opponent must lose 1 Force. Your\nWookiees on Kashyyyk move for free.",
  "ring_icons": [
   "episode1"
+ ],
+ "lore_lines": [
+  "Kashyyyk’s senior Wookiee *senator*. Believes that a",
+  "thorough taxation plan will assist funding of other worthwhile",
+  "Republic programs. Despises the corruption around him."
  ]
 }

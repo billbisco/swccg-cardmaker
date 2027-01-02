@@ -24,5 +24,9 @@
   "modern": "src/vs9/modern/04-VB3-L-corellianretort-pre.gif"
  },
  "notes": "Unique. Banner USED OR LOST INTERRUPT; USED:/LOST: on separate lines on the slip. Slip text matches the stub. Lore corrected from scan: curly double quotes “…” (wiki has straight single quotes) and curly apostrophe in he’ll. Base scan only 350 px; copyright read as the Hoth-style Jabba's Palace line, 1998. Modern: VB3-L-corellianretort-pre.gif (350 px); no V<N> remake.",
- "game_text_lines": "USED: Cancel an attempt to target your Corellian (or\nyour starship piloted by a Corellian) with a weapon.\nLOST: Take your just lost Corellian (or your just lost\ncharacter of ability < 4) into hand."
+ "game_text_lines": "USED: Cancel an attempt to target your Corellian (or\nyour starship piloted by a Corellian) with a weapon.\nLOST: Take your just lost Corellian (or your just lost\ncharacter of ability < 4) into hand.",
+ "lore_lines": [
+  "“Threepio, you tell that slimy piece of worm-ridden",
+  "filth he’ll get no such pleasure from us!”"
+ ]
 }

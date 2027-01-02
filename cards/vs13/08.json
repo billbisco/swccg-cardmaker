@@ -46,5 +46,6 @@
  "game_text_lines": "{pilot:2}. While piloting _Radiant VII_, draws one battle\ndestiny if unable to otherwise. During battle at a\nsystem, if about to draw a battle destiny here, may\ninstead draw two and choose one; if at opponent’s\nsystem, may take other destiny into hand.",
  "ring_icons": [
   "episode1"
- ]
+ ],
+ "lore_lines": ["Pilot of the _Radiant VII._ Was personally requested by", "Captain Madakor to assist in the transportation of the Jedi", "ambassadors."]
 }

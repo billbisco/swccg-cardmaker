@@ -1,23 +1,19 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
- "bold gained: lore": {
-  "why": "STANDARD rev 123: half slips of the Virtual Blocks leave the printed lore: its traits are bold",
-  "max": 319
+ "line breaks: lore": {
+  "why": "STANDARD rev 124: first lines past the cut corner closed up, as printed (Artoo, R2-D2, Through The Force Things You Will See)",
+  "max": 16
  },
- "line count: text": {
-  "why": "STANDARD rev 123: the same: LOST: begins a line again",
-  "max": 2
- },
- "line breaks: text": {
-  "why": "STANDARD rev 123: a card whose words are not the slip's keeps its own words (no blank after a hyphen)",
-  "max": 8
+ "indent: lore": {
+  "why": "STANDARD rev 124: the same",
+  "max": 5
  },
  "nothing to see (under 3 px and 2.5 %)": {
-  "why": "STANDARD rev 123: below what the eye sees",
-  "max": 4
+  "why": "STANDARD rev 124: below what the eye sees",
+  "max": 345
  },
- "typeface: lore": {
-  "why": "STANDARD rev 123: the same, where the whole lore had a bold word already",
-  "max": 2
+ "line count: lore": {
+  "why": "STANDARD rev 124: Stop Motion: one line, as printed",
+  "max": 3
  }
 }

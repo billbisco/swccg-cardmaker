@@ -15,6 +15,9 @@ import slip_layout
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
+# rev 124: letters keep their own widths. Without the second option an older Chromium (the server's 141) rounds each to whole pixels (font hinting), and
+# lines break elsewhere than here; with it both give the same line to 0.01 px
+BROWSER_ARGS = ["--disable-dev-shm-usage", "--font-render-hinting=none"]
 OUT = Path(os.environ.get("CARDMAKER_OUT") or ROOT / "out")
 W, H = 1632, 2220
 # White-border printings (Premiere Unlimited, Revised, First/Second Anthology, two-player sets): card body corner
@@ -756,14 +759,14 @@ def lore_slip_html(card: dict) -> str:
             f'line-height:{lh:g}px;letter-spacing:0;text-indent:{2 * p["ind"]:g}px">{game_text_html(pc_hint_breaks(card["lore"], card.get("lore_lines")))}</div>')
 
 
-def lore_close_lines(html: str, text: str, width: float, indent: float, ls: float) -> str:
+def lore_close_lines(html: str, text: str, width: float, indent: float, ls: float, first: float = 0, over_first: float = 0) -> str:
     """rev 120: a printed lore line that is longer than our measure (Insignificant Rebellion, Captain Verrack, Rebel Leadership, One-Arm):
     its letters stand a little closer, as Decipher closed it up; the other lines stay as they are."""
     H, T = html.split('<br class="pb">'), text.split("\u2029")
-    if len(T) < 2 or len(H) != len(T):
+    if len(H) != len(T) or len(T) < 2 and over_first <= 0:
         return html
     for i, x in enumerate(T):
-        n = len(re.sub(r"[*_]", "", x).strip()); over = lore_line_width(x) + n * ls + (0 if i else indent) - width
+        n = len(re.sub(r"[*_]", "", x).strip()); over = lore_line_width(x) + n * ls + (0 if i else indent + first) - width
         if over > -4:
             H[i] = f'<span style="white-space:nowrap;letter-spacing:{ls - (over + 6) / n:.2f}px">{H[i]}</span>'
     return '<br class="pb">'.join(H)
@@ -3886,13 +3889,18 @@ def build_html(card: dict) -> str:
         lx_, ly_, lw_, lh_ = t["lore"]
         tx0, rgt, ind, cut, lsp = t.get("lore_x") or LORE_X["Light" if t.get("dark_text") else "Dark"]
         lore_ = pc_hint_breaks(card["lore"], card.get("lore_lines"))   # rev 74: the printed card's own lore line breaks
+        over0 = lore_line_width(lore_.split("\u2029")[0]) + ind - rgt + tx0
+        slip_ = card.get("dc_top") or str(card.get("set_mark") or "").startswith("vb:")
+        tight0 = 44 if slip_ and card.get("lore_lines") and 0 < over0 < 60 else 0   # rev 124: this first line ends before the cut corner
         pcl_nw = ""
         if card.get("pc_lines"):   # rev 111
             lore_, pcl_nw = pc_line_hint(card["lore"], card["pc_lines"].get("lore"))
-        if "\u2029" in lore_ and cut and not pcl_nw and lore_line_width(lore_.split("\u2029")[0]) + ind > rgt - tx0:
+        if "\u2029" in lore_ and cut and not pcl_nw and lore_line_width(lore_.split("\u2029")[0]) + ind > rgt - tx0 + (60 if slip_ else 0):   # rev 124: a remaster's line is closed up (Artoo (V), R2-D2 (V)) ...
             lore_ = card["lore"]   # rev 101: a recorded first line that would run into the cut corner (Luke's Blaster Pistol (V)): wrap it ourselves
         if "\u2029" in lore_:
             rgt += 40; cut = 0
+        elif slip_ and len(card.get("lore_lines") or ()) == 1 and 0 < lore_line_width(lore_) + ind - rgt + tx0 < 60:
+            rgt += 40; cut = 0   # ... and a single printed line stays one (Stop Motion (V))
         if dc_text(card, t) and not card.get("no_lore_box"):
             # rev 84: Decipher's lore setting (wider face, pitch 60.5, three lines keep their pitch)
             p = DC_TEXT["lore"]; k = p["k"]
@@ -3911,7 +3919,7 @@ def build_html(card: dict) -> str:
                 ly_, i_ = t["lore_pc"]; ind = ind if i_ is None else i_
             parts.append(f'<div class="lore fit"{fit_attrs(card, "lore")} style="position:absolute;left:{tx0}px;top:{ly_}px;width:{rgt - tx0}px;height:{lh_}px;'
                          f'text-indent:{card.get("lore_indent", ind)}px;letter-spacing:{lsp}px{pcl_nw}">'
-                         f'<span style="float:right;width:{cut}px;height:58px"></span>{lore_close_lines(game_text_html(lore_), lore_, rgt - tx0, card.get("lore_indent", ind), lsp) if card.get("lore_lines") and (card.get("dc_top") or card.get("pc_type")) else game_text_html(lore_)}</div>')
+                         f'<span style="float:right;width:{cut}px;height:58px"></span>{lore_close_lines(game_text_html(lore_), lore_, rgt - tx0, card.get("lore_indent", ind), lsp, tight0, tight0 if len(card["lore_lines"]) == 1 else 0) if card.get("lore_lines") and (card.get("dc_top") or card.get("pc_type")) else game_text_html(lore_)}</div>')
     sec('stats')
     # stats (character)
     if ja and "stats" in t and card.get("stats"):   # rev 77: one long strip ("戦闘力６　能力値６　ダーク・ジェダイ")
@@ -5076,7 +5084,7 @@ def render(card: dict) -> tuple[Path, Path]:
     (OUT / f"{card['id']}.html").write_text(build_html(card), encoding="utf-8")
     master = OUT / f"{card['id']}_{'2220' if land else '1632'}.png"
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(args=BROWSER_ARGS)
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
         im = screenshot_card(card, pg)
         b.close()

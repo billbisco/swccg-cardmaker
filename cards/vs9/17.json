@@ -28,5 +28,6 @@
  "grabber": false,
  "margin_left": "Original concept by Lee Edwards",
  "margin_right": "Florida State Winner 2004",
- "game_text_lines": "Deploy on table. Your lightsabers are destiny +2 and\nmay target vehicles using 1 Force (each destiny draw\nis -2). If your character weapon (except a grenade)\njust lost, may use 1 Force to place that weapon in\nUsed Pile. Once per game, may ▼ Sai’torr Kal Fas. {alter}"
+ "game_text_lines": "Deploy on table. Your lightsabers are destiny +2 and\nmay target vehicles using 1 Force (each destiny draw\nis -2). If your character weapon (except a grenade)\njust lost, may use 1 Force to place that weapon in\nUsed Pile. Once per game, may ▼ Sai’torr Kal Fas. {alter}",
+ "lore_lines": ["It’s high noon on Dagobah, his droid’s reined in and", "Luke’s got a fistful of credits."]
 }

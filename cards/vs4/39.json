@@ -25,5 +25,6 @@
  "expansion": "Hoth",
  "copyright": "TM & © 1996 LUCASFILM LTD. TM, ® & © 1996 DECIPHER INC.",
  "notes": "Restricted (••, two dots on heading and strip). Inline blue square icon after 'character or' = the Independent starship icon → {independent} ('non-Imperial character or {independent} starship'); text ends with the red circle-slash A (immune to Alter), no period after it. Icon column empty. Lore matches the scan (apostrophe curly). Base scan only at 350 px. Copyright 1996 (Hoth), not legible at 350 px. Modern: Virtual Block 2 only (VB2-D-imperialdomination-pre.gif, 350; non-pre also downloaded, identical bytes).",
- "game_text_lines": "Deploy on table. If your non-Imperial character or {independent}\nstarship on table, this Effect lost. Unless you occupy\nfewer locations than opponent: if you initiate or win a\nbattle, retrieve an Imperial; during battle, may take an\nImperial just drawn for destiny into hand to redraw. {alter}"
+ "game_text_lines": "Deploy on table. If your non-Imperial character or {independent}\nstarship on table, this Effect lost. Unless you occupy\nfewer locations than opponent: if you initiate or win a\nbattle, retrieve an Imperial; during battle, may take an\nImperial just drawn for destiny into hand to redraw. {alter}",
+ "lore_lines": ["When Vader’s forces impose the New Order upon a", "region, Rebel resources and lifelines are quickly eliminated."]
 }

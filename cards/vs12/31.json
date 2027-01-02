@@ -51,5 +51,10 @@
  "game_text_lines": "{pilot:3}. Blockade Flagship is immune to attrition\n< 9. While piloting Blockade Flagship and your {set:theed}\nAdmiral’s Order on table, Blockade Flagship may\nnot be targeted by weapons or have its power\nreduced. Once per game, may ▲ Gunray or Haako.",
  "ring_icons": [
   "episode1"
+ ],
+ "lore_lines": [
+  "Neimoidian Trade Federation captain who gained his",
+  "current position through political backstabbing and family",
+  "connections. Not favored by Darth Sidious."
  ]
 }

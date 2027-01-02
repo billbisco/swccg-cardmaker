@@ -28,5 +28,6 @@
  "grabber": false,
  "margin_left": "Original concept by Michael Pistone",
  "margin_right": "Kashyyyk Regional Winner 2004",
- "game_text_lines": "Deploy on table. It Can Wait may not be played. After\nstarting hands are drawn, for opponent to deploy a card\nwith ability for free, opponent must first use X Force,\nwhere X = half that card’s printed deploy cost (round\nup). May not be canceled. {alter}"
+ "game_text_lines": "Deploy on table. It Can Wait may not be played. After\nstarting hands are drawn, for opponent to deploy a card\nwith ability for free, opponent must first use X Force,\nwhere X = half that card’s printed deploy cost (round\nup). May not be canceled. {alter}",
+ "lore_lines": ["Protocol droids are programmed to interface with a", "variety of computer technologies. Quick and precise", "interpretation can dramatically increase operational efficiency."]
 }

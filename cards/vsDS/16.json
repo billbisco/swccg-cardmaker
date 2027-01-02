@@ -27,5 +27,9 @@
  "grabber": false,
  "game_text_lines": "Plays on table. If opponent is about to retrieve X Force,\nopponent must first use X Force or that retrieval is\ncanceled. _(X is equal to the full amount of Force\nallowed to be retrieved, regardless of the number of\ncards in opponent’s Lost Pile.)_",
  "caption_drop": 50.1,
- "number_drop": 52.1
+ "number_drop": 52.1,
+ "lore_lines": [
+  "Imperial computer systems are equipped with complex",
+  "algorithms designed to prevent access by unauthorized users."
+ ]
 }

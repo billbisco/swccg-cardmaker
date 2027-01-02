@@ -24,5 +24,9 @@
  "expansion": "Endor",
  "copyright": "© LUCASFILM LTD. & TM. TM, ® & © 1999 DECIPHER INC.",
  "notes": "Non-unique (no dot; wiki Unrestricted). Green weapon frame, banner VEHICLE WEAPON. No inline icons; slip text matches the stub. Lore matches the scan. Base scan only at 350 px; copyright (Endor, 1999) not legible. Modern: Virtual Block 3 only (VB3 -pre, 350 px).",
- "game_text_lines": "Deploy on your AT-ST. May target a character, creature\nor vehicle for free. Draw destiny. Target hit (may lose 2\nForce to make it lost instead) if destiny +X > defense\nvalue, where X = the number of your AT-STs present.\nMay fire repeatedly for 2 Force each time."
+ "game_text_lines": "Deploy on your AT-ST. May target a character, creature\nor vehicle for free. Draw destiny. Target hit (may lose 2\nForce to make it lost instead) if destiny +X > defense\nvalue, where X = the number of your AT-STs present.\nMay fire repeatedly for 2 Force each time.",
+ "lore_lines": [
+  "High rate of fire used for anti-personnel operations.",
+  "Enhanced design from prototype used in the Battle of Hoth."
+ ]
 }
