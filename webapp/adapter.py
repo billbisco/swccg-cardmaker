@@ -1050,6 +1050,8 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         # (true / false) decides otherwise (custom cards keep the PC look)
         if decipher_print(spec, card):
             card["decipher_print"] = True
+            if spec.get("gempId") == "1_286":   # rev 128: Level 4 Military Corridor prints the dot white on its own bar too (the only one of 150 locations)
+                card["bar_dot_plain"] = True
             card["dc_expansion"] = spec.get("expansion")   # rev 84: Decipher's text setting differs by set (render.DC_EARLY)
             if card.get("lore"):
                 card["lore"] = dc_ellipses(card["lore"])   # rev 84: Decipher spaced its lore ellipses ". . ."
@@ -1340,7 +1342,17 @@ def pc_printed(spec: dict, gid) -> dict:
         if spec.get("game_text_back"):
             spec["game_text_back"] = re.sub(r"\b(\d+)\^?(st|nd|rd|th)\b", lambda m: f"{m[1]}{{sup:{m[2].upper()}}}", spec["game_text_back"], flags=re.I)
         spec["lore"] = re.sub(r"\b(\d+)(ST|ND|RD|TH)\b", r"\1{sup:\2}", spec.get("lore") or "")
+        for k in ("game_text", "game_text_back", "dark_text"):   # rev 128: read on 72 quoted runs and 21 names of their pictures
+            if spec.get(k):
+                spec[k] = PC_QUOTED.sub("\u201c\\1\u201d", spec[k])
+                spec[k] = "".join(x if i % 2 else PC_SHIPS.sub(r"_\1_", x) for i, x in enumerate(re.split(r"((?<![A-Za-z0-9])_.+?_(?![A-Za-z0-9]))", spec[k])))
     return spec
+
+
+# rev 128: the Players Committee prints the game's two set phrases in double quotes (its other phrases, ‘smoke pipe’, and single words stay single),
+# and these ships in italics, whose names are other words elsewhere (SHIP_AMBIGUOUS); Rogue One and Blockade Support Ship print upright
+PC_QUOTED = re.compile(r"\u2018((?:blown?|blows) away[.,]?|breaks? cover[.,]?)\u2019", re.I)
+PC_SHIPS = re.compile(r"(?<![\w_])(Profundity|Ghost|Resolute|Supremacy|(?<!The )Phantom(?! Menace))(?![\w_])")
 
 
 _PC_DISCS = None

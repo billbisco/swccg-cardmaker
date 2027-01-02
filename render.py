@@ -1292,7 +1292,7 @@ def loc_title(card: dict, bar: str = "Light") -> str:
     if pc_sites.on(card):
         t = pc_sites.title(t)
     h = esc_i(t)
-    cls = "dot" if bar == card.get("side", "Light") else "dot plain"
+    cls = "dot" if bar == card.get("side", "Light") and not card.get("bar_dot_plain") else "dot plain"
     return '<span class="lt">' + re.sub(r"^([•◊＊]+)", lambda m: f'<span class="{cls}{" pcdia" if "•" not in m.group(1) else ""}">{m.group(1)}</span>', h) + '</span>'
 
 

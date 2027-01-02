@@ -126,5 +126,7 @@
  "219_13": {"dark_text": [["‘react’.", "‘react.’"]]},
  "209_27": {"dark_text": [["Expand the Empire", "Expand The Empire"]]},
  "226_16": {"game_text": [["_Visage_", "Visage"]]},
- "216_9": {"game_text": [["Vanee", "Vaneé"]]}
+ "216_9": {"game_text": [["Vanee", "Vaneé"]]},
+ "225_12": {"game_text": [["“mercenary”", "‘mercenary’"]]},
+ "200_79": {"game_text": [["‘hit,’", "hit,"]]}
 }
