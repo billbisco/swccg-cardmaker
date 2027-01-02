@@ -25881,5 +25881,595 @@
    "destiny > 8, starships here may attempt to ‘escape’ and",
    "Death Star II is “blown away” (lose double Force)."
   ]
+ },
+ "1_121": {
+  "game_text": [
+   "Subtract 1 from each of opponent’s battle destiny",
+   "draws here."
+  ]
+ },
+ "4_80": {
+  "game_text": [
+   "If opponent initiates a battle here, your starships may move",
+   "as a ‘react’ to or from nearest related asteroid sector."
+  ],
+  "dark_text": [
+   "Your Ugnaughts deploy free aboard starships here. If you",
+   "control, all your Ugnaughts on table are forfeit +2."
+  ]
+ },
+ "9_56": {
+  "game_text": [
+   "If you control with a starfighter, opponent’s Dreadnaught-class",
+   "cruisers are deploy +3 and your Force generation here is +3."
+  ]
+ },
+ "4_81": {
+  "game_text": [
+   "“Asteroid Rules” in effect here. If you control, may cancel",
+   "Force drain at related system."
+  ]
+ },
+ "5_76": {
+  "game_text": [
+   "If you control, opponent’s characters and vehicles deploy",
+   "+1 to Cloud City locations."
+  ],
+  "dark_text": [
+   "If you control, your characters and vehicles deploy -1 to",
+   "Cloud City locations."
+  ]
+ },
+ "5_77": {
+  "game_text": [
+   "If you control, for each of your starships or vehicles",
+   "here, your total power is +1 in battles at Cloud City sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships or vehicles",
+   "here, your total power is +1 in battles at Cloud City sites."
+  ]
+ },
+ "4_82": {
+  "game_text": [
+   "“Asteroid Rules” in effect here. If you control, Force",
+   "drain +1 here for each Asteroid Field at same system."
+  ],
+  "dark_text": [
+   "“Asteroid Rules” in effect here. If you control, Force",
+   "drain +1 here."
+  ]
+ },
+ "7_110": {
+  "game_text": [
+   "Your spies deploy -1 here and at related sites. If you",
+   "control, Undercover is immune to Hutt Smooch."
+  ],
+  "dark_text": [
+   "Force drain -X here, where X = number of spies opponent",
+   "has on table."
+  ]
+ },
+ "8_67": {
+  "game_text": [
+   "If you occupy with a capital starship, Force generation +2 for",
+   "you here. Mon Mothma deploys -2 at any Chandrila location."
+  ],
+  "dark_text": [
+   "If you control with two Star Destroyers, Force drain +1 here.",
+   "If you control with no capital starships, Force drain -1 here."
+  ]
+ },
+ "2_60": {
+  "dark_text": [
+   "If you control, all Bith characters are destiny -1 and",
+   "Ghhhk is power +2 in dejarik battles."
+  ]
+ },
+ "5_85": {
+  "game_text": [
+   "If you control, once per turn, may add 1 to a Force drain at",
+   "a related site. Starships are power and maneuver -2 here."
+  ],
+  "dark_text": [
+   "If you control, Force drain +1 here. Starships are power",
+   "and maneuver -2 here."
+  ]
+ },
+ "2_61": {
+  "game_text": [
+   "Your Corellian Corvettes and Millennium Falcon may",
+   "deploy here as a ‘react.’"
+  ],
+  "dark_text": [
+   "Your starships are hyperspeed +1 when moving",
+   "from here."
+  ]
+ },
+ "12_73": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Coruscant sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Coruscant sites."
+  ]
+ },
+ "7_116": {
+  "game_text": [
+   "Force drain +1 here. If Rebels control this system,",
+   "Imperials and Imperial starships are deploy +2."
+  ]
+ },
+ "4_84": {
+  "game_text": [
+   "During your deploy phase, you may deploy one Dagobah",
+   "site directly from Reserve Deck. Shuffle, cut and replace."
+  ],
+  "dark_text": [
+   "Opponent’s Force drains here are canceled. You may not",
+   "Force drain here."
+  ]
+ },
+ "1_122": {
+  "game_text": [
+   "Your capital starships deploy -2 and your starfighters",
+   "deploy -1 here."
+  ]
+ },
+ "7_117": {
+  "game_text": [
+   "Deploy if Death Star Plans completed and Death Star system",
+   "not on table. If “blown away,” Dark Side loses +8 Force."
+  ],
+  "dark_text": [
+   "X = parsec of current position (starts at 0). Immune to",
+   "Revolution. You may move Death Star (hyperspeed = 1)."
+  ]
+ },
+ "8_68": {
+  "game_text": [
+   "Force drain -1 here. To move your starship to here from",
+   "Sullust, Rendezvous Point or Haven requires -1 Force."
+  ]
+ },
+ "3_55": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Hoth sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Hoth sites."
+  ]
+ },
+ "2_64": {
+  "dark_text": [
+   "Total ability of 6 or more required for you to draw battle",
+   "destiny here."
+  ]
+ },
+ "6_83": {
+  "game_text": [
+   "If you occupy with exactly 2 starships, your total power",
+   "here is +2 and Vul Tazaene anywhere is doubled."
+  ],
+  "dark_text": [
+   "If you occupy with exactly 2 starships, your total power",
+   "here is +2."
+  ]
+ },
+ "6_84": {
+  "game_text": [
+   "If you occupy, once per turn, may search Reserve Deck and",
+   "take any desert, Kitonak or Sandwhirl into hand; reshuffle."
+  ]
+ },
+ "12_77": {
+  "dark_text": [
+   "If you have lost a Podrace, you may not draw more than",
+   "one battle destiny here."
+  ]
+ },
+ "9_59": {
+  "game_text": [
+   "If you occupy with a Star Cruiser, opponent’s Star Destroyers",
+   "may not deploy here. Your Star Cruisers deploy -1 here."
+  ]
+ },
+ "12_78": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Naboo sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Naboo sites."
+  ]
+ },
+ "3_64": {
+  "dark_text": [
+   "Your bounty hunter pilots add an additional 1 to power",
+   "of starships they pilot here."
+  ]
+ },
+ "4_90": {
+  "game_text": [
+   "If you control, all opponent’s troopers are forfeit and",
+   "destiny -1."
+  ],
+  "dark_text": [
+   "If you control, you may raise your converted Raithal",
+   "system to the top."
+  ]
+ },
+ "7_123": {
+  "game_text": [
+   "Your starships deploy -2 here and are hyperspeed +2",
+   "when moving to or from here. Opponent’s Force drains",
+   "here are canceled. You may not Force drain here."
+  ]
+ },
+ "7_124": {
+  "game_text": [
+   "During your deploy phase, you may deploy Big One and/or",
+   "Asteroid Cave to this system from Reserve Deck; reshuffle."
+  ],
+  "dark_text": [
+   "Force drain -1 here. If you control, Asteroid Sanctuary at",
+   "related sector is canceled."
+  ]
+ },
+ "9_60": {
+  "game_text": [
+   "To move your starship between here and Death Star",
+   "II, system it orbits or Mon Calamari requires -1 Force."
+  ]
+ },
+ "12_84": {
+  "game_text": [
+   "Your movement from here using hyperspeed requires",
+   "-1 Force"
+  ],
+  "dark_text": [
+   "Unless your {ga:trade-federation} or {ga:independent-starship} starship here, you may not draw",
+   "more than one battle destiny here."
+  ]
+ },
+ "1_127": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Tatooine sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Tatooine sites."
+  ]
+ },
+ "6_87": {
+  "game_text": [
+   "If you occupy, during your control phase, may exchange",
+   "three cards in hand for any one card in your Lost Pile."
+  ]
+ },
+ "1_135": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Yavin 4 sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Yavin 4 sites."
+  ]
+ },
+ "1_281": {
+  "dark_text": [
+   "If you control, Force drain +1 here for each Death Star",
+   "site on table also in your control."
+  ]
+ },
+ "4_154": {
+  "game_text": [
+   "If you control, all opponent’s Ugnaughts on table are",
+   "forfeit -1."
+  ],
+  "dark_text": [
+   "If opponent initiates a battle here, your starships may move",
+   "as a ‘react’ to or from nearest related asteroid sector."
+  ]
+ },
+ "4_155": {
+  "dark_text": [
+   "“Asteroid Rules” in effect here. If you control, may cancel",
+   "Force drain at related system."
+  ]
+ },
+ "5_164": {
+  "game_text": [
+   "If you control, your characters and vehicles deploy -1 to",
+   "Cloud City locations."
+  ],
+  "dark_text": [
+   "If you control, opponent’s characters and vehicles deploy",
+   "+1 to Cloud City locations."
+  ]
+ },
+ "5_165": {
+  "game_text": [
+   "If you control, for each of your starships or vehicles",
+   "here, your total power is +1 in battles at Cloud City sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships or vehicles",
+   "here, your total power is +1 in battles at Cloud City sites."
+  ]
+ },
+ "4_156": {
+  "dark_text": [
+   "“Asteroid Rules” in effect here. If you control, Force",
+   "drain +1 here for each Asteroid Field at same system."
+  ]
+ },
+ "8_156": {
+  "game_text": [
+   "Force drain -1 here. If you do not occupy, all your",
+   "troopers are forfeit -1."
+  ],
+  "dark_text": [
+   "If you occupy, once during each of your control phases,",
+   "you may lose 1 Force to retrieve one trooper into hand."
+  ]
+ },
+ "5_174": {
+  "game_text": [
+   "If you control, Force drain +1 here. Starships are power",
+   "and maneuver -2 here."
+  ],
+  "dark_text": [
+   "If you control, once per turn, may add 1 to a Force drain at",
+   "a related site. Starships are power and maneuver -2 here."
+  ]
+ },
+ "12_165": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Coruscant sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Coruscant sites."
+  ]
+ },
+ "7_275": {
+  "dark_text": [
+   "If you control with a Star Destroyer, Force drain +1 here",
+   "and opponent may not deploy Rebels to related sites."
+  ]
+ },
+ "7_279": {
+  "game_text": [
+   "Opponent’s Force drains here are canceled. You may not",
+   "Force drain here."
+  ],
+  "dark_text": [
+   "If you occupy, opponent’s Force drains at related",
+   "locations are canceled."
+  ]
+ },
+ "2_143": {
+  "dark_text": [
+   "X = parsec of current position. Must deploy at Parsec 0.",
+   "Hyperspeed = 1. Immune to Revolution. If this is your",
+   "starting location, Light Side goes first in game."
+  ]
+ },
+ "9_142": {
+  "dark_text": [
+   "X = parsec of current position. Must deploy orbiting Endor.",
+   "Death Star II locations are immune to Revolution. Opponent’s",
+   "Force drains +3 here unless That Thing’s Operational on table."
+  ]
+ },
+ "9_143": {
+  "dark_text": [
+   "Deploys only if Coolant Shaft on table. While That Thing’s",
+   "Operational on table, you may add one battle destiny",
+   "during battles at Death Star II system and system it orbits."
+  ]
+ },
+ "9_144": {
+  "dark_text": [
+   "Deploys only if Death Star II system on table. Your TIEs",
+   "at Death Star II locations may not Tallon Roll. Your non-",
+   "Objective cards with ‘Occupation’ in title are canceled."
+  ]
+ },
+ "9_146": {
+  "game_text": [
+   "When attempting to “blow away” Death Star II, add 1 to",
+   "total destiny for each of your piloted starfighters here."
+  ],
+  "dark_text": [
+   "Deploys only if Capacitors on table. You may deploy",
+   "That Thing’s Operational from Reserve Deck; reshuffle.",
+   "Ominous Rumors is suspended."
+  ]
+ },
+ "8_157": {
+  "game_text": [
+   "If you have no Ewoks on Endor, Force drain -1 here. To",
+   "move or deploy your starship to here requires +1 Force."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Endor sites."
+  ]
+ },
+ "7_283": {
+  "game_text": [
+   "Force drain -1 here. If you control, opponent may not",
+   "deploy Executor."
+  ],
+  "dark_text": [
+   "Executor deploys -5 here. If you occupy, all opponent’s",
+   "Corellian corvettes are forfeit -4 and deploy +1."
+  ]
+ },
+ "9_148": {
+  "dark_text": [
+   "While you occupy, once per battle you may choose a target",
+   "just ‘hit’ by a blaster or rifle (except Permanent weapons) to be lost."
+  ]
+ },
+ "3_143": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Hoth sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Hoth sites."
+  ]
+ },
+ "2_146": {
+  "game_text": [
+   "Your starships with any Wookiee aboard are power and",
+   "forfeit +2 here."
+  ],
+  "dark_text": [
+   "If you control, Force drain +1 here and all Wookiees on",
+   "table are forfeit -3."
+  ]
+ },
+ "1_288": {
+  "game_text": [
+   "Total ability of 6 or more required for you to draw battle",
+   "destiny here."
+  ],
+  "dark_text": [
+   "Your starships deploy -1 here, -2 if Tarkin is present.",
+   "If you control, Kessel Run is prevented (canceled)."
+  ]
+ },
+ "2_147": {
+  "game_text": [
+   "If you occupy with exactly 2 starships, your total power",
+   "here is +2."
+  ],
+  "dark_text": [
+   "If you occupy with exactly 2 starships, your total power",
+   "here is +2 and Tonnika Sisters anywhere are doubled."
+  ]
+ },
+ "7_286": {
+  "game_text": [
+   "If you occupy, all Star Destroyers are deploy +1 (+3 if",
+   "you control). Your movement to here requires +1 Force."
+  ],
+  "dark_text": [
+   "Your starships may move as a ‘react’ (for free) to a",
+   "battle here."
+  ]
+ },
+ "12_168": {
+  "dark_text": [
+   "If you control, during your control phase may deploy",
+   "Watto’s Box (regardless of your current race total)."
+  ]
+ },
+ "9_149": {
+  "game_text": [
+   "Force drain -1 here. If you occupy with a Star Cruiser,",
+   "opponent’s Star Destroyers deploy +2 here."
+  ],
+  "dark_text": [
+   "If you occupy with a Star Destroyer, opponent’s Star",
+   "Cruisers are deploy +2 (and may not deploy here)."
+  ]
+ },
+ "12_169": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Naboo sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Naboo sites."
+  ]
+ },
+ "6_168": {
+  "game_text": [
+   "If you control, Force drain -1 here and opponent’s Nal",
+   "Hutta game text is canceled."
+  ],
+  "dark_text": [
+   "During your control phase, may search Reserve Deck,",
+   "take one Bounty or Hutt Bounty into hand; reshuffle."
+  ]
+ },
+ "4_164": {
+  "dark_text": [
+   "All your troopers are destiny +1 (+2 if you control).",
+   "Tactical Support is a Used Interrupt."
+  ]
+ },
+ "2_148": {
+  "dark_text": [
+   "Devastator is power +1 here and may move to or from",
+   "here for free."
+  ]
+ },
+ "7_287": {
+  "game_text": [
+   "Force drain -1 here. If you occupy, opponent’s Rendili",
+   "game text is canceled."
+  ],
+  "dark_text": [
+   "If you control, once during each of your control phases,",
+   "may use 3 Force to retrieve a Victory-class Star Destroyer."
+  ]
+ },
+ "9_150": {
+  "dark_text": [
+   "If you control when Haven is canceled, opponent loses",
+   "8 Force."
+  ]
+ },
+ "12_175": {
+  "game_text": [
+   "Your movement to here using hyperspeed requires",
+   "-1 Force."
+  ],
+  "dark_text": [
+   "While you occupy, opponent’s starship movement from",
+   "here requires +1 Force. If Maul here, Force drain +1 here."
+  ]
+ },
+ "1_289": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Tatooine sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Tatooine sites."
+  ]
+ },
+ "7_295": {
+  "game_text": [
+   "If you occupy, all TIEs deploy +1 (+2 if you control).",
+   "Your movement to here requires +1 Force."
+  ]
+ },
+ "1_296": {
+  "game_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Yavin 4 sites."
+  ],
+  "dark_text": [
+   "If you control, for each of your starships here, your total",
+   "power is +1 in battles at Yavin 4 sites."
+  ]
  }
 }

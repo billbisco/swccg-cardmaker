@@ -2190,6 +2190,12 @@ def sys_frame(card: dict, t: dict) -> Path:
         import numpy as np
         G = t["sys_grow"]; fa = np.array(sframe); old = fa.copy(); fa[1549 - G:1687 - G] = old[1549:1687]; fa[1687 - G:1687] = old[1720:1720 + G]
         sframe = Image.fromarray(fa, "RGBA")
+    elif t.get("sys_rows"):   # rev 128: a half with three lines of text: its bar stands one line further in, the text box is taller
+        import numpy as np
+        GL, GD = t["sys_rows"]; fa = np.array(sframe); old = fa.copy()
+        if GL: fa[1549 - GL:1687 - GL] = old[1549:1687]; fa[1687 - GL:1687] = old[1720:1720 + GL]
+        if GD: fa[155 + GD:293 + GD] = old[155:293]; fa[155:155 + GD] = old[122 - GD:122]
+        sframe = Image.fromarray(fa, "RGBA")
     canvas.alpha_composite(sframe, (fx, fy))
     for half, light in (("light", True), ("dark", False)):
         # a system that prints one half only (Death Star: no Light Side bar or text): open the other half to the art
@@ -2224,18 +2230,32 @@ def sys_frame(card: dict, t: dict) -> Path:
 
 # rev 128: the text of locations. Systems and sectors print it from the left, the first line at the top of its box, both halves alike as seen from
 # their own side: start of the line and first baseline on the page, size and pitch as the originals have them (21 Decipher cards, 20 of the Players Committee's)
-LOC_TEXT = {"dc": (59.6, 61), "pc": (GT_SIZE, GT_PITCH), "k": 1.005, "k_early": 1.018, "light": (287.5, 1933), "dark": (282.5, 1928), "width": 1103, "site_dy": (3, -6)}
+LOC_TEXT = {"dc": (59.6, 61), "pc": (GT_SIZE, GT_PITCH), "k": 1.005, "k_early": 1.018, "light": (287.5, 1933), "dark": (282.5, 1928), "width": 1094, "dc_width": 1080, "site_dy": (3, -6)}
 
 
 def system_text_div(card: dict, light: bool, cls: str, key: str, era: str) -> str:
     from PIL import ImageFont
     fs, lh = LOC_TEXT[era]; x, base = LOC_TEXT["light" if light else "dark"]; k = LOC_TEXT["k_early" if card.get("dc_expansion") in DC_WIDER else "k"] if era == "dc" else 1
     asc, desc = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 1000).getmetrics()
-    w, h = LOC_TEXT["width"] / k, 2 * lh + 6; y = base - (lh + (asc - desc) / 1000 * fs) / 2
-    txt, nw = pc_line_hint(card[key], ((card.get("pc_lines") if era == "pc" else card.get("dc_lines")) or {}).get(key))
+    w, h = LOC_TEXT["width" if era == "pc" else "dc_width"] / k, 2 * lh + 6; y = base - (lh + (asc - desc) / 1000 * fs) / 2
+    txt, nw = (pc_line_hint if era == "pc" else lambda t_, l_: dc_hint(t_, {"dc_lines": {key: l_}}, key))(card[key], ((card.get("pc_lines") if era == "pc" else card.get("dc_lines")) or {}).get(key))
+    n = txt.count("\u2029") + 1
+    if n > 2: y -= lh * (n - 2); h = n * lh + 6   # its bar stands that much further in (system_rows)
     at = f"left:{x}px;top:{y:.1f}px;transform-origin:left top;transform:scaleX({k})" if light else f"left:{1632 - x - w * k / 2 - w / 2:.1f}px;top:{2220 - y - h:.1f}px;transform:rotate(180deg) scaleX({k})"
     return (f'<div class="{cls} gt sysloc fit steady" data-fit-step="1"{fit_attrs(card, "game_text")} style="position:absolute;{at};display:block;width:{w:.1f}px;height:{h}px;padding:0;text-align:left;font-size:{fs}px;'
             f'line-height:{lh}px;letter-spacing:0;color:{"#000" if light else "#fff"}{nw}">{game_text_html(txt)}</div>')
+
+
+def system_rows(card: dict, t: dict) -> dict:
+    """rev 128: the places of a system whose text has three lines (Rendezvous Point, Decipher's Death Stars): the bar moves in by a line."""
+    L = (card.get("pc_lines") if text_era(card) == "pc" else card.get("dc_lines")) or {}
+    G = [LOC_TEXT["dc"][1] if len(L.get(k) or ()) > 2 else 0 for k in ("game_text", "dark_text")]
+    if not any(G) or not text_era(card): return t
+    t = dict(t, sys_rows=tuple(G))
+    for half, g in (("ls", -G[0]), ("ds", G[1])):
+        for k in ("bar", "parsec"): x, y, w, h = t[f"{half}_{k}"]; t[f"{half}_{k}"] = (x, y + g, w, h)
+        for k in ("icon", "force"): x, y = t[f"{half}_{k}"]; t[f"{half}_{k}"] = (x, y + g)
+    return t
 
 
 def loc_text_div(card: dict, light: bool, x, y, w, h, pre: str, ja: bool, system: bool = False, css: str = "") -> str:
@@ -3610,6 +3630,8 @@ def build_html(card: dict) -> str:
             t = print_nudge(card, t)
     if pc_sites.on(card):   # rev 119
         t = pc_sites.places(card, t)
+    if t.get("system"):
+        t = system_rows(card, t)   # rev 128
     if card["template"] == "objective" and card.get("decipher_print") and str(card.get("dc_expansion") or "").lower().startswith(("coruscant", "reflections iii", "reflections 3", "theed")):
         x_, y_, w_, h_ = t["game_text"]; t = dict(t, game_text=(x_, y_ - 7, w_, h_))   # rev 113: the last three sets' text stands higher (4 of 4)
     if " or " in str(card.get("destiny") or "") and card["template"] == "ls-character-droid-dc" and not card.get("pc_type") and not card.get("dc_top"):
