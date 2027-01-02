@@ -18,10 +18,10 @@ class LayoutGuard(unittest.TestCase):
         except ImportError:
             self.skipTest("needs playwright")
         old = baseline.stored(); now = baseline.measure(sorted(old))
-        # a mixed frame is named by the bytes of the frame it is mixed from, and those differ between two versions of Pillow with the same
-        # picture; that a mix itself changed is seen by the guard over all cards, which draws before and after on one machine
+        # a mixed or toned frame is named by the bytes of the frame it is made from, and those differ between two versions of Pillow with the same
+        # picture; that the paint itself changed is seen by the guard over all cards, which draws before and after on one machine
         for c in [*old.values(), *now.values()]:
-            for m in c.get("img", []): m[0] = re.sub(r"_frame_mix-\w+", "_frame_mix", m[0])
+            for m in c.get("img", []): m[0] = re.sub(r"_frame_(mix|tone)-\w+", r"_frame_\1", m[0])
         table, bad, _ = compare.table(old, now, {"nothing to see*": {"why": "below what the eye sees"}})
         self.assertFalse(bad, "\nthe layout of these cards changed:\n" + table)
 
