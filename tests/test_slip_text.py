@@ -46,7 +46,7 @@ class SlipTextTest(unittest.TestCase):
             b = p.chromium.launch(args=render.BROWSER_ARGS); g = b.new_page()
             g.set_content(f'<style>@font-face{{font-family:L;src:url({render.data_uri(render.ASSETS / "fonts/HolotableText/HolotableText-Light.ttf")})}}</style><span style="font:57.6px L;white-space:nowrap">{text}</span>')
             g.evaluate("() => document.fonts.ready"); w = g.evaluate("() => document.querySelector('span').getBoundingClientRect().width"); b.close()
-        self.assertAlmostEqual(w, 1615.69, delta=0.5)
+        self.assertAlmostEqual(w, 1662.39, delta=0.5)
 
     def test_a_wrapped_lore_is_not_pressed_into_one_line(self):
         t = "A lore whose recorded lines do not fit its words and which the browser wraps by itself, over two or three lines of the box."

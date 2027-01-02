@@ -450,6 +450,7 @@ TEMPLATES["creature"].update(card_type=(271, 1458, 1109, 61), ctype_ink="#000", 
 # (1402, 1758), not (1398, 1694))
 TEMPLATES["creature-dc-pc"] = dict(TEMPLATES["creature-dc"])   # Players Committee creatures (Porg): kept as before rev 84
 TEMPLATES["creature-dc"].update(
+    stat_adj={"*": (6, 1, 6.5, 6.5), "v1": (26.5, 1, 6.5, 6.5), "v2": (7, 1, 6.5, 6.5), "v3": (7, 1, 6.5, 6.5)},   # rev 127: 3 printed cards
     title=(402, 210, 812, 80), lore=(318, 410, 990, 196), lore_x=(318, 1300, 0, 0, 0.0),
     card_type=(271, 1458, 1109, 61), ctype_size=54.5, ctype_spacing=3.2, ctype_stroke=1.4,   # heavy, as the stat labels
     stat_val_gap=19,   # FLIGHT 2, ARMORED HIDE 5: the value 19 px after the label (30 elsewhere)
@@ -970,18 +971,31 @@ def dc_gt_box(card: dict, t: dict) -> str:
     return (f"left:{x}px;top:{y + p['dy']}px;width:{(w + dw) / k:.2f}px;height:{h - p['dy']}px;transform:scaleX({k});"
             f"transform-origin:left top;{fs}letter-spacing:0px;line-height:{o.get('lh', p['lh'])}px;{dc_stroke(card, t, 'gt')}")
 
-# rev 127: the places and widths of the stat words (OWN_PLACES "stat_adj") were measured with the label face of before, stretched by 1.1;
-# its advance widths (1/1000 em) turn each measured width into one for the printed letters
+# rev 127: in the printed letters a stat word has one width on every frame (71 cards, 145 words: the width of our letters, within
+# 2 %); only the Players Committee's Light starships and vehicles set it narrower. Decipher's numbers stand 1.02 x our 63 px high, the
+# Players Committee's 1.10 (another cut); every number shares its word's base line.
 LAB_FS, LAB_LS = 56.8, 0.2
-LAB_OLD = {'A': 449, 'B': 455, 'C': 450, 'D': 464, 'E': 428, 'F': 408, 'G': 455, 'H': 469, 'I': 220, 'J': 436, 'K': 469, 'L': 408, 'M': 529, 'N': 499, 'O': 459, 'P': 450, 'Q': 448, 'R': 454, 'S': 427, 'T': 445, 'U': 470, 'V': 463, 'W': 654, 'X': 453, 'Y': 449, 'Z': 399, ' ': 235, '-': 352, ':': 273, '’': 179}
+STAT_VAL = {True: (64.4, .964), False: (69.0, 1.0)}   # Decipher / Players Committee: size, width
+# moves against the places of rev 108, which were measured on other letters (71 cards): the word's dx and dy, the dx of the three numbers
+STAT_MOVE = {
+    (True, "ds", "character"): (.5, 1.8, 5.2, 4.1, 0), (True, "ls", "character"): (0, 1.3, 3.5, 3.6, 2),
+    (True, "ds", "starship"): (1, 2.6, 4.6, 0, 0), (True, "ls", "starship"): (-4.3, 4.6, -2.6, -3, 6.7),
+    (True, "ds", "vehicle"): (.3, .5, 2.1, 1.5, 15), (True, "ls", "vehicle"): (.6, .2, 1, 0, 12.7),
+    (False, "ds", "character"): (0, .9, 4.2, 3, -2), (False, "ls", "character"): (0, .8, 2.5, 2.4, -6),
+    (False, "ds", "starship"): (-.4, .7, 3.3, 4.5, 2.5), (False, "ls", "starship"): (-3.7, 3.3, -4.2, 1.6, 3.5),
+    (False, "ds", "vehicle"): (.4, .7, 3.7, 4.7, 22), (False, "ls", "vehicle"): (.9, 1.1, 4.6, 3.7, 15.2)}
 
 
-def label_k(word: str) -> float:
-    from PIL import ImageFont
-    w = [c for c in word.upper().replace("'", "’") if c in LAB_OLD]
-    if not w: return 1
-    f = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Bold.ttf"), 1000)
-    return 1.1 * sum(LAB_OLD[c] * .055 + 1.4 for c in w) / (f.getlength("".join(w)) * LAB_FS / 1000 + LAB_LS * len(w))
+def stat_adj_attrs(card: dict, sa: dict, word: str, value, i: int) -> str:
+    """Where a stat word and its number stand: data-la (dx, width, move of top and foot), data-va (dx, width, dy of the number)."""
+    dc = bool(card.get("decipher_print")); tpl = card["template"]
+    dx, _, top, foot = sa.get(word) or sa["*"]; kind = re.search(r"character|starship|vehicle|creature", tpl)
+    mv = STAT_MOVE.get((dc, tpl[:2], kind[0] if kind else ""), (0, 0, 0, 0, 0)); ddx, dy = mv[:2]
+    dx += ddx; top += dy; foot += dy; k = .925 if not dc and re.match("ls-(starship|vehicle)", tpl) else 1
+    v = sa.get(f"v{min(i, 2) + 1}:{word}") or sa[f"v{min(i, 2) + 1}"]; out = f' data-la="{dx:g} {k:g} {top:g} {foot:g}"'
+    if not re.fullmatch(r"[\d.+-]+", str(value)): return out + ' data-va="%g %g %g %g"' % v   # a star
+    fs, kx = STAT_VAL[dc]; base = .349 * LAB_FS * (1 + (foot - top) / 42) + (top + foot) / 2
+    return out + f' data-va="{v[0] + mv[2 + min(i, 2)]:g} {kx:g} {base - .3405 * fs:.2f} {base - .3405 * fs:.2f}"'
 
 
 _EDGE_CACHE: dict = {}
@@ -3986,13 +4000,12 @@ def build_html(card: dict) -> str:
             adj = ""
             if t.get("stat_adj"):   # rev 108: word and number where this kind of card has them (OWN_PLACES)
                 sa = t["stat_adj"]; plain_ = re.sub(r"<[^>]+>", "", str(label)).strip().upper()
-                la_ = sa.get(plain_) or sa["*"]
-                adj = " data-la=\"%g %.4g %g %g\"" % (la_[0], la_[1] * label_k(plain_) / (1 if value else 1.1), *la_[2:]) + " data-va=\"%g %g %g %g\"" % (sa.get(f"v{min(i, 2) + 1}:{plain_}") or sa[f"v{min(i, 2) + 1}"])
+                adj = stat_adj_attrs(card, sa, plain_, value, i)
                 if re.fullmatch(r"\d\d", str(value)):   # rev 113: 10, 13: the two figures stand close, the word keeps its width
                     adj += ' data-two="1"'
             parts.append(f'<div class="stat"{stat_min}{adj} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:68px">'
                          f'<span{lab_style if lab_style else " class=lab"}>{dc_star_img(48, "vertical-align:-10px" if str(card.get("set_mark") or "").startswith("pc:") else "") if label == "✶" else esc(label)}</span>{f'<span class="{vcls}"{gap_style if vcls == "val" else ""}>' + (dc_star_img(36, "vertical-align:7px;margin-right:-20px", "#000" if t.get("dark_text") else "#fff") if star_val else esc(value)) + "</span>" if value and not (value == "✶" and card["template"] == "creature-dc") else ""}'
-                         f'{f'<span class="{vcls}" style="transform:none;margin-right:{t.get("stat_pl", 16) + 10}px;padding-bottom:2px">' + dc_star_img(47) + "</span>" if value == "✶" and card["template"] == "creature-dc" else ""}</div>')
+                         f'{f'<span class="{vcls}" style="transform:none;margin-right:{t.get("stat_pl", 16) + 24}px;padding-bottom:2px">' + dc_star_img(47) + "</span>" if value == "✶" and card["template"] == "creature-dc" else ""}</div>')
     if card.get("stat_icon") and t.get("stats_y"):   # a round icon left of the stat row (Mon Mothma (V): the Republic crest)
         sx0 = (stat_boxes(t, 3) or t["stats"])[0][0]
         parts.append(f'<img src="{data_uri(ASSETS / ICON_FILES[card["stat_icon"]])}" style="position:absolute;left:{sx0 - 100}px;top:{t["stats_y"] - 14}px;width:96px;height:96px">')
@@ -4714,7 +4727,7 @@ def build_html(card: dict) -> str:
     .nol{{position:absolute;left:0;top:0;width:50px;height:50px;line-height:52px;text-align:center;font-family:AGBoldCnA;font-size:46px;color:{ink}}}
     .stat{{display:flex;align-items:center;padding-left:{t.get("stat_pl", 16)}px;padding-bottom:6px;box-sizing:border-box}}
     .stat .lab{{font-family:AGBoldCnA;font-size:{LAB_FS}px;color:{t.get("stats_ink", ink)};letter-spacing:{LAB_LS}px}}   /* rev 127: drawn and spaced as printed (POWER 148 px wide, HYPERSPEED 268, capitals 40.1): no stroke, no stretching */
-    .stat .val{{white-space:nowrap;font-family:AGStat,AGMedExt;font-size:63px;color:{t.get("stats_ink", ink)};margin-left:30px;display:inline-block;transform:scaleX(1.15);transform-origin:left center}}
+    .stat .val{{white-space:nowrap;font-family:AGStat,AGMedExt;font-size:{STAT_VAL[bool(card.get("decipher_print"))][0]}px;color:{t.get("stats_ink", ink)};margin-left:30px;display:inline-block;transform:scaleX(1.15);transform-origin:left center}}
     .stat .val.r{{margin-left:auto;padding-left:30px;margin-right:{t.get("stat_pl", 16) + 26}px;transform-origin:right center}}
     .ctype{{font-family:AGBoldCnA;margin-top:{ct_dy:g}px;word-spacing:{ct_ws}px;font-size:{t.get("ctype_size", 60)}px;color:{t.get("ctype_ink", ink)};letter-spacing:{t.get("ctype_spacing", 11)}px;text-align:center;line-height:{t.get("ctype_size", 60) + 1}px;white-space:nowrap{(";-webkit-text-stroke:" + str(t["ctype_stroke"]) + "px " + t.get("ctype_ink", ink)) if t.get("ctype_stroke") else ""}}}
     .deploy{{font-family:HoloTitle;font-size:70px;color:#000;display:flex;align-items:center;justify-content:center;padding-top:14px;box-sizing:border-box}}
@@ -4941,8 +4954,8 @@ def build_html(card: dict) -> str:
         }
         { const vp2 = parseFloat(getComputedStyle(val).paddingLeft) || 0;
           need = lab.offsetWidth + (val.offsetWidth - vp2) * 1.15 + vp2 + (parseFloat(getComputedStyle(val).marginRight) || 0); }
-        // the label at its printed width (the letters are the card's since rev 127), less if the box is tight
-        const k = Math.max(0.8, Math.min(1, (inner - (need - lab.offsetWidth)) / lab.offsetWidth));
+        // the label at its printed width (the letters are the card's since rev 127), less if the box is tight; a word with a measured place gives way below
+        const k = st.dataset.la ? 1 : Math.max(0.8, Math.min(1, (inner - (need - lab.offsetWidth)) / lab.offsetWidth));
         { lab.style.display = 'inline-block'; lab.style.transformOrigin = 'left center'; lab.style.transform = 'scaleX(' + k.toFixed(3) + ')'; lab.style.marginRight = (-(1 - k) * lab.offsetWidth) + 'px'; }
       }
       for (const st of document.querySelectorAll('.stat')) {   // a value still too wide for its box (3333): condense it, then shrink it
@@ -4978,9 +4991,9 @@ def build_html(card: dict) -> str:
         if (val && lab && !val.classList.contains('r')) va[0] += la[0] + (la[1] - 1) * lab.getBoundingClientRect().width;   // the third box: the number follows its word
         if (val) put(val, va, val.classList.contains('r') ? 'right' : 'left');
         if (!lab) continue;
-        if (val) {   // a long value: the word gives way, never closer than 14 px
+        if (val) {   // a long value: the word gives way, its advance never closer than 1 px: 5 px and more between the ink
           const vp = parseFloat(getComputedStyle(val).paddingLeft) || 0, vr = val.getBoundingClientRect(), lr = lab.getBoundingClientRect();
-          const room = vr.left + vp * sx(val) - (two ? 9 : 14) - (lr.left + la[0]); if (lr.width * la[1] > room) la[1] = Math.max(Math.min(1, la[1]) * 0.8, room / lr.width);
+          const room = vr.left + vp * sx(val) - (two ? 7 : 1) - (lr.left + la[0]); if (lr.width * la[1] > room) la[1] = Math.max(Math.min(1, la[1]) * 0.8, room / lr.width);
         }
         put(lab, la, 'left');
       }

@@ -2462,5 +2462,6 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Decipher's cards** (`DC_TEXT`, `DC_WIDER`): game text 2.3 % wider than the Players Committee's up to Cloud City, 1.0 % from Special Edition on; lore 2.7 %. Measures fitted again on the printed breaks: characters 945 px,
     Effects and Interrupts 983 (Premiere, A New Hope) and 1020; lore 996 and 1008.
   - **Words that Decipher never printed on a card** (errata of the 1998 Glossary) are set as the Players Committee set them (`pc_text`): Rebel Guard's stand on one line.
-  - **Stat labels** at their printed width, without the stroke and the stretching that made up for the other face.
+  - **Stat row** (`STAT_VAL`, `STAT_MOVE`, `stat_adj_attrs`; 71 cards against their originals): a word has its natural width on every frame, .925 of it on the Players Committee's Light
+    starships and vehicles; no stroke, no stretching. A number shares its word's base line: Decipher's 64.4 px x .964, the Players Committee's 69 px. Creatures of Decipher have places of their own.
   - **Type line**: Decipher 57.5 px with 9.3 px tracking (.7 on long lines); Players Committee 60.8 px, 9.5 and 10 px more between words; ships and creatures 55.3 px, 1.6 and 3.

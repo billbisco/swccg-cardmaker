@@ -24,7 +24,7 @@ class CharacterPlaces(unittest.TestCase):
     def test_pc_and_print_differ(self):
         pc, pr = render.build_html(card("226_24")), render.build_html(card("7_42"))   # Obi-Wan Kenobi, Jedi In Exile; Sergeant Hollis
         self.assertEqual(box(pc, "title")[0] - box(pr, "title")[0], 8)
-        self.assertIn('data-la="-8 1.064 -2 1"', pc); self.assertIn('data-la="1 1.075 -1 1"', pr)
+        self.assertIn('data-la="-8 1 -1.2 1.8"', pc); self.assertIn('data-la="1 1 0.3 2.3"', pr)
 
     def test_remasters_and_legacy_slips_keep_theirs(self):
         n = 0
