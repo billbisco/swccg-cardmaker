@@ -16,6 +16,7 @@
  "words: label": {"why": "six concept credits as their slip words them", "max": 20},
  "icon *: text": {"why": "STANDARD rev 128: the Immune marks stand 8 px higher"},
  "icon *: location_text": {"why": "STANDARD rev 128: the Immune marks stand 8 px higher"},
+ "stroke: location_text": {"why": "STANDARD rev 128: full stems of the italics", "max": 30},
  "stroke: text": {"why": "STANDARD rev 128: full stems of the italics"},
  "text *: text": {"why": "STANDARD rev 128: italics .15 px wider set", "max": 200},
  "line breaks: text": {"why": "STANDARD rev 128: italics .15 px wider set", "max": 60},
