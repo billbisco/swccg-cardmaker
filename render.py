@@ -696,34 +696,35 @@ def lore_line_width(line: str) -> float:
 
 # rev 120: the game text of the remasters as the slips set it: x, y (top of the first capitals) on the 745 px card and the size in master px,
 # middle values of 641 slips (Virtual Sets 1 to 12 and the shields; 13 to 15; 16 and 17). The PC set it at one size, whatever its length:
-# ours was 3 to 5 % narrower and began 3 px further right. Sizes measured again on 283 slips in rev 127, by the widths of their lines. Pitch 64, from Set 13 on 62.4. A slip that differs: card key "text_slip".
+# ours was 3 to 5 % narrower and began 3 px further right. Sizes, pitch and left edge measured again on 480 slips laid on our frame
+# (rev 128): a slip of Sets 1 to 12 holds a card 1.45 % larger than ours, so its 62.35 px are 61.5 here (Rebels of Sets 1 to 4: 62.6). Pitch 63.35, from Set 13 on 62.4. A slip that differs: card key "text_slip".
 SLIP_TEXT = {
-    "creature": ((136.5, 829.8, 62.3), None, (135, 835, 63.65)),
-    "ds-admirals-order": (None, (109, 738.3, 62.35), None),
-    "ds-character-alien": ((140, 797.9, 62.3), (137, 804.8, 62.4), (137, 803.8, 63.65)),
-    "ds-character-droid": ((140, 798, 62.3), (139, 805.8, 62.35), (137, 805.6, 63.65)),
-    "ds-character-imperial": ((140, 799, 62.3), (138, 805, 62.4), (138, 805, 63.65)),
-    "ds-device": ((121, 800.2, 62.3), (119, 805, 62.35), (119, 802.8, 63.65)),
-    "ds-effect": ((120, 801, 62.3), (118, 804.1, 62.35), (118, 804.3, 63.7)),
-    "ds-effect-tall": ((120, 801.2, 62.3), None, None),
-    "ds-interrupt": ((120, 800.2, 62.3), (118, 804.3, 62.4), (118, 804.2, 63.65)),
-    "ds-shield-fade": ((120, 801, 62.3), (118, 804.4, 62.35), (118, 805.8, 63.65)),
-    "ds-starship-starfighter": ((138, 832.5, 62.3), (138, 836.3, 62.35), (138, 835.2, 63.65)),
-    "ds-vehicle": ((138, 831.7, 62.3), (138, 835.7, 62.35), None),
-    "ds-weapon": ((121, 800.5, 62.3), (118, 804.4, 62.35), (118, 806, 63.65)),
-    "ls-admirals-order": (None, (123, 740.8, 62.35), None),
-    "ls-character-alien": ((143, 801, 62.3), (139, 804, 62.35), (139, 804.4, 63.65)),
-    "ls-character-alien-rebel": ((143, 801, 62.3), None, None),
-    "ls-character-droid": ((144, 801.8, 62.3), (138.2, 804.7, 62.35), (138, 803.9, 63.65)),
-    "ls-character-rebel": ((143, 800.4, 63.5), (138, 803.4, 62.3), (138, 804.2, 63.7)),
-    "ls-device": ((122, 798, 62.3), (117, 803.9, 62.35), None),
-    "ls-effect": ((119, 797.6, 62.3), (116, 801.2, 62.35), (116, 803.1, 63.65)),
-    "ls-interrupt": ((119, 797.4, 62.3), (117, 801.7, 62.35), (117, 802.3, 63.65)),
-    "ls-shield-dc-slip": (None, None, (118, 804.3, 63.65)),
-    "ls-shield-fade": ((122, 799, 62.3), (116, 805, 62.35), (118, 803.6, 63.65)),
-    "ls-starship-starfighter": ((146, 830.5, 62.3), (137.2, 831.3, 62.3), (137, 833.1, 63.65)),
-    "ls-vehicle": ((135.2, 830.9, 62.3), None, None),
-    "ls-weapon": ((122, 798.8, 62.3), (117, 804, 62.35), (117, 802, 63.65)),
+    "creature": ((135.5, 829.8, 61.5), None, (133.0, 835, 63.5)),
+    "ds-admirals-order": (None, (106.7, 738.3, 62.2), None),
+    "ds-character-alien": ((139, 797.9, 61.5), (134.7, 804.8, 62.2), (135.0, 803.8, 63.5)),
+    "ds-character-droid": ((139, 798, 61.5), (136.7, 805.8, 62.2), (135.0, 805.6, 63.5)),
+    "ds-character-imperial": ((139, 799, 61.5), (135.7, 805, 62.2), (136.0, 805, 63.5)),
+    "ds-device": ((120, 800.2, 61.5), (116.7, 805, 62.2), (117.0, 802.8, 63.5)),
+    "ds-effect": ((119, 801, 61.5), (115.7, 804.1, 62.2), (116.0, 804.3, 63.5)),
+    "ds-effect-tall": ((119, 801.2, 61.5), None, None),
+    "ds-interrupt": ((119, 800.2, 61.5), (115.7, 804.3, 62.2), (116.0, 804.2, 63.5)),
+    "ds-shield-fade": ((119, 801, 61.5), (115.7, 804.4, 62.2), (116.0, 805.8, 63.5)),
+    "ds-starship-starfighter": ((132.4, 832.5, 61.5), (132.4, 836.3, 62.2), (132.4, 835.2, 63.5)),
+    "ds-vehicle": ((137, 831.7, 61.5), (135.7, 835.7, 62.2), None),
+    "ds-weapon": ((120, 800.5, 61.5), (115.7, 804.4, 62.2), (116.0, 806, 63.5)),
+    "ls-admirals-order": (None, (120.7, 740.8, 62.2), None),
+    "ls-character-alien": ((142, 801, 62.0), (136.7, 804, 62.2), (137.0, 804.4, 63.5)),
+    "ls-character-alien-rebel": ((142, 801, 61.5), None, None),
+    "ls-character-droid": ((143, 801.8, 61.5), (135.9, 804.7, 62.2), (136.0, 803.9, 63.5)),
+    "ls-character-rebel": ((142, 800.4, 61.5), (135.7, 803.4, 62.2), (136.0, 804.2, 63.5)),
+    "ls-device": ((121, 798, 61.5), (114.7, 803.9, 62.2), None),
+    "ls-effect": ((118, 797.6, 61.5), (113.7, 801.2, 62.2), (114.0, 803.1, 63.5)),
+    "ls-interrupt": ((118, 797.4, 61.5), (114.7, 801.7, 62.2), (115.0, 802.3, 63.5)),
+    "ls-shield-dc-slip": (None, None, (116.0, 804.3, 63.5)),
+    "ls-shield-fade": ((121, 799, 61.5), (113.7, 805, 62.2), (116.0, 803.6, 63.5)),
+    "ls-starship-starfighter": ((145, 830.5, 61.5), (134.9, 831.3, 62.2), (135.0, 833.1, 63.5)),
+    "ls-vehicle": ((134.2, 830.9, 61.5), None, None),
+    "ls-weapon": ((121, 798.8, 61.5), (114.7, 804, 62.2), (115.0, 802, 63.5)),
 }
 
 
@@ -736,8 +737,9 @@ def slip_text(card: dict) -> tuple | None:
     p = card.get("text_slip") or SLIP_TEXT.get(card["template"], (None,) * 3)[era]
     if not p:
         return None
-    lh = p[3] if len(p) > 3 else 64 if era == 0 else 62.4
+    lh = p[3] if len(p) > 3 else 63.35 if era == 0 else 62.4
     x, y, fs = 2 * (p[0] + 35.5), 2 * (p[1] + 35.5) - int(card.get("text_grow") or 0), p[2]
+    if card["template"] == "ls-character-rebel" and isinstance(vs, int) and vs <= 4 and not card.get("text_slip"): fs = 62.6
     if card.get("first_printing") and "game_text" in TEMPLATES.get(card["template"], {}):   # rev 121: a first printing (2002 to 2005) filled a box of its own; in ours its lines go as large as they fit
         from PIL import ImageFont
         gx, gy, gw, gh = TEMPLATES[card["template"]]["game_text"]; f = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 1000)
@@ -3921,15 +3923,15 @@ def build_html(card: dict) -> str:
         lore_ = pc_hint_breaks(card["lore"], card.get("lore_lines"))   # rev 74: the printed card's own lore line breaks
         over0 = lore_line_width(lore_.split("\u2029")[0]) + ind - rgt + tx0
         slip_ = card.get("dc_top") or str(card.get("set_mark") or "").startswith("vb:")
-        tight0 = 44 if slip_ and card.get("lore_lines") and 0 < over0 < 60 else 0   # rev 124: this first line ends before the cut corner
+        tight0 = 44 if slip_ and card.get("lore_lines") and 0 < over0 < 80 else 0   # rev 124: this first line ends before the cut corner
         pcl_nw = ""
         if card.get("pc_lines"):   # rev 111
             lore_, pcl_nw = pc_line_hint(card["lore"], card["pc_lines"].get("lore"))
-        if "\u2029" in lore_ and cut and not pcl_nw and lore_line_width(lore_.split("\u2029")[0]) + ind > rgt - tx0 + (60 if slip_ else 0):   # rev 124: a remaster's line is closed up (Artoo (V), R2-D2 (V)) ...
+        if "\u2029" in lore_ and cut and not pcl_nw and lore_line_width(lore_.split("\u2029")[0]) + ind > rgt - tx0 + (80 if slip_ else 0):   # rev 124: a remaster's line is closed up (Artoo (V), R2-D2 (V)) ...
             lore_ = card["lore"]   # rev 101: a recorded first line that would run into the cut corner (Luke's Blaster Pistol (V)): wrap it ourselves
         if "\u2029" in lore_:
             rgt += 40; cut = 0
-        elif slip_ and len(card.get("lore_lines") or ()) == 1 and 0 < lore_line_width(lore_) + ind - rgt + tx0 < 60:
+        elif slip_ and len(card.get("lore_lines") or ()) == 1 and 0 < lore_line_width(lore_) + ind - rgt + tx0 < 80:
             rgt += 40; cut = 0   # ... and a single printed line stays one (Stop Motion (V))
         if dc_text(card, t) and not card.get("no_lore_box"):
             # rev 84: Decipher's lore setting (wider face, pitch 60.5, three lines keep their pitch)
@@ -4077,6 +4079,7 @@ def build_html(card: dict) -> str:
                 x_, y_, w_, h_ = f_["box"]; up_ = int(card.get("text_grow") or 0)
                 st_ = f"left:{x_}px;top:{y_ - up_}px;width:{w_}px;height:{h_ + up_}px"
                 if f_.get("size"): st_ += f";font-size:{f_['size']}px;line-height:{f_['lh']}px"
+                elif card["template"].startswith("objective") and str(card.get("set_mark") or "").startswith("vb:"): st_ += ";line-height:61.8px"   # rev 128: nine block slips
                 parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}{nw_}">{pc_gaps(game_text_html(gtx_), card, nw_)}</div>')
             else:
                 h_gt = pc_gaps(game_text_html(gtx_), card, nw_)

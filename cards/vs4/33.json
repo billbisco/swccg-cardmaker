@@ -1,5 +1,5 @@
 {
- "text_slip": [140.0, 795.0, 62.2, 64],
+ "text_slip": [140, 795, 61.7, 63.35],
  "lore_lines": ["Captain on the _Executor_. Monitored probe droid", "telemetry. His flawless record of arrests and suppressions has", "contributed to an impressive rise through the ranks."],
  "number": "33",
  "side": "Dark",
