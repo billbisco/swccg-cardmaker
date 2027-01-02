@@ -3919,7 +3919,7 @@ def build_html(card: dict) -> str:
         else:
             parts.append(f'<div class="destiny" style="position:absolute;{box("destiny")}"><span class="fitnum" data-avail="{t["destiny"][2] - 8}">{dv}</span></div>')
     sec(None)
-    for fx, fy, fw, fh, col in t.get("fill_boxes", []):
+    for fx, fy, fw, fh, col in [] if card.get("decipher_print") and "admirals-order" in card["template"] else t.get("fill_boxes", []):   # rev 128: on Decipher's own Admiral's Orders the picture goes on under the text box
         parts.append(f'<div style="position:absolute;left:{fx}px;top:{fy}px;width:{fw}px;height:{fh}px;background:{col}"></div>')
     sec('lore')
     # lore
