@@ -9,11 +9,12 @@ sources and script that rebuild it.
 | File | Face | Used for |
 |------|------|----------|
 | HolotableTitle/HolotableTitle-Regular.otf | Holotable Title (our own, SIL OFL 1.1) | card titles, deploy / forfeit numbers, caption bullet |
-| HolotableText/HolotableText-Light.ttf | Holotable Text Light (OFL, from Barlow Condensed) | lore |
-| HolotableText/HolotableText-Regular.ttf | Holotable Text Regular (OFL, from Barlow Condensed) | game text (the PC's Holotable size: 62 px / 65 line at 600 DPI), "medium" labels |
+| HolotableText/HolotableText-Light.ttf | Holotable Text Light (our own, OFL) | lore |
+| HolotableText/HolotableText-Regular.ttf | Holotable Text Regular (our own, OFL) | game text (the PC's size: 60.8 px / 64 line at 600 DPI), "medium" labels |
 | HolotableText/HolotableTextPC-Regular.ttf, -Bold.ttf | Holotable Text PC (OFL, from Holotable Text) | Virtual Legacy game text and lore (rev 74): the PC slips' Akzidenz-Grotesk BE Condensed advance widths and kerning |
-| HolotableText/HolotableText-Bold.ttf | Holotable Text Bold (OFL, from Barlow Condensed) | stat labels, type banners, © line (landscape bottom strips) |
-| HolotableNumbers/HolotableNumbers-Extended.otf | Holotable Numbers Extended (GUST Font License, from TeX Gyre Heros) | destiny, stat values, slip numbers, parsec numbers on systems |
+| HolotableText/HolotableText-Bold.ttf | Holotable Text Bold (our own, OFL) | stat labels, type banners, © line (landscape bottom strips) |
+| HolotableText/HolotableText-Stat.ttf | Holotable Text Stat (our own, OFL) | the digits in the stat boxes |
+| HolotableNumbers/HolotableNumbers-Extended.otf | Holotable Numbers Extended (GUST Font License, from TeX Gyre Heros) | destiny, signs beside the stat values, slip numbers, parsec numbers on systems |
 | LiberationSansNarrow-Bold.ttf | Liberation Sans Narrow Bold (metric twin of Arial Narrow Bold) | bottom-strip caption on portrait cards (the PC slips use Arial Narrow Bold) |
 | HolotableNumbers/HolotableNumbers-BoldItalic.otf | Holotable Numbers Bold Italic (GUST Font License, from TeX Gyre Heros) | bottom-strip card number (the PC's PDF sets it in Akzidenz-Grotesk BE Bold Italic) |
 | NotoSansJP/NotoSansJP-VF.ttf | Noto Sans JP variable (SIL OFL 1.1, Google / Adobe; google/fonts `ofl/notosansjp`) | Japanese printings (rev 77): titles and stat strip (800), lore and game text (500) — stands in for Takara's Morisawa-style gothics |
@@ -35,10 +36,11 @@ file or name with any commercial font, and is free software under the SIL Open F
 FONTLOG and the sources and script that rebuild it are in `assets/fonts/HolotableTitle/`. It matches the PC's
 title widths within 1 px (Fiorello CG: 2 px). Fiorello CG is no longer in the repository.
 
-**Holotable Text** (rev 64, swccg-guild/work#123) replaces Akzidenz-Grotesk BQ Light Condensed, BQ Condensed and BQ Bold
-Condensed (and Bardez's BE Medium Condensed). It is Barlow Condensed (SIL OFL 1.1, The Barlow Project Authors), narrowed
-and rescaled so CardMaker's sizes, baselines and line breaks carry over; licence, FONTLOG and the script that rebuilds it
-are in `assets/fonts/HolotableText/`. On 24 PC reference cards it breaks lines where Akzidenz-Grotesk did.
+**Holotable Text** (rev 127, swccg-guild/work#2022; first rev 64, #123) is drawn after the letters printed on the cards: averages of up to
+250 printings of each character from 1,133 scans of Decipher cards and 849 pictures of the Players Committee's, redrawn by us with clean
+curves and set to the printed widths. No file, outline or name of a commercial face is used. Until rev 126 it was Barlow Condensed (SIL
+OFL 1.1, The Barlow Project Authors), narrowed; characters that the cards never use still come from there and keep its licence. Method,
+numbers, licence and the script that rebuilds every face are in `assets/fonts/HolotableText/`.
 
 **Holotable Text PC** (rev 74) is Holotable Text Regular / Bold with each glyph's advance width set to the
 advance width of the face the PC set its 2009-2014 Virtual Legacy slips in (Akzidenz-Grotesk BE Condensed / Bold

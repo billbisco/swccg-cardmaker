@@ -3,8 +3,8 @@ Virtual Legacy slips in (2009-2014 release sheets and the 2014 Virtual Cards Mas
 Condensed for game text and lore, BE Bold Condensed for bold words). Only the width numbers are taken from the PDFs
 (pc_widths.json, 1/1000 em, read from the PDFs' font dictionaries); every outline is Holotable Text's own, scaled
 horizontally per glyph (factor clamped to 0.85-1.20, the rest goes into the side bearings) so words take the same
-room as on the PC's slips and lines break at the same words. Kerning: Barlow's is dropped and the PC's
-pairs are added (pc_widths.json kern_regular, median offsets of each letter pair in the PDFs). Cap height per em stays 0.706, the PC face's, so a PC size of N pt is N x 8.333 px on the 1632 px master.
+room as on the PC's slips and lines break at the same words. Kerning: the PC's
+pairs (pc_widths.json kern_regular, median offsets of each letter pair in the PDFs). Cap height per em stays 0.706, the PC face's, so a PC size of N pt is N x 8.333 px on the 1632 px master.
     python3 build_pc.py [outdir]
 """
 import sys, os, json
@@ -60,9 +60,13 @@ def derive(src, out, widths, family, style, kern=None):
     f['head'].created = f['head'].modified = 3845232000; f.recalcTimestamp = False
     f.save(out)
 
-if __name__ == '__main__':
-    here = os.path.dirname(os.path.abspath(__file__)); out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..')
+def main(out):
+    here = os.path.dirname(os.path.abspath(__file__))
     W = json.load(open(os.path.join(here, 'pc_widths.json'), encoding='utf-8'))
-    derive(os.path.join(here, '..', 'HolotableText-Regular.ttf'), os.path.join(out, 'HolotableTextPC-Regular.ttf'), W['regular'], 'Holotable Text PC', 'Regular', W.get('kern_regular'))
-    derive(os.path.join(here, '..', 'HolotableText-Bold.ttf'), os.path.join(out, 'HolotableTextPC-Bold.ttf'), W['bold'], 'Holotable Text PC', 'Bold')
+    derive(os.path.join(out, 'HolotableText-Regular.ttf'), os.path.join(out, 'HolotableTextPC-Regular.ttf'), W['regular'], 'Holotable Text PC', 'Regular', W.get('kern_regular'))
+    derive(os.path.join(out, 'HolotableText-Bold.ttf'), os.path.join(out, 'HolotableTextPC-Bold.ttf'), W['bold'], 'Holotable Text PC', 'Bold')
     print('built HolotableTextPC-Regular.ttf, HolotableTextPC-Bold.ttf')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))

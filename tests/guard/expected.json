@@ -1,7 +1,25 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
- "words: lore": {
-  "why": "STANDARD rev 126: Sonic Bombardment (V) has the printed lore",
-  "max": 5
- }
+ "letters from another font file: HolotableText*": {"why": "STANDARD rev 127: the letters are drawn after the cards"},
+ "typeface: *": {"why": "STANDARD rev 127: the stat numbers have a face of their own; the Brackets face is gone"},
+ "stroke: *": {"why": "STANDARD rev 127: printed stroke weights; no stroke on the stat row"},
+ "text *: stats": {"why": "STANDARD rev 127: words and numbers of the stat row as printed"},
+ "text *: banner": {"why": "STANDARD rev 127: type line sizes as printed"},
+ "text *: copyright": {"why": "STANDARD rev 127: widths of the new letters"},
+ "text *: title": {"why": "STANDARD rev 127: widths of the new letters (location names and lines set in the text face)"},
+ "text *: label": {"why": "STANDARD rev 127: widths of the new letters"},
+ "text *: art_credit": {"why": "STANDARD rev 127: widths of the new letters"},
+ "text *: location_text": {"why": "STANDARD rev 127: widths of the new letters"},
+ "text *: text": {"why": "STANDARD rev 127: 60.8 px; Decipher's widths and measures; remaster sizes"},
+ "text *: lore": {"why": "STANDARD rev 127: printed widths"},
+ "line *: text": {"why": "STANDARD rev 127: lines break where the printed letters break them"},
+ "line *: lore": {"why": "STANDARD rev 127: lines break where the printed letters break them"},
+ "line *: location_text": {"why": "STANDARD rev 127: lines break where the printed letters break them"},
+ "icon moved: text": {"why": "icons in a line follow its letters"},
+ "icon moved: location_text": {"why": "icons in a line follow its letters"},
+ "FAULT text: a line runs into set_mark": {"why": "looked at: 216_11/back, its last line ends 2 px further right, clear of the mark", "max": 3},
+ "indent: lore": {"why": "looked at: the recorded first line wraps (Through The Force Things You Will See); put right in the next Rev", "max": 20},
+ "text moved: credits": {"why": "widths of the new letters, 4 px"},
+ "icon *: stats": {"why": "the star in the stat row stands where the word and number stand"},
+ "icon moved: lore": {"why": "icons in a line follow its letters"}
 }

@@ -1109,7 +1109,7 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         pass
     if spec.get("foil"):
         card["foil"] = True
-    for k in ("labels", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "disc_left", "foot_disc", "first_printing", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks", "invert_text"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
+    for k in ("labels", "pc_text", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "disc_left", "foot_disc", "first_printing", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks", "invert_text"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
         if spec.get(k):
             card[k] = spec[k]
     if spec.get("maker_mark"):   # swccg-guild/work#1306: " · swccg.com 2026" (+ " · ES") at the end of the legal line

@@ -83,7 +83,7 @@ class TextFit(unittest.TestCase):
         for gid in ("211_26", "213_31b", "208_26", "204_32b", "225_34", "225_47", "215_2", "217_3", "204_47^ALT", "200_41^ALT"):
             with self.subTest(gid):
                 f = self.fit(gid)
-                self.assertEqual((f["size"], f["pitch"]), (62, 64))
+                self.assertEqual((f["size"], f["pitch"]), (60.8, 64))
                 steps = [b["mid"] - a["mid"] for a, b in zip(f["lines"], f["lines"][1:])]
                 self.assertLess(max(abs(d - 64) for d in steps), 5 if "ALT" not in gid else 12)   # an icon never pushes its line down
 
