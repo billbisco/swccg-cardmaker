@@ -311,7 +311,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
 - Rev 25 (Bill 2026-10-14): Dark locations (remaster and V-slip) are shown from the Dark Side's seat, as Decipher
   prints them: the card is turned 180° (Dark half, icons, copyright and set sphere at the bottom/left), the picture
   stays upright and the caption strip stays in the bottom margin; landscape slips turn the body +90° for Dark cards.
-- Rev 26 (VS14 run 2026-10-14): `ds-admirals-order` (same frame as Light; Decipher printed both sides alike); Episode I
+- Rev 26 (VS14 run 2026-10-14): `ds-admirals-order` (the Light frame until rev 130; Decipher's Dark ones have a header of their own); Episode I
   icon under the expansion ring (`ring_icons: ["episode1"]`, Bardez site layers, as the Coruscant/Theed/Tatooine/
   Reflections III printed cards carry it; set on earlier cards too); bottom credits left + right (`credit_bottom` as a
   list); long banners tighten then condense (HEAVILY-MODIFIED LIGHT FREIGHTER); GIF transparency (PC remakes mark
@@ -2483,3 +2483,7 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - Discs: the expansion sphere only on the nine cards that print it, the Episode disc on 22, a square Clone Army or Separatist icon on four, all in fixed places; the set mark 24 to 35 px higher.
   - The margins stay the picture's own; only what is set anew is covered, with the picture beside it, mirrored (before: strips from elsewhere, with pieces of the line in them).
   - Decipher's systems: its own half of the line 290 px wide, as the bar (ours 320).
+- Rev 130 (2027-01-02, swccg-guild/work#2049): **Dark Admiral's Orders, lightsabers of the systems.**
+  - Decipher's eight Dark Admiral's Orders have a header of their own: blue-grey, plain, with pointed sockets (`make_admirals_frame.py`, from Bardez's template; fitted on all eight scans). Until now they had the Light one. The destiny
+    number stands in the middle of its socket (12 px to the left), on both sides.
+  - The Players Committee's systems have the coloured lightsabers of its sites (`pc_systems.sabers`; the same pieces, 99 %, match .985 on ten pictures), and a black window where a side has no Force icon.

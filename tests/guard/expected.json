@@ -1,47 +1,15 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
- "*: label": {
-  "why": "STANDARD rev 129: margins of systems",
-  "max": 60
+ "text moved: destiny": {
+  "why": "STANDARD rev 130: Dark Admiral's Orders, lightsabers of the systems",
+  "max": 40
  },
- "*: copyright": {
-  "why": "STANDARD rev 129: margins of systems",
-  "max": 180
- },
- "icon *expansion*": {
-  "why": "STANDARD rev 129: margins of systems",
+ "icon *frame*": {
+  "why": "STANDARD rev 130: Dark Admiral's Orders, lightsabers of the systems",
   "max": 80
- },
- "icon *ring_icons*": {
-  "why": "STANDARD rev 129: margins of systems",
-  "max": 80
- },
- "icon *set_mark*": {
-  "why": "STANDARD rev 129: margins of systems",
-  "max": 60
- },
- "icon *: label": {
-  "why": "STANDARD rev 129: margins of systems",
-  "max": 30
  },
  "icon *": {
-  "why": "STANDARD rev 129: margins of systems",
+  "why": "STANDARD rev 130: Dark Admiral's Orders, lightsabers of the systems",
   "max": 80
- },
- "*: expansion": {
-  "why": "STANDARD rev 129: margins of systems",
-  "max": 60
- },
- "*: set_mark": {
-  "why": "STANDARD rev 129: margins of systems",
-  "max": 60
- },
- "*: art_credit": {
-  "why": "STANDARD rev 129: margins of systems",
-  "max": 30
- },
- "letters from another font file*": {
-  "why": "STANDARD rev 129: margins of systems",
-  "max": 60
  }
 }

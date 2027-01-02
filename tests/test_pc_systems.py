@@ -37,6 +37,16 @@ class PcSystems(unittest.TestCase):
         self.assertIn("ep1.png", pc_systems.discs(card("210_39"), uri)); self.assertIn("set-se-pc", pc_systems.discs(card("223_8"), uri))
         self.assertIn("separatist", pc_systems.discs(card("227_9"), uri))
 
+    def test_coloured_lightsabers(self):
+        from PIL import Image
+        im = Image.new("RGBA", (1632, 2220), (0, 0, 0, 0)); pc_systems.sabers(card("203_31"), im)   # Dark 2, Light none
+        r, g, b, a = im.crop((1130, 380, 1390, 460)).resize((1, 1)).getpixel((0, 0)); self.assertGreater(r, g + 30)
+        self.assertEqual(im.crop((250, 1752, 500, 1830)).getextrema()[:3], ((0, 0),) * 3)
+
+    def test_dark_admirals_orders_have_their_own_header(self):
+        self.assertNotEqual(render.TEMPLATES["ds-admirals-order"]["frame"], render.TEMPLATES["ls-admirals-order"]["frame"])
+        self.assertEqual(render.TEMPLATES["ls-mission"]["destiny"], (1330, 204, 111, 110))
+
 
 if __name__ == "__main__":
     unittest.main()

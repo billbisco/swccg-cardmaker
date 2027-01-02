@@ -8,6 +8,7 @@ ASSETS = Path(__file__).resolve().parent / "assets"
 SPHERE, EPISODE, BOX = (185, 228), (185, 325), (1445, 1801)   # centres; the square icon (Clone Army, Separatist) stands there on the finished card, Light or Dark
 LEFT, RIGHT, MIDDLE = (201, 1895), (1427, 1892), (1427, 1103)   # the halves of the line; the one-piece line (only where the picture is not the PC's own)
 MARK = {False: (0, -35), True: (-6, -24)}   # the set mark from the template's slot, Light / Dark
+SABER, SABER_K = {"light": (236, 1743), "dark": (1118, 367)}, .99   # the lightsaber windows of the sites (pc_sites), fitted on ten pictures
 FOOT_DY = -1504   # Death Star (V) 216_7 prints no Light half: line and name stand at its foot, upright
 SQUARES = {"clone-army": "icons/pc-gameaid-named/clone-army.png", "separatist": "icons/pc-gameaid-named/separatist.png"}
 
@@ -77,3 +78,14 @@ def margins(card: dict, crop, before, bar1: int, bar2: int) -> None:
         y, n, up = low, 200, True
         while y < 1931:   # there and back again over the same 200 rows: no seam, and short of the credit half-way up
             crop.paste((lambda q: q.transpose(1) if up else q)(m.crop((0, low - n, x1 - x0, low))).crop((0, 0, x1 - x0, min(n, 1931 - y))), (x0, y)); y += n; up = not up
+
+
+def sabers(card: dict, canvas) -> None:
+    """The Force icons: coloured lightsabers in the black windows of the bars, under the frame (the same pieces as on the PC's sites)."""
+    from PIL import Image
+    for half, at in SABER.items():
+        if card.get(f"{half}_half_absent"): continue
+        n = min(int(card.get(f"{half}_force_count") or 1), 3) if card.get(f"{half}_force", half == "light") else 0
+        f = ASSETS / f"loc/pc-saber-{half}-{n}.png"
+        p = Image.open(f).convert("RGBA") if n and f.exists() else Image.new("RGBA", (278, 102), (0, 0, 0, 255))
+        canvas.alpha_composite(p.resize((round(278 * SABER_K), round(102 * SABER_K)), Image.Resampling.LANCZOS), at)

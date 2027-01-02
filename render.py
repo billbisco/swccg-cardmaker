@@ -275,7 +275,7 @@ TEMPLATES = {
     },
     "ls-admirals-order": {   # Bardez "LS - Admiral's Order.xcf" Template layer: title bar + black text box over full-bleed art
         "frame": ("frames/ls-admirals-order.png", 0, 0),
-        "art": (146, 146, 1344, 1929), "title": (400, 206, 900, 100), "destiny": (1330, 204, 111, 110),
+        "art": (146, 146, 1344, 1929), "title": (400, 206, 900, 100), "destiny": (1318, 204, 111, 110),
         "game_text": (292, 1528, 1064, 420), "gt_ink": "#fff", "fill_boxes": [(146, 2024, 1344, 56, "#000")],
         "set_icon_abs": (1430, 1972), "set_icon_size": 60, "expansion_ring": (1379, 400), "expansion_size": 70,
         "dark_text": True, "no_type": True, "no_copyright": True,
@@ -510,7 +510,7 @@ for _sd, _D in (("ls", 324), ("ds", 336)):
         art=(146, 146, 1344, _P + 40 - 146), card_type=(_e["card_type"][0], _e["card_type"][1] - _D) + _e["card_type"][2:],
         game_text=(_e["game_text"][0], _e["game_text"][1] - _D, _e["game_text"][2], _e["game_text"][3] + _D),
         set_icon_abs=_e["set_icon_abs"], no_type=False)
-    TEMPLATES[f"{_sd}-mission"].pop("gt_ink", None)
+    TEMPLATES[f"{_sd}-mission"].pop("gt_ink", None); TEMPLATES[f"{_sd}-mission"]["destiny"] = (1330, 204, 111, 110)
     # rev 73 (tools/legacy/refit_mission_frames.py): banner and text box where the PC prints them (banner Light
     # 1124-1218 / Dark 1084-1190, text box from 1240 / 1252); the banner's right end holds the Setup / faction icon
     # (In The Hands Of The ISB, Kessel Run (V), Hunt Down The Dark Acolyte), measured by template match on the PC gifs
@@ -533,7 +533,7 @@ TEMPLATES["epic-event"]["banner_icon_size"] = 94
 TEMPLATES["game-aid-chart"] = {"chart": True, "frame": ("frames/game-aid.png", 0, 0), "art": (144, 144, 1343, 1931),
     "title": (300, 230, 1030, 190), "game_text": (250, 480, 1200, 1430), "set_icon_abs": (1340, 1950), "set_icon_size": 70,
     "dark_text": False, "no_type": True, "no_copyright": True}
-TEMPLATES["ds-admirals-order"] = dict(TEMPLATES["ls-admirals-order"])   # Decipher printed both sides' Admiral's Orders in one frame
+TEMPLATES["ds-admirals-order"] = dict(TEMPLATES["ls-admirals-order"], frame=("frames/ds-admirals-order.png", 0, 0))   # rev 130: blue-grey, pointed sockets (make_admirals_frame.py)
 # Decipher's own Defensive Shield frames (all-cyan Light / its Dark twin, shield icon) for the card maker's printed cards
 TEMPLATES["ls-shield-dc"] = dict(TEMPLATES["ls-shield"], frame=("frames/ls-shield.png", 148, 142))
 TEMPLATES["ds-shield-dc"] = dict(TEMPLATES["ds-shield"], frame=("frames/ds-shield.png", 144, 146))
@@ -2120,28 +2120,31 @@ def loc_frame(card: dict, t: dict) -> Path:
 def sys_frame(card: dict, t: dict) -> Path:
     """Portrait system: force glows under the bar assembly's force holes, planet icon(s), parsec boxes."""
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    if card.get("light_force", True):
-        g = Image.open(LOC / "sysforce-light.png").convert("RGBA")
-        n = int(card.get("light_force_count") or 1)
-        canvas.alpha_composite(g, t["ls_force"])
-        if n > 1:   # two Light Force icons = a second saber beside the first (Alderaan (Blown Away) (V))
-            import numpy as np
-            ga = np.array(g).astype(float); lum = ga[:, :, :3].max(axis=2)
-            ga[:, :, 3] = np.clip(lum * 1.4, 0, 255) * (ga[:, :, 3] > 250); ga[:48] = 0
-            sab = Image.fromarray(ga.astype(np.uint8), "RGBA")
-            for k in range(1, n):
-                canvas.alpha_composite(sab, (t["ls_force"][0] + 82 * k, t["ls_force"][1]))
-    if card.get("dark_force", False):
-        g = Image.open(LOC / "sysforce-dark.png").convert("RGBA")
-        canvas.alpha_composite(g, t["ds_force"])
-        n = int(card.get("dark_force_count") or 1)
-        if n > 1:   # two Dark Force icons (Dagobah): the Light rule mirrored — second saber left of the first
-            import numpy as np
-            ga = np.array(g).astype(float); lum = ga[:, :, :3].max(axis=2)
-            ga[:, :, 3] = np.clip(lum * 1.4, 0, 255) * (ga[:, :, 3] > 250); ga[-48:] = 0
-            sab = Image.fromarray(ga.astype(np.uint8), "RGBA")
-            for k in range(1, n):
-                canvas.alpha_composite(sab, (t["ds_force"][0] - 82 * k, t["ds_force"][1]))
+    if pc_systems.on(card):
+        pc_systems.sabers(card, canvas)
+    else:
+        if card.get("light_force", True):
+            g = Image.open(LOC / "sysforce-light.png").convert("RGBA")
+            n = int(card.get("light_force_count") or 1)
+            canvas.alpha_composite(g, t["ls_force"])
+            if n > 1:   # two Light Force icons = a second saber beside the first (Alderaan (Blown Away) (V))
+                import numpy as np
+                ga = np.array(g).astype(float); lum = ga[:, :, :3].max(axis=2)
+                ga[:, :, 3] = np.clip(lum * 1.4, 0, 255) * (ga[:, :, 3] > 250); ga[:48] = 0
+                sab = Image.fromarray(ga.astype(np.uint8), "RGBA")
+                for k in range(1, n):
+                    canvas.alpha_composite(sab, (t["ls_force"][0] + 82 * k, t["ls_force"][1]))
+        if card.get("dark_force", False):
+            g = Image.open(LOC / "sysforce-dark.png").convert("RGBA")
+            canvas.alpha_composite(g, t["ds_force"])
+            n = int(card.get("dark_force_count") or 1)
+            if n > 1:   # two Dark Force icons (Dagobah): the Light rule mirrored — second saber left of the first
+                import numpy as np
+                ga = np.array(g).astype(float); lum = ga[:, :, :3].max(axis=2)
+                ga[:, :, 3] = np.clip(lum * 1.4, 0, 255) * (ga[:, :, 3] > 250); ga[-48:] = 0
+                sab = Image.fromarray(ga.astype(np.uint8), "RGBA")
+                for k in range(1, n):
+                    canvas.alpha_composite(sab, (t["ds_force"][0] - 82 * k, t["ds_force"][1]))
     fx, fy = t["frame_off"]
     sframe = Image.open(ASSETS / t["frame_png"]).convert("RGBA")
     if card.get("lang") == "ja":   # rev 83: Takara's taller system text boxes (bars moved toward the art)
