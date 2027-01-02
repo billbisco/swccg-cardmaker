@@ -3,7 +3,7 @@
 A sample of every template in every era against the stored layout (tests/guard/baseline.json.gz). When this fails: either the change
 broke something, or it is meant - then list the kind with its reason in tests/guard/expected.json, run tools/guard/run.py over all
 cards, look at its sheets, and store the new layout with `python3 tools/guard/baseline.py --accept`."""
-import copy, sys, unittest
+import copy, re, sys, unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -18,6 +18,10 @@ class LayoutGuard(unittest.TestCase):
         except ImportError:
             self.skipTest("needs playwright")
         old = baseline.stored(); now = baseline.measure(sorted(old))
+        # a mixed or toned frame is named by the bytes of the frame it is made from, and those differ between two versions of Pillow with the same
+        # picture; that the paint itself changed is seen by the guard over all cards, which draws before and after on one machine
+        for c in [*old.values(), *now.values()]:
+            for m in c.get("img", []): m[0] = re.sub(r"_frame_(mix|tone)-\w+", r"_frame_\1", m[0])
         table, bad, _ = compare.table(old, now, {"nothing to see*": {"why": "below what the eye sees"}})
         self.assertFalse(bad, "\nthe layout of these cards changed:\n" + table)
 

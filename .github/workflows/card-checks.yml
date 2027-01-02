@@ -1,0 +1,87 @@
+# The checks before a Rev goes out, on GitHub's machines: every test file, and the layout guard over every card before and after.
+# Runs for each pull request; by hand: Actions > Card checks > Run workflow (branch, and the revision to compare with).
+# Everything runs in /cards: GitHub's own folder is /__w/..., and two underscores in a path are italics to render.py's texts.
+# The result is on the run's summary page; the table, the kinds and the sample sheets are in its artifact "guard".
+name: Card checks
+on:
+  pull_request:
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+    inputs:
+      base: {description: "Compare with", default: "main"}
+permissions: {contents: read}
+concurrency: {group: "checks-${{ github.ref }}", cancel-in-progress: true}
+env: {BASE: "${{ inputs.base || github.base_ref || 'main' }}", PYTHONUNBUFFERED: "1"}
+defaults: {run: {shell: bash}}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {tests: "${{ steps.t.outputs.tests }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: t
+        run: echo "tests=$(ls tests/test_*.py | xargs -n1 basename | jq -Rsc 'split("\n") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+  test:
+    needs: list
+    runs-on: ubuntu-latest
+    container: {image: "mcr.microsoft.com/playwright/python:v1.56.0-noble", options: "--ipc=host"}
+    timeout-minutes: 60
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {file: "${{ fromJSON(needs.list.outputs.tests) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/guard/ci-setup.sh . && cp -a . /cards
+      - {run: "python3 tests/${{ matrix.file }}", working-directory: /cards}
+  pages:
+    runs-on: ubuntu-latest
+    container: {image: "mcr.microsoft.com/playwright/python:v1.56.0-noble", options: "--ipc=host"}
+    timeout-minutes: 90
+    strategy: {matrix: {side: [before, after]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tool}
+      - uses: actions/checkout@v4
+        with: {path: repo, ref: "${{ matrix.side == 'before' && env.BASE || '' }}"}
+      - run: bash tool/tools/guard/ci-setup.sh repo && cp -a repo /cards
+      - run: python3 tool/tools/guard/layout.py html /cards html_${{ matrix.side }}.json
+      - uses: actions/upload-artifact@v4
+        with: {name: "html-${{ matrix.side }}", path: "html_*.json"}
+  measure:
+    needs: pages
+    runs-on: ubuntu-latest
+    container: {image: "mcr.microsoft.com/playwright/python:v1.56.0-noble", options: "--ipc=host"}
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: after}
+      - uses: actions/checkout@v4
+        with: {path: before, ref: "${{ env.BASE }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "html-*", merge-multiple: true}
+      - run: bash after/tools/guard/ci-setup.sh after && mkdir /cards && cp -a before after /cards
+      - run: python3 after/tools/guard/shards.py keys html_before.json html_after.json keys.json ${{ matrix.part }} 10
+      - run: |
+          python3 after/tools/guard/layout.py measure /cards/before "a_${{ matrix.part }}.json" keys.json & A=$!
+          python3 after/tools/guard/layout.py measure /cards/after "b_${{ matrix.part }}.json" keys.json & B=$!
+          wait $A && wait $B
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.part }}", path: "[ab]_*.json"}
+  guard:
+    needs: measure
+    runs-on: ubuntu-latest
+    container: {image: "mcr.microsoft.com/playwright/python:v1.56.0-noble", options: "--ipc=host"}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: after}
+      - uses: actions/checkout@v4
+        with: {path: before, ref: "${{ env.BASE }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-*", merge-multiple: true, path: parts}
+      - run: bash after/tools/guard/ci-setup.sh after && mkdir /cards && cp -a before after /cards
+      - run: python3 after/tools/guard/shards.py join /cards/before /cards/after parts guard
+      - if: always()
+        run: if [ -f guard/table.md ]; then head -c 900000 guard/table.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: guard, path: guard}
