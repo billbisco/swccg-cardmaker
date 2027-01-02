@@ -75,6 +75,7 @@ function readForm() {
   { const p = fd.get("mix_paint"), w = fd.get("mix_shape"); const u = fd.get("mix_under") || ""; if (p) s.paint_mix = (p + ":" + (w || "") + ":" + u).replace(/:+$/, ""); else if (p !== null) delete s.paint_mix; }
   if (fd.get("shield_paint")) s.shield_paint = fd.get("shield_paint"); else delete s.shield_paint;
   if (fd.get("frame_wear")) s.frame_wear = fd.get("frame_wear"); else delete s.frame_wear;   // rev 117
+  if (fd.get("slip_frame")) s.slip_frame = fd.get("slip_frame"); else delete s.slip_frame;   // rev 122
   if (fd.get("frame_tone")) s.frame_tone = fd.get("frame_tone"); else delete s.frame_tone;   // rev 118
   if (fd.get("caption_color")) s.caption_color = fd.get("caption_color"); else delete s.caption_color;
   delete s.mix_paint; delete s.mix_shape; delete s.mix_under;
@@ -276,6 +277,9 @@ function mixUI(s) {   // rev 116: paints and shapes of the card's side; kept whe
     for (const o of el.options) o.hidden = !!o.value && o.value !== k;
     $(".toneonly").hidden = !k; el.value = s.frame_tone === k ? k : ""; }
   form.elements.caption_color.value = s.caption_color || "";
+  { const el = form.elements.slip_frame, k = side !== "Light" ? "" : /Mission/.test(s.slip_type || "") ? "mission" : /Character|Effect|Interrupt|Weapon|Device|Star|Vehicle|Capital|Shield/.test(s.slip_type || "") ? "first" : "";   // rev 122
+    for (const o of el.options) o.hidden = !!o.value && o.value !== k;
+    $(".firstonly").hidden = !k; el.value = s.slip_frame === k ? k : ""; }
   form.elements.shield_paint.value = s.shield_paint || "";
 }
 

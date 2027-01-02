@@ -3,9 +3,11 @@
 !render.py
 !build_vs.py
 !early_slip.py
+!first_slips.py
 !lang_ja.py
 !paint_mix.py
 !pc_sites.py
+!slip_layout.py
 !assets
 !gempdata
 !cards

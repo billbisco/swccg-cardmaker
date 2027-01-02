@@ -1,0 +1,263 @@
+{
+ "_about": "Virtual Block slips whose icon column, set mark or panel stands elsewhere than our template has it (slip_layout.py, STANDARD rev 122). Key: the card's legacy id. column: [icon, x, y, size], mark: [x, y, size], middle and width on the 745 x 1039 card.",
+ "1003_L6437": {
+  "title": "Jabba's Space Cruiser (V)",
+  "slip": "VB3-55E-Jabbas_Space_Cruiser.png",
+  "slip_column": [
+   [
+    "independent",
+    668.7,
+    824.9,
+    48
+   ],
+   [
+    "pilot",
+    668.7,
+    878.7,
+    48
+   ],
+   [
+    "nav",
+    668.5,
+    931,
+    48
+   ]
+  ],
+  "slip_mark": [
+   668.7,
+   983.5,
+   45
+  ]
+ },
+ "1005_L5329": {
+  "title": "Alderaan Consular Ship",
+  "slip": "VB5-80-Alderaan_Consular_Ship.png",
+  "slip_column": [
+   [
+    "republic",
+    673.5,
+    829.4,
+    48
+   ],
+   [
+    "pilot",
+    672.8,
+    879.4,
+    48
+   ],
+   [
+    "nav",
+    672.8,
+    927.8,
+    48
+   ]
+  ],
+  "slip_mark": [
+   668.3,
+   981,
+   45
+  ]
+ },
+ "1005_L5397": {
+  "title": "Bravo Fighter (V)",
+  "slip": "VB5-81-Bravo_Fighter.png",
+  "slip_column": [
+   [
+    "republic",
+    674.5,
+    818.3,
+    48
+   ],
+   [
+    "pilot",
+    674,
+    866.8,
+    48
+   ],
+   [
+    "nav",
+    674,
+    920.5,
+    48
+   ]
+  ],
+  "slip_mark": [
+   668.7,
+   969.5,
+   45
+  ]
+ },
+ "1005_L5763": {
+  "title": "Obi-Wan In Radiant VII",
+  "slip": "VB5-83-Obi_Wan_In_Radiant_VII.png",
+  "slip_column": [
+   [
+    "republic",
+    673.7,
+    820,
+    48
+   ],
+   [
+    "pilot",
+    672.7,
+    870.6,
+    48
+   ],
+   [
+    "nav",
+    673,
+    919,
+    48
+   ]
+  ],
+  "slip_mark": [
+   668.3,
+   969.5,
+   45
+  ]
+ },
+ "1003_L5701": {
+  "title": "Luke Skywalker, Rebel Scout (V)",
+  "slip": "VB3-76-Luke_Skywalker_Rebel_Scout.png",
+  "slip_column": [
+   [
+    "pilot",
+    667.8,
+    818.8,
+    48
+   ],
+   [
+    "warrior",
+    668,
+    871,
+    48
+   ],
+   [
+    "ds2",
+    671.5,
+    921,
+    37.5
+   ]
+  ],
+  "slip_mark": [
+   672,
+   970.5,
+   45
+  ]
+ },
+ "1000d_L6065": {
+  "title": "A Useless Gesture (V)",
+  "slip": "VB6-19-A_Useless_Gesture.png",
+  "slip_column": [
+   [
+    "grabber",
+    680,
+    808,
+    34
+   ]
+  ],
+  "banner_icon": null
+ },
+ "1006_L6012": {
+  "title": "Wedge In Red Squadron 1",
+  "slip": "VB6-112-Wedge_In_Red_Squadron_1.png",
+  "slip_column": [
+   [
+    "pilot",
+    671,
+    847,
+    48
+   ],
+   [
+    "nav",
+    671,
+    902,
+    48
+   ]
+  ],
+  "slip_mark": [
+   669.8,
+   960,
+   45
+  ]
+ },
+ "1005_L5643": {
+  "title": "Kashyyyk (V)",
+  "slip": "VB5-75E-Kashyyyk.png",
+  "slip_marks": "system",
+  "slip_mark": [
+   698,
+   967,
+   45
+  ],
+  "lines": [
+   [
+    "Once per turn, if Kashyyyk was your starting location,",
+    "may ▼ a Kashyyyk site."
+   ]
+  ],
+  "slip_column": [
+   [
+    "episode1",
+    697,
+    925,
+    32
+   ]
+  ],
+  "ring_icons": []
+ },
+ "1007_L5872": {
+  "title": "Roche (V)",
+  "slip": "VB7-07-Roche.png",
+  "slip_marks": "system",
+  "slip_mark": [
+   701,
+   966,
+   45
+  ],
+  "lines": [
+   [
+    "Unless opponent controls this system, Commence Primary",
+    "Ignition may not target Roche."
+   ]
+  ]
+ },
+ "1008_L5405": {
+  "title": "Captain Verrack (V)",
+  "slip": "VB8-p3-71-Captain_Verrack.png",
+  "plain_spheres": true
+ },
+ "1007_L5825": {
+  "title": "Rebel Aces",
+  "slip": "VB7-02-Rebel_Aces-full-slip.png",
+  "slip_frame": "mission"
+ },
+ "1007_L5867": {
+  "title": "Restore Freedom To The Galaxy",
+  "slip": "VB7-p8-48-Taking_Them_With_Us.png",
+  "slip_frame": "mission"
+ },
+ "1008_L6655": {
+  "title": "Spaceport Docking Bay (V)",
+  "slip": "VB8-p3-97-Spaceport_Docking_Bay.png",
+  "slip_mark": [
+   58.7,
+   592,
+   45
+  ],
+  "lines": [
+   [
+    "Your docking bay transit from here requires 2 Force. Your starfighters deploy -1",
+    "(or -2 if freighter) here. Immune to {set:reflections3} Ounee Ta."
+   ],
+   [
+    "May not be deployed to Bespin, Dagobah, Endor, Hoth or Yavin 4.",
+    "Your docking bay transit from here requires 3 Force."
+   ],
+   [
+    "May not deploy to Bespin, Dagobah, Endor, Hoth or Yavin 4.",
+    "Your docking bay transit from here requires 3 Force."
+   ]
+  ]
+ }
+}

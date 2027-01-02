@@ -67,6 +67,11 @@ frame runs into the paint of the card underneath (Elegant Lightsaber lies on a r
 - **Tone of the frame:** the Dark characters of Virtual Sets 1 to 12 are purple-grey on their slips. Editor: *Tone of the frame* (Dark characters);
   API: `"frame_tone": "purple-grey"`. An Epic Event printed over a Jedi Test is olive, purple below: `"frame_tone": "purple-foot"` (Light Epic Events).
 - **Yellow margin line** of the first slips of Virtual Set 11: *Strip colour*, or `"caption_color": "#f5d04a"`.
+- **First slips, 2002 to 2005:** the Light slips of Virtual Sets 5 to 11 have a deep red, dark green, blue or grey-green scratched frame. Editor: *Frame of the slip*; API:
+  `"slip_frame": "first"`. The first printings themselves open by their GEMP id: `GET /api/card/1105_6o` (o = original, o1 = corrected once). `"number_set": "5"` prints the
+  set in a disc before the number, `{pdisc:3}` in the text is the round yellow P of those slips.
+- **Mission panel of Virtual Block 7:** *Frame of the slip* on a Light Mission; API: `"slip_frame": "mission"`.
+- **Dark shields of April 2013:** *Shield frame*, "Virtual fade of 2013"; API: `"shield_style": "fade-2013"`. The twelve shields open as `1200_19` to `1200_30`.
 - To find the variation of a slip: which paint stands at the right edge beside the picture, and how far does it reach? `paint_mix.py` names a slip for
   every shape. Add a card's choice to `gempdata/paint_mix.json` (Virtual Blocks) or `cards/vsN/NN.json` (Original Virtual Sets).
 

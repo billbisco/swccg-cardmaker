@@ -9,7 +9,9 @@ import pc_sites
 import base64, json, os, re, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
+import first_slips
 import paint_mix
+import slip_layout
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
@@ -1099,6 +1101,8 @@ def game_text_html(text: str) -> str:
             out.append(f'<span style="font-size:.62em;line-height:0;vertical-align:.4em">{esc(arg or "")}</span>')
         elif name in ("u", "ub"):   # rev 77: an underlined run as Takara printed some terms ({u:密閉型}, Blizzard Walker (Japanese));
             out.append(f'<u>{esc(arg or "")}</u>' if name == "u" else f'<b><u>{esc(arg or "")}</u></b>')   # rev 82 {ub:…} bold too (Attack Run)
+        elif name == "pdisc":   # rev 122: the round yellow P of the slips of 2002 to 2005
+            out.append(first_slips.pilot_disc() + f" {esc(arg or '')}")
         elif name == "pilot":   # Dark Side cards print the DS (TIE pilot) icon, Light Side the Rebel one (Bill 2026-10-12)
             out.append(icon_img("pilotpower-dark" if card_ctx.get("side") == "Dark" else "pilotpower") + f" {esc(arg or '')}")
         elif name in ("alter", "control", "sense"):
@@ -1143,7 +1147,10 @@ def game_text_html(text: str) -> str:
             sf = ASSETS / f"icons/set-{arg}-decipher.png"   # Decipher's own sphere (Bill 2026-10-14)
             if not sf.exists():
                 sf = ASSETS / f"icons/set-{arg}-grainy.png"
-            out.append(f'<img class="gt-icon gtsphere" src="{data_uri(sf)}" style="{DC_SPHERE_CSS if card_ctx.get("_dc_text") else "height:56px;border-radius:50%;box-shadow:0 0 0 3px #000"}">')
+            if card_ctx.get("plain_spheres") and (ASSETS / f"icons/set-{arg}-slip.png").exists():   # rev 122: without the black ring (Captain Verrack (V))
+                out.append(f'<img class="gt-icon gtsphere" src="{data_uri(ASSETS / f"icons/set-{arg}-slip.png")}" style="height:60px;border-radius:50%">')
+            else:
+                out.append(f'<img class="gt-icon gtsphere" src="{data_uri(sf)}" style="{DC_SPHERE_CSS if card_ctx.get("_dc_text") else "height:56px;border-radius:50%;box-shadow:0 0 0 3px #000"}">')
         elif name == "icon" and arg in ICON_FILES:   # {icon:pilot}, {icon:warrior} …
             # rev 84 (inline icons): a Light card prints the Light pilot icon inline (Ellorrs Madak), as in its column
             out.append(icon_img("pilot-light" if arg == "pilot" and card_ctx.get("side") == "Light" else arg))
@@ -3366,13 +3373,14 @@ def worn_as(template: str, other: str, t: dict) -> Path:
     fr, fx, fy = t["frame"]; other, _, part = other.partition(":"); o = TEMPLATES.get(f"{template[:2]}-{other}")   # "interrupt:foot": below the picture only (a half slip)
     if not o:
         return ASSETS / fr
-    dst = OUT / f"_frame_wear-{template}-{other}{part}.png"
+    dst = OUT / f"_frame_wear-{template}-{other}{part}{'2' if part == 'foot' and 'droid' in template and 'character' in other else ''}.png"
     if not dst.exists():
         import numpy as np
         a, b = (Image.new("RGBA", (1632, 2220)) for _ in "ab")
         own = Image.open(ASSETS / fr).convert("RGBA"); a.alpha_composite(own, (fx, fy)); f2, x2, y2 = o["frame"]; b.alpha_composite(Image.open(ASSETS / f2).convert("RGBA"), (x2, y2))
         m = Image.new("L", (1632, 2220), 0); d = ImageDraw.Draw(m); d.ellipse((150, 145, 390, 385), fill=255); m = m.filter(ImageFilter.GaussianBlur(3))
         if part == "foot": m.paste(255, (0, 0, 1632, 1462))
+        if "droid" in template and "character" in other: m.paste(255, (284, 1486, 1372, 1590))   # rev 122: its own two stat boxes, the second as wide as two (R2-D2 (V))
         b.paste(a, (0, 0), m); tmp = dst.with_suffix(f".{os.getpid()}.tmp")
         b.crop((fx, fy, fx + own.width, fy + own.height)).save(tmp, "PNG"); tmp.replace(dst)
     return dst
@@ -3465,6 +3473,8 @@ def build_html(card: dict) -> str:
         own_ = {"disc2_title_dx": 14, "disc2_title_dy": 9} if card["template"] == "ls-character-alien-rebel" and card.get("decipher_print") else {}   # rev 113: Chewbacca (2_3), the one such printing
         card = dict(card, template=two, disc="alien-light", disc2=card.get("disc2") or "rebel", **own_)
     t = TEMPLATES[card["template"]]
+    if card.get("slip_frame") == "mission" and card["template"] == "ls-mission":   # rev 122
+        card, t, _ = slip_layout.mission(card, t, OUT); card["_text_master"] = slip_layout.text(card, t)
     if card.get("dc_top") and DC_TOP.get(card["template"], card["template"]) in DC_PRINT:
         # rev 100: a 2002-08 slip covers only the lower half of a printed Decipher card, so our remasters carry the sphere in its
         # hole and the copyright line where Decipher printed them (DC_PRINT, as on Decipher's own cards)
@@ -3484,9 +3494,12 @@ def build_html(card: dict) -> str:
         t = dc_template(t, {k: v for k, v in DC_PRINT[card["template"]].items() if k != "ep1"})   # rev 84: sphere and copyright line where Decipher printed them
         if DC_PRINT[card["template"]].get("ep1") and "episode1" in (card.get("ring_icons") or []):
             t = dc_template(t, DC_PRINT[card["template"]]["ep1"])   # rev 84: Episode I-era sites
+    if card["template"] == "loc-system" and card.get("slip_marks") == "system" and str(card.get("set_mark") or "").startswith("vb:"):   # rev 122: block slips as rev 117's
+        t = system_slip(t, str(card.get("game_text") or "").count("\n") + 1)
     # rev 108 (#52, #55): the remasters (dc_top) and the Virtual Legacy slips (pc_type) keep the template they were approved in;
     # every other card takes the places measured on its own kind of card: the PC's pictures or Decipher's printing
     if not card.get("dc_top") and not card.get("pc_type") and card.get("lang") != "ja" \
+            and not (str(card.get("set_mark") or "").startswith("vb:") and card.get("slip_marks") == "system") \
             and not (str(card.get("set_mark") or "").startswith("vb:") and card["template"].startswith(("objective", "epic-event", "ls-epic-event"))):   # rev 113, 114: the Virtual Blocks' keep theirs
         t = dict(t, **OWN_PLACES.get(("print" if card.get("decipher_print") else "pc", card["template"]), {}))
         if card.get("decipher_print"):
@@ -3594,6 +3607,8 @@ def build_html(card: dict) -> str:
                 t["_stats_y0"] = y0_
             if y0_ and card.get("no_lore_box"):   # rev 113: the boxes are read off the frame file, where they have not moved
                 t["_stats_y0"] = y0_; t["_artwin"] = t["_artwin"][:3] + (t["_artwin"][3] + 24,)
+            if y0_ and card.get("number_set"):   # rev 122: the first slips' taller boxes
+                t["_stats_y0"] = y0_
             if card.get("_pc_raised") and y0_:
                 t["_stats_y0"] = y0_
                 t["_artwin"] = t["_artwin"][:3] + (t["_artwin"][3] + 24,)   # the character frames' window runs a little past the art box
@@ -3694,6 +3709,10 @@ def build_html(card: dict) -> str:
     if not t.get("landscape") and not t.get("system") and not t.get("wide"):   # rev 116
         if {"purple-grey": card["template"].startswith("ds-character"), "purple-foot": card["template"] == "ls-jeditest-olive"}.get(card.get("frame_tone")):   # rev 118
             fr = paint_mix.tone(fr, card["frame_tone"], OUT)
+        if card.get("shield_fade") == "2013" and card["template"] == "ds-shield-fade":   # rev 122
+            fr = first_slips.shield_2013(fr, fx, fy, OUT)
+        if card.get("slip_frame") == "first":   # rev 122
+            fr = first_slips.frame(fr, fx, fy, card["template"], OUT, int(card.get("text_grow") or 0))
         blue_ = card.get("shield_paint") == "blue" and card["template"].startswith("ls-shield")
         if blue_:
             fr = paint_mix.shield(fr, "blue", OUT)
@@ -3999,8 +4018,8 @@ def build_html(card: dict) -> str:
             parts.append(f'<div class="gt fit pctext{" steady" if card.get("_steady") or t.get("_text_up") or str(card.get("set_mark") or "").startswith("vb:") else ""}"{pc_fit_attrs(pcg)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;{st_}">{game_text_html(gtx_)}</div>')
         elif ja:   # rev 77: Takara's text (printed line breaks when given: text_breaks)
             parts.append(lang_ja.gt_html(card, t, game_text_html, fit_attrs(card, "game_text")))
-        elif slip_text(card):   # rev 120
-            x_, y_, fs_, lh_ = slip_text(card)
+        elif card.get("_text_master") or slip_text(card):   # rev 120
+            x_, y_, fs_, lh_ = card.get("_text_master") or slip_text(card)
             parts.append(f'<div class="gt steady setslip" style="position:absolute;left:{x_ - 2:g}px;top:{y_ - _first_line_top(fs_, lh_):.1f}px;padding:0;white-space:pre;letter-spacing:0;'
                          f'font-size:{fs_:g}px;line-height:{lh_:g}px">{game_text_html(card["game_text"])}</div>')
         elif dc_text(card, t):   # rev 84: Decipher's own setting (wider face, pitch 63.5, measured measure)
@@ -4077,6 +4096,9 @@ def build_html(card: dict) -> str:
         parts.append(f'<img src="{data_uri(ASSETS / "icons/scomp-ship.png")}" style="position:absolute;left:{sx}px;top:{sy}px">')
     sec('icons')
     slip_col = slip_icon_column(icons, card["template"]) if card.get("dc_top") and icons and not t.get("landscape") and not t.get("system") else None
+    _own = slip_layout.column(card)   # rev 122: a block slip's own column
+    if _own:
+        slip_col = (_own[0], _own[1], _own[2], card.get("_set_icon_override"))
     if slip_col:   # rev 117
         for f_, x_, y_, w_, h_ in slip_col[0]:
             parts.append(f'<img src="{data_uri(ASSETS / f_)}" style="position:absolute;left:{x_:g}px;top:{y_:g}px;width:{w_:g}px;height:{h_:g}px{";border-radius:50%" if "disc" in f_ or "set-" in f_ else ""}{";box-shadow:0 0 0 3px #a9a79f" if "disc" in f_ else ""}">')
@@ -4119,7 +4141,7 @@ def build_html(card: dict) -> str:
     else:
         sizes = [1.0] * len(packed)
     if slip_col and icons:
-        slots = slip_col[2]; sizes = [1.0] * len(slots); card["_set_icon_override"] = slip_col[3]
+        slots = slip_col[2]; sizes = [1.0] * len(slots) if not _own else _own[3]; card["_set_icon_override"] = slip_col[3]
     _pcc = pc_icon_column(icons, list(t["icon_slots"]), str(card.get("title") or "")) if icons and t.get("icon_slots") and "character" in card["template"] \
         and str(card.get("set_mark") or "").startswith("pc:") and not card.get("pc_type") and not card.get("dc_top") else None
     if _pcc:   # rev 108
@@ -4157,6 +4179,10 @@ def build_html(card: dict) -> str:
                 card_ctx["_set_digit_fs"] = 120; card_ctx["_set_ring"] = (101, 68, -28); card_ctx["_set_ring_w"] = 16
             mdx, mdy = PC_MARK_PLACE.get(card["template"], (0, 0))
             x += mdx; y += mdy
+        if card.get("slip_mark"):   # rev 122: middle of the mark on the slip, 745 px card
+            mx_, my_, ox_, oy_ = slip_layout.MM(card["slip_mark"][0]), slip_layout.MM(card["slip_mark"][1]), ss * .25 - 20, ss * .2405 + 13.5
+            if card.get("side") == "Dark" and card["template"] in ("loc-site", "loc-system"): mx_, my_, ox_, oy_ = W - mx_, H - my_, -ox_, -oy_   # turned with the card
+            x, y = mx_ - ox_ - ss / 2, my_ - oy_ - ss / 2
         _sm = set_mark_html(card["set_mark"], x + ss / 2, y + ss / 2, ss)
         if card.get("side") == "Dark" and card["template"] in ("loc-site", "loc-system"):
             # the whole card (or its frame layers) is turned for the Dark seat: keep the set number upright
@@ -4165,7 +4191,7 @@ def build_html(card: dict) -> str:
         if card.get("foot_disc"):   # rev 121: some Virtual Block 5 slips print the Episode I disc above the set mark (Mandalorian Armor (V), Ambush (V))
             fx_, fy_ = x + ss / 2 - 16 + ss * .25, y + ss / 2 + ss * .85 - 36 - 96
             parts.append(f'<img src="{data_uri(ASSETS / "icons/ep1-disc.png")}" style="position:absolute;left:{fx_ - 35:.0f}px;top:{fy_ - 26:.0f}px;width:62px;height:62px">')
-    elif (card.get("virtual_set") is not None or card.get("set_icon_file")) and "set_icon_abs" in t:
+    elif not card.get("number_set") and (card.get("virtual_set") is not None or card.get("set_icon_file")) and "set_icon_abs" in t:
         x, y = t["set_icon_abs"]
         sym = Path(card["set_icon_file"]) if card.get("set_icon_file") else ASSETS / f"icons/ovs-set-{card['virtual_set']}.png"   # each original set has its own symbol (from its Remaster PDF); card maker: the user's own
         ss = t.get("set_icon_size", 76)
@@ -4459,6 +4485,7 @@ def build_html(card: dict) -> str:
     if card.get("credit_bottom") and "game_text" in t and card.get("dc_top"):   # rev 120: a quarter larger, as on all 47 slips that have one
         gx, gy, gw, gh = t["game_text"]; cb = card["credit_bottom"]; y_ = t.get("credit_bottom_y", 2024)
         cink = "#000" if t.get("dark_text") or card["template"].startswith("creature") else "#eee"
+        cink = card.get("credit_color") or cink   # rev 122
         st_ = f"position:absolute;top:{y_}px;height:44px;line-height:44px;white-space:nowrap;font-family:AGCn;font-style:italic;font-size:49px;color:{cink}"
         if isinstance(cb, list):
             x0_ = gx - (52 if "stats_y" in t else 24); cb = (cb + [""])[:2]
@@ -4539,6 +4566,8 @@ def build_html(card: dict) -> str:
     if card.get("number"):
         _num = esc(str(card["number"]).zfill(2) if str(card["number"]).isdigit() else str(card["number"]))
         if not card.get("caption_fixed"):
+            if card.get("number_set"):   # rev 122: the set in a disc before the number, as on the first slips
+                _num = first_slips.number_html(str(card["number_set"]), str(card["number"]), card.get("caption_color") or "#fff", esc)
             parts.append(f'<div class="num capgrow" {strip} style="position:absolute;right:{card.get("number_right", 185)}px;top:0;width:330px;height:0;transform:none"><span class="capt" style="position:absolute;right:0">{_num}</span></div>')
         else:
             parts.append(f'<div class="num" style="position:absolute;right:230px;top:{cy}px;width:300px;height:52px">{_num}</div>')
