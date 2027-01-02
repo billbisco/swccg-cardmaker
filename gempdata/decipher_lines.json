@@ -11860,8 +11860,8 @@
    "meant that he was not to be dispatched easily."
   ],
   "game_text": [
-   "During your deploy phase, lose 1 Force to relocate {episode1}",
-   "Obi-Wan to an adjacent Naboo site. OR Raise",
+   "During your deploy phase, lose 1 Force to relocate",
+   "{episode1} Obi-Wan to an adjacent Naboo site. OR Raise",
    "your converted interior Theed Palace site to the top."
   ]
  },
@@ -14679,8 +14679,8 @@
   ],
   "game_text": [
    "During your control phase, use 1 Force to move any",
-   "one of your {set:dagobah} icon characters of ability > 1 to any {set:cloudcity}",
-   "icon location where you have presence. If",
+   "one of your {set:dagobah} icon characters of ability > 1 to any",
+   "{set:cloudcity} icon location where you have presence. If",
    "moving to a Cloud City site, this movement is free",
    "and you do not need presence."
   ]
@@ -15648,8 +15648,8 @@
    "Use 2 Force to target a starship at same system as",
    "your {ga:trade-federation} starship armed with a weapon. Target is",
    "forfeit = 0 until end of turn. OR During battle, add X",
-   "to your total power, where X = armor of one of your {ga:trade-federation}",
-   "starships in that battle."
+   "to your total power, where X = armor of one of your",
+   "{ga:trade-federation} starships in that battle."
   ]
  },
  "6_159": {
@@ -17047,8 +17047,8 @@
    "Deploy on table. Your N-1 starfighters are forfeit +2.",
    "During every draw phase, opponent loses 1 Force",
    "unless they occupy a battleground system. Effect lost",
-   "if you do not occupy two battleground systems with {republic-crest}",
-   "starships."
+   "if you do not occupy two battleground systems with",
+   "{republic-crest} starships."
   ]
  },
  "1_51": {
@@ -18258,8 +18258,8 @@
   "game_text": [
    "Deploy on table. Opponent’s Dark Jedi are defense",
    "value -1. Scanning Crew and 3,720 To 1 are canceled.",
-   "You may place Effect in Lost Pile to take one {set:endor} or {set:ds2}",
-   "Effect that deploys for free into hand from",
+   "You may place Effect in Lost Pile to take one {set:endor} or",
+   "{set:ds2} Effect that deploys for free into hand from",
    "Reserve Deck; reshuffle. (Immune to Alter.)"
   ]
  },
@@ -18488,8 +18488,8 @@
    "Deploy on table. Your {ga:trade-federation} starfighters are forfeit +2.",
    "During every draw phase, opponent loses 1 Force",
    "unless they occupy a battleground system. Effect lost",
-   "if you do not occupy two battleground systems with {ga:trade-federation}",
-   "starships."
+   "if you do not occupy two battleground systems with",
+   "{ga:trade-federation} starships."
   ]
  },
  "4_116": {
@@ -25253,8 +25253,8 @@
   "game_text": [
    "✶ Ferocity = destiny – 4. Habitat: planet sites",
    "(except Hoth and Tatooine) and Dark Waters.",
-   "*Cumulatively* absorbs (temporarily cancels) one {dark-force}",
-   "icon present."
+   "*Cumulatively* absorbs (temporarily cancels) one",
+   "{dark-force} icon present."
   ]
  },
  "7_52": {
@@ -25388,8 +25388,8 @@
   "game_text": [
    "✶ Ferocity = destiny – 3. Habitat: planet sites",
    "(except Hoth and Tatooine) and Dark Waters.",
-   "*Cumulatively* absorbs (temporarily cancels) one {light-force}",
-   "icon present."
+   "*Cumulatively* absorbs (temporarily cancels) one",
+   "{light-force} icon present."
   ]
  },
  "7_214": {
@@ -25823,7 +25823,7 @@
    "X = total sites at target.",
    "Y = total Death Star sites where opponent has no presence.",
    "Z = opponent’s choice of X or total sites at one Rebel Base",
-   "(Yavin 4 or Hoth)."
+   "{indent:82} (Yavin 4 or Hoth)."
   ]
  },
  "13_65": {
