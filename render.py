@@ -356,7 +356,7 @@ _RG = {"wide": True, "art": (134, 138, 1952, 1356), "title": (436, 214, 924, 115
        # rev 84: centres (master px) of the two halves of the copyright line in the black border, measured on the
        # playtest photos mapped to the card body (Local Trouble 1957 px: left x 114, y 177-508; right x 2116, y 185-521;
        # Strangle right y 197-523; the run is 12 % longer than our Decipher line: 31.5 px); drawn only when the card has a line (original playtest set 15o; Remastered prints none)
-       "rg_copy": ((112, 352), (2116, 348)), "rg_copy_size": 31.5}
+       "rg_copy": ((112, 352), (2116, 348)), "rg_copy_size": 33.7}
 # Rev 103 (approved 2026-12-25, #49 B4 / B5 / B7; Decipher's proof scans of 2001 over Bardez): the text box's edges where the proofs print
 # them (frames/*-proof.png, make_rg_frames.py), game text from x 347 on a 66 px pitch, coins 67 px on a 25 px step from the
 # corner. The PC's landscape (ALT) faces keep Bardez's frames (_RG_PC).
@@ -817,7 +817,7 @@ DCT_BOLD = " .lore.dct b{-webkit-text-stroke:0;letter-spacing:-1.2px}"
 
 
 # rev 109: the PC's italic is narrower than our upright face slanted (tools/make_pc_italic.py)
-PC_ITALIC = (" .gt i{font-family:PCItalic;font-style:normal}"
+PC_ITALIC = (" .gt i{font-family:PCItalic;font-style:normal;-webkit-text-stroke:.65px currentColor;letter-spacing:.15px}"
              # rev 111: the room the PC leaves round an arrow, an Immune mark and a set number inside the text
              " .gt .tri{font-size:.96em;margin:0 3.5px} .gt .noicon{margin:0 -2px 0 -1px} .gt .insm{margin:-14px -11px -14px -15px}")
 # rev 110: bold words in the lore ("**Enclosed**", "**leader**"): a face as narrow as the light one
@@ -935,11 +935,6 @@ COPY_DY_COMBO: dict = {**{k: (0, 4, 4, 0) for k in ("ds-shield-dc", "ls-shield-d
 
 def copy_kind(txt: str) -> int:
     return 0 if txt.startswith("ARTWORK") else 1 if txt.startswith("TM") else 2 if re.match(r"©\s*\d", txt) else 3
-
-
-def pc_reg(html: str) -> str:
-    """Rev 113: the ® of the Players Committee's legal line is as large as its ©; our face has a small raised one."""
-    return html.replace("®", '<span style="font-size:1.62em;line-height:0;position:relative;top:.23em">®</span>') if str(card_ctx.get("set_mark") or "").startswith("pc:") and not card_ctx.get("pc_type") else html
 
 
 def pc_gaps(html: str, card: dict, own_breaks) -> str:
@@ -1356,7 +1351,10 @@ def art_crop(card: dict, win=None, tag: str = "") -> str:
             ch_ = (x1 - x0) * ah_ / aw_; y0, y1 = (y0 + y1 - ch_) / 2, (y0 + y1 + ch_) / 2
         crop = im.crop(tuple(int(round(v)) for v in (x0, y0, x1, y1))).resize((aw_, ah_), Image.LANCZOS)
         p = OUT / f"_art_{card['id']}{tag}.png"; crop.save(p); return data_uri(p)
-    if card["art"].get("bbox"):
+    if "admirals-order" in card["template"] and im.size == (350, 490):
+        # rev 128: a dark full-art picture has no bright frame to find (it came out 1 % too tall, its own box below ours): the place of the card in the 350 px pictures, measured on three
+        fx0, fy0, fx1, fy1 = (v * q for v, q in zip((17 / 350, 16.5 / 490, 336.7 / 350, 476 / 490), (im.width, im.height) * 2))
+    elif card["art"].get("bbox"):
         fx0, fy0, fx1, fy1 = card["art"]["bbox"]
     elif TEMPLATES[card["template"]].get("system"):
         # no silver frame on a system: the card is everything that is not the black border
@@ -2277,9 +2275,9 @@ def set_mark_html(mark: str, cx: float, cy: float, ss: float, slot: bool = True)
            # sides, in one dark colour with a light glint; 53 x 33 px outside at 745
            f'<g transform="translate({ecx_} {ecy_}) rotate({tilt})"><path fill-rule="evenodd" fill="url(#rg{num})" stroke="{"#7a5a10" if gold else "#052f49"}" stroke-width="3" '
            f'd="M-74 0A74 41 0 1 0 74 0A74 41 0 1 0 -74 0ZM-54 0A54 30 0 1 0 54 0A54 30 0 1 0 -54 0Z"/></g>'
-           + (f'<g font-family="PCSetNum" font-size="{fs_ * .96:.1f}" letter-spacing="-2" text-anchor="middle" stroke-linejoin="round" '
-              f'transform="translate({104 if gold else 99} {121 + (fs_ - 142) * .6:.1f}) scale({.86 if num in ("D", "P") else .97 if slot else .8} {1 if slot else .95})"><text fill="{edge}" stroke="{edge}" stroke-width="11">{esc(num)}</text>'
-              f'<text fill="#fff" stroke="#fff" stroke-width="4">{esc(num)}</text></g></svg>' if num.isdigit() or num in ("D", "P") else f'<text x="100" y="{124 + (fs_ - 142) * .6:.0f}" text-anchor="middle" font-family="AGBoldCnA" font-size="{fs_}" letter-spacing="-3" '
+           + (f'<g font-family="PCSetNum" font-size="{fs_ * .96:.1f}" letter-spacing="{0 if len(num) < 2 else -3}" text-anchor="middle" stroke-linejoin="round" '
+              f'transform="translate({104 if gold else 99} {121 - (2 if slot and len(num) < 2 else 0) + (fs_ - 142) * .6:.1f}) scale({.86 if num in ("D", "P") else .80 if num == "0" else .97 if slot else .8} {(1.02 if len(num) > 1 or num in ("D", "P") else 1.065) if slot else .95})"><text fill="{edge}" stroke="{edge}" stroke-width="11">{esc(num)}</text>'
+              f'<text fill="#fff" stroke="#fff" stroke-width="{4 if len(num) < 2 else 1.5}">{esc(num)}</text></g></svg>' if num.isdigit() or num in ("D", "P") else f'<text x="100" y="{124 + (fs_ - 142) * .6:.0f}" text-anchor="middle" font-family="AGBoldCnA" font-size="{fs_}" letter-spacing="-3" '
               f'transform="translate(100 0) scale(1.18 1) translate(-100 0)" '
               f'fill="#fff" stroke="{edge}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">{esc(num)}</text></svg>'))
     return f'<div style="position:absolute;left:{cx - w / 2 - ss * .1:.0f}px;top:{cy - h / 2 + ss * .2:.0f}px;line-height:0">{svg}</div>'
@@ -2368,6 +2366,24 @@ LABEL_PRESETS = {
 # of width, +-0.5; capitals 40 px), the (AI) / (ALT) stamp the same face oblique
 PC_LABELS_113 = {"bottom-left": dict(font="PCCap", size=58, sx=1.043, stroke=0.6, x=145, y=-86.5, asc=0.88),
                  "ai": dict(font="PCCap", size=62, sx=1.17, skew=12, stroke=0.8, y=-87, asc=0.88, gap=22)}
+# rev 128: "Original concept by ..." on the PC's cards, and the longest line (master px) before it is closed up
+CONCEPT_PC = dict(size=55.5, stroke=0.6, x=-3)
+ART_CREDIT_MID = 18   # from the letters' base line to the middle of their box
+CONCEPT_MAX = {"pc": 1082, "vb": 1290}
+# rev 128: the art credit on the PC's cards: base line x and middle y (master px; 262 cards matched, each frame's within 1 px)
+ART_CREDIT_AT = {"ds-character": (212, 1049), "ds-effect": (212, 1045), "ds-interrupt": (212, 1045), "ds-weapon": (212, 1045), "ds-device": (212, 1045),
+                 "ds-starship": (212, 1023), "ds-vehicle": (212, 1023), "ls-character": (210, 1051), "ls-effect": (208, 1042), "ls-interrupt": (208, 1042),
+                 "ls-weapon": (208, 1042), "ls-device": (208, 1042), "ls-starship": (210, 1021), "ls-vehicle": (210, 1021), "creature": (208, 1034),
+                 "objective-ls": (200, 835), "objective": (198, 846), "epic-event": (198, 831), "ls-epic-event": (200, 835)}
+
+
+def art_credit_at(card: dict):
+    """Where the PC prints the art credit on this frame, or None (not measured: the copyright line's mirror image)."""
+    if not str(card.get("set_mark") or "").startswith("pc:") or card.get("pc_type"): return None
+    k = max((k for k in ART_CREDIT_AT if card["template"].startswith(k)), key=len, default=None)
+    return ART_CREDIT_AT.get(k)
+
+
 LABEL_FONTS = {"bold": "AGBoldCnA", "text": "AGCn", "medium": "AGMedCn", "number": "AGMedExt", "title": "HoloTitle"}
 
 
@@ -2402,6 +2418,12 @@ def _mark_html(text: str, size: float, col: str, stroke: float) -> str:
     return "".join(out)
 
 
+def letter_ring(edge: str = "#000", r: float = 3.8) -> str:
+    """Rev 128: the black ring round the white letters of the credits, as the Players Committee's cards and slips have it."""
+    import math
+    return "text-shadow:" + ",".join(f"{q * math.cos(a * math.pi / 8):.1f}px {q * math.sin(a * math.pi / 8):.1f}px 0 {edge}" for q in (r * .55, r) for a in range(16)) + ";"
+
+
 def label_html(lb: dict, W: int, H: int) -> str:
     p = dict(LABEL_PRESETS.get(lb.get("preset") or "", LABEL_PRESETS["bottom-right"] if lb.get("preset") else
                                dict(anchor="left", x=300, y=300, size=48, font="AGBoldCnA", italic=False, stroke=0, color="#ffffff")))
@@ -2410,6 +2432,8 @@ def label_html(lb: dict, W: int, H: int) -> str:
     ring_ = str(card_ctx.get("set_mark") or "").startswith("vb:") and lb.get("preset") == "concept"   # rev 121: the Virtual Block slips ring the white letters in black (our soft shadow was lost on Light frames)
     if ring_:
         p.update(size=55.5, y=-162)
+    if lb.get("preset") == "concept" and str(card_ctx.get("set_mark") or "").startswith("pc:") and not card_ctx.get("pc_type"):   # rev 128
+        ring_ = True; p.update(CONCEPT_PC)
     for k in ("anchor", "x", "y", "size", "italic", "stroke", "color", "edge", "sx", "skew", "e_x"):
         if lb.get(k) is not None:
             p[k] = lb[k]
@@ -2428,11 +2452,14 @@ def label_html(lb: dict, W: int, H: int) -> str:
         (f"scaleX({num(p.get('sx'), 1, 0.5, 2):.3f})" if p.get("sx") else "")
     sh = f"text-shadow:2px 3px 3px {edge},0 0 2px {edge};" if edge else ""
     if ring_ and edge:
-        import math
-        sh = "text-shadow:" + ",".join(f"{r_ * math.cos(a_ * math.pi / 8):.1f}px {r_ * math.sin(a_ * math.pi / 8):.1f}px 0 {edge}" for r_ in (2.5, 4.6) for a_ in range(16)) + ";"
+        sh = letter_ring(edge)
     text = str(lb.get("text"))[:80]
     common = (f'font-family:{p["font"]};font-size:{size:.1f}px;line-height:1;color:{col};white-space:nowrap;'
               f'-webkit-text-stroke:{stroke}px {col};{sh}')
+    if ring_:   # rev 128: a line longer than the frame is closed up, as the PC closes it (Death Squadron (V))
+        from PIL import ImageFont
+        over = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 1000).getlength(text) * size / 1000 - CONCEPT_MAX["pc" if str(card_ctx.get("set_mark") or "").startswith("pc:") else "vb"]
+        if over > 0: common += f"letter-spacing:{-over / len(text):.2f}px;"
     # the box's top = baseline - 0.80 x size (the Akzidenz faces' ascent at line-height 1)
     top = base - p.get("asc", 0.80) * size
     m = re.fullmatch(r"(.*?)(E\d{0,2})", text) if p.get("mark") else None
@@ -2452,7 +2479,7 @@ def label_html(lb: dict, W: int, H: int) -> str:
         return (f'<div class="label ai-stamp" style="position:absolute;left:{x:.0f}px;top:{top:.0f}px;transform:translateX(-100%);'
                 f'{common};display:flex;align-items:flex-end;gap:{p.get('gap', 4)}px">'
                 f'<img src="{data_uri(ASSETS / "icons/pc-gameaid-named/pc-logo-stamp.png")}" style="width:{lw}px;height:{lh}px;'
-                f'margin-bottom:{0.2 * size - 12:.0f}px">'
+                f'margin-bottom:{0.2 * size - 16:.0f}px">'
                 f'<span style="display:inline-block;transform:{skew};transform-origin:right bottom">{esc(text)}</span></div>')
     body = _mark_html(text, size, col, stroke) if p.get("mark") else esc(text)
     ip = str(lb.get("italic_part") or "")
@@ -2582,10 +2609,7 @@ _PC_ADV: dict = {}
 # Light Alien frame 231 (4; Tarfful's "original" face 243 is the outlier)
 DISC2_TITLE_SHIFT = {"ls-character-rebel": 114, "ls-character-alien": 127}
 DISC2_TITLE_SHIFT_DEFAULT = 136
-# rev 84: Tatooine (set 11) prints the line in a taller face (cap 11.2 px at 745 against 10.5) with wide oval © / ®
-# the height of the capitals (12.8 x 11.2 px at 745), set against the year / ampersand (8 printed cards, 497 px scans)
-DC_COPY_TAT = {"size": 30, "ls": 0.8, "ring_w": 29, "ring_h": 24, "ring_b": 2.4, "ring_letter": 20, "ring_va": -3}
-DC_COPY = {"size": 28, "ls": 1, "ws": 5, "cond": 0.83, "ring": 25, "ring_w": 2.2, "ring_letter": 18, "ring_va": -2, "ring_m": 1}
+DC_COPY = {"size": 30, "ls": .9, "ws": 1.5, "cond": 1}   # rev 128: Holotable Legal, one size in every set (39 scans of 13 sets looked at)
 DC_SPHERE_BEVEL = (6, "rgba(104, 108, 112, 0.5)")   # rev 84: width (master px) and fill of the frame's bevel round the hole: it pulls the frame towards mid grey (darker on Light frames, lighter on Dark ones, as printed)
 DC_PRINT: dict = {
     "creature-dc": {"dc_sphere": (1414, 440, 56), "dc_copy": (1442, 1017), "dc_copy_ink": "#000"},   # printed in black (Bubo, Worrt)
@@ -2614,7 +2638,7 @@ DC_PRINT: dict = {
     "ls-weapon": {"dc_sphere": (1413, 446, 56), "dc_copy": (1439, 1037)},
     # printed Jedi Tests: white line in the olive margin, 204-508 px (745) on It Is The Future You See, Size Matters Not,
     # You Must Confront Vader; sphere centre (683.5, 173.5) at 745
-    "ls-jeditest-olive": {"dc_sphere": (1437, 419, 56), "dc_copy": (1444, 784), "dc_copy_ink": "#fff"},
+    "ls-jeditest-olive": {"dc_sphere": (1437, 419, 56), "dc_copy": (1444, 772), "dc_copy_ink": "#fff"},
     # Admiral's Orders: white line over the picture right of the text box (Battle Deployment, I'll Try Spinning: 715-978 px
     # at 745); drawn only over an uploaded / library picture, the printed scan carries its own
     "ls-admirals-order": {"dc_sphere": (1415, 440, 56), "dc_copy": (1440, 1764), "dc_copy_ink": "#fff", "dc_copy_unless_scan": True},
@@ -2625,12 +2649,12 @@ DC_PRINT: dict = {
     # sites: sphere 3 px right and larger (56); the line in black (the frame is silver on both sides), ~4 % larger than
     # on the portrait cards and ~20 px (745) lower than the template had it, ending well below the sphere (Sandcrawler:
     # Loading Bay, Tatooine: Podrace Arena, Cloud City: Upper Walkway)
-    "loc-site": {"dc_sphere": (2022, 480, 56), "dc_copy": (2017, 840), "dc_copy_size": 29, "dc_copy_ink": "#000",
+    "loc-site": {"dc_sphere": (2022, 480, 56), "dc_copy": (2017, 828), "dc_copy_size": 30.3, "dc_copy_ink": "#000",
                  # rev 84: Episode I-era sites (Tatooine .. Theed, Light and Dark: 13 printed sites) carry Decipher's Episode I
                  # disc 99 px under the sphere, 56 px across (ours: 44 px, 77 px under it, over the end of the line); the
                  # sphere 4 px higher; the line ~12 % smaller and centred 110 px further from the sphere, ending ~40 px
                  # (745) short of the disc
-                 "ep1": {"dc_sphere": (2022, 476, 56), "dc_copy": (2017, 950), "dc_copy_size": 25.5,
+                 "ep1": {"dc_sphere": (2022, 476, 56), "dc_copy": (2017, 955), "dc_copy_size": 29.5,
                          "ring_disc_size": 56, "ring_disc_dx": -2, "ring_disc_dy": 16,
                          "ring_disc_icons": {"episode1": "icons/ep1-disc.png"}}},
     # systems (rev 84, registered on the two bar assemblies of 16 Light and 17 Dark printed systems, every era): the sphere
@@ -2737,14 +2761,6 @@ def maker_mark_args(argv: list[str]) -> tuple[list[str], dict]:
         else:
             rest.append(a)
     return rest, opts
-
-
-def dc_copy_html(text: str) -> str:
-    """The copyright line as Decipher set it: © and ® as full-size thin circles round a small letter."""
-    h = "".join(f'<span class="cr">{"C" if ch == "©" else "R"}</span>' if ch in "©®" else esc(ch) for ch in text)
-    if "®&" in text:   # rev 84: Tatooine's own tighter face ("©2001 … TM, ®& ©2001", adapter.copyright_for)
-        h = f'<span class="dctat">{h}</span>'
-    return h
 
 
 def podracer_flag_file(card: dict):
@@ -3605,8 +3621,16 @@ def build_html(card: dict) -> str:
         fonts["LoreBold"] = "fonts/HolotableText/HolotableText-LoreBold.ttf"   # rev 110
     if str(card.get("set_mark") or "").startswith("pc:"):
         fonts["PCItalic"] = "fonts/HolotableText/HolotableText-PCItalic.ttf"   # rev 109
-        fonts["PCSetNum"] = "fonts/LiberationSans-Digits.ttf"   # rev 109: Arial's digits, as in the PC's set marks (same license as the Narrow)
+        if not card.get("pc_type") and not card.get("decipher_print") and not card.get("dc_top"):
+            fonts["PCLegal"] = "fonts/HolotableLegal/HolotableLegalPC-Regular.ttf"   # rev 128: the PC's legal line: narrower and taller than our labels, the ® as large as the ©
+        fonts["PCSetNum"] = "fonts/HolotableLegal/HolotableSetMark-Regular.ttf"   # rev 128: the digits of the PC's set marks: Arial's (Liberation Sans), the 1 without a foot
+    if card.get("caption_light"):   # rev 128: the first part of Virtual Block 6 has its names in the light face
+        fonts["PCCap"] = "fonts/LiberationSansNarrow-Regular.ttf"
+    if card.get("decipher_print") or card.get("dc_top"):
+        fonts["DCLegal"] = "fonts/HolotableLegal/HolotableLegal-Regular.ttf"   # rev 128: the geometric face of Decipher's copyright line (from Jost, OFL)
     font_css = "\n".join(f'@font-face{{font-family:"{k}";src:url("{data_uri(ASSETS / v)}");}}' for k, v in fonts.items())
+    if str(card.get("set_mark") or "").startswith("pc:"):   # rev 128: a wider lozenge in the PC's game text
+        font_css += f'\n@font-face{{font-family:"AGCn";src:url("{data_uri(ASSETS / "fonts/HolotableLegal/HolotableLozenge-Regular.ttf")}");unicode-range:U+25CA;}}'
     global W, H
     W, H = (2220, 1632) if is_wide(t) else (1632, 2220)
     if t.get("landscape"):
@@ -3898,7 +3922,7 @@ def build_html(card: dict) -> str:
         else:
             parts.append(f'<div class="destiny" style="position:absolute;{box("destiny")}"><span class="fitnum" data-avail="{t["destiny"][2] - 8}">{dv}</span></div>')
     sec(None)
-    for fx, fy, fw, fh, col in t.get("fill_boxes", []):
+    for fx, fy, fw, fh, col in [] if card.get("decipher_print") and "admirals-order" in card["template"] else t.get("fill_boxes", []):   # rev 128: on Decipher's own Admiral's Orders the picture goes on under the text box
         parts.append(f'<div style="position:absolute;left:{fx}px;top:{fy}px;width:{fw}px;height:{fh}px;background:{col}"></div>')
     sec('lore')
     # lore
@@ -4372,6 +4396,12 @@ def build_html(card: dict) -> str:
                 # rev 84: a template may set the disc's own size / left offset / picture (Podracers: Decipher's printed disc)
                 dsz_ = t.get("ring_disc_size", sz - 6); ddx_ = t.get("ring_disc_dx", 3)
                 src_ = (t.get("ring_disc_icons") or {}).get(nm, RING_DISCS[nm])
+                if nm == "episode1" and k == 1 and card.get("decipher_print") and DC_PRINT.get(card["template"], {}).get("dc_sphere") and "ring_disc_size" not in t and W < H:
+                    # rev 128: Decipher's disc is 60 px across with a bevel of the frame round it, at one height (9 scans, Coruscant to Theed Palace)
+                    ecx_, ecy_ = DC_PRINT[card["template"]]["dc_sphere"][0], 536 if "character" in card["template"] else 531
+                    bw_, bc_ = DC_SPHERE_BEVEL
+                    parts.append(f'<img src="{data_uri(ASSETS / src_)}" style="position:absolute;left:{ecx_ - 30:g}px;top:{ecy_ - 30:g}px;width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 {bw_}px {bc_}">')
+                    k += 1; continue
                 parts.append(f'<img src="{data_uri(ASSETS / src_)}" style="position:absolute;left:{x + ddx_}px;top:{dy_}px;width:{dsz_}px;height:{dsz_}px;border-radius:50%">')
                 k += 1
     sec('margin_icon')
@@ -4388,12 +4418,14 @@ def build_html(card: dict) -> str:
     sec('copyright')
     # vertical Lucasfilm / Decipher line on the right margin of the art, as on the printed card
     copy_txt = (card.get("copyright") or "") + maker_mark_suffix(card) if card.get("copyright") else ""   # swccg-guild/work#1306: the maker's mark ends the line
+    if str(card.get("set_mark") or "").startswith("pc:"):
+        copy_txt = copy_txt.replace("& TM. TM,", "& TM.\u00a0 TM,")   # rev 128: two blanks there on the PC's cards (19 looked at)
     if copy_txt and pc_sites.on(card) and pc_sites.in_picture(card):
         pass
     elif copy_txt and pc_sites.on(card):   # rev 119: hangs from the discs, white on the blue starship sites
         n_ = min(2, bool(card.get("expansion_icon")) + sum(r in ("episode1", "episode7") for r in card.get("ring_icons") or []))
         parts.append(f'<div class="copy" style="position:absolute;left:{pc_sites.COPY_X - 18:g}px;top:{pc_sites.LEGAL_END[n_]}px;width:36px;height:0;justify-content:flex-start;align-items:flex-start">'
-                     f'<div class="copyin" style="transform-origin:right center;position:absolute;right:18px;top:0;transform:translateY(-50%) rotate(-90deg);color:{pc_sites.legal_ink(card)};font-size:25.9px;letter-spacing:.8px">{pc_reg(esc(copy_txt))}</div></div>')
+                     f'<div class="copyin" style="transform-origin:right center;position:absolute;right:18px;top:0;transform:translateY(-50%) rotate(-90deg);color:{pc_sites.legal_ink(card)};font-size:25.9px;letter-spacing:.8px">{esc(copy_txt)}</div></div>')
     elif copy_txt and t.get("copyright_split") and card.get("copyright_split"):   # systems (card maker): split over the two bottom margins
         txt = copy_txt
         cut = txt.find("TM, ®")
@@ -4407,7 +4439,7 @@ def build_html(card: dict) -> str:
                 # rev 84: Decipher set the left half reading top to bottom (both halves face the card)
                 down_ = ";transform:rotate(90deg) scaleX(%g)" % DC_COPY["cond"] if dc_ and k_ == 0 and t.get("dc_split_left_down") else ""
                 parts.append(f'<div class="copy" style="position:absolute;left:{cx}px;top:{cy}px;width:{cw}px;height:{ch}px">'
-                             f'<div class="copyin{" dccopy" if dc_ else ""}" style="color:#fff{down_}">{dc_copy_html(part) if dc_ else esc(part)}</div></div>')
+                             f'<div class="copyin{" dccopy" if dc_ else ""}" style="color:#fff{down_}">{esc(part)}</div></div>')
     elif copy_txt and t.get("rg_copy"):
         # rev 84 (geometry 2): Reflections Gold's 2001 playtest prints (wide Effects / Interrupts) split the line over the
         # black border, white, Decipher's typesetting: "© 2001 LUCASFILM LTD. & TM." down the left edge reading top to
@@ -4419,7 +4451,7 @@ def build_html(card: dict) -> str:
             if part:
                 rot_ = "90deg" if k_ == 0 else "-90deg"
                 parts.append(f'<div class="copy" style="position:absolute;left:{cx - 30:g}px;top:{cy - 400:g}px;width:60px;height:800px">'
-                             f'<div class="copyin dccopy" style="color:#fff;font-size:{t.get("rg_copy_size", DC_COPY["size"])}px;transform:rotate({rot_}) scaleX({DC_COPY["cond"]})">{dc_copy_html(part)}</div></div>')
+                             f'<div class="copyin dccopy" style="color:#fff;font-size:{t.get("rg_copy_size", DC_COPY["size"])}px;transform:rotate({rot_}) scaleX({DC_COPY["cond"]})">{esc(part)}</div></div>')
     elif copy_txt and t.get("dc_copy") and (card.get("decipher_print") or card.get("dc_top")) and not (t.get("dc_copy_unless_scan") and card.get("art_scan")):
         # rev 84: Decipher's typesetting of the line (taller, condensed, full-size circled © and ®), centred on dc_copy;
         # full-art Admiral's Orders print it over the picture (a scan already carries it: dc_copy_unless_scan)
@@ -4427,7 +4459,7 @@ def build_html(card: dict) -> str:
         ink_ = (f'color:{t["dc_copy_ink"]};' if t.get("dc_copy_ink") else "") + (f'font-size:{t["dc_copy_size"]}px;' if t.get("dc_copy_size") else "")
         ink_ = f' style="{ink_}"' if ink_ else ""
         parts.append(f'<div class="copy" style="position:absolute;left:{dcx - 30:g}px;top:{dcy - 600:g}px;width:60px;height:1200px">'
-                     f'<div class="copyin dccopy"{ink_}>{dc_copy_html(copy_txt)}</div></div>')
+                     f'<div class="copyin dccopy"{ink_}>{esc(copy_txt)}</div></div>')
     elif copy_txt and not t.get("no_copyright"):   # full-art Admiral's Orders keep the scan's own line
         cx, cy, cw, ch = t.get("copyright", (t.get("copyright_x", 1404), ay, 36, ah))
         if card.get("copyright_dxy"):   # rev 84: a printing's own offset of the line (Tatooine's Light Epic Events)
@@ -4440,7 +4472,7 @@ def build_html(card: dict) -> str:
         dc_ = card.get("decipher_print") or card.get("dc_top")
         ink_ = f' style="color:{card.get("copyright_ink") or t["copy_ink"]}"' if card.get("copyright_ink") or t.get("copy_ink") else ""   # rev 84: Tatooine's Light Epic Events print white
         parts.append(f'<div class="copy" style="position:absolute;left:{cx}px;top:{cy}px;width:{cw}px;height:{ch}px">'
-                     f'<div class="copyin{" dccopy" if dc_ else ""}"{ink_}>{dc_copy_html(copy_txt) if dc_ else pc_reg(esc(copy_txt))}</div></div>')
+                     f'<div class="copyin{" dccopy" if dc_ else ""}"{ink_}>{esc(copy_txt)}</div></div>')
     sec('art_credit')
     # PC art credit up the left side of the art ("Image courtesy of Jesus Conde", Endless Legions VS26; swccg-guild/work#100):
     # the copyright line's mirror image about the art window, same face and size
@@ -4449,16 +4481,18 @@ def build_html(card: dict) -> str:
     elif card.get("art_credit") and pc_sites.on(card):   # rev 119: right of the legal line, from where that ends, reading down
         n_ = min(2, bool(card.get("expansion_icon")) + sum(r in ("episode1", "episode7") for r in card.get("ring_icons") or []))
         parts.append(pc_sites.side_layer(f'<div class="artcredit" style="position:absolute;left:{pc_sites.LEGAL_END[n_]}px;top:{2220 - 2053 - 30}px;height:60px;line-height:60px;white-space:nowrap;font-family:AGCn;font-size:51px;'
-                     f'color:#fff;-webkit-text-stroke:1.6px #fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 4px #000,2px 2px 4px #000">{esc(card["art_credit"])}</div>'))
+                     f'color:#fff;-webkit-text-stroke:.5px #fff;{letter_ring(r=3.5)}">{esc(card["art_credit"])}</div>'))
     elif card.get("art_credit") and not t.get("no_copyright"):
         cx, cy, cw, ch = t.get("copyright", (t.get("copyright_x", 1404), ay, 36, ah))
         # measured on Endless Legions (PC hires, ×2 = master px): text centre x ≈ 2 × 61.5, run 235 px at 745 → 51 px face
         cs_ = card.get("credit_set") or 11; cs_ = cs_ if isinstance(cs_, dict) else {"pt": cs_}   # rev 114: long ones are smaller (gempdata/pc_credits.json)
         two_ = cs_.get("lines") and '<div style="line-height:.98;text-align:center">' + "<br>".join(esc(x) for x in cs_["lines"]) + "</div>"
         lx = t.get("art_credit_x", ax - (cx - (ax + aw)) - cw + 10) + cs_.get("dx", 0)
-        parts.append(f'<div class="copy" style="position:absolute;left:{lx}px;top:{cy}px;width:{cw}px;height:{ch}px">'
-                     f'<div class="copyin artcredit" style="font-family:{t.get("art_credit_font", "AGCn")};font-size:{t.get("art_credit_size", 51) * cs_["pt"] / 11:g}px;letter-spacing:0;'
-                     f'color:#fff;-webkit-text-stroke:1.6px #fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 4px #000,2px 2px 4px #000">{two_ or esc(card["art_credit"])}</div></div>')
+        at_ = art_credit_at(card)
+        if at_: lx, cy = at_[0] - ART_CREDIT_MID - cw / 2 + cs_.get("dx", 0), at_[1] - ch / 2
+        parts.append(f'<div class="copy" style="position:absolute;left:{lx:g}px;top:{cy:g}px;width:{cw}px;height:{ch}px">'
+                     f'<div class="copyin artcredit" style="font-family:{t.get("art_credit_font", "AGCn")};font-size:{t.get("art_credit_size", 50.2) * cs_["pt"] / 11:g}px;letter-spacing:0;'
+                     f'color:#fff;-webkit-text-stroke:.5px #fff;{letter_ring(r=3.5)}">{two_ or esc(card["art_credit"])}</div></div>')
     sec('credits')
     # slip credit lines in the side margins (Wokling (V): "Original concept by …" left, "GenCon 2002 Winner" right),
     # italic, reading bottom-to-top, spanning the banner + text box
@@ -4579,13 +4613,14 @@ def build_html(card: dict) -> str:
     # put them at _st − 1 + 52, 1 px high); "caption_drop" / "number_drop" carry a card's own slip values (vsDS specs),
     # and such a card keeps the slip's type size: its gap above the ink drops from 6 px to 2 px (the PC's own, ~2.3 px).
     _st = card_ctx.get("_strip_top") or t.get("strip_top", 2076)   # first black row under this card's own frame
+    vb_ = str(card.get("set_mark") or "").startswith("vb:")   # rev 128: the strip of the Virtual Block slips, measured on slips of Blocks 1 to 5
     _sb = t.get("strip_bottom", 1560 if is_wide(t) else 2150)      # last master row the Holotable / GEMP image keeps
     strip = (f'data-top="{_st}" data-bottom="{_sb}" '
-             f'data-base="{_st + card.get("caption_drop", 52)}" data-nbase="{_st + card.get("number_drop", 52)}" data-gap="{2 if "caption_drop" in card else 6}" '
-             f'data-capfs="{card.get("caption_size", 61.7)}" data-capsx="{card.get("caption_scale_x", 0.906)}" data-numfs="{card.get("number_size", 58.0)}"')
+             f'data-base="{_st + card.get("caption_drop", 54 if vb_ else 52)}" data-nbase="{_st + card.get("number_drop", 61 if vb_ else 52)}" data-gap="{2 if "caption_drop" in card else 6}" '
+             f'data-capfs="{card.get("caption_size", 61.7)}" data-capsx="{card.get("caption_scale_x", (1.015 if "Regular" in fonts["PCCap"] else 0.976) if vb_ else 0.906)}" data-numfs="{card.get("number_size", 58.0)}"')
     if cap and capgrow:
         cap = cap.replace("◇", "◊")   # the slips print Decipher's non-unique diamonds as Arial's lozenge (VS13 #1)
-        parts.append(f'<div class="cap capgrow" {strip} style="position:absolute;left:{card.get("caption_x", 153)}px;top:0;width:1080px;height:0"><span class="capt" style="position:absolute;left:0{";font-style:italic" if card.get("caption_italic") else ""}">{game_text_html(cap)}</span></div>')
+        parts.append(f'<div class="cap capgrow" {strip} style="position:absolute;left:{card.get("caption_x", 142 if vb_ else 153)}px;top:0;width:1080px;height:0"><span class="capt" style="position:absolute;left:0{";font-style:italic" if card.get("caption_italic") else ""}">{game_text_html(cap)}</span></div>')
     elif cap: parts.append(f'<div class="cap" style="position:absolute;left:160px;top:{cy}px;width:900px;height:52px">{game_text_html(cap)}</div>')
     sec('credits')
     if "game_text" not in t and (card.get("margin_left") or card.get("margin_right")) and t.get("landscape"):
@@ -4612,7 +4647,7 @@ def build_html(card: dict) -> str:
         if not card.get("caption_fixed"):
             if card.get("number_set"):   # rev 122: the set in a disc before the number, as on the first slips
                 _num = first_slips.number_html(str(card["number_set"]), str(card["number"]), card.get("caption_color") or "#fff", esc)
-            parts.append(f'<div class="num capgrow" {strip} style="position:absolute;right:{card.get("number_right", 185)}px;top:0;width:330px;height:0;transform:none"><span class="capt" style="position:absolute;right:0">{_num}</span></div>')
+            parts.append(f'<div class="num capgrow" {strip} style="position:absolute;right:{card.get("number_right", 157 if vb_ else 185)}px;top:0;width:330px;height:0;transform:none"><span class="capt" style="position:absolute;right:0">{_num}</span></div>')
         else:
             parts.append(f'<div class="num" style="position:absolute;right:230px;top:{cy}px;width:300px;height:52px">{_num}</div>')
     # PC labels (Bill 2026-11-01): small printed marks the Players Committee adds — the errata mark in the bottom-right
@@ -4722,9 +4757,9 @@ def build_html(card: dict) -> str:
     .pctext.steady .pcic > *{{margin-top:0!important;margin-bottom:0!important;top:0}}
     .steady b, .steady .dot, .steady .dia{{line-height:0}}   /* the bold face's other ascent made its lines a pixel taller */
     .dct .gt-icon{{transform:scaleX({1 / dc_gt_k(card):.4f})}}
-    .noicon{{display:inline-block;position:relative;width:62px;height:62px;border:6px solid #e3000f;border-radius:50%;box-sizing:border-box;vertical-align:-16px;margin:0 0 0 4px;overflow:hidden}}
-    .noicon::after{{content:"";position:absolute;left:-8px;top:22px;width:70px;height:6px;background:#e3000f;transform:rotate(-45deg)}}
-    .nol{{position:absolute;left:0;top:0;width:50px;height:50px;line-height:52px;text-align:center;font-family:AGBoldCnA;font-size:46px;color:{ink}}}
+    .noicon{{display:inline-block;position:relative;width:61px;height:61px;border:4.6px solid #e3000f;border-radius:50%;box-sizing:border-box;vertical-align:-8px;margin:0 0 0 4px;overflow:hidden}}
+    .noicon::after{{content:"";position:absolute;left:-9px;top:23.5px;width:70px;height:4.8px;background:#e3000f;transform:rotate(-45deg)}}
+    .nol{{position:absolute;left:0;top:0;width:51.8px;height:51.8px;line-height:54px;text-align:center;font-family:AGCn;font-size:62px;color:{ink}}}
     .stat{{display:flex;align-items:center;padding-left:{t.get("stat_pl", 16)}px;padding-bottom:6px;box-sizing:border-box}}
     .stat .lab{{font-family:AGBoldCnA;font-size:{LAB_FS}px;color:{t.get("stats_ink", ink)};letter-spacing:{LAB_LS}px}}   /* rev 127: drawn and spaced as printed (POWER 148 px wide, HYPERSPEED 268, capitals 40.1): no stroke, no stretching */
     .stat .val{{white-space:nowrap;font-family:AGStat,AGMedExt;font-size:{STAT_VAL[bool(card.get("decipher_print"))][0]}px;color:{t.get("stats_ink", ink)};margin-left:30px;display:inline-block;transform:scaleX(1.15);transform-origin:left center}}
@@ -4737,7 +4772,7 @@ def build_html(card: dict) -> str:
     .cap .dot{{font-size:40px}}
     .cap.capgrow{{font-family:PCCap}}
     .cap.capgrow .dot{{font-family:HoloTitle;font-size:1.003em}}
-    .num.capgrow{{font-family:PCNum;font-weight:normal}}
+    .num.capgrow{{font-family:PCNum;font-weight:normal;-webkit-text-stroke:1.5px currentColor}}   /* rev 128: the slips' digits are a fifth heavier (24 slips) */
     .dot{{font-family:HoloTitle}}
     .num{{font-family:AGMedExt;font-weight:bold;font-size:44px;color:#fff;line-height:52px;text-align:right;transform:skewX(-14deg)}}
     .ltitle, .dtitle{{font-family:AGBoldCnA;font-size:57px;letter-spacing:2px;text-transform:uppercase}}
@@ -4756,17 +4791,15 @@ def build_html(card: dict) -> str:
     .copy{{display:flex;align-items:center;justify-content:center}}
     .credit{{font-family:AGCn;font-style:italic;font-size:40px;color:#000;white-space:nowrap;transform:rotate(-90deg)}}
     .copyin{{font-family:AGBoldCnA;font-size:{t.get("copy_size", 24)}px;color:{ink};letter-spacing:{t.get("copy_ls", 1)}px;white-space:nowrap;transform:rotate(-90deg)}}
-    .copyin.dccopy{{white-space:pre;font-size:{DC_COPY["size"]}px;letter-spacing:{DC_COPY["ls"]}px;word-spacing:{DC_COPY["ws"]}px;transform:rotate(-90deg) scaleX({DC_COPY["cond"]})}}
-    .dccopy .cr{{display:inline-block;box-sizing:border-box;width:{DC_COPY["ring"]}px;height:{DC_COPY["ring"]}px;border:{DC_COPY["ring_w"]}px solid currentColor;border-radius:50%;font-size:{DC_COPY["ring_letter"]}px;line-height:{DC_COPY["ring"] - 2 * DC_COPY["ring_w"]}px;text-align:center;vertical-align:{DC_COPY["ring_va"]}px;overflow:hidden;letter-spacing:0;margin:0 {DC_COPY["ring_m"]}px}}
-    .dccopy .dctat{{font-size:{DC_COPY_TAT["size"]}px;letter-spacing:{DC_COPY_TAT["ls"]}px}}
-    .dccopy .dctat .cr{{width:{DC_COPY_TAT["ring_w"]}px;height:{DC_COPY_TAT["ring_h"]}px;border-width:{DC_COPY_TAT["ring_b"]}px;font-size:{DC_COPY_TAT["ring_letter"]}px;line-height:{DC_COPY_TAT["ring_h"] - 2 * DC_COPY_TAT["ring_b"]}px;vertical-align:{DC_COPY_TAT["ring_va"]}px}}
+    {".copy .copyin:not(.artcredit):not(.dccopy){font-family:PCLegal;text-rendering:geometricPrecision;font-size:28.5px!important;letter-spacing:.85px!important;word-spacing:-.44px}" if "PCLegal" in fonts else ""}
+    .copyin.dccopy{{font-family:DCLegal;text-rendering:geometricPrecision;white-space:pre;font-size:{DC_COPY["size"]}px;letter-spacing:{DC_COPY["ls"]}px;word-spacing:{DC_COPY["ws"]}px;transform:rotate(-90deg) scaleX({DC_COPY["cond"]})}}
     """
     if re.fullmatch(r"#[0-9a-fA-F]{6}", str(card.get("caption_color") or "")):   # rev 117: the first slips of Virtual Set 11 (December 2005) print the margin line in yellow (#f5d04a)
         css += f'\n    .cap, .num {{color:{card["caption_color"]}}}'
     if slip_text(card):   # rev 120: the Immune marks of the slips of Virtual Sets 1 to 12 are a fifth larger; the spheres in the text of Sets 13 to 17 smaller, without a rim
         if not isinstance(card.get("virtual_set"), int) or card["virtual_set"] <= 12:
             css += """
-    .gt .noicon{width:73px;height:73px;border-width:7px;vertical-align:-22px;margin-left:2px}
+    .gt .noicon{width:73px;height:73px;border-width:7px;vertical-align:-18px;margin-left:2px}
     .gt .noicon::after{left:-9px;top:26px;width:80px;height:7px}
     .gt .nol{width:59px;height:59px;line-height:61px;font-size:54px}"""
         else:

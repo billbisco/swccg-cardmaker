@@ -34,7 +34,7 @@ DECIPHER_SETS = {str(i) for i in range(1, 15)} | {"101", "102", "103", "104", "1
 # set). 1995-98 (Premiere .. Jabba's Palace and their premium sets): "TM & © y LUCASFILM LTD.  TM, ® & © y DECIPHER INC.";
 # Special Edition (Dec 1998) .. Death Star II and the 1999-2000 premium sets drop "TM &" and the first year:
 # "© LUCASFILM LTD. & TM.  TM, ® & © y DECIPHER INC."; Reflections II .. Theed Palace (2000-01) bring the year back and
-# print no final period ("… DECIPHER INC"); Coruscant alone sets a comma after the ® ("TM, ®, & ©"). Every printing sets
+# end with a period as well; Coruscant alone sets a comma after the ® ("TM, ®, & ©"). Every printing sets
 # two spaces before the Decipher half and a full-size ®.
 # rev 84, read on sharp photos of printed cards (pricecharting.com card photos, 700-1600 px): Enhanced Cloud City prints the
 # final period (Boba Fett In Slave I, Crush The Rebellion, Dengar In Punishing One, IG-88 With Riot Gun, Any Methods
@@ -50,13 +50,8 @@ DECIPHER_SETS = {str(i) for i in range(1, 15)} | {"101", "102", "103", "104", "1
 DISC2_DECIPHER = {"9": (-17, 0.1, 0), "110": (-8, None, 42)}
 SE_ERA = {"7", "8", "9", "109", "110", "111", "112"}
 PRINT_YEAR = {"8": 1999, "101": 1995, "104": 1996, "109": 1999, "110": 1999, "111": 2000, "112": 2000}   # the year the card prints
-NO_FINAL_PERIOD = {"11"}
-# Rev 84 (integration): only Tatooine has no final period. Reflections II, Coruscant, Reflections III and Theed Palace DO
-# print it (8x re-read of 4-8 scans a set; Reflections III also on photos of Stormtrooper Garrison, The Ebb Of Battle,
-# Qui-Gon's Lightsaber). Enhanced Cloud City: the 350 px scans read no period, but sharp 700-1600 px photos of five cards
-# (Boba Fett In Slave I, Crush The Rebellion, Dengar, IG-88, Any Methods Necessary) show it, so the photos win.
-# Tatooine sets the line in its own tighter face: the © against the year and the ® against the ampersand
-# ("©2001 … TM, ®& ©2001 DECIPHER INC"); its Epic Events (Boonta Eve Podrace, I Did It!) print the final period.
+# Rev 128: every set ends the line with a period, Tatooine too, in the same letters and with the same blanks as the other sets (39
+# high-resolution scans of 13 sets and 5 of Tatooine; rev 84 had read a tighter line of its own from 350 px pictures).
 
 
 def copyright_for(set_id, decipher: bool = True, card_type: str = "") -> str:
@@ -75,15 +70,12 @@ def copyright_for(set_id, decipher: bool = True, card_type: str = "") -> str:
     y = PRINT_YEAR.get(sid) or YEAR.get(sid)
     if not y:
         return ""
-    end = "" if sid in NO_FINAL_PERIOD and not (sid == "11" and card_type == "Epic Event") else "."
     reg = "®," if sid in ("12", "15o") else "®"   # rev 84: Reflections Gold's playtest prints set the comma too (Local Trouble)
-    if sid == "11":
-        return f"©{y} LUCASFILM LTD. & TM.  TM, ®& ©{y} DECIPHER INC{end}"
     if sid in SE_ERA:
-        return f"© LUCASFILM LTD. & TM.  TM, {reg} & © {y} DECIPHER INC{end}"
+        return f"© LUCASFILM LTD. & TM.  TM, {reg} & © {y} DECIPHER INC."
     if y >= 2000:
-        return f"© {y} LUCASFILM LTD. & TM.  TM, {reg} & © {y} DECIPHER INC{end}"
-    return f"TM & © {y} LUCASFILM LTD.  TM, {reg} & © {y} DECIPHER INC{end}"
+        return f"© {y} LUCASFILM LTD. & TM.  TM, {reg} & © {y} DECIPHER INC."
+    return f"TM & © {y} LUCASFILM LTD.  TM, {reg} & © {y} DECIPHER INC."
 
 
 def set_mark_for(set_id) -> str | None:
@@ -521,8 +513,10 @@ def _gemp_to_spec(c: dict) -> dict:
                                    **({"italic": True, "skew": 10} if it is True else {"italic_part": it} if isinstance(it, str) else {})))
             else:
                 spec["caption"] = lab["original_title"]
-                if lab.get("original_title_italic"):
-                    spec["caption_italic"] = True
+                it = lab.get("original_title_italic")
+                if it:   # rev 128: only the ship's name leans, as on the slips (•_Dominator_ (V), Boba Fett In _Slave I_ (V))
+                    it = it.rstrip(":") if isinstance(it, str) else re.sub(r"^[•◊]+|\s*\(V\)$", "", spec["caption"])
+                    spec["caption"] = spec["caption"].replace(it, f"_{it}_", 1)
         if lab.get("errata_mark"):
             if _modern:
                 spec["errata_mark"] = lab["errata_mark"]
@@ -554,6 +548,8 @@ def _gemp_to_spec(c: dict) -> dict:
         # they were printed on (the server finds that card: c["_print_base_set"])
         if lab.get("slip_mark"):
             spec["number"] = str(lab["slip_mark"])
+        if lab.get("caption_light", "/VirtualBlock6-" in str(lab.get("image")) and "•" not in str(lab.get("slip_mark") or "")):
+            spec["caption_light"] = True   # rev 128: the sheets of the first part of Virtual Block 6 (stems measured on 157 of them; six exceptions in slip_credits.json)
         if not lab.get("copyright") and c.get("_print_base_set"):
             spec["copyright"] = copyright_for(c["_print_base_set"], decipher=False)   # rev 84: the PC slip's form
         if lab.get("lore"):   # rev 87: the lore the slip prints, where the PC card data carries the Decipher card's longer lore
@@ -1109,7 +1105,7 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         pass
     if spec.get("foil"):
         card["foil"] = True
-    for k in ("labels", "pc_text", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "disc_left", "foot_disc", "first_printing", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks", "invert_text"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
+    for k in ("labels", "pc_text", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "caption_light", "disc_left", "foot_disc", "first_printing", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks", "invert_text"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
         if spec.get(k):
             card[k] = spec[k]
     if spec.get("maker_mark"):   # swccg-guild/work#1306: " · swccg.com 2026" (+ " · ES") at the end of the legal line

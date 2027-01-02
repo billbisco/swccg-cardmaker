@@ -1,0 +1,19 @@
+FONTLOG for Holotable Legal, Legal PC, Set Mark and Lozenge
+===========================================================
+
+Four small faces of swccg-cardmaker (https://github.com/billbisco/swccg-cardmaker), SIL Open Font License 1.1 (OFL.txt). All are
+built by source/build.py from free fonts; no file, outline or name of a commercial typeface is used.
+
+- HolotableLegal-Regular.ttf: the vertical copyright line of Decipher's cards. It is a geometric face: round C and G, pointed A and M, wide
+  years, a large C in a thin ring. Base: Jost (The Jost Project Authors, github.com/indestructible-type/Jost, SIL OFL 1.1, no reserved name),
+  weight 500, pressed to 60 % of its width; (c) and (R) to 94 %. Measured on 40 scans, Premiere to Theed Palace.
+- HolotableLegalPC-Regular.ttf: the same line on the Players Committee's cards. Base: our Holotable Text Bold, 89.5 % wide, (c) and (R) alike
+  and as high as the capitals. Measured on 17 pictures. Run build.py again when Holotable Text Bold changes.
+- HolotableSetMark-Regular.ttf: the number in the Players Committee's set mark. Base: the digits of Liberation Sans (Google, Red Hat; SIL OFL
+  1.1), the 1 drawn anew by us without a foot and a little narrower, as on 21 pictures.
+- HolotableLozenge-Regular.ttf: the lozenge of a location that is not unique in the Players Committee's game text, drawn by us
+  (The Hidden Path).
+
+ChangeLog
+---------
+2 January 2027 (rev 128): first version.
