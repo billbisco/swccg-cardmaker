@@ -2453,3 +2453,5 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **44 more first slips** (`gempdata/first_slips.json`, now 183): Bane Malar (two), Captain Bewil, URoRRuR'R'R, Emperor's Power, Sim Aloo and the others whose picture was made without an entry. Words as on the slip
     (checked against the file pages), lines read from the slips; three were published as text only and leave their lines to the browser. Civil Disorder's slip has the printed frame. Black 2 of Virtual Set 1 has no
     number and no sphere (`no_sphere`). Mara Jade With Lightsaber (V) is the slip of 2008 (`1112_38o1`).
+  - **The Light shields of April 2013** have the lines of their slips and their printed lore lines (Aim High, Do, Or Do Not and three more), and Sonic Bombardment (V) the printed lore, one long word over two lines
+    ("¶" in `gempdata/corrections.json`); the card data had it in small words.

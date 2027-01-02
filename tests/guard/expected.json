@@ -1,15 +1,7 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
- "line breaks: text": {
-  "why": "STANDARD rev 125: R2-D2 (Artoo-Detoo) (V) as on its slip",
-  "max": 4
- },
- "line breaks: lore": {
-  "why": "STANDARD rev 125: shields of April 2013, The Mandalorian, Father Of Fett (2012)",
-  "max": 13
- },
- "line count: lore": {
-  "why": "STANDARD rev 125: The Mandalorian: one line",
-  "max": 2
+ "words: lore": {
+  "why": "STANDARD rev 126: Sonic Bombardment (V) has the printed lore",
+  "max": 5
  }
 }
