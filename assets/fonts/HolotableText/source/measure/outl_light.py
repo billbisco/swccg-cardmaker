@@ -10,6 +10,7 @@ def run():
     o[':']=o['.']+[[(s[0],*[q+[0,358] for q in s[1:]]) for s in ct] for ct in o['.']]; o[';']=o[',']+[[(s[0],*[q+[0,358] for q in s[1:]]) for s in ct] for ct in o['.']]
     top=max(q[1] for ct in o[','] for s in ct for q in s[1:]); w=width(o[',']); o['’']=[[(s[0],*[q+[0,706-top] for q in s[1:]]) for s in ct] for ct in o[',']]; lo=min(q[1] for ct in o['’'] for s in ct for q in s[1:]); o['‘']=[[(s[0],*[np.array([w,706+lo])-q for q in s[1:]]) for s in ct] for ct in o['’']]
     o['#']=[[(s[0],*[q*[.86,1] for q in s[1:]]) for s in ct] for ct in o['#']]
+    w9=width(o['9']); o['6']=[[(s[0],*[np.array([w9,706])-q for q in s[1:]]) for s in ct] for ct in o['9']]   # no print of a lore 6: the 9 turned round, as the face draws it
     for c,cs in o.items():
         w=width(cs); a=[];l=[]
         for X in(S,Q):

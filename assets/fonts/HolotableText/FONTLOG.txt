@@ -45,8 +45,15 @@ How it was made
 How well it fits: one line length for each kind of card explains 85 % of 5,182 printed line breaks in the game text
 (version 1, stretched: 84 %), and 90-96 % of 1,654 in the lore (version 1: 90-93 %).
 
-Where it falls short: signs that the cards print rarely (& # % in the text, ? and / in the lore) rest on one to six printings. The 9 is
-partly the 6 turned round, which is how the face draws it. Bold has small letters only from bold words in running text.
+Where it falls short: characters with no printing that could be measured, or with fewer than five. They are drawn from their
+neighbours, at the neighbours' weight (checked by number: within 12 %; thin diagonals and points apart).
+  Regular  none: & #. The double quotes are two single ones. The 9 is the 6 turned round (47 printings each).
+  Light    none: 6 (the 9 turned round) ? / + = < > * # & ( ) and the bullet; three or four: Z 7 9 ! and the left quote.
+  Bold     none: Q X Z, the digits and signs, and the small letters a b d f h j k m n p q s u v w x y z; two to four: J K g.
+           The small letters follow Regular at Bold's weight; they occur only in bold words in a running text.
+  Stat     two: 9.
+The digits of the stat boxes are 4 % lower than the capitals would be at their size; that is as printed. So are the small notches
+where the bowls of a b d p q u g and the foot of G meet the stem.
 
 
 ChangeLog

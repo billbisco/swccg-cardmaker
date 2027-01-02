@@ -174,7 +174,7 @@ def fit(g,const,f,verbose=0,p0=None,tight=1.):
         s=G.segs(p[:-1]); nr=[]; P,w=samples(s,skip=skip,ns=ns,norm=nr); P=P+[0,p[-1]*100]; n=np.vstack([v*side[i] for v,_,i in nr]); e=.3*const['S']
         r=np.r_[f(P)*w, .5*np.minimum(f(P+e*n),0)*w, .5*np.maximum(f(P-e*n),0)*w]   # ink on the one side, paper on the other
         d=np.sqrt(((f.edge[:,None]-P[None])**2).sum(2).min(1)); back=.8*np.maximum(d-7,0)
-        return np.r_[r/3,back/3,.02*tight*(p[:nv]-G.p0[:nv])*10,.15*max(1,tight/4)*(p[nv:-1]-H0),*[3*(p[nv+v]-p[nv+v].mean()) for v in tie],np.where(fc,.5,1.5)*(p[nv+free]-H0[free]),(p[-1]-d0)*3]
+        return np.r_[r/3,back/3,.02*tight*(p[:nv]-G.p0[:nv])*10,.15*max(1,tight/4)*(p[nv:-1]-H0),*[3*(p[nv+v]-p[nv+v].mean()) for v in tie],np.where(fc,const.get('FW',.5),1.5)*(p[nv+free]-H0[free]),(p[-1]-d0)*3]
     Y=np.vstack([np.vstack([q[1:] if q[0]=='L' else bz(q,np.linspace(0,1,9)) for q in o]) for o in G.segs(G.p0)])[:,1]; d0=((f.box[2]-Y.min())+(f.box[3]-Y.max()))/200
     if abs(d0)>.25: d0=0.
     p=np.r_[G.p0,d0]

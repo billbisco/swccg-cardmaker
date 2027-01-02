@@ -14,7 +14,7 @@ def one(k):
     if im is None: return k,None
     g=im.max(axis=2); H,W=g.shape
     b=cv2.GaussianBlur(g,(0,0),2.2)
-    top=int(H*.1); d=pytesseract.image_to_data(b[top:],config='--psm 11 --dpi 600',output_type=pytesseract.Output.DICT)
+    top=int(H*(.1 if 'slip' not in DS else 0)); d=pytesseract.image_to_data(b[top:],config='--psm 11 --dpi 600',output_type=pytesseract.Output.DICT)
     L={}
     for i,t in enumerate(d['text']):
         if t.strip(): L.setdefault((d['block_num'][i],d['par_num'][i],d['line_num'][i]),[]).append((t,d['left'][i],d['top'][i]+top,d['width'][i],d['height'][i]))

@@ -24,6 +24,10 @@ def stat():
     for c in G:
         g=Glyph(G[c],cf['const']); p=F[c][0][:-1] if c in F else g.p0; cs=orient(g.segs(p)); m=min(area(x)[1][:,0].min() for x in cs); M=max(area(x)[1][:,0].max() for x in cs); b=BoundsPen(gs); gs[cm[ord(c)]].draw(b); mid=(b.bounds[0]+b.bounds[2])/2
         J[c]=dict(adv=750,lsb=round(mid-(M-m)*kx/2,1),ct=[seg([(s[0],*[(q-[m,0])*[kx,ky] for q in s[1:]]) for s in ct]) for ct in cs])
+    for s in J['2']['ct'][0]:   # the eye of the 2: the fit ran both handles into the corner; the print is rounder and 4 units wider there
+        if s[0]=='C' and abs(s[1]-358.5)<.2 and s[7]<262: s[1]=362.5; s[3]=362.5; s[4]=round(s[2]+.74*(s[8]-s[2]),1); s[5]=round(s[7]+.74*(362.5-s[7]),1); hit=1
+        elif s[0]=='C' and abs(s[7]-358.5)<.2: s[7]=362.5; s[5]=362.5
+    assert hit
     dump(J,'src/Stat.json')
 if __name__=='__main__':
     import sys

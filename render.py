@@ -695,38 +695,35 @@ def lore_line_width(line: str) -> float:
 
 # rev 120: the game text of the remasters as the slips set it: x, y (top of the first capitals) on the 745 px card and the size in master px,
 # middle values of 641 slips (Virtual Sets 1 to 12 and the shields; 13 to 15; 16 and 17). The PC set it at one size, whatever its length:
-# ours was 3 to 5 % narrower and began 3 px further right. Pitch 64, from Set 13 on 62.4. A slip that differs: card key "text_slip".
+# ours was 3 to 5 % narrower and began 3 px further right. Sizes measured again on 283 slips in rev 127, by the widths of their lines. Pitch 64, from Set 13 on 62.4. A slip that differs: card key "text_slip".
 SLIP_TEXT = {
-    "creature": ((136.5, 829.8, 60.9), None, (135, 835, 62.1)),
-    "ds-admirals-order": (None, (109, 738.3, 62.1), None),
-    "ds-character-alien": ((140, 797.9, 62.2), (137, 804.8, 62.3), (137, 803.8, 63.3)),
-    "ds-character-droid": ((140, 798, 62.2), (139, 805.8, 62.1), (137, 805.6, 63.5)),
-    "ds-character-imperial": ((140, 799, 62.2), (138, 805, 62.3), (138, 805, 62.5)),
-    "ds-device": ((121, 800.2, 62), (119, 805, 62.3), (119, 802.8, 63.8)),
-    "ds-effect": ((120, 801, 62.1), (118, 804.1, 61.9), (118, 804.3, 63.9)),
-    "ds-effect-tall": ((120, 801.2, 61.3), None, None),
-    "ds-interrupt": ((120, 800.2, 62), (118, 804.3, 62.3), (118, 804.2, 63.5)),
-    "ds-shield-fade": ((120, 801, 62), (118, 804.4, 61.6), (118, 805.8, 63.4)),
-    "ds-starship-starfighter": ((138, 832.5, 61.3), (138, 836.3, 61.2), (138, 835.2, 61.5)),
-    "ds-vehicle": ((138, 831.7, 61.9), (138, 835.7, 61.2), None),
-    "ds-weapon": ((121, 800.5, 62.3), (118, 804.4, 62.4), (118, 806, 63.7)),
-    "ls-admirals-order": (None, (123, 740.8, 62.7), None),
-    "ls-character-alien": ((143, 801, 62.2), (139, 804, 63.2), (139, 804.4, 63.6)),
-    "ls-character-alien-rebel": ((143, 801, 62.5), None, None),
-    "ls-character-droid": ((144, 801.8, 62.2), (138.2, 804.7, 62.6), (138, 803.9, 62.9)),
-    "ls-character-rebel": ((143, 800.4, 62.8), (138, 803.4, 62.7), (138, 804.2, 64)),
-    "ls-device": ((122, 798, 62), (117, 803.9, 62.3), None),
-    "ls-effect": ((119, 797.6, 62.1), (116, 801.2, 62.6), (116, 803.1, 63.9)),
-    "ls-interrupt": ((119, 797.4, 62), (117, 801.7, 62.4), (117, 802.3, 63.9)),
-    "ls-shield-dc-slip": (None, None, (118, 804.3, 63.7)),
-    "ls-shield-fade": ((122, 799, 61.9), (116, 805, 62.4), (118, 803.6, 63.6)),
-    "ls-starship-starfighter": ((146, 830.5, 61.8), (137.2, 831.3, 62.1), (137, 833.1, 63.6)),
+    "creature": ((136.5, 829.8, 62.3), None, (135, 835, 63.65)),
+    "ds-admirals-order": (None, (109, 738.3, 62.35), None),
+    "ds-character-alien": ((140, 797.9, 62.3), (137, 804.8, 62.4), (137, 803.8, 63.65)),
+    "ds-character-droid": ((140, 798, 62.3), (139, 805.8, 62.35), (137, 805.6, 63.65)),
+    "ds-character-imperial": ((140, 799, 62.3), (138, 805, 62.4), (138, 805, 63.65)),
+    "ds-device": ((121, 800.2, 62.3), (119, 805, 62.35), (119, 802.8, 63.65)),
+    "ds-effect": ((120, 801, 62.3), (118, 804.1, 62.35), (118, 804.3, 63.7)),
+    "ds-effect-tall": ((120, 801.2, 62.3), None, None),
+    "ds-interrupt": ((120, 800.2, 62.3), (118, 804.3, 62.4), (118, 804.2, 63.65)),
+    "ds-shield-fade": ((120, 801, 62.3), (118, 804.4, 62.35), (118, 805.8, 63.65)),
+    "ds-starship-starfighter": ((138, 832.5, 62.3), (138, 836.3, 62.35), (138, 835.2, 63.65)),
+    "ds-vehicle": ((138, 831.7, 62.3), (138, 835.7, 62.35), None),
+    "ds-weapon": ((121, 800.5, 62.3), (118, 804.4, 62.35), (118, 806, 63.65)),
+    "ls-admirals-order": (None, (123, 740.8, 62.35), None),
+    "ls-character-alien": ((143, 801, 62.3), (139, 804, 62.35), (139, 804.4, 63.65)),
+    "ls-character-alien-rebel": ((143, 801, 62.3), None, None),
+    "ls-character-droid": ((144, 801.8, 62.3), (138.2, 804.7, 62.35), (138, 803.9, 63.65)),
+    "ls-character-rebel": ((143, 800.4, 63.5), (138, 803.4, 62.3), (138, 804.2, 63.7)),
+    "ls-device": ((122, 798, 62.3), (117, 803.9, 62.35), None),
+    "ls-effect": ((119, 797.6, 62.3), (116, 801.2, 62.35), (116, 803.1, 63.65)),
+    "ls-interrupt": ((119, 797.4, 62.3), (117, 801.7, 62.35), (117, 802.3, 63.65)),
+    "ls-shield-dc-slip": (None, None, (118, 804.3, 63.65)),
+    "ls-shield-fade": ((122, 799, 62.3), (116, 805, 62.35), (118, 803.6, 63.65)),
+    "ls-starship-starfighter": ((146, 830.5, 62.3), (137.2, 831.3, 62.3), (137, 833.1, 63.65)),
     "ls-vehicle": ((135.2, 830.9, 62.3), None, None),
-    "ls-weapon": ((122, 798.8, 61.9), (117, 804, 62.9), (117, 802, 63.6)),
+    "ls-weapon": ((122, 798.8, 62.3), (117, 804, 62.35), (117, 802, 63.65)),
 }
-
-
-SLIP_K = .991   # 62.2 px of the face before rev 127 = 61.65 px = the 7.4 pt of the slips
 
 
 def slip_text(card: dict) -> tuple | None:
@@ -739,7 +736,7 @@ def slip_text(card: dict) -> tuple | None:
     if not p:
         return None
     lh = p[3] if len(p) > 3 else 64 if era == 0 else 62.4
-    x, y, fs = 2 * (p[0] + 35.5), 2 * (p[1] + 35.5) - int(card.get("text_grow") or 0), p[2] * SLIP_K   # the sizes were fitted to the width of the face before rev 127
+    x, y, fs = 2 * (p[0] + 35.5), 2 * (p[1] + 35.5) - int(card.get("text_grow") or 0), p[2]
     if card.get("first_printing") and "game_text" in TEMPLATES.get(card["template"], {}):   # rev 121: a first printing (2002 to 2005) filled a box of its own; in ours its lines go as large as they fit
         from PIL import ImageFont
         gx, gy, gw, gh = TEMPLATES[card["template"]]["game_text"]; f = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 1000)
