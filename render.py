@@ -4978,7 +4978,7 @@ def build_html(card: dict) -> str:
         const st0 = el.getAttribute('style');
         if (el.dataset.wide) {   // rev 128: a site's line: one line as long as it can be closed up to the box
           const sp = el.querySelector('span'), W = +el.dataset.wide; sp.style.display = 'inline-block'; sp.style.whiteSpace = 'pre'; el.style.paddingLeft = el.style.paddingRight = '0';
-          const w = sp.offsetWidth, n = Math.max(1, ...sp.textContent.split('\n').map(x => x.length));
+          const w = sp.offsetWidth, n = Math.max(1, ...sp.textContent.split('\\n').map(x => x.length));
           if (w > W && w <= 1.09 * W) sp.style.letterSpacing = -(w - W) / n + 'px';
           if (w <= 1.09 * W) { const c = getComputedStyle(el); el.dataset.fit = [c.fontSize, c.lineHeight, sp.style.letterSpacing || 'normal'].join(' '); continue; }
           sp.style.display = ''; sp.style.whiteSpace = ''; el.style.paddingLeft = el.style.paddingRight = '';
