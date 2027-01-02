@@ -96,6 +96,8 @@ if (ROOT / "gempdata/card_labels.json").exists():   # PC extra labels, synced fr
     adapter.PC_LABELS.update(json.load(open(ROOT / "gempdata/card_labels.json", encoding="utf-8")).get("cards", {}))
     for _k, _v in json.load(open(ROOT / "gempdata/slip_credits.json", encoding="utf-8")).items():   # rev 128: the credit as the Virtual Block slip words it
         if _k in adapter.PC_LABELS: adapter.PC_LABELS[_k].update(_v)
+    for _k, _v in json.load(open(ROOT / "gempdata/pc_systems.json", encoding="utf-8")).items():   # names and marks of the PC's systems
+        if _k in adapter.PC_LABELS: adapter.PC_LABELS[_k].update({"original_title": _v["name"]}, **{k: _v[k] for k in ("errata_mark", "ai_mark", "concept_credit") if k in _v})
 _PRINTINGS = {g: [g] + [k for k in CARDS if k.startswith(g + "^")] for g in _SAME_ID}   # fills / fixes cover every printing
 for _g, _vals in _FILL.items():   # values the PC JSON lacks, transcribed from the printed cards (Force icons, INFLUENCE, …)
     for _gg in _PRINTINGS.get(_g, [_g]):

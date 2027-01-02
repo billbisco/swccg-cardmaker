@@ -6,6 +6,7 @@ card area at half scale with a ~37 px black border, so one render serves both.
 """
 from __future__ import annotations
 import pc_sites
+import pc_systems
 import base64, json, os, re, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
@@ -1420,6 +1421,7 @@ def art_crop(card: dict, win=None, tag: str = "") -> str:
         crop = crop.crop((round(x_), round(y_), round(x_ + k_ * w_), round(y_ + k_ * h_)))
     crop = crop.resize((aw, ah), Image.LANCZOS)
     if TEMPLATES[card["template"]].get("system"):
+        untouched = crop.copy()
         # the scan's own printed bars sit a little off the template's: hide them under a starfield band cloned
         # from the middle of the scan (margins are left alone so the scan's set icon and TM lines stay)
         mw, mh = missing if not card["art"].get("bbox") else (0, 0)
@@ -1457,6 +1459,8 @@ def art_crop(card: dict, win=None, tag: str = "") -> str:
             mirror_fill(0, min(top[-1] + 22, 580), True, 0, 1343)
         if bot:
             mirror_fill(max(bot[0] - 22, 1360), 1931, False, 0, 1343)
+        if pc_systems.on(card):
+            pc_systems.margins(card, crop, untouched, top[-1] + 6 if top else 340, bot[0] - 6 if bot else 1590)
     p = OUT / f"_art_{card['id']}{tag}.png"
     crop.save(p)
     return data_uri(p)
@@ -4241,6 +4245,7 @@ def build_html(card: dict) -> str:
             if not card_ctx["_set_digit_own"]:
                 card_ctx["_set_digit_fs"] = 120; card_ctx["_set_ring"] = (101, 68, -28); card_ctx["_set_ring_w"] = 16
             mdx, mdy = PC_MARK_PLACE.get(card["template"], (0, 0))
+            if pc_systems.on(card): mdx, mdy = pc_systems.MARK[card.get("side") == "Dark"]
             x += mdx; y += mdy
         if card.get("slip_mark"):   # rev 122: middle of the mark on the slip, 745 px card
             mx_, my_, ox_, oy_ = slip_layout.MM(card["slip_mark"][0]), slip_layout.MM(card["slip_mark"][1]), ss * .25 - 20, ss * .2405 + 13.5
@@ -4277,6 +4282,8 @@ def build_html(card: dict) -> str:
             parts.append(f'<img src="{data_uri(ASSETS / img_[4:])}" style="position:absolute;left:{2 * lx_ + 71 - 28:g}px;top:{2 * ly_ + 73 - 28:g}px;width:56px;height:56px">')
             continue
         parts.append(pc_disc_html(pcd[0], "ep", (lx_, ly_), img_, 56 if "/ep" in img_ else 49))
+    if pc_systems.on(card):   # the margin of the PC's systems
+        parts.append(pc_systems.discs(card, data_uri)); card = dict(card, expansion_icon=None, ring_icons=[], draw_system_ring=False)
     if pc_sites.on(card):   # rev 119: on the rim, one under the other: expansion, Episode; Skywalker's at the foot
         ic_ = ([(card["expansion_icon"], 49)] if card.get("expansion_icon") else []) + [(f"icons/pc-rings/ep{r[-1]}.png", 56) for r in card.get("ring_icons") or [] if r in ("episode1", "episode7")]
         for (f_, d_), (cx_, cy_) in zip([] if pc_sites.in_picture(card) else ic_, pc_sites.DISCS):
@@ -4422,6 +4429,8 @@ def build_html(card: dict) -> str:
         copy_txt = copy_txt.replace("& TM. TM,", "& TM.\u00a0 TM,")   # rev 128: two blanks there on the PC's cards (19 looked at)
     if copy_txt and pc_sites.on(card) and pc_sites.in_picture(card):
         pass
+    elif copy_txt and pc_systems.on(card):
+        parts.append(pc_systems.line(card, copy_txt, esc))
     elif copy_txt and pc_sites.on(card):   # rev 119: hangs from the discs, white on the blue starship sites
         n_ = min(2, bool(card.get("expansion_icon")) + sum(r in ("episode1", "episode7") for r in card.get("ring_icons") or []))
         parts.append(f'<div class="copy" style="position:absolute;left:{pc_sites.COPY_X - 18:g}px;top:{pc_sites.LEGAL_END[n_]}px;width:36px;height:0;justify-content:flex-start;align-items:flex-start">'
@@ -4478,6 +4487,8 @@ def build_html(card: dict) -> str:
     # the copyright line's mirror image about the art window, same face and size
     if card.get("art_credit") and pc_sites.on(card) and pc_sites.absent(card):
         parts.append(pc_sites.border_credit(esc(card["art_credit"]), False))
+    elif card.get("art_credit") and pc_systems.on(card) and pc_systems.own_picture(card):
+        pass   # the picture carries it
     elif card.get("art_credit") and pc_sites.on(card):   # rev 119: right of the legal line, from where that ends, reading down
         n_ = min(2, bool(card.get("expansion_icon")) + sum(r in ("episode1", "episode7") for r in card.get("ring_icons") or []))
         parts.append(pc_sites.side_layer(f'<div class="artcredit" style="position:absolute;left:{pc_sites.LEGAL_END[n_]}px;top:{2220 - 2053 - 30}px;height:60px;line-height:60px;white-space:nowrap;font-family:AGCn;font-size:51px;'
@@ -4666,6 +4677,8 @@ def build_html(card: dict) -> str:
             parts.append(f'<div style="position:absolute;left:0;top:0;width:{H}px;height:{W}px;transform-origin:0 0;'
                          f'transform:translate(0px,{H}px) rotate(-90deg)">'
                          f'{label_html(dict(t.get("label_presets", {}).get(lb.get("kind") or lb.get("preset"), {}), **lb), H, W)}</div>')
+        elif pc_systems.on(card):
+            parts.append(pc_systems.label(card, label_html(lb, W, H)))
         elif t.get("label_presets"):   # rev 84 (sites 2): the template's measured placement of a label kind / preset
             parts.append(label_html(dict(t["label_presets"].get(lb.get("kind") or lb.get("preset"), {}), **lb), W, H))
         else:

@@ -542,6 +542,8 @@ def _gemp_to_spec(c: dict) -> dict:
             spec["copyright"] = lab["copyright"]
         elif _modern and lab.get("original_title") is not None:   # checked on the PC image: no copyright line printed
             spec["copyright"] = ""
+    if str(c.get("gempId")) in PC_SYSTEMS:
+        spec["pc_system"] = {"on": True, **{k: v for k, v in PC_SYSTEMS[str(c["gempId"])].items() if k in ("sphere", "episode", "square", "foot")}}
     if c.get("legacy"):
         # rev 71: the 2009-14 Virtual Block slips print their sheet number at the strip's right end ("123", "85E", "2 • 26",
         # "D60"), read off the PC gifs into card_labels.json slip_mark; and keep the copyright line of the Decipher card
@@ -1105,7 +1107,7 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         pass
     if spec.get("foil"):
         card["foil"] = True
-    for k in ("labels", "pc_text", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "caption_light", "disc_left", "foot_disc", "first_printing", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks", "invert_text"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
+    for k in ("labels", "pc_text", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "caption_light", "pc_system", "disc_left", "foot_disc", "first_printing", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks", "invert_text"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
         if spec.get(k):
             card[k] = spec[k]
     if spec.get("maker_mark"):   # swccg-guild/work#1306: " · swccg.com 2026" (+ " · ES") at the end of the legal line
@@ -1287,6 +1289,7 @@ def _gempdata(name: str) -> dict:
 PAINT_MIX = _gempdata("paint_mix.json")   # rev 116
 BLOCK_DISC = _gempdata("block_disc.json")   # rev 121
 BLOCK_WEAR = _gempdata("block_wear.json")   # rev 121
+PC_SYSTEMS = _gempdata("pc_systems.json")   # the margins of the Players Committee's systems (pc_systems.py)
 
 
 def pc_site_side(c: dict) -> str | None:

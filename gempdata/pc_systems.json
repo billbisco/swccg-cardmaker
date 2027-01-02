@@ -1,0 +1,193 @@
+{
+ "_doc": "What the Players Committee's systems print in their margins, read card by card on its 745 px pictures (2 January 2027): name under the card, errata and (AI) mark, credit, expansion sphere, Episode disc, square icon. foot: no Light half, line and name at the foot. pc_systems.py draws them.",
+ "211_48": {
+  "name": "Dagobah (Light)",
+  "episode": "ep7"
+ },
+ "201_16": {
+  "name": "Anoat (Light)",
+  "sphere": true
+ },
+ "204_24": {
+  "name": "Endor (Light)",
+  "sphere": true
+ },
+ "204_26": {
+  "name": "Sullust (Light)",
+  "episode": "ep7"
+ },
+ "204_26^AI": {
+  "name": "Sullust (Light)",
+  "ai_mark": "(AI)",
+  "episode": "ep7"
+ },
+ "211_43": {
+  "name": "Aquaris",
+  "episode": "ep1"
+ },
+ "200_58": {
+  "name": "Coruscant (Coruscant) (Light)",
+  "sphere": true
+ },
+ "200_58^AI": {
+  "name": "Coruscant (Coruscant) (Light)",
+  "ai_mark": "(AI)",
+  "sphere": true
+ },
+ "209_23": {
+  "name": "Ord Mantell (Light)"
+ },
+ "211_37": {
+  "name": "Ralltiir (Light)",
+  "episode": "ep7"
+ },
+ "211_32": {
+  "name": "Yavin 4 (Light)"
+ },
+ "213_55": {
+  "name": "Corellia"
+ },
+ "213_57": {
+  "name": "Kessel (Light)",
+  "errata_mark": "E1"
+ },
+ "217_33": {
+  "name": "Dagobah (Light)",
+  "sphere": true
+ },
+ "218_28": {
+  "name": "Kessel (Light)",
+  "episode": "ep1"
+ },
+ "219_38": {
+  "name": "Kessel (Light)",
+  "errata_mark": "E2"
+ },
+ "219_36": {
+  "name": "Anoat (Light)"
+ },
+ "219_37": {
+  "name": "Mandalorian Mishap"
+ },
+ "221_52": {
+  "name": "Ralltiir (Light)",
+  "episode": "ep1",
+  "square": "clone-army"
+ },
+ "221_62": {
+  "name": "Roche",
+  "episode": "ep1",
+  "square": "clone-army"
+ },
+ "203_31": {
+  "name": "Coruscant (Coruscant) (Dark)"
+ },
+ "203_31^AI": {
+  "name": "Coruscant (Coruscant) (Dark)",
+  "ai_mark": "(AI)"
+ },
+ "211_19": {
+  "name": "Anoat (Dark)",
+  "errata_mark": "E1",
+  "episode": "ep7"
+ },
+ "204_51": {
+  "name": "Sullust (Dark)",
+  "episode": "ep7"
+ },
+ "204_51^AI": {
+  "name": "Sullust (Dark)",
+  "ai_mark": "(AI)",
+  "episode": "ep7"
+ },
+ "208_50": {
+  "name": "Carida"
+ },
+ "210_39": {
+  "name": "Bespin (Dark)",
+  "errata_mark": "E1",
+  "episode": "ep1"
+ },
+ "208_51": {
+  "name": "Hoth (Dark)",
+  "episode": "ep7"
+ },
+ "208_51^AI": {
+  "name": "Hoth (Dark)",
+  "ai_mark": "(AI)",
+  "episode": "ep7"
+ },
+ "203_33": {
+  "name": "Tatooine (Premiere) (Dark)"
+ },
+ "213_30": {
+  "name": "Wakeelmui",
+  "concept_credit": "Original concept by Jan Westergard"
+ },
+ "214_6": {
+  "name": "Ralltiir (Dark)",
+  "episode": "ep7"
+ },
+ "216_7": {
+  "name": "Death Star (Dark)",
+  "foot": true
+ },
+ "216_7^AI": {
+  "name": "Death Star (Dark)",
+  "ai_mark": "(AI)"
+ },
+ "216_10": {
+  "name": "Naboo (Dark)",
+  "episode": "ep1"
+ },
+ "216_13": {
+  "name": "Ord Mantell (Dark)"
+ },
+ "217_9": {
+  "name": "Eriadu",
+  "sphere": true
+ },
+ "218_10": {
+  "name": "A Disturbance In The Force",
+  "episode": "ep7"
+ },
+ "218_12": {
+  "name": "Malastare (Dark)",
+  "episode": "ep1"
+ },
+ "219_10": {
+  "name": "Kessel (Dark)",
+  "errata_mark": "E3"
+ },
+ "220_3": {
+  "name": "Ralltiir (Dark)",
+  "sphere": true
+ },
+ "223_8": {
+  "name": "Bespin (Dark)",
+  "errata_mark": "E1",
+  "sphere": true
+ },
+ "224_5": {
+  "name": "Ord Mantell (Dark)",
+  "sphere": true
+ },
+ "225_15": {
+  "name": "Hoth (Dark)",
+  "episode": "ep7"
+ },
+ "226_2": {
+  "name": "Coruscant (Special Edition) (Dark)",
+  "episode": "ep1"
+ },
+ "227_9": {
+  "name": "Tatooine (Premiere) (Dark)",
+  "episode": "ep1",
+  "square": "separatist"
+ },
+ "227_15": {
+  "name": "Mon Calamari (Dark)",
+  "episode": "ep1",
+  "square": "clone-army"
+ }
+}
