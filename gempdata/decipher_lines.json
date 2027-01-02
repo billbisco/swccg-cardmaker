@@ -10887,6 +10887,14 @@
   "lore": [
    "The current administrator of Cloud City was rumored",
    "to have won his position by playing this version of sabacc."
+  ],
+  "game_text": [
+   "Requirements: a gambler, thief or smuggler on",
+   "Cloud City.",
+   "Wild cards (1-6): Lando and Weather Vane.",
+   "Clone cards: Locations and Ugnaughts. (Gamblers",
+   "may use clone cards as zeroes.)",
+   "Stakes: One starfighter, weapon or device."
   ]
  },
  "1_74": {
@@ -11179,6 +11187,14 @@
   "lore": [
    "R’kik D’nec remains undefeated in this version of",
    "sabacc. Or at least there are no witnesses to the contrary."
+  ],
+  "game_text": [
+   "Requirements: A Jawa at a Tatooine site.",
+   "Wild cards (0-7): Sandcrawler sites, Magnetic",
+   "Suction Tube, Jawa Siesta and Jawa Pack.",
+   "Clone cards: Tatooine locations, sandcrawlers, Jawa",
+   "weapons and Utinni!",
+   "Stakes: One device or one droid without armor."
   ]
  },
  "1_78": {
@@ -13144,6 +13160,14 @@
   "lore": [
    "Troopers stationed at various outposts play this",
    "sabacc variant to pass the time between duty assignments."
+  ],
+  "game_text": [
+   "Requirements: A gambler or trooper at a site.",
+   "Wild cards (2-7): Imperial and Rebel leaders.",
+   "(Troopers may use weapons as wild cards.)",
+   "Clone cards: Locations and droids.",
+   "Stakes: One transport vehicle without armor or one",
+   "character weapon."
   ]
  },
  "4_67": {
@@ -14006,6 +14030,14 @@
   "lore": [
    "Popular among Tatooine’s native population. Apart",
    "from the Jawas, no one else seems to understand the rules."
+  ],
+  "game_text": [
+   "Requirements: A Jawa at a Tatooine site.",
+   "Wild cards (0-7): Sandcrawler sites, Magnetic",
+   "Suction Tube, Jawa Siesta and Jawa Pack.",
+   "Clone cards: Tatooine locations, sandcrawlers, Jawa",
+   "weapons and Utinni!",
+   "Stakes: One device or one droid without armor."
   ]
  },
  "5_138": {
@@ -14596,6 +14628,14 @@
   "lore": [
    "Jabba has won the service of many of his guards",
    "and other henchbeings through games of chance."
+  ],
+  "game_text": [
+   "Requirements: A gambler, gangster, smuggler or",
+   "information broker at a Jabba’s Palace site.",
+   "Wild cards (1-6): Passenger Deck and deserts.",
+   "Clone cards: Aliens and Jabba’s Palace sites.",
+   "(Gamblers and Jabba may use clone cards as 4’s.)",
+   "Stakes: One character weapon or non-unique alien."
   ]
  },
  "7_255": {
@@ -15704,6 +15744,14 @@
   "lore": [
    "Sabacc is a popular pastime for off-duty Imperial",
    "stormtroopers throughout the galaxy."
+  ],
+  "game_text": [
+   "Requirements: A gambler or trooper at a site.",
+   "Wild cards (2-7): Imperial and Rebel leaders.",
+   "(Troopers may use weapons as wild cards.)",
+   "Clone cards: Locations and droids.",
+   "Stakes: One transport vehicle without armor or one",
+   "character weapon."
   ]
  },
  "3_139": {
@@ -26470,6 +26518,16 @@
   "dark_text": [
    "If you control, for each of your starships here, your total",
    "power is +1 in battles at Yavin 4 sites."
+  ]
+ },
+ "6_67": {
+  "game_text": [
+   "Requirements: A gambler, gangster, smuggler or",
+   "information broker at a Jabba’s Palace site.",
+   "Wild cards (1-6): Passenger Deck and deserts.",
+   "Clone cards: Aliens and Jabba’s Palace sites.",
+   "(Gamblers and Jabba may use clone cards as 4’s.)",
+   "Stakes: One character weapon or non-unique alien."
   ]
  }
 }

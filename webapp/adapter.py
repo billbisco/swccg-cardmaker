@@ -968,6 +968,8 @@ def dc_bold(t: str, set_id, slip_type: str = "") -> str:
     t = re.sub(r"(?<![*\w])(Agendas?)(?=:)", r"*\1*", t)
     if str(set_id or "").isdigit() and 1 <= int(set_id) <= 7:
         t = re.sub(r"(?<![*\w])([Cc]umulatively)(?![*\w])", r"*\1*", t)
+    if "Stakes:" in t:   # rev 128: the eight sabacc Interrupts set their four headings bold
+        t = re.sub(r"(?<![*\w])(Requirements:|Wild cards \(\d-\d\):|Clone cards:|Stakes:)", r"*\1*", t)
     if slip_type in ("Political Effect", "Objective"):
         # rev 84 (Decipher printed text): Political Effects and the senate Objectives bold a named agenda ("If an *order
         # agenda* here", Ascertaining The Truth; *justice agenda*, Plea To The Court; *peace agenda* / *order agenda*,
@@ -1063,6 +1065,8 @@ def spec_to_card(spec: dict, build_vs) -> dict:
             dl = decipher_lines(spec.get("gempId"))
             if dl:   # rev 84 (2): the printed card's own line breaks (gempdata/decipher_lines.json)
                 card["dc_lines"] = dl
+                if len(dl.get("game_text") or ()) == 6 and not card.get("no_lore_box") and not card.get("text_grow") and card["template"].endswith("-interrupt"):   # the sabacc Interrupts: banner and box one line higher
+                    card["text_grow"] = 64; card["grow_keep_frame"] = True
                 card["line_scale"] = line_scale(spec.get("gempId"), "dc")
         card["copyright_split"] = True          # systems print Lucasfilm left / Decipher right (Dagobah)
         card["expansion_icon_in_hole"] = True   # printed Decipher cards: the sphere sits in a black hole of the frame (2-1B)

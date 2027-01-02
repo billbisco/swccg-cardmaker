@@ -2465,3 +2465,15 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Stat row** (`STAT_VAL`, `STAT_MOVE`, `stat_adj_attrs`; 71 cards against their originals): a word has its natural width on every frame, .925 of it on the Players Committee's Light
     starships and vehicles; no stroke, no stretching. A number shares its word's base line: Decipher's 64.4 px x .964, the Players Committee's 69 px. Creatures of Decipher have places of their own.
   - **Type line**: Decipher 57.5 px with 9.3 px tracking (.7 on long lines); Players Committee 60.8 px, 9.5 and 10 px more between words; ships and creatures 55.3 px, 1.6 and 3.
+- Rev 128 (2027-01-02, swccg-guild/work#2022): **game text and lore laid out as on the originals**, line by line (232 cards laid over the scans and the Players Committee's pictures by the edges of the frame).
+  - **Each printed line keeps its own width** (`fit_js` printedLines, `gempdata/line_scale.json`, card key `line_scale`). A text with recorded line breaks is never tightened or made smaller as a whole: one line too long used to
+    press all the others (4 in 10 of the Players Committee's cards, 2 in 10 of Decipher's; lines 13 to 20 px too narrow). Decipher and the Players Committee closed up single lines; those widths are measured letter by letter on 1,982
+    pictures. A line nobody measured is closed up only if it is longer than the measure. The originals never use smaller type for a long text; the five exceptions have their size in the data ("type").
+  - **Systems and sectors** (`LOC_TEXT`, `system_text_div`, `system_rows`): text from the left, first line at the top of the box, 60.8 px on 64 px (Players Committee) or 60 on 61 (Decipher), the printed breaks of 77 cards; a text of three
+    lines raises the bar by one line (Rendezvous Point, Decipher's Death Stars). **Sites** of Decipher: 60 px without tracking (56 px spaced out before); no line is longer than 1,641 px, such a one is closed up; the 18 with two lines 54 px on 56.5.
+  - **Places** (`TEXT_MOVE`, `LORE_MOVE`): Decipher's Light Effects 5 and Interrupts 6 px down, ships and vehicles 4 to 7 px to the left, the Players Committee's Effects and Interrupts 2 px up, Admiral's Orders 24 px to the right.
+    Decipher's line distance is 63.9 px, its blanks .6 px wider.
+  - **Minus**: Decipher sets a hyphen up to Jabba's Palace and a dash from Special Edition on (`adapter.dc_minus`).
+  - **White text of the Players Committee** is .5 px heavier (`PC_WHITE`), its Dark lore 60.3 px with -.7 px tracking.
+  - **An icon that opens a printed line** stands at its start (nine cards). The sabacc Interrupts (8) have their six lines, bold headings and the box one line higher. The creatures' star is turned and slimmer.
+  - **Virtual Set cards**: "blown away" and "break cover" in double quotes, other phrases in single ones; Profundity, Ghost, Phantom, Resolute and Supremacy in italics (93 places read on the pictures). Level 4 Military Corridor has a white dot.
