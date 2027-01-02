@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Patrol droids utilized by the Sith. Each droid has", "several multispectral imaging devices and a communications", "package. Used by Maul to track down Amidala."],
  "number": "63",
  "side": "Dark",
  "slip_type": "Character",

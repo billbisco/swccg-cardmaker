@@ -1,4 +1,6 @@
 {
+ "text_slip": [117.0, 804.5, 62.4, 62.4],
+ "lore_lines": ["“It’s a good bet the Empire knows we’re here.”"],
  "number": "10",
  "side": "Light",
  "slip_type": "Used Interrupt",

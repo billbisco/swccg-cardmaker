@@ -1,4 +1,5 @@
 {
+ "text_slip": [119, 795.0, 62.1, 64],
  "number": "02",
  "side": "Light",
  "slip_type": "Effect",
@@ -27,5 +28,5 @@
  "margin_left": "Original concept by Jared Arthur",
  "margin_right": "Arizona Mini Open 2003",
  "grabber": false,
- "game_text_lines": "Deploy on Yoda’s Hut. You may not deploy {permanent-weapon} or {maintenance}\ncards. May lose 2 Force to cancel an attack. May place {set:endor}\nLeia from hand on bottom of Reserve Deck. May\nuse 1 Force to deploy a Jedi Test from under your\nStarting Effect. {alter}"
+ "game_text_lines": "Deploy on Yoda’s Hut. You may not deploy {permanent-weapon} or {maintenance}\ncards. May lose 2 Force to cancel an attack. May place\n{set:endor} Leia from hand on bottom of Reserve Deck. May\nuse 1 Force to deploy a Jedi Test from under your\nStarting Effect. {alter}"
 }

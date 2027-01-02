@@ -1,4 +1,5 @@
 {
+ "lore_slip": {"x": 122, "y": 166, "ind": 42, "size": 53.5, "lh": 58},
  "lore_lines": ["Introduced during the Clone Wars. 600 meters long.", "Some have cargo space converted to TIE hangar bays. Still", "used to maintain an Imperial presence in the Outer Rim."],
  "expansion_style": "slip",
  "number": "56",

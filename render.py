@@ -683,6 +683,90 @@ def lore_line_width(line: str) -> float:
     return f.getlength(re.sub(r"[*_]|\{[^}]*\}", "", line).strip())
 
 
+# rev 120: the game text of the remasters as the slips set it: x, y (top of the first capitals) on the 745 px card and the size in master px,
+# middle values of 641 slips (Virtual Sets 1 to 12 and the shields; 13 to 15; 16 and 17). The PC set it at one size, whatever its length:
+# ours was 3 to 5 % narrower and began 3 px further right. Pitch 64, from Set 13 on 62.4. A slip that differs: card key "text_slip".
+SLIP_TEXT = {
+    "creature": ((136.5, 829.8, 60.9), None, (135, 835, 62.1)),
+    "ds-admirals-order": (None, (109, 738.3, 62.1), None),
+    "ds-character-alien": ((140, 797.9, 62.2), (137, 804.8, 62.3), (137, 803.8, 63.3)),
+    "ds-character-droid": ((140, 798, 62.2), (139, 805.8, 62.1), (137, 805.6, 63.5)),
+    "ds-character-imperial": ((140, 799, 62.2), (138, 805, 62.3), (138, 805, 62.5)),
+    "ds-device": ((121, 800.2, 62), (119, 805, 62.3), (119, 802.8, 63.8)),
+    "ds-effect": ((120, 801, 62.1), (118, 804.1, 61.9), (118, 804.3, 63.9)),
+    "ds-effect-tall": ((120, 801.2, 61.3), None, None),
+    "ds-interrupt": ((120, 800.2, 62), (118, 804.3, 62.3), (118, 804.2, 63.5)),
+    "ds-shield-fade": ((120, 801, 62), (118, 804.4, 61.6), (118, 805.8, 63.4)),
+    "ds-starship-starfighter": ((138, 832.5, 61.3), (138, 836.3, 61.2), (138, 835.2, 61.5)),
+    "ds-vehicle": ((138, 831.7, 61.9), (138, 835.7, 61.2), None),
+    "ds-weapon": ((121, 800.5, 62.3), (118, 804.4, 62.4), (118, 806, 63.7)),
+    "ls-admirals-order": (None, (123, 740.8, 62.7), None),
+    "ls-character-alien": ((143, 801, 62.2), (139, 804, 63.2), (139, 804.4, 63.6)),
+    "ls-character-alien-rebel": ((143, 801, 62.5), None, None),
+    "ls-character-droid": ((144, 801.8, 62.2), (138.2, 804.7, 62.6), (138, 803.9, 62.9)),
+    "ls-character-rebel": ((143, 800.4, 62.8), (138, 803.4, 62.7), (138, 804.2, 64)),
+    "ls-device": ((122, 798, 62), (117, 803.9, 62.3), None),
+    "ls-effect": ((119, 797.6, 62.1), (116, 801.2, 62.6), (116, 803.1, 63.9)),
+    "ls-interrupt": ((119, 797.4, 62), (117, 801.7, 62.4), (117, 802.3, 63.9)),
+    "ls-shield-dc-slip": (None, None, (118, 804.3, 63.7)),
+    "ls-shield-fade": ((122, 799, 61.9), (116, 805, 62.4), (118, 803.6, 63.6)),
+    "ls-starship-starfighter": ((146, 830.5, 61.8), (137.2, 831.3, 62.1), (137, 833.1, 63.6)),
+    "ls-vehicle": ((135.2, 830.9, 62.3), None, None),
+    "ls-weapon": ((122, 798.8, 61.9), (117, 804, 62.9), (117, 802, 63.6)),
+}
+
+
+def slip_text(card: dict) -> tuple | None:
+    """rev 120: x, y, size, line pitch (master px) of a remaster's game text as on its slip; None = set as before."""
+    vs = card.get("virtual_set"); gt = card.get("game_text") or ""
+    if not card.get("dc_top") or card.get("lang") or not gt or not card.get("slip_lines"):   # no recorded lines (a text typed in the editor): it wraps by itself
+        return None
+    era = 0 if not isinstance(vs, int) or vs <= 12 else 1 if vs <= 15 else 2
+    p = card.get("text_slip") or SLIP_TEXT.get(card["template"], (None,) * 3)[era]
+    if not p:
+        return None
+    lh = p[3] if len(p) > 3 else 64 if era == 0 else 62.4
+    x, y, fs = 2 * (p[0] + 35.5), 2 * (p[1] + 35.5) - int(card.get("text_grow") or 0), p[2]
+    if card.get("first_printing") and "game_text" in TEMPLATES.get(card["template"], {}):   # rev 121: a first printing (2002 to 2005) filled a box of its own; in ours its lines go as large as they fit
+        from PIL import ImageFont
+        gx, gy, gw, gh = TEMPLATES[card["template"]]["game_text"]; f = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 1000)
+        ls_ = [re.sub(r"\{[^}]*\}", "MI", re.sub(r"[*_]", "", l)) for l in gt.split("\n")]
+        k = min(1, (gy + gh - 2 - y) / ((len(ls_) - 1) * lh + .9 * fs), (gx + gw + 4 - x) / (max(f.getlength(l) for l in ls_) / 1000 * fs))
+        fs, lh = fs * k, lh * k
+    return x, y, fs, lh
+
+
+def _first_line_top(size: float, lh: float) -> float:
+    """From the top of a line's box to the top of its capitals, in our text face."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 1000); asc, desc = f.getmetrics()
+    return (lh + (asc - desc) / 1000 * size) / 2 + f.getbbox("E", anchor="ls")[1] / 1000 * size
+
+
+def lore_slip_html(card: dict) -> str:
+    """rev 120: the lore of a full-card slip (Virtual Sets 14 to 17), which covers the printed lore with its own: the text face instead of
+    Decipher's light one, in the slip's size, lines and place. "lore_slip": x, y (top of the first capitals), ind: px of the 745 px card;
+    size, lh: master px. Measured on each slip."""
+    p = card["lore_slip"]; sz = float(p["size"]); lh = float(p["lh"])
+    top = 2 * (p["y"] + 35.5) - _first_line_top(sz, lh)
+    x = 2 * (p["x"] + 35.5) - 2
+    return (f'<div class="lore setslip" style="position:absolute;left:{x:g}px;top:{top:.1f}px;padding:0;white-space:nowrap;font-family:AGCn;font-size:{sz:g}px;'
+            f'line-height:{lh:g}px;letter-spacing:0;text-indent:{2 * p["ind"]:g}px">{game_text_html(pc_hint_breaks(card["lore"], card.get("lore_lines")))}</div>')
+
+
+def lore_close_lines(html: str, text: str, width: float, indent: float, ls: float) -> str:
+    """rev 120: a printed lore line that is longer than our measure (Insignificant Rebellion, Captain Verrack, Rebel Leadership, One-Arm):
+    its letters stand a little closer, as Decipher closed it up; the other lines stay as they are."""
+    H, T = html.split('<br class="pb">'), text.split("\u2029")
+    if len(T) < 2 or len(H) != len(T):
+        return html
+    for i, x in enumerate(T):
+        n = len(re.sub(r"[*_]", "", x).strip()); over = lore_line_width(x) + n * ls + (0 if i else indent) - width
+        if over > -4:
+            H[i] = f'<span style="white-space:nowrap;letter-spacing:{ls - (over + 6) / n:.2f}px">{H[i]}</span>'
+    return '<br class="pb">'.join(H)
+
+
 # Rev 84 (Decipher text setting): game text and lore as Decipher set them on its own printings (card "decipher_print").
 # Measured on printed faces (wiki hires scans 1497 px, Decipher archive / web scans 350-367 px; the wiki's 745 px gifs of
 # Decipher cards are the PC's errata re-renders and were left out), registered to our renders by the card body:
@@ -1059,7 +1143,7 @@ def game_text_html(text: str) -> str:
             sf = ASSETS / f"icons/set-{arg}-decipher.png"   # Decipher's own sphere (Bill 2026-10-14)
             if not sf.exists():
                 sf = ASSETS / f"icons/set-{arg}-grainy.png"
-            out.append(f'<img class="gt-icon" src="{data_uri(sf)}" style="{DC_SPHERE_CSS if card_ctx.get("_dc_text") else "height:56px;border-radius:50%;box-shadow:0 0 0 3px #000"}">')
+            out.append(f'<img class="gt-icon gtsphere" src="{data_uri(sf)}" style="{DC_SPHERE_CSS if card_ctx.get("_dc_text") else "height:56px;border-radius:50%;box-shadow:0 0 0 3px #000"}">')
         elif name == "icon" and arg in ICON_FILES:   # {icon:pilot}, {icon:warrior} …
             # rev 84 (inline icons): a Light card prints the Light pilot icon inline (Ellorrs Madak), as in its column
             out.append(icon_img("pilot-light" if arg == "pilot" and card_ctx.get("side") == "Light" else arg))
@@ -1670,6 +1754,8 @@ def grown_frame(card: dict, t: dict, fr: Path, fx: int, fy: int):
     gx, gy, gw, gh = t["game_text"]
     c = Image.new("RGBA", (1632, 2220), (0, 0, 0, 0)); c.alpha_composite(Image.open(fr).convert("RGBA"), (fx, fy))
     F = np.array(c); G = np.zeros_like(F)
+    if D < 0 and card.get("dc_top"):
+        return lowered_frame(card, t, F, D)
     top = (t["lore"][1] + 5) if card.get("no_lore_box") and t.get("lore") else ay
     bot = ay + ah - D
     T0, T1 = ay - 25, ay + 70                  # art window top edge with its corners
@@ -1741,6 +1827,28 @@ def grown_frame(card: dict, t: dict, fr: Path, fx: int, fy: int):
         t["stats_y"] = t["stats_y"] - D
     if "banner_icon" in t:
         t["banner_icon"] = (t["banner_icon"][0], t["banner_icon"][1] - D)
+    return p, t, 0, 0
+
+
+def lowered_frame(card: dict, t: dict, F, D: int):
+    """rev 120: a half slip whose boxes stand lower than the printed card's: the picture keeps its window; between it and the banner the
+    frame's own paint goes on (It Is The Future You See (V), over a Jedi Test). An Admiral's Order (No Questions Asked (V)) has the
+    slip's black band above its lower box."""
+    import numpy as np
+    ax, ay, aw, ah = t["art"]; gx, gy, gw, gh = t["game_text"]; d = -D; G = F.copy()
+    if "card_type" in t:
+        e = gy + 30; y1 = 1146   # in the clean paint between the window's rim and the banner's
+        G[y1 + d:e + d] = F[y1:e]; G[y1:y1 + d] = F[y1 - d:y1][::-1]
+        bar = np.rot90(F[420:1000, 168:168 + d])   # as wide as the picture: the paint of the left side, lying down
+        G[y1:y1 + d, 262:1382] = np.concatenate([bar, bar[:, ::-1]], axis=1)[:, :1120]
+    else:
+        y1, e = gy - 58, gy + 30
+        G[y1 + d:e + d] = F[y1:e]; G[y1:y1 + d] = 0
+        G[y1:y1 + d, 146:1490] = (0, 0, 0, 255); G[y1 + d:gy + d, 146:1490][F[y1:gy, 146:1490, 3] < 128] = (0, 0, 0, 255)
+    p = OUT / f"_frame_{card['id']}.png"; Image.fromarray(G).save(p)
+    t = dict(t, game_text=(gx, gy + d, gw, gh - d) if "card_type" in t else (gx, gy + d - 14, gw, gh - d + 50))
+    if "card_type" in t:
+        t["card_type"] = (t["card_type"][0], t["card_type"][1] + d, *t["card_type"][2:])
     return p, t, 0, 0
 
 
@@ -2071,11 +2179,32 @@ PC_MARK_PLACE: dict = {
 }
 
 
+# rev 121: the digits of the Virtual Block mark as the slips print them (outlines of Noto Sans JP, weight 480, 57 units high, centred on 0,0)
+VB_DIGITS = {
+    "0": "M0.1 29.6Q-5.5 29.6 -9.6 26.2Q-13.8 22.9 -16.1 16.3Q-18.3 9.6 -18.3 -0.3Q-18.3 -10.3 -16.1 -16.8Q-13.8 -23.3 -9.6 -26.5Q-5.5 -29.7 0.1 -29.7Q5.6 -29.7 9.7 -26.5Q13.8 -23.2 16.1 -16.7Q18.4 -10.3 18.4 -0.3Q18.4 9.6 16.1 16.3Q13.8 22.9 9.7 26.2Q5.6 29.6 0.1 29.6ZM0.1 22.7Q3 22.7 5.3 20.4Q7.6 18.1 8.9 13Q10.1 7.9 10.1 -0.3Q10.1 -8.6 8.9 -13.5Q7.6 -18.5 5.3 -20.8Q3 -23 0.1 -23Q-2.9 -23 -5.2 -20.8Q-7.5 -18.5 -8.8 -13.5Q-10.1 -8.6 -10.1 -0.3Q-10.1 7.9 -8.8 13Q-7.5 18.1 -5.2 20.4Q-2.9 22.7 0.1 22.7Z",
+    "1": "M-15.4 28.5V21.4H-2.7V-18.9H-13V-24.4Q-9 -25.1 -6.1 -26.2Q-3.1 -27.2 -0.7 -28.7H5.8V21.4H17.1V28.5Z",
+    "2": "M-18.6 28.5V23.5Q-10.1 15.9 -4.4 9.6Q1.3 3.3 4.2 -2.1Q7 -7.5 7 -12.2Q7 -15.4 5.9 -17.8Q4.9 -20.2 2.7 -21.5Q0.5 -22.8 -2.8 -22.8Q-6.2 -22.8 -9 -21Q-11.9 -19.2 -14.2 -16.5L-19.1 -21.2Q-15.4 -25.2 -11.4 -27.5Q-7.3 -29.7 -1.7 -29.7Q3.5 -29.7 7.4 -27.6Q11.2 -25.5 13.3 -21.7Q15.4 -17.8 15.4 -12.7Q15.4 -7.1 12.7 -1.5Q9.9 4.2 5.1 10Q0.3 15.8 -5.9 21.7Q-3.6 21.5 -1.1 21.3Q1.4 21.1 3.5 21.1H18.1V28.5Z",
+    "3": "M-1.3 29.6Q-5.8 29.6 -9.2 28.5Q-12.7 27.4 -15.3 25.6Q-17.9 23.8 -19.8 21.6L-15.6 16.1Q-13.1 18.6 -9.8 20.5Q-6.5 22.4 -2 22.4Q1.3 22.4 3.8 21.3Q6.2 20.1 7.6 17.9Q9 15.8 9 12.7Q9 9.5 7.4 7.1Q5.9 4.7 2.1 3.4Q-1.6 2.1 -8.1 2.1V-4.3Q-2.4 -4.3 0.9 -5.6Q4.2 -7 5.6 -9.3Q7.1 -11.6 7.1 -14.5Q7.1 -18.3 4.7 -20.6Q2.3 -22.8 -1.9 -22.8Q-5.2 -22.8 -8 -21.4Q-10.9 -19.9 -13.4 -17.5L-17.9 -22.9Q-14.5 -25.9 -10.5 -27.8Q-6.5 -29.7 -1.5 -29.7Q3.5 -29.7 7.4 -28Q11.4 -26.3 13.6 -23Q15.8 -19.8 15.8 -15.1Q15.8 -10.1 13.1 -6.7Q10.4 -3.3 5.9 -1.6V-1.3Q9.2 -0.4 11.9 1.5Q14.5 3.4 16.1 6.3Q17.7 9.3 17.7 13.2Q17.7 18.3 15.1 21.9Q12.5 25.6 8.2 27.6Q3.9 29.6 -1.3 29.6Z",
+    "4": "M4.3 28.5V-9.1Q4.3 -11.4 4.5 -14.6Q4.6 -17.8 4.7 -20.1H4.4Q3.3 -17.9 2.2 -15.7Q1 -13.5 -0.2 -11.3L-11.8 6.3H19.7V13H-20.5V7.3L2.5 -28.7H12.4V28.5Z",
+    "5": "M-1.3 29.6Q-5.8 29.6 -9.2 28.5Q-12.7 27.4 -15.3 25.6Q-17.9 23.9 -20 21.9L-15.8 16.3Q-14.2 17.9 -12.2 19.3Q-10.2 20.7 -7.8 21.6Q-5.3 22.4 -2.3 22.4Q1 22.4 3.6 21Q6.2 19.5 7.7 16.7Q9.2 13.8 9.2 10Q9.2 4.3 6.1 1.1Q3.1 -2.1 -1.9 -2.1Q-4.6 -2.1 -6.6 -1.3Q-8.6 -0.5 -11.1 1.1L-15.4 -1.6L-13.6 -28.7H15.2V-21.4H-6.2L-7.5 -6.4Q-5.6 -7.4 -3.7 -7.9Q-1.8 -8.4 0.5 -8.4Q5.3 -8.4 9.2 -6.5Q13.2 -4.6 15.5 -0.6Q17.9 3.5 17.9 9.8Q17.9 16 15.1 20.5Q12.4 24.9 8 27.2Q3.7 29.6 -1.3 29.6Z",
+    "6": "M1.8 29.6Q-2.3 29.6 -5.9 27.8Q-9.4 26.1 -12.1 22.5Q-14.8 19 -16.3 13.6Q-17.9 8.3 -17.9 1Q-17.9 -7.2 -16.1 -13.1Q-14.4 -19 -11.3 -22.6Q-8.3 -26.3 -4.5 -28Q-0.6 -29.7 3.6 -29.7Q8.4 -29.7 11.9 -28Q15.3 -26.2 17.8 -23.7L13 -18.5Q11.5 -20.3 9.1 -21.5Q6.6 -22.7 4.1 -22.7Q0.3 -22.7 -2.9 -20.5Q-6.1 -18.3 -8 -13.1Q-9.9 -7.9 -9.9 1Q-9.9 8.4 -8.5 13.2Q-7.1 18.1 -4.5 20.5Q-1.9 22.9 1.7 22.9Q4.3 22.9 6.3 21.4Q8.3 19.9 9.5 17.2Q10.7 14.5 10.7 10.8Q10.7 7 9.6 4.4Q8.5 1.8 6.4 0.5Q4.3 -0.9 1.2 -0.9Q-1.5 -0.9 -4.4 0.7Q-7.4 2.4 -10 6.4L-10.4 0.1Q-8.7 -2.2 -6.5 -3.9Q-4.3 -5.5 -1.9 -6.3Q0.5 -7.2 2.6 -7.2Q7.5 -7.2 11.1 -5.2Q14.7 -3.3 16.7 0.7Q18.7 4.7 18.7 10.8Q18.7 16.4 16.4 20.6Q14.1 24.8 10.2 27.2Q6.4 29.6 1.8 29.6Z",
+    "7": "M-7 28.5Q-6.6 20.6 -5.6 14Q-4.7 7.3 -2.9 1.5Q-1.1 -4.4 1.8 -10Q4.7 -15.6 8.8 -21.4H-18.2V-28.7H18.4V-23.5Q13.4 -17.2 10.3 -11.4Q7.1 -5.6 5.4 0.4Q3.7 6.4 3 13.3Q2.2 20.1 1.8 28.5Z",
+    "8": "M0.1 29.6Q-5.2 29.6 -9.4 27.6Q-13.6 25.6 -16 22.2Q-18.5 18.7 -18.5 14.3Q-18.5 10.5 -17 7.5Q-15.5 4.5 -13.2 2.4Q-10.8 0.2 -8.2 -1.2V-1.6Q-11.4 -3.8 -13.6 -7.1Q-15.9 -10.4 -15.9 -14.9Q-15.9 -19.3 -13.8 -22.6Q-11.6 -25.9 -8 -27.8Q-4.3 -29.6 0.4 -29.6Q5.3 -29.6 8.9 -27.7Q12.5 -25.7 14.4 -22.4Q16.4 -19 16.4 -14.5Q16.4 -11.6 15.2 -9Q14.1 -6.4 12.4 -4.4Q10.6 -2.3 8.8 -1V-0.6Q11.4 0.8 13.6 2.9Q15.8 4.9 17.2 7.8Q18.5 10.7 18.5 14.6Q18.5 18.8 16.2 22.2Q13.9 25.6 9.8 27.6Q5.6 29.6 0.1 29.6ZM3.9 -3.1Q6.5 -5.6 7.8 -8.3Q9.2 -11 9.2 -14Q9.2 -16.7 8.1 -18.8Q7.1 -20.9 5 -22.1Q3 -23.4 0.2 -23.4Q-3.4 -23.4 -5.8 -21.1Q-8.1 -18.8 -8.1 -14.9Q-8.1 -11.7 -6.5 -9.6Q-4.8 -7.4 -2.1 -5.9Q0.7 -4.4 3.9 -3.1ZM0.3 23.3Q3.3 23.3 5.6 22.2Q7.8 21.1 9.1 19Q10.3 17 10.3 14.3Q10.3 11.7 9.2 9.7Q8.1 7.8 6.1 6.3Q4.2 4.9 1.6 3.7Q-1 2.5 -3.9 1.3Q-7 3.4 -8.9 6.5Q-10.9 9.6 -10.9 13.4Q-10.9 16.3 -9.4 18.5Q-8 20.7 -5.4 22Q-2.9 23.3 0.3 23.3Z",
+    "9": "M-3.2 29.6Q-8.1 29.6 -11.7 27.8Q-15.3 26 -17.7 23.5L-13 18.1Q-11.3 20.1 -8.8 21.3Q-6.3 22.4 -3.6 22.4Q-0.9 22.4 1.6 21.2Q4.1 19.9 5.9 17Q7.8 14.2 8.9 9.5Q9.9 4.8 9.9 -2.2Q9.9 -9.3 8.5 -14Q7.1 -18.6 4.5 -20.9Q1.9 -23.1 -1.7 -23.1Q-4.2 -23.1 -6.2 -21.7Q-8.3 -20.2 -9.5 -17.5Q-10.7 -14.8 -10.7 -11Q-10.7 -7.3 -9.6 -4.7Q-8.5 -2.1 -6.4 -0.7Q-4.3 0.7 -1.2 0.7Q1.5 0.7 4.4 -1Q7.4 -2.7 10 -6.7L10.4 -0.3Q8.7 1.9 6.5 3.5Q4.4 5.2 2 6.1Q-0.4 7 -2.7 7Q-7.5 7 -11.1 5Q-14.7 3 -16.7 -1Q-18.7 -5 -18.7 -11Q-18.7 -16.7 -16.4 -20.9Q-14.1 -25.1 -10.2 -27.4Q-6.4 -29.7 -1.8 -29.7Q2.4 -29.7 5.9 -28.1Q9.5 -26.4 12.2 -23Q14.9 -19.6 16.4 -14.4Q17.9 -9.2 17.9 -2.2Q17.9 6.3 16.2 12.4Q14.5 18.4 11.4 22.2Q8.4 26 4.7 27.8Q0.9 29.6 -3.2 29.6Z",
+    "D": "M-19.5 28.5V-28.7H-4.8Q4.1 -28.7 10.2 -25.5Q16.3 -22.3 19.5 -16Q22.7 -9.7 22.7 -0.3Q22.7 8.9 19.5 15.4Q16.3 21.8 10.3 25.2Q4.3 28.5 -4.3 28.5ZM-10.8 21.4H-5.4Q0.8 21.4 5.1 18.9Q9.4 16.5 11.6 11.6Q13.7 6.8 13.7 -0.3Q13.7 -7.5 11.6 -12.2Q9.4 -17 5.1 -19.3Q0.8 -21.7 -5.4 -21.7H-10.8Z",
+}
+
+
 def set_mark_html(mark: str, cx: float, cy: float, ss: float, slot: bool = True) -> str:
     """Inline SVG (uses the page's fonts) centred on the template's set-icon slot. mark = "pc:<n>" or "vb:<n>".
     Sizes/placement measured on Holotable faces (Captain Lando Calrissian VS13, Admiral Raddus VS9, A Good Blaster
     At Your Side VS0, 2-1B (Too-Onebee) (V) Virtual Block 2)."""
     kind, _, num = str(mark).partition(":")
+    if kind == "vb" and slot and num in VB_DIGITS:   # rev 121: as on the slips: black to its edge, a thin white V inside its lower edges, a plain digit
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 131" width="89.4" height="65">'
+               '<polygon points="0,68 90,0 180,68 90,131" fill="#1a1a1a"/><polyline points="11,67 90,119 169,67" fill="none" stroke="#fff" stroke-width="9"/>'
+               f'<path transform="translate(90 46) scale(1.12)" fill="#fff" stroke="#fff" stroke-width="1" d="{VB_DIGITS[num]}"/></svg>')
+        return f'<div style="position:absolute;left:{cx + ss * .25 - 20 - 44.7:.0f}px;top:{cy + ss * .2405 - 19:.0f}px;line-height:0">{svg}</div>'
     if kind == "vb":   # Virtual Block diamond: black, white edge, number over a V chevron
         w = ss * 1.55; h = w * .86
         # rev 71, measured on the PC's Virtual Block gifs (Faithful Service (V), Leia Seeker (V), Master Luke (V), ISB Central
@@ -2237,6 +2366,9 @@ def label_html(lb: dict, W: int, H: int) -> str:
                                dict(anchor="left", x=300, y=300, size=48, font="AGBoldCnA", italic=False, stroke=0, color="#ffffff")))
     if str(card_ctx.get("set_mark") or "").startswith("pc:") and not card_ctx.get("pc_type"):
         p.update(PC_LABELS_113.get(lb.get("preset") or "", {}))
+    ring_ = str(card_ctx.get("set_mark") or "").startswith("vb:") and lb.get("preset") == "concept"   # rev 121: the Virtual Block slips ring the white letters in black (our soft shadow was lost on Light frames)
+    if ring_:
+        p.update(size=55.5, y=-162)
     for k in ("anchor", "x", "y", "size", "italic", "stroke", "color", "edge", "sx", "skew", "e_x"):
         if lb.get(k) is not None:
             p[k] = lb[k]
@@ -2254,6 +2386,9 @@ def label_html(lb: dict, W: int, H: int) -> str:
     skew = (f"skewX(-{num(p.get('skew'), 12, 0, 30):g}deg) " if p.get("italic") else "") + \
         (f"scaleX({num(p.get('sx'), 1, 0.5, 2):.3f})" if p.get("sx") else "")
     sh = f"text-shadow:2px 3px 3px {edge},0 0 2px {edge};" if edge else ""
+    if ring_ and edge:
+        import math
+        sh = "text-shadow:" + ",".join(f"{r_ * math.cos(a_ * math.pi / 8):.1f}px {r_ * math.sin(a_ * math.pi / 8):.1f}px 0 {edge}" for r_ in (2.5, 4.6) for a_ in range(16)) + ";"
     text = str(lb.get("text"))[:80]
     common = (f'font-family:{p["font"]};font-size:{size:.1f}px;line-height:1;color:{col};white-space:nowrap;'
               f'-webkit-text-stroke:{stroke}px {col};{sh}')
@@ -2690,6 +2825,22 @@ def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
     lines = [l for l in lines or [] if _pc_words(l)]   # an icon alone on its text run came out as an empty line
     if len(lines) < 2 or os.environ.get("CM_PC_HINTS") == "0":
         return text
+    if (p or {}).get("exact"):   # rev 121: recorded with their signs and icons: token by token
+        nt_ = lambda x: re.sub(r"[*_‘’“”'\"]", "", re.sub(r"\{[^}]*\}", "{}", x)).lower()
+        tk_ = re.split(r"(\s+|¶)", re.sub(r"\s*[¶\n]\s*", " ", text.strip())); wd_ = [i for i in range(0, len(tk_), 2)]
+        ls_ = [[nt_(w) for w in l.split()] for l in lines]
+        if [nt_(tk_[i]) for i in wd_] == sum(ls_, []):
+            n_ = 0
+            for l in ls_[:-1]:
+                n_ += len(l); tk_[wd_[n_] - 1] = "\u2029"
+            return "".join(tk_)
+    lt_ = lambda x: len("".join(_pc_words(x))); n_ = 0
+    for a_, b_ in zip(lines, lines[1:]):   # rev 121: a word broken at its hyphen ("non- / battleground", "Obi- / Wan"), the one that stands there
+        n_ += lt_(a_)
+        if a_.endswith("-") and len(a_.split()[-1]) > 1 and b_.split():
+            l_ = a_.split()[-1]; w_ = l_ + b_.split()[0]; at = [m.start() + len(l_) for m in re.finditer(re.escape(w_), text)]
+            at = [x for x in at if lt_(text[:x]) == n_] or (at if len(at) == 1 else [])
+            if at: text = text[:at[0]] + " " + text[at[0]:]
     # letters, not words: the PDF text splits a word here and there ("plac e") and carries the no-Alter / no-Control icon's
     # letter (rev 95)
     chars = lambda x: len("".join(_pc_words(x)))
@@ -2732,14 +2883,14 @@ def pc_hint_breaks(text: str, lines: list, p: dict | None = None) -> str:
         for i in gap:
             c += len(sign(i))
             icon = "{" in toks[i] and not sign(i)
-            if c > keep or (icon and p and pc_line_width("".join(toks[start:i + 1]), p) > p["w"] * PT + 0.35 * PT):
+            if c > keep or (icon and p and not p.get("exact") and pc_line_width("".join(toks[start:i + 1]), p) > p["w"] * PT + 0.35 * PT):
                 cut = i; break
         brk.append(cut); start = cut
     for i in brk:
         if i and toks[i - 1].isspace():
             toks[i - 1] = "\u2029"
     out = "".join(toks)
-    if p and max(pc_line_width(l, p) for l in out.split("\u2029")) > p["w"] * PT + 6 * PT:
+    if p and not p.get("exact") and max(pc_line_width(l, p) for l in out.split("\u2029")) > p["w"] * PT + 6 * PT:
         return text   # a line far wider than the frame (a word the PC broke, "non-" / icon): wrap by the rules
     return out
 
@@ -3205,7 +3356,7 @@ def system_slip(t: dict, lines: int) -> dict:
     for k in ("ls_icon", "ls_force"): x, y = t[k]; t[k] = (x, y - G)
     x, y, w, h = t["ls_text"]; t["ls_text"] = (x, y - G - 10, w, h + G)
     if t.get("dc_split"): t["dc_split"] = [(x, 1440) for x, _ in t["dc_split"]]
-    return dict(t, sys_grow=G, sys_text=";font-size:62px;line-height:63px;text-align:left;justify-content:flex-start")
+    return dict(t, sys_grow=G, sys_text=";font-size:63.5px;letter-spacing:.1px;line-height:63px;text-align:left;justify-content:flex-start")
 
 
 def worn_as(template: str, other: str, t: dict) -> Path:
@@ -3225,6 +3376,54 @@ def worn_as(template: str, other: str, t: dict) -> Path:
         b.paste(a, (0, 0), m); tmp = dst.with_suffix(f".{os.getpid()}.tmp")
         b.crop((fx, fy, fx + own.width, fy + own.height)).save(tmp, "PNG"); tmp.replace(dst)
     return dst
+
+
+# rev 120 (2027-01-01): the set mark of the remasters where the slips print it (ours stood up to 11 px of 1039 too high): centre, master px,
+# middle value of 690 slips per frame. First pair: the half slips of Virtual Sets 1 to 12 and the shields of 2006; second: Sets 13 to 16
+# (the mark is a little smaller there); third: the diamond of Set 17. A slip whose own mark stands 4 px or more elsewhere: card key "mark_at".
+SLIP_MARK_SIZE = (77, 72, 100)
+SLIP_MARK = {
+    "creature": ((1406, 2008), (1401, 1998), None),
+    "ds-admirals-order": (None, (1425, 1995), None),
+    "ds-character-alien": ((1407, 2002), (1390, 2000), None),
+    "ds-character-droid": ((1407, 2004), (1388, 2002), None),
+    "ds-character-imperial": ((1405, 2005), (1393, 2002), (1405, 2006)),
+    "ds-device": ((1431, 1993), (1431, 2001), None),
+    "ds-effect": ((1428, 1997), (1431, 2002), (1429, 2002)),
+    "ds-effect-tall": ((1432, 1997), None, None),
+    "ds-interrupt": ((1428, 1996), (1425, 2001), None),
+    "ds-shield-fade": ((1433, 1996), (1418, 1994), None),
+    "ds-starship-starfighter": ((1406, 2004), (1392, 2002), (1419, 2017)),
+    "ds-vehicle": ((1409, 2003), (1397, 2000), None),
+    "ds-weapon": ((1431, 1994), (1428, 2003), (1428, 2002)),
+    "epic-event": ((1435, 2020), None, (1441, 2005)),
+    "ls-admirals-order": ((1446, 2023), (1461, 2002), None),
+    "ls-character-alien": ((1405, 2004), (1401, 2005), None),
+    "ls-character-alien-rebel": ((1405, 2003), None, None),
+    "ls-character-droid": ((1408, 2011), (1396, 2008), None),
+    "ls-character-rebel": ((1410, 2002), (1395, 2003), (1401, 2006)),
+    "ls-device": ((1435, 2000), (1428, 2000), None),
+    "ls-effect": ((1432, 2000), (1428, 1999), (1428, 1984)),
+    "ls-interrupt": ((1434, 2000), (1429, 1995), (1431, 2002)),
+    "ls-jeditest-olive": ((1429, 2004), None, None),
+    "ls-shield-dc-slip": (None, (1430, 2001), None),
+    "ls-shield-fade": ((1436, 2000), (1428, 1994), None),
+    "ls-starship-starfighter": ((1412, 2002), (1401, 2010), None),
+    "ls-vehicle": ((1404, 2000), None, None),
+    "ls-weapon": ((1439, 2000), (1428, 2000), (1425, 2003)),
+    "objective": ((1436, 2019), (1436, 2020), (1444, 2026)),
+    "objective-ls": ((1438, 2008), (1445, 2003), (1428, 2004)),
+}
+
+
+def slip_mark(card: dict) -> tuple | None:
+    """rev 120: centre x, y and diameter of a remaster's set mark as on its slip; None = this frame was not measured."""
+    vs = card.get("virtual_set")
+    if not card.get("dc_top") or card.get("set_icon_file") or card.get("set_mark"):
+        return None
+    era = 0 if not isinstance(vs, int) or vs <= 12 else 2 if vs == 17 else 1
+    at = card.get("mark_at") or SLIP_MARK.get(card["template"], (None,) * 3)[era]
+    return (at[0], at[1], SLIP_MARK_SIZE[era]) if at else None
 
 
 def slip_icon_column(icons: list, template: str) -> tuple | None:
@@ -3660,6 +3859,8 @@ def build_html(card: dict) -> str:
             w_ += 2 * PT
         parts.append(f'<div class="lore fit pctext"{pc_fit_attrs(pcl)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;'
                      f'text-indent:{pcl.get("indent", 0) * PT:.1f}px;{st_}">{game_text_html(lrx_)}</div>')
+    elif card.get("lore") and "lore" in t and isinstance(card.get("lore_slip"), dict) and card.get("dc_top"):   # rev 120
+        parts.append(lore_slip_html(card))
     elif card.get("lore") and "lore" in t:   # wide full-art Effects print no lore (I Must Be Allowed To Speak (ALT))
         lx_, ly_, lw_, lh_ = t["lore"]
         tx0, rgt, ind, cut, lsp = t.get("lore_x") or LORE_X["Light" if t.get("dark_text") else "Dark"]
@@ -3689,7 +3890,7 @@ def build_html(card: dict) -> str:
                 ly_, i_ = t["lore_pc"]; ind = ind if i_ is None else i_
             parts.append(f'<div class="lore fit"{fit_attrs(card, "lore")} style="position:absolute;left:{tx0}px;top:{ly_}px;width:{rgt - tx0}px;height:{lh_}px;'
                          f'text-indent:{card.get("lore_indent", ind)}px;letter-spacing:{lsp}px{pcl_nw}">'
-                         f'<span style="float:right;width:{cut}px;height:58px"></span>{game_text_html(lore_)}</div>')
+                         f'<span style="float:right;width:{cut}px;height:58px"></span>{lore_close_lines(game_text_html(lore_), lore_, rgt - tx0, card.get("lore_indent", ind), lsp) if card.get("lore_lines") and (card.get("dc_top") or card.get("pc_type")) else game_text_html(lore_)}</div>')
     sec('stats')
     # stats (character)
     if ja and "stats" in t and card.get("stats"):   # rev 77: one long strip ("戦闘力６　能力値６　ダーク・ジェダイ")
@@ -3795,9 +3996,13 @@ def build_html(card: dict) -> str:
             l_, tp_, w_, h_, st_ = pc_box(pcg, gy_ + gh_, float(card.get("text_grow") or t.get("_text_up") or 0), gtx_.count("\u2029") + 1 if "\u2029" in gtx_ else pc_card_lines(card["game_text"], pcg) if card.get("_steady") else 0)
             if "\u2029" in gtx_:
                 w_ += 2 * PT   # the PC's own breaks: a line must never wrap early on our 0.1-0.2 pt wider words
-            parts.append(f'<div class="gt fit pctext{" steady" if card.get("_steady") or t.get("_text_up") else ""}"{pc_fit_attrs(pcg)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;{st_}">{game_text_html(gtx_)}</div>')
+            parts.append(f'<div class="gt fit pctext{" steady" if card.get("_steady") or t.get("_text_up") or str(card.get("set_mark") or "").startswith("vb:") else ""}"{pc_fit_attrs(pcg)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;{st_}">{game_text_html(gtx_)}</div>')
         elif ja:   # rev 77: Takara's text (printed line breaks when given: text_breaks)
             parts.append(lang_ja.gt_html(card, t, game_text_html, fit_attrs(card, "game_text")))
+        elif slip_text(card):   # rev 120
+            x_, y_, fs_, lh_ = slip_text(card)
+            parts.append(f'<div class="gt steady setslip" style="position:absolute;left:{x_ - 2:g}px;top:{y_ - _first_line_top(fs_, lh_):.1f}px;padding:0;white-space:pre;letter-spacing:0;'
+                         f'font-size:{fs_:g}px;line-height:{lh_:g}px">{game_text_html(card["game_text"])}</div>')
         elif dc_text(card, t):   # rev 84: Decipher's own setting (wider face, pitch 63.5, measured measure)
             gtx_, nw_ = dc_hint(card["game_text"], card, "game_text")
             obj_ = " objhead" if card["template"].startswith("objective") else ""
@@ -3805,6 +4010,8 @@ def build_html(card: dict) -> str:
         else:
             f_ = None if card.get("virtual_set") else t.get("fit")
             gtx_, nw_ = pc_line_hint(card["game_text"], card["pc_lines"].get("game_text")) if card.get("pc_lines") else (card["game_text"], "")   # rev 111
+            if card.get("slip_breaks"):   # rev 121: as the block slip breaks them
+                gtx_ = pc_hint_breaks(card["game_text"], card["slip_breaks"], {"exact": True}); nw_ = ";white-space:nowrap" if "\u2029" in gtx_ else ""
             tight_ = card.get("text_tight") and nw_ and "\u2029" in gtx_   # rev 114: The Falcon's six lines start 5 px further left, the long ones are set closer (line -> px)
             if tight_:
                 t = dict(t, game_text=(t["game_text"][0] - 5, *t["game_text"][1:]))
@@ -3955,6 +4162,9 @@ def build_html(card: dict) -> str:
             # the whole card (or its frame layers) is turned for the Dark seat: keep the set number upright
             _sm = f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;transform-origin:{x + ss / 2:.0f}px {y + ss / 2:.0f}px;rotate:180deg">{_sm}</div>'
         parts.append(_sm)
+        if card.get("foot_disc"):   # rev 121: some Virtual Block 5 slips print the Episode I disc above the set mark (Mandalorian Armor (V), Ambush (V))
+            fx_, fy_ = x + ss / 2 - 16 + ss * .25, y + ss / 2 + ss * .85 - 36 - 96
+            parts.append(f'<img src="{data_uri(ASSETS / "icons/ep1-disc.png")}" style="position:absolute;left:{fx_ - 35:.0f}px;top:{fy_ - 26:.0f}px;width:62px;height:62px">')
     elif (card.get("virtual_set") is not None or card.get("set_icon_file")) and "set_icon_abs" in t:
         x, y = t["set_icon_abs"]
         sym = Path(card["set_icon_file"]) if card.get("set_icon_file") else ASSETS / f"icons/ovs-set-{card['virtual_set']}.png"   # each original set has its own symbol (from its Remaster PDF); card maker: the user's own
@@ -3966,6 +4176,9 @@ def build_html(card: dict) -> str:
             cx_, cy_ = next((c for k, c in (("character", (1404, 2006)), ("starship", (1418, 2014)), ("vehicle", (1418, 2014)), ("objective-ls", (1433, 2008)), ("objective", (1440, 2022)),
                                             ("epic", (1444, 2010)), ("loc-", (197, 1026))) if k in card["template"]), (1430, 2002))
             ss = 100; x, y = cx_ - ss // 2, cy_ - ss // 2
+        sm_ = slip_mark(card) if not (slip_col and icons) or card.get("mark_at") else None   # rev 120
+        if sm_:
+            ss = sm_[2]; x, y = sm_[0] - ss / 2, sm_[1] - ss / 2
         parts.append(f'<img src="{data_uri(sym)}" style="position:absolute;left:{x}px;top:{y}px;width:{ss}px;height:{ss}px{";transform:rotate(90deg)" if ss == 100 and t.get("site_ep1") else ""}">')
     sec('expansion')
     # expansion-set icon of the base Decipher card, in the ring right of the lore box (a slip never changes the top half)
@@ -4211,10 +4424,50 @@ def build_html(card: dict) -> str:
                 top, bot = t.get("stats_y", top) - (60 if "\n" in card[key] else 10), t["deploy"][1] - 10
             # the rotated line is as long as the text; shrink the font so it fits the span (AGCn italic ≈ 0.40 em/char)
             # the slips run the credit nearly the whole span at ~46 px; the fitcredit JS shrinks it only if it would overflow
+            if card.get("dc_top") and not t.get("landscape") and not (isinstance(card.get("virtual_set"), int) and card["virtual_set"] > 12):
+                # rev 120: the half slips of Virtual Sets 1 to 12 set the credits a quarter larger than we did, black on every Light frame, the two
+                # lines of a character's left margin wide apart (measured on 44 cards); they run up beside the banner when they are long
+                from PIL import ImageFont
+                char, ship, left = "stats_y" in t and "icon_slots" in t, "starship" in card["template"], key == "margin_left"
+                txt = card[key]; txt = re.sub(r" by ", "\nby ", txt, count=1) if char and left and "\n" not in txt else txt
+                two = "\n" in txt; mid = (top + bot) / 2
+                wid = max(ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 100).getlength(l) for l in txt.split("\n")) / 100
+                fs_ = float(card.get("credit_size") or (min(54, 330 / wid) if two else min(57, (600 if left else 495) / wid)))
+                if "epic-event" in card["template"]:
+                    mid += 76 if left else 57
+                elif two:
+                    mid += (-52 if left else -71) if ship else 0 if left else 6
+                elif not left:
+                    mid -= 40; x += 18 if "card_type" in t and not char else 0
+                if t.get("dark_text") and not t.get("credit_ink"):
+                    ink = "#000"
+                if two and left and not ship:
+                    x += 18
+                av_ = 330 if two else 640
+                parts.append(f'<div class="copy" style="position:absolute;left:{x}px;top:{mid - av_ / 2:g}px;width:40px;height:{av_}px"><div class="credit" style="color:{ink};font-size:{fs_:g}px;'
+                             f'-webkit-text-stroke:.6px {ink};text-align:center;flex-shrink:0;line-height:{1.2 if two and left and not ship else 1}">{esc(txt).replace(chr(10), "<br>")}</div></div>')
+                continue
+            if str(card.get("set_mark") or "").startswith("vb:") and "epic-event" in card["template"]:
+                # rev 121: the Virtual Blocks' Epic Events print it white with a black ring, a fifth larger than we did (Deep Hatred (V))
+                ring_ = ",".join(f"{a_}px {b_}px 0 #000" for a_ in (-3, 0, 3) for b_ in (-3, 0, 3) if a_ or b_)
+                parts.append(f'<div class="copy" style="position:absolute;left:{x}px;top:{top}px;width:40px;height:{bot - top}px">'
+                             f'<div class="credit" style="color:#fff;font-size:56px;flex-shrink:0;text-shadow:{ring_}">{esc(card[key])}</div></div>')
+                continue
             parts.append(f'<div class="copy" style="position:absolute;left:{x}px;top:{top}px;width:40px;height:{bot - top}px">'
                          f'<div class="credit fitcredit" data-avail="{bot - top - 10}"{(' data-lines="2" data-fs="' + ('48' if ink == '#fff' and not t.get('dark_text') else '42') + '"') if chr(10) in card[key] else ''} style="color:{ink};font-size:46px">{esc(card[key]).replace(chr(10), "<br>")}</div></div>')
     sec('credits')
-    if card.get("credit_bottom") and "game_text" in t:   # a credit set under the text box (Lord Vader (V))
+    if card.get("credit_bottom") and "game_text" in t and card.get("dc_top"):   # rev 120: a quarter larger, as on all 47 slips that have one
+        gx, gy, gw, gh = t["game_text"]; cb = card["credit_bottom"]; y_ = t.get("credit_bottom_y", 2024)
+        cink = "#000" if t.get("dark_text") or card["template"].startswith("creature") else "#eee"
+        st_ = f"position:absolute;top:{y_}px;height:44px;line-height:44px;white-space:nowrap;font-family:AGCn;font-style:italic;font-size:49px;color:{cink}"
+        if isinstance(cb, list):
+            x0_ = gx - (52 if "stats_y" in t else 24); cb = (cb + [""])[:2]
+            if cb[1].startswith("Image courtesy") or cb[0].startswith("Image courtesy"):   # Black Leader (V), Virtual Set 17: in yellow, upright and bold
+                st_ = st_.replace("font-style:italic", "font-style:normal").replace("AGCn", "HoloTitle").replace(f"color:{cink}", "color:#f9c012").replace("49px", "43px")
+            parts.append(f'<div style="{st_};left:{x0_}px">{esc(cb[0])}</div><div style="{st_};font-size:{38 if "HoloT" in st_ else 46}px;right:{W - (gx + gw + 18)}px">{esc(cb[1])}</div>')
+        else:
+            parts.append(f'<div style="{st_};left:{gx - 60}px;width:{gw + 120}px;text-align:center">{esc(cb)}</div>')
+    elif card.get("credit_bottom") and "game_text" in t:   # a credit set under the text box (Lord Vader (V))
         gx, gy, gw, gh = t["game_text"]
         cink = "#000" if t.get("dark_text") else "#ddd"
         cb = card["credit_bottom"]
@@ -4430,6 +4683,14 @@ def build_html(card: dict) -> str:
     """
     if re.fullmatch(r"#[0-9a-fA-F]{6}", str(card.get("caption_color") or "")):   # rev 117: the first slips of Virtual Set 11 (December 2005) print the margin line in yellow (#f5d04a)
         css += f'\n    .cap, .num {{color:{card["caption_color"]}}}'
+    if slip_text(card):   # rev 120: the Immune marks of the slips of Virtual Sets 1 to 12 are a fifth larger; the spheres in the text of Sets 13 to 17 smaller, without a rim
+        if not isinstance(card.get("virtual_set"), int) or card["virtual_set"] <= 12:
+            css += """
+    .gt .noicon{width:73px;height:73px;border-width:7px;vertical-align:-22px;margin-left:2px}
+    .gt .noicon::after{left:-9px;top:26px;width:80px;height:7px}
+    .gt .nol{width:59px;height:59px;line-height:61px;font-size:54px}"""
+        else:
+            css += "\n    .gt img.gtsphere{height:47px!important;box-shadow:none!important;vertical-align:-4px;margin:0 5px}"
     if card.get("lang") == "ja":
         import lang_ja
         css += lang_ja.css(card, t)
@@ -4719,6 +4980,8 @@ def build_html(card: dict) -> str:
           const sp = ct.querySelector('.ct'); const w = sp ? sp.getBoundingClientRect().width : ct.clientWidth;
           const c = (tr + %d) / 2; ct.style.left = Math.max(tr + 12, c - ct.clientWidth / 2) + 'px'; } }
       document.body.dataset.ready = '1';""" % t["ctype_centre_to"], 1)
+    if card.get("invert_text") == "all" and str(card.get("set_mark") or "").startswith("vb:"):   # rev 121: a Virtual Block slip keeps its number the card's way up
+        fit_js = fit_js.replace("for (const el of [cap, num]) {", "for (const el of [cap]) {", 1)
     return f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{''.join(parts)}<script>{fit_js}</script></body></html>"
 
 

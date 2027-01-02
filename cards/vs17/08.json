@@ -1,4 +1,5 @@
 {
+ "lore_slip": {"x": 124, "y": 157, "ind": 36, "size": 53.2, "lh": 62},
  "lore_lines": ["A Jedi may choose to intervene in the natural course", "of events, but must accept responsibility for the", "consequences."],
  "expansion_style": "slip",
  "id": "vs17-08",

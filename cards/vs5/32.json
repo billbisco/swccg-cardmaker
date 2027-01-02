@@ -1,4 +1,5 @@
 {
+ "text_slip": [140.0, 795.0, 60.2, 64],
  "lore_lines": ["ISB attaché to the _Executor_. Detention Officer.", "Political Liaison for COMPNOR. Responsible for all prisoner", "transfers. Fiercely loyal to the Emperor’s New Order."],
  "number": "32",
  "side": "Dark",

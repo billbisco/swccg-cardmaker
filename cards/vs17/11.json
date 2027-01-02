@@ -1,4 +1,7 @@
 {
+ "lore_lines": ["The Imperial fleet keeps a tight grip on the systems", "under its control. Abuses and excesses by local citizens", "are not tolerated."],
+ "lore_slip": {"x": 125, "y": 157, "ind": 38, "size": 55.2, "lh": 62},
+ "text_grow": 77,
  "expansion_style": "slip",
  "id": "vs17-11",
  "virtual_set": 17,

@@ -1,4 +1,6 @@
 {
+ "text_slip": [119, 794.8, 62.1, 64],
+ "lore_lines": ["Rebels often exploit loopholes in Imperial procedures", "to gain an advantage."],
  "number": "09",
  "side": "Light",
  "slip_type": "Effect",

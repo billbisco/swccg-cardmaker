@@ -1,4 +1,6 @@
 {
+ "grow_keep_frame": true,
+ "text_grow": 314,
  "id": "vs12-42",
  "number": "42",
  "virtual_set": 12,

@@ -1,4 +1,6 @@
 {
+ "lore_slip": {"x": 122, "y": 161, "ind": 45, "size": 53.6, "lh": 58},
+ "lore_lines": ["“Et tu taka bu Jabba now.”"],
  "expansion_style": "slip",
  "id": "vs16-37",
  "number": "37",

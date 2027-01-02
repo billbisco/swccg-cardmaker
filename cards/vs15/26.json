@@ -25,7 +25,7 @@
  "deploy": "5",
  "forfeit": "8",
  "game_text": "May add 3 Republic pilots and 4 passengers. Quad Laser Cannons may not deploy aboard. Permanent pilot provides ability of 2. While with an _Imperial_-class Star Destroyer, power +1. [Ship-docking]",
- "game_text_lines": "May add 3 Republic pilots and 4 passengers. Quad\nLaser Cannons may not deploy aboard. Permanent\npilot provides ability of 2. While with an _Imperial_-class\nStar Destroyer, power +1. [Ship-docking]",
+ "game_text_lines": "May add 3 Republic pilots and 4 passengers. Quad\nLaser Cannons may not deploy aboard. Permanent\npilot provides ability of 2. While with an _Imperial_-\nclass Star Destroyer, power +1. [Ship-docking]",
  "icons": [
   "episode1",
   "republic",

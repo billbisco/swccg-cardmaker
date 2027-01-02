@@ -3760,7 +3760,15 @@
 "pc-legacy:6778": "1007_L6778",
 "pc-legacy:6779": "1007_L6779",
 "pc-legacy:6780": "1002_L6780",
-"pc-legacy:7295": "1009_L7295"
+"pc-legacy:7295": "1009_L7295",
+"1261_115": "1000d_L7401",
+"pc-legacy:7401": "1000d_L7401",
+"1261_116": "1000d_L7402",
+"pc-legacy:7402": "1000d_L7402",
+"1261_117": "1000d_L7403",
+"pc-legacy:7403": "1000d_L7403",
+"1261_118": "1000d_L7404",
+"pc-legacy:7404": "1000d_L7404"
 },
 "versions": {
 "1000d_L5319": [
@@ -38254,6 +38262,70 @@
 "wiki": null,
 "icons_missing": false,
 "text": "Deploys -1 to Coruscant or to same location as Obi-Wan. Adds one battle destiny with Jango. During your move phase, may use X Force to \"break cover\" of opponent's Undercover spy at same site, where X = spy's printed deploy cost -2."
+}
+],
+"1000d_L7401": [
+{
+"id": "1261_115@original-2009-09-04",
+"code": null,
+"label": "Original",
+"kind": "original",
+"date": "2009-09-04",
+"part": "game_text",
+"seq": 0,
+"latest": true,
+"gemp": "1261_115",
+"wiki": "Wipe Them Out, All Of Them (V) (Virtual Shields)",
+"icons_missing": false,
+"text": "Plays on table. Oola's game text is canceled. While opponent has a non-unique alien, non-unique starfighter, or Jedi in battle, opponent may not draw more than two battle destiny. Any docking bay that Ketwol exchanges with a card in Lost Pile is placed out of play."
+}
+],
+"1000d_L7402": [
+{
+"id": "1261_116@original-2009-09-04",
+"code": null,
+"label": "Original",
+"kind": "original",
+"date": "2009-09-04",
+"part": "game_text",
+"seq": 0,
+"latest": true,
+"gemp": "1261_116",
+"wiki": "Wipe Them Out, All Of Them (Coruscant) (V)",
+"icons_missing": false,
+"text": "Plays on table. Oola's game text is canceled. While opponent has a non-unique alien, non-unique starfighter, or Jedi in battle, opponent may not draw more than two battle destiny. Any docking bay that Ketwol exchanges with a card in Lost Pile is placed out of play."
+}
+],
+"1000d_L7403": [
+{
+"id": "1261_117@original-2009-09-04",
+"code": null,
+"label": "Original",
+"kind": "original",
+"date": "2009-09-04",
+"part": "game_text",
+"seq": 0,
+"latest": false,
+"gemp": "1261_117",
+"wiki": "Another Pathetic Lifeform (V)",
+"icons_missing": false,
+"text": "Plays on table. M'iiyoom Onith's game text is canceled. Any docking bay Brangus exchanges with a card in Lost Pile is placed out of play. While opponent has a non-unique alien (or starfighter), or Dark Jedi in battle, opponent may not draw more than two battle destiny."
+}
+],
+"1000d_L7404": [
+{
+"id": "1261_118@original-2009-09-04",
+"code": null,
+"label": "Original",
+"kind": "original",
+"date": "2009-09-04",
+"part": "game_text",
+"seq": 0,
+"latest": false,
+"gemp": "1261_118",
+"wiki": "Another Pathetic Lifeform (Coruscant) (V)",
+"icons_missing": false,
+"text": "Plays on table. M'iiyoom Onith's game text is canceled. Any docking bay Brangus exchanges with a card in Lost Pile is placed out of play. While opponent has a non-unique alien (or starfighter), or Dark Jedi in battle, opponent may not draw more than two battle destiny."
 }
 ]
 },

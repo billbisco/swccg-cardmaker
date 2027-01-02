@@ -2376,3 +2376,37 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Decipher's cards, 1-2 px** (`PRINT_NUDGE`): legal line, destiny number, sphere or title of 15 templates moved to the middle value of 122 scans. Measured
     once more on 59 scans of 12 templates; five spheres that came no closer there were left where they stood.
   - **The 18 shields of Virtual Set: Defensive Shields** (4 December 2006, `cards/vsDS`) are in the card maker too: GEMP ids `1100_1` to `1100_18`.
+- Rev 120 (2027-01-01; Bill: a remaster is to look like its slip as much as possible, its text as large as fits): **boxes, marks, text, lore and credits of
+  the remasters where their slips have them.** 711 remasters laid on their slips and measured; no change to Decipher's cards or the PC's.
+  - **Taller text boxes follow the slip. This replaces the older ruling "no tall boxes except two Virtual Set 15 Starting Effects"** for every card whose own
+    slip has one (`text_grow`): A Jedi's Plans, A Sith's Plans, Gift Of The Master, An Enemy Of The Republic, Expand The Empire, Drop!, its Light twin
+    Thrown Back; and higher than before: Uncharted Settlements, Abyssin Ornament & Wounded Wookiee, Knowledge And Defense, Anger, Fear, Aggression,
+    There Is No Try & Oppressive Enforcement. Two slips stand lower than the printed boxes (negative `text_grow`, `lowered_frame`): It Is The Future You See
+    (over a Jedi Test, whose picture keeps its window) and No Questions Asked (Admiral's Order). Cards whose slip has the printed box keep it.
+  - **Set mark** (`SLIP_MARK`): it stood up to 22 px (master) too high. One centre per frame and group of sets (1 to 12, 13 to 16, 17), the same on every slip
+    within 1-2 px; 77 px wide on Sets 1 to 12, 72 on 13 to 16, 100 on 17. 13 slips differ: `mark_at`.
+  - **Game text** (`SLIP_TEXT`, `slip_text`): the PC set it at one size whatever its length (62 px, Sets 16 and 17 64 px; pitch 64, from Set 13 on 62.4); ours was
+    3 to 5 % narrower and began 3 px further right. Now within 0.5 % and 1 px on 641 slips. 116 slips differ a little: `text_slip` [x, y, size, pitch].
+    19 cards broke a line beside an icon or a hyphen elsewhere ("non- / battleground", "oppo- / nent"). Immune marks of Sets 1 to 12 are a fifth larger, the spheres in
+    the text of Sets 13 to 17 smaller.
+  - **Lore of the full-card slips** (`lore_slip`, 30 cards): such a slip covers the printed lore with its own, in the text face, larger and further left. Half slips leave
+    the printed lore, and so do we. Shada and The Mandalorian have it bold throughout.
+  - **Lore lines:** the 128 cards without a record are read from the scans of the printed cards (or the full-card slip); 20 broke a line elsewhere. A line longer than
+    our measure is closed up (`lore_close_lines`): Insignificant Rebellion, Captain Verrack, Rebel Leadership and One-Arm now break as printed.
+  - **Credits and margin line:** credits in the margin (47 cards) and under the box (50) are a quarter larger; black on every Light frame (ours were white on the
+    green ones); Black Leader's in yellow. The margin title of Sets 13 to 17 is a tenth wider, the number stands 17 px further right (Sets 1 to 12: 5 px further left).
+  - R5-M2: "plot sublight tactical courses", as on the scan (the card data had "pilot").
+  - **Four Virtual Block shields** that the card data lacked: Wipe Them Out, All Of Them and Another Pathetic Lifeform, each (Coruscant) and (Reflections III):
+    `1000d_L7401` to `L7404`, GEMP ids 1261_115 to 1261_118, with the paint of their slips.
+- Rev 121 (2027-01-01, the same rule for the Virtual Block slips of 2003 to 2014): **lines, frame wear, mark, credits and discs as on the block slips.**
+  - **Lines** (`gempdata/slip_lines.json`, 85 cards read from the slips; `slip_lines`): a block card whose words are the slip's breaks as the slip does. A half slip leaves
+    the Decipher card's lore above it, so that lore has the printed card's lines (`printed_lore_lines`: Decipher's faces and the scans under the remasters).
+    A break after a hyphen keeps the hyphen. Lore that is only a dash (the card list's "none") is no lore.
+  - **Frame wear** (`gempdata/block_wear.json`): slips drawn on the scratched frame of a sister type, as rev 117 for Sets 14 to 17; ":foot" = below the picture only (half slip).
+  - **Set mark:** black to its edge, a thin white V inside the lower edges, a plain digit (`VB_DIGITS`); it replaces rev 71's diamond, which followed small gifs.
+    The mark inside a text (`{vb:4}`) stays.
+  - **Credits:** "Original concept by ..." at the foot has a black ring and the slip's size; the margin credits of an Epic Event (Deep Hatred (V)) are white with a black ring.
+  - **Discs** (`gempdata/block_disc.json`): the Episode I disc above the set mark on four cards of Block 5; no Sidious disc on Order 66, With Thunderous Applause,
+    An Enemy Of The Republic (V), whose slips have none.
+  - **First printings** (`first_printing` in a card's data; the sheets of 2002 to 2005): the recorded lines of the first slip, in a box grown by `text_grow` for its
+    sixth and seventh line, as large as they fit.

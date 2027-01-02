@@ -15890,6 +15890,56 @@
       "rarity": "U2",
       "set": "1008",
       "side": "Dark"
+    },
+    {
+      "front": {
+        "destiny": "0",
+        "gametext": "Plays on table. Oola's game text is canceled. While opponent has a non-unique alien, non-unique starfighter, or Jedi in battle, opponent may not draw more than two battle destiny. Any docking bay that Ketwol exchanges with a card in Lost Pile is placed out of play.",
+        "icons": [
+          "Defensive Shield",
+          "Episode I",
+          "Reflections 3"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Dark/large/wipethemoutallofthem.gif",
+        "lore": "Darth Sidious' command was merciless and direct. He left no room for misinterpretation.",
+        "title": "•Wipe Them Out, All Of Them (V)",
+        "type": "Defensive Shield"
+      },
+      "id": 7401,
+      "legacy": true,
+      "printings": [
+        {
+          "set": "1000d"
+        }
+      ],
+      "rarity": "PM",
+      "set": "1000d",
+      "side": "Dark"
+    },
+    {
+      "front": {
+        "destiny": "0",
+        "gametext": "Plays on table. Oola's game text is canceled. While opponent has a non-unique alien, non-unique starfighter, or Jedi in battle, opponent may not draw more than two battle destiny. Any docking bay that Ketwol exchanges with a card in Lost Pile is placed out of play.",
+        "icons": [
+          "Defensive Shield",
+          "Episode I",
+          "Reflections 3"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/legacy/VirtualBlockDS-Dark/large/wipethemoutallofthemv.gif",
+        "lore": "Darth Sidious' command was merciless and direct. He left no room for misinterpretation.",
+        "title": "•Wipe Them Out, All Of Them (Coruscant) (V)",
+        "type": "Defensive Shield"
+      },
+      "id": 7402,
+      "legacy": true,
+      "printings": [
+        {
+          "set": "1000d"
+        }
+      ],
+      "rarity": "U",
+      "set": "1000d",
+      "side": "Dark"
     }
   ]
 }

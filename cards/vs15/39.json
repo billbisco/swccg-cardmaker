@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Twi’lek leader and majordomo of Jabba’s palace.", "Succeeded Jabba’s last majordomo, Naroon Cuthus. Plotting", "to kill Jabba."],
  "number": "39",
  "side": "Dark",
  "slip_type": "Character",

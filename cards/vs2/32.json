@@ -1,4 +1,6 @@
 {
+ "text_slip": [120.0, 803.5, 62.1, 64],
+ "lore_lines": ["“The regional governors now have direct control over", "their territories. Fear will keep the local systems in line. Fear", "of this battle station.”"],
  "number": "32",
  "side": "Dark",
  "slip_type": "Effect",

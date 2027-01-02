@@ -1,4 +1,6 @@
 {
+ "text_slip": [140.0, 796.0, 62.2, 64],
+ "lore_lines": ["Considered an overrated leader by many subordinates.", "Has a disturbing lack of faith. Became a member of the", "Death Star’s command triumvirate despite his failings."],
  "id": "vs3-40-motti",
  "number": "40",
  "virtual_set": 3,
@@ -31,7 +33,7 @@
  ],
  "scomp": false,
  "affiliation": "Imperial",
- "lore": "Considered an overrated *leader* by many subordinates. Has a disturbing lack of faith. Became a member of the Death Star's command triumvirate despite his failings.",
+ "lore": "Considered an overrated *leader* by many subordinates. Has a disturbing lack of faith. Became a member of the Death Star’s command triumvirate despite his failings.",
  "destiny": "1",
  "expansion": "Jedi Pack",
  "copyright": "TM & © 1996 LUCASFILM LTD. TM, ® & © 1996 DECIPHER INC.",

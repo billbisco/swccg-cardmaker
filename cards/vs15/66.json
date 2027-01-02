@@ -1,4 +1,6 @@
 {
+ "lore_slip": {"x": 160, "y": 164, "ind": 0, "size": 53.6, "lh": 58},
+ "lore_lines": ["Trade Federation."],
  "number": "66",
  "side": "Dark",
  "slip_type": "Character",
@@ -30,7 +32,7 @@
  ],
  "scomp": false,
  "affiliation": "Alien",
- "lore": "Trade Federation.",
+ "lore": "*Trade Federation.*",
  "destiny": "2",
  "base_page": "Jodo Kast",
  "art": {

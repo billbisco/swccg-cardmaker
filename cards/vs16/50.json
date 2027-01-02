@@ -1,4 +1,6 @@
 {
+ "lore_lines": ["With enough political support, any number of devious", "plans can be put into motion."],
+ "lore_slip": {"x": 125, "y": 160, "ind": 42, "size": 53.6, "lh": 58},
  "expansion_style": "slip",
  "number": "50",
  "side": "Dark",

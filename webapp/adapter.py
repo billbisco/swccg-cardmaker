@@ -568,6 +568,8 @@ def _gemp_to_spec(c: dict) -> dict:
         mix = PAINT_MIX.get(str(c.get("gempId") or "")) or {}   # rev 116: the slip's frame runs into the paint of the card underneath
         if mix.get("paint_mix"):
             spec["paint_mix"] = mix["paint_mix"]
+        if BLOCK_WEAR.get(str(c.get("gempId") or "")):   # rev 121
+            spec["frame_wear"] = BLOCK_WEAR[str(c["gempId"])]
     if not spec.get("expansion"):   # PC virtual cards print the base card's expansion sphere (Blockade Support Ship: Coruscant)
         for i in icons:
             nm = {"Reflections 2": "Reflections II", "Reflections 3": "Reflections III", "Premium": "Premium"}.get(i, i)
@@ -579,6 +581,8 @@ def _gemp_to_spec(c: dict) -> dict:
         spec["expansion"] = SETS[str(c["_print_base_set"])]   # rev 71: the sphere of the Decipher card it was printed on (Baktoid Armor Workshop: Coruscant)
     if not spec.get("expansion") and pc_era:   # (V) cards keep the original card's sphere (Overseeing It Personally (V): DS2)
         spec["expansion"] = BASE_EXP.get(re.sub(r"[^a-z0-9]", "", title.lower().replace("•", "")))
+    if re.fullmatch(r"\s*[-–—]\s*", spec["lore"] or ""):   # rev 121: the card list's sign for "no lore" (DS-61-5)
+        spec["lore"] = ""
     spec["lore"] = quotes(spec["lore"], _dset(c))
     if typ != "Objective" and "/" in (f.get("title") or "") and title != strip_printing(f.get("title") or ""):   # flip card text joined to the other side's: "…unpiloted).May not…"
         spec["game_text"] = re.split(r"(?<=[.)!])(?=[A-Z•])", spec["game_text"], maxsplit=1)[0]
@@ -627,6 +631,10 @@ def _gemp_to_spec(c: dict) -> dict:
     rings = [RING[i] for i in icons if i in RING]
     if c.get("legacy") and str(c.get("id")) in NO_EP1_DISC:
         rings = [r for r in rings if r != "episode1"]
+    bd = BLOCK_DISC.get(str(c.get("gempId") or "")) or {}   # rev 121: the discs as the Virtual Block 5 slips print them
+    rings = [r for r in rings if r not in (bd.get("drop") or [])]
+    if bd.get("foot"):
+        spec["foot_disc"] = bd["foot"]
     if rings:
         spec["ring_icons"] = rings   # Episode I / VII, Sidious, Skywalker discs under the expansion sphere (A Close Race, Porg)
     pc_discs(spec, c.get("gempId"))
@@ -1101,7 +1109,7 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         pass
     if spec.get("foil"):
         card["foil"] = True
-    for k in ("labels", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "disc_left", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks", "invert_text"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
+    for k in ("labels", "errata_mark", "text_fit", "text_adjust", "lore_adjust", "art_credit", "caption_italic", "disc_left", "foot_disc", "first_printing", "mission_disc", "margin_disc", "lore_lines", "text_breaks", "dark_breaks", "invert_text"):   # PC labels (D-E1 …) and text-fit limits (Bill 2026-11-01)
         if spec.get(k):
             card[k] = spec[k]
     if spec.get("maker_mark"):   # swccg-guild/work#1306: " · swccg.com 2026" (+ " · ES") at the end of the legal line
@@ -1150,6 +1158,15 @@ def spec_to_card(spec: dict, build_vs) -> dict:
     if spec.get("pc_typeset") is not False and re.fullmatch(r"10\d\d[a-z]?_L\d+", gid_ or "") and not ovs \
             and not card["template"].startswith(("loc-", "ls-jeditest", "objective", "epic-event")):
         card["pc_type"] = spec["pc_typeset"] if isinstance(spec.get("pc_typeset"), dict) else legacy_typeset(gid_, card["template"], spec.get("side"))   # systems: the scan carries its own sphere; draw ours when there's none or it changed
+    if re.fullmatch(r"10\d\d[a-z]?_L\d+", gid_ or "") and not ovs:   # rev 121: a slip's own line breaks; the printed card's lore lines above a half slip
+        t_ = slip_lines(gid_, "text", card.get("game_text"))
+        if t_ and isinstance(card.get("pc_type"), dict) and card["pc_type"].get("gt"):
+            card["pc_type"] = dict(card["pc_type"], gt=dict(card["pc_type"]["gt"], lines=t_, exact=True))
+        elif t_:
+            card["slip_breaks"] = t_
+        if card.get("lore") and not card.get("lore_lines") and not (card.get("pc_type") or {}).get("lore"):
+            l_ = slip_lines(gid_, "lore", card["lore"]) or printed_lore_lines(card["lore"])
+            if l_: card["lore_lines"] = l_
     if card.get("back") and isinstance(spec.get("back_labels"), dict):   # rev 112
         b = spec_to_card({**{k: v for k, v in spec.items() if k not in ("back_labels", "title_back", "game_text_back", "destiny_back", "caption_back")}, "_art": None, **spec["back_labels"]}, build_vs)
         card["back"].update({k: b.get(k) for k in BACK_LABEL_KEYS})
@@ -1256,6 +1273,8 @@ def _gempdata(name: str) -> dict:
 
 
 PAINT_MIX = _gempdata("paint_mix.json")   # rev 116
+BLOCK_DISC = _gempdata("block_disc.json")   # rev 121
+BLOCK_WEAR = _gempdata("block_wear.json")   # rev 121
 
 
 def pc_site_side(c: dict) -> str | None:
@@ -1476,6 +1495,43 @@ def _apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None =
 # Akzidenz size, tracking and pitch, so the same words land on the same lines as the PC's card (Bill 2026-11-10).
 _TYPESET = None
 _DC_LINES = None
+
+
+def _letters(t) -> str:
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\{[^}]*\}|[*_]", "", "".join(t) if isinstance(t, list) else str(t or "")).lower())
+
+
+_SLIP_LINES = None
+_LORE_LINES = None
+
+
+def slip_lines(gid: str, part: str, text: str) -> list | None:
+    """rev 121: the line breaks of a Virtual Block slip (gempdata/slip_lines.json) whose words are `text`'s."""
+    global _SLIP_LINES
+    if _SLIP_LINES is None:
+        import json
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gempdata", "slip_lines.json")
+        _SLIP_LINES = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    e = _SLIP_LINES.get(gid or "")
+    return next((l for l in (e.get(part) or []) if _letters(l) == _letters(text)), None) if isinstance(e, dict) else None
+
+
+def printed_lore_lines(lore: str) -> list | None:
+    """rev 121: a half slip leaves the lore of the Decipher card under it, so its lines are the printed ones: read from Decipher's faces
+    (decipher_lines.json) or, for 127 cards, from the scans under the remasters (cards/vs*, rev 120). Found by the words."""
+    global _LORE_LINES
+    if _LORE_LINES is None:
+        import glob, json
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); L = {}
+        for p in sorted(glob.glob(os.path.join(root, "cards", "vs*", "[0-9][0-9]*.json"))):
+            try: c = json.load(open(p, encoding="utf-8"))
+            except ValueError: continue
+            if isinstance(c, dict) and c.get("lore_lines") and not c.get("lore_slip"): L[_letters(c["lore"])] = c["lore_lines"]
+        decipher_lines("")
+        for v in _DC_LINES.values():
+            if isinstance(v, dict) and len(v.get("lore") or []) > 0: L[_letters(v["lore"])] = v["lore"]
+        _LORE_LINES = L   # only when it is whole: the server answers several cards at once
+    return _LORE_LINES.get(_letters(lore)) if _letters(lore) else None
 
 
 def decipher_lines(gid) -> dict | None:

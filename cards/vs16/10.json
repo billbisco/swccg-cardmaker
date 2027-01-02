@@ -1,4 +1,6 @@
 {
+ "lore_slip": {"x": 122, "y": 161, "ind": 42, "size": 51.3, "lh": 58},
+ "lore_lines": ["Leader."],
  "expansion_style": "slip",
  "id": "vs16-10",
  "virtual_set": 16,

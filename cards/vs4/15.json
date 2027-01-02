@@ -1,4 +1,5 @@
 {
+ "lore_lines": ["Programmed to plot sublight tactical courses. R5 units", "are in high demand for combat starships. R5-M2 helped plan", "evacuation routes from Echo Base. Owned by Shawn Valdez."],
  "number": "15",
  "side": "Light",
  "slip_type": "Character",
@@ -23,7 +24,7 @@
  ],
  "scomp": false,
  "affiliation": "Droid",
- "lore": "Programmed to pilot sublight tactical courses. R5 units are in high demand for combat starships. R5-M2 helped plan evacuation routes from Echo Base. Owned by Shawn Valdez.",
+ "lore": "Programmed to plot sublight tactical courses. R5 units are in high demand for combat starships. R5-M2 helped plan evacuation routes from Echo Base. Owned by Shawn Valdez.",
  "destiny": "4",
  "base_page": "R5-M2 (Arfive-Emmtoo)",
  "art": {

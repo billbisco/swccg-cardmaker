@@ -1,4 +1,6 @@
 {
+ "text_slip": [140.0, 803.0, 63.4, 64],
+ "lore_lines": ["General of the AT-AT assault armor division sent by", "Darth Vader to crush the Rebellion on Hoth. Cold and ruthless."],
  "id": "vs10-14",
  "number": "14",
  "virtual_set": 10,

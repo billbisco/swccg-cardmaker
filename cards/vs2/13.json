@@ -1,4 +1,6 @@
 {
+ "text_slip": [119, 795.3, 62.0, 64],
+ "lore_lines": ["“It’s not over yet!”"],
  "number": "13",
  "side": "Light",
  "slip_type": "Lost Interrupt",

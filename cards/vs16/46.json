@@ -1,4 +1,6 @@
 {
+ "lore_slip": {"x": 122, "y": 159, "ind": 43, "size": 53.8, "lh": 58},
+ "lore_lines": ["Leader. Trade Federation."],
  "expansion_style": "slip",
  "number": "46",
  "side": "Dark",
