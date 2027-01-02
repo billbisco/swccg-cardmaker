@@ -36,6 +36,8 @@ class SmallPrint(unittest.TestCase):
         own = {k: v for k, v in json.load(open(REPO / "gempdata/slip_credits.json", encoding="utf-8")).items() if k[0] != "_"}
         for k, v in own.items():
             for f, x in v.items(): self.assertEqual(adapter.PC_LABELS[k][f], x)
+        light = lambda k: adapter.gemp_to_spec(server.CARDS[server.LEGACY_ALIAS.get(k, k)]).get("caption_light", False)
+        self.assertEqual([light(k) for k in ("pc-legacy:6606", "601_205", "1263_16", "pc-legacy:6148")], [True, False, False, True])   # Royal Escort, Boba Fett In Slave I, Storm Clouds, Brangus Glee
         c = server.CARDS[server.LEGACY_ALIAS["601_205"]]; self.assertEqual(adapter.gemp_to_spec(c)["caption"], "•Boba Fett In _Slave I_ (V)")
 
     def test_the_fonts(self):

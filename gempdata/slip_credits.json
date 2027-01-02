@@ -1,5 +1,5 @@
 {
- "_doc": "The credit line as the Virtual Block slip prints it, where the Players Committee's later card picture (card_labels.json, a copy of GEMP's) has other words. Our cards follow the slip. Two ship names that lean on the slip and not in the picture are here too. Checked 2 January 2027: all 459 concept credits against the card picture and, for the Virtual Blocks, the slip.",
+ "_doc": "The credit line as the Virtual Block slip prints it, where the Players Committee's later card picture (card_labels.json, a copy of GEMP's) has other words. Our cards follow the slip. Two ship names that lean on the slip and not in the picture are here too. Checked 2 January 2027: all 459 concept credits against the card picture and, for the Virtual Blocks, the slip. caption_light: the weight of the name under the card where it is not that of its part of Virtual Block 6.",
  "1210_113": {
   "concept_credit": "Original concept by Brian H, Minnesota States 2005"
  },
@@ -23,5 +23,23 @@
  },
  "pc-legacy:5563": {
   "original_title_italic": "Falcon"
+ },
+ "1210_3": {
+  "caption_light": false
+ },
+ "1263_16": {
+  "caption_light": false
+ },
+ "1263_32": {
+  "caption_light": false
+ },
+ "601_186": {
+  "caption_light": false
+ },
+ "pc-legacy:6570": {
+  "caption_light": false
+ },
+ "pc-legacy:6148": {
+  "caption_light": true
  }
 }

@@ -3621,7 +3621,7 @@ def build_html(card: dict) -> str:
         if not card.get("pc_type") and not card.get("decipher_print") and not card.get("dc_top"):
             fonts["PCLegal"] = "fonts/HolotableLegal/HolotableLegalPC-Regular.ttf"   # rev 128: the PC's legal line: narrower and taller than our labels, the ® as large as the ©
         fonts["PCSetNum"] = "fonts/HolotableLegal/HolotableSetMark-Regular.ttf"   # rev 128: the digits of the PC's set marks: Arial's (Liberation Sans), the 1 without a foot
-    if card.get("set_mark") == "vb:6" and "•" not in str(card.get("number") or ""):   # rev 128: the first part of Virtual Block 6 has its names in the light face
+    if card.get("caption_light"):   # rev 128: the first part of Virtual Block 6 has its names in the light face
         fonts["PCCap"] = "fonts/LiberationSansNarrow-Regular.ttf"
     if card.get("decipher_print") or card.get("dc_top"):
         fonts["DCLegal"] = "fonts/HolotableLegal/HolotableLegal-Regular.ttf"   # rev 128: the geometric face of Decipher's copyright line (from Jost, OFL)
