@@ -2362,3 +2362,17 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     bar. Ours was the purple Epic Event frame without the bar.
   - Heroic Sacrifice (V) and Breached Defenses (V), Virtual Set 4, have no Grabber icon (`grabber`: false); their slips show none. The other 19 cards with or
     without one agree with their slips.
+- Rev 119 (2027-01-01): **the Players Committee's sites as the PC prints them** (`pc_sites.py`; 138 pictures measured, all 157 with
+  their (AI) and (ALT) versions compared by eye, every text read).
+  - **Text** at one size, 62 px, however long: a long line is closed up, 18 cards have two lines at 58 px (`pc_lines.json`; ours had shrunk to 32-49 px).
+    A card with two lines has a second plate: both boxes 26-28 px taller. A site of one's own that is too long goes to two lines first, then gets smaller.
+  - **The PC sets a site as a portrait card and turns it a quarter:** name, errata mark, (AI) / (ALT) and credits run up the side. The plate is
+    Bardez's, 0.4 % larger. Coloured lightsabers; title lettering; discs on the rim with the black legal line hanging below them; Hoth's markers in a
+    bar of their own; the blue of starship sites (`tools/pc_sites/`).
+  - **Full-art (AI) and (ALT) sites** show the picture on the whole card, with the card's own bar and box only.
+  - **Words** of 16 sites as printed (`pc_printed.json`), 211_39's icons in the PC's order.
+  - **Decipher's 18 ◊ sites of Special Edition:** "May not deploy to ..." on a line of its own, both boxes taller, as on the scans.
+  - The legal line of Light Epic Events whose box is one line taller stays where it is (Rev 114 had it 21 px too high on four cards).
+  - **Decipher's cards, 1-2 px** (`PRINT_NUDGE`): legal line, destiny number, sphere or title of 15 templates moved to the middle value of 122 scans. Measured
+    once more on 59 scans of 12 templates; five spheres that came no closer there were left where they stood.
+  - **The 18 shields of Virtual Set: Defensive Shields** (4 December 2006, `cards/vsDS`) are in the card maker too: GEMP ids `1100_1` to `1100_18`.

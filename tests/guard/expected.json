@@ -1,63 +1,155 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
- "frame: another one": {
-  "why": "rev 118, the remasters only: the 66 Dark characters of Virtual Sets 1 to 12 in the purple-grey of their slips, and the Epic Event printed over a Jedi Test on the olive frame",
-  "max": 67
- },
- "icon LOST": {
-  "why": "rev 118, the remasters only: Heroic Sacrifice (V) and Breached Defenses (V) have no Grabber icon on their slips",
-  "max": 2
- },
- "icon smaller: set_mark": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
- },
- "icon moved: set_mark": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
- },
- "icon smaller: expansion": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
- },
- "icon moved: expansion": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
- },
- "text gained: banner": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
- },
- "text moved: caption": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
+ "text moved: destiny": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and Decipher's cards 1-2 px nearer to their scans",
+  "max": 214
  },
  "text moved: copyright": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and Decipher's cards 1-2 px nearer to their scans",
+  "max": 555
  },
- "text moved: credits": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
+ "nothing to see (under 3 px and 2.5 %)": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and Decipher's cards 1-2 px nearer to their scans",
+  "max": 312
  },
- "text moved: destiny": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
- },
- "text moved: number": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
- },
- "text smaller: text": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
- },
- "text moved: text": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
-  "max": 1
+ "icon moved: expansion": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and Decipher's cards 1-2 px nearer to their scans",
+  "max": 278
  },
  "text moved: title": {
-  "why": "rev 118: It Is The Future You See (V), Virtual Set 12, on the olive Jedi Test frame with its EPIC EVENT bar: every piece in that frame's place",
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and Decipher's cards 1-2 px nearer to their scans",
+  "max": 214
+ },
+ "icon moved: ring_icons": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and Decipher's cards 1-2 px nearer to their scans",
+  "max": 113
+ },
+ "icon gained": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 110
+ },
+ "icon larger: expansion": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 43
+ },
+ "icon moved: set_mark": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 157
+ },
+ "text larger: copyright": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 157
+ },
+ "colour: copyright": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 135
+ },
+ "text moved: label": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 157
+ },
+ "text larger: location_text": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and the 18 diamond sites of Special Edition on two lines",
+  "max": 173
+ },
+ "text moved: location_text": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and the 18 diamond sites of Special Edition on two lines",
+  "max": 173
+ },
+ "text smaller: title": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 156
+ },
+ "stroke: title": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 157
+ },
+ "colour: title": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 154
+ },
+ "text narrower: title": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 143
+ },
+ "icon larger: ring_icons": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 72
+ },
+ "icon larger: label1": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 12
+ },
+ "icon moved: label1": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 12
+ },
+ "icon moved: location_text": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and the 18 diamond sites of Special Edition on two lines",
+  "max": 50
+ },
+ "text smaller: label": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 58
+ },
+ "typeface: location_text": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and the 18 diamond sites of Special Edition on two lines",
+  "max": 11
+ },
+ "icon larger: label2": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 7
+ },
+ "icon moved: label2": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 7
+ },
+ "text larger: label": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 6
+ },
+ "words: location_text": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and the 18 diamond sites of Special Edition on two lines",
+  "max": 11
+ },
+ "letters from another font file: HolotableText-Brackets": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 6
+ },
+ "text moved: art_credit": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 6
+ },
+ "words: title": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
   "max": 1
+ },
+ "stroke: art_credit": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 3
+ },
+ "icon smaller: location_text": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and the 18 diamond sites of Special Edition on two lines",
+  "max": 40
+ },
+ "italic: location_text": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and the 18 diamond sites of Special Edition on two lines",
+  "max": 3
+ },
+ "italic: title": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 12
+ },
+ "italic: label": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 1
+ },
+ "stroke: label": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them",
+  "max": 1
+ },
+ "text wider: title": {
+  "why": "rev 119: the Players Committee's sites as the PC prints them; and the 18 diamond sites of Special Edition on two lines",
+  "max": 11
  }
 }

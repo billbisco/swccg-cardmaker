@@ -97,7 +97,7 @@ function readForm() {
   // manual text size adjust (+/- px from the largest size that fits; Bill 2026-11-01)
   for (const k of ["text_adjust", "lore_adjust"]) { const n = parseFloat(fd.get(k)); if (n) s[k] = Math.max(-20, Math.min(20, n)); else delete s[k]; }
   const mk = $("#setMark").value;   // "", "ovs:N", "pc:N", "vb:N"
-  s.virtual_set = mk.startsWith("ovs:") ? +mk.slice(4) : null;
+  s.virtual_set = mk === "ovs:DS" ? "DS" : mk.startsWith("ovs:") ? +mk.slice(4) : null;
   s.set_mark = /^(pc|vb):/.test(mk) ? mk : null;
   s.affiliation = fd.get("affiliation") || null;
   s.expansion = fd.get("expansion") || null;
@@ -519,7 +519,7 @@ document.querySelectorAll('a[href="#help"]').forEach(a => a.onclick = e => { e.p
     grp("Virtual Sets (2014–)", "pc:", 0, 27, "Virtual Set");
     grp("Future Virtual Sets", "pc:", 28, 40, "Virtual Set");
     { const g = document.createElement("optgroup"); g.label = "Other PC marks";
-      for (const [v, t] of [["pc:D", "Virtual Defensive Shields (gold D)"], ["pc:P", "Virtual Premium (gold P)"], ["vb:D", "Virtual Block Shields (diamond D)"]]) {
+      for (const [v, t] of [["ovs:DS", "Defensive Shields, December 2006"], ["pc:D", "Virtual Defensive Shields (gold D)"], ["pc:P", "Virtual Premium (gold P)"], ["vb:D", "Virtual Block Shields (diamond D)"]]) {
         const o = document.createElement("option"); o.value = v; o.textContent = t; g.appendChild(o); }
       sel.appendChild(g); }
   }

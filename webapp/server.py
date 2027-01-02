@@ -208,14 +208,21 @@ for _g, _c in CARDS.items():
 OVS_NAMES = {1: "Legacy", 2: "Our Most Desperate Hour", 3: "Revolution", 4: "Battle Of Hoth", 5: "A Dark Time",
              6: "City In The Clouds", 7: "Shadows Of The Empire", 8: "Jabba's Court", 9: "Sanctuary Moon",
              10: "Fourth Anthology", 11: "Gathering Storm", 12: "Martyrs & Magistrates", 13: "Remote Outpost",
-             14: "Armed & Operational", 15: "Galactic Frontier", 16: "Revenge Of The Sith", 17: "The Force Unleashed"}
+             14: "Armed & Operational", 15: "Galactic Frontier", 16: "Revenge Of The Sith", 17: "The Force Unleashed", "DS": "Defensive Shields"}   # rev 119: the sheet of 4 December 2006, GEMP 1100
 OVS: dict[str, dict] = {}
+
+
+def ovs_set(n) -> tuple[str, str]:
+    """(GEMP set, name) of an Original Virtual Set: 7 -> 1107, "DS" -> 1100."""
+    return ("1100", f"Virtual Set: {OVS_NAMES[n]}") if n == "DS" else (str(1100 + n), f"Virtual Set {n}: {OVS_NAMES[n]}")
+
+
 for _n in OVS_NAMES:
     for _f in sorted((ROOT / f"cards/vs{_n}").glob("*.json")) if (ROOT / f"cards/vs{_n}").exists() else []:
         if not re.fullmatch(r"\d\d[a-z]?", _f.stem):
             continue
         _d = json.load(open(_f, encoding="utf-8"))
-        _g = f"{1100 + _n}_{_f.stem.lstrip('0') or '0'}"
+        _g = f"{ovs_set(_n)[0]}_{_f.stem.lstrip('0') or '0'}"
         _d.update(gempId=_g, virtual_set=_n, style="ovs", number=str(_d.get("number") or _f.stem))
         OVS[_g] = _d
 
@@ -249,7 +256,7 @@ def row(g: str) -> dict:
         d = OVS[g]; n = d["virtual_set"]
         return {"gempId": g, "title": (d.get("title") or "") + " (V)" + (" AI" if g.endswith("b") else ""), "side": d["side"],
                 "type": ovs_type(d.get("slip_type")), "subType": d.get("slip_type"),
-                "set": f"Virtual Set {n}: {OVS_NAMES[n]} (Original)", "art": "ovs"}
+                "set": f"{ovs_set(n)[1]} (Original)", "art": "ovs"}
     c = CARDS[g]; f = c["front"]
     return {"gempId": g, "title": f.get("title"), "side": c["side"], "type": f.get("type"),
             "subType": f.get("subType"), "set": SETS.get(c.get("set"), c.get("set")),
@@ -273,7 +280,7 @@ for _s in json.load(open(ROOT / "gempdata/sets.json", encoding="utf-8")):
 for _n, _nm in OVS_NAMES.items():
     _c = sum(1 for d in OVS.values() if d["virtual_set"] == _n)
     if _c:
-        SET_LIST.append({"id": f"{1100 + _n}", "name": f"Virtual Set {_n}: {_nm}", "group": "Players Committee Original Virtual Sets (2002–2008)", "count": _c})
+        SET_LIST.append({"id": ovs_set(_n)[0], "name": ovs_set(_n)[1], "group": "Players Committee Original Virtual Sets (2002–2008)", "count": _c})
 GROUPS = ["Decipher", "Players Committee Original Virtual Sets (2002–2008)", "Players Committee Virtual Blocks (2009–2014, legacy)",
           "Players Committee virtual", "Players Committee other"]
 SET_LIST.sort(key=lambda s: GROUPS.index(s["group"]))
@@ -344,6 +351,11 @@ ART_INSET = {k: v for k, v in adapter._gempdata("art_inset.json").items() if not
 def scan_art(gid: str, p, face: str = "front") -> dict:
     r = SCAN_RECT.get(gid + ("/back" if face == "back" else "")) or (SCAN_RECT.get(gid.split("^")[0] + "/back") if face == "back" else None)
     if not r:
+        s = adapter.pc_site_side(CARDS.get(gid) or {}) if face == "front" else None
+        w, h = Image.open(p).size
+        if s and w > h:   # rev 119: the PC's sites, all on one grid
+            import pc_sites
+            return {"src": str(p), "rect": [v * w / 1039 for v in pc_sites.art_rect(s.split()[0], "full" in s)]}
         i = ART_INSET.get(gid) if face == "front" else None
         return {"src": str(p), "inset": i} if i else {"src": str(p)}
     k = Image.open(p).size[0] / 745
