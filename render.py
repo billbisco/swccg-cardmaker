@@ -2476,7 +2476,7 @@ def label_html(lb: dict, W: int, H: int) -> str:
         return (f'<div class="label ai-stamp" style="position:absolute;left:{x:.0f}px;top:{top:.0f}px;transform:translateX(-100%);'
                 f'{common};display:flex;align-items:flex-end;gap:{p.get('gap', 4)}px">'
                 f'<img src="{data_uri(ASSETS / "icons/pc-gameaid-named/pc-logo-stamp.png")}" style="width:{lw}px;height:{lh}px;'
-                f'margin-bottom:{0.2 * size - 12:.0f}px">'
+                f'margin-bottom:{0.2 * size - 16:.0f}px">'
                 f'<span style="display:inline-block;transform:{skew};transform-origin:right bottom">{esc(text)}</span></div>')
     body = _mark_html(text, size, col, stroke) if p.get("mark") else esc(text)
     ip = str(lb.get("italic_part") or "")
@@ -2635,7 +2635,7 @@ DC_PRINT: dict = {
     "ls-weapon": {"dc_sphere": (1413, 446, 56), "dc_copy": (1439, 1037)},
     # printed Jedi Tests: white line in the olive margin, 204-508 px (745) on It Is The Future You See, Size Matters Not,
     # You Must Confront Vader; sphere centre (683.5, 173.5) at 745
-    "ls-jeditest-olive": {"dc_sphere": (1437, 419, 56), "dc_copy": (1444, 784), "dc_copy_ink": "#fff"},
+    "ls-jeditest-olive": {"dc_sphere": (1437, 419, 56), "dc_copy": (1444, 772), "dc_copy_ink": "#fff"},
     # Admiral's Orders: white line over the picture right of the text box (Battle Deployment, I'll Try Spinning: 715-978 px
     # at 745); drawn only over an uploaded / library picture, the printed scan carries its own
     "ls-admirals-order": {"dc_sphere": (1415, 440, 56), "dc_copy": (1440, 1764), "dc_copy_ink": "#fff", "dc_copy_unless_scan": True},
@@ -2646,12 +2646,12 @@ DC_PRINT: dict = {
     # sites: sphere 3 px right and larger (56); the line in black (the frame is silver on both sides), ~4 % larger than
     # on the portrait cards and ~20 px (745) lower than the template had it, ending well below the sphere (Sandcrawler:
     # Loading Bay, Tatooine: Podrace Arena, Cloud City: Upper Walkway)
-    "loc-site": {"dc_sphere": (2022, 480, 56), "dc_copy": (2017, 840), "dc_copy_size": 31, "dc_copy_ink": "#000",
+    "loc-site": {"dc_sphere": (2022, 480, 56), "dc_copy": (2017, 828), "dc_copy_size": 30.3, "dc_copy_ink": "#000",
                  # rev 84: Episode I-era sites (Tatooine .. Theed, Light and Dark: 13 printed sites) carry Decipher's Episode I
                  # disc 99 px under the sphere, 56 px across (ours: 44 px, 77 px under it, over the end of the line); the
                  # sphere 4 px higher; the line ~12 % smaller and centred 110 px further from the sphere, ending ~40 px
                  # (745) short of the disc
-                 "ep1": {"dc_sphere": (2022, 476, 56), "dc_copy": (2017, 950), "dc_copy_size": 27.3,
+                 "ep1": {"dc_sphere": (2022, 476, 56), "dc_copy": (2017, 955), "dc_copy_size": 29.5,
                          "ring_disc_size": 56, "ring_disc_dx": -2, "ring_disc_dy": 16,
                          "ring_disc_icons": {"episode1": "icons/ep1-disc.png"}}},
     # systems (rev 84, registered on the two bar assemblies of 16 Light and 17 Dark printed systems, every era): the sphere
