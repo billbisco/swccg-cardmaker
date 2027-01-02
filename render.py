@@ -4054,6 +4054,8 @@ def build_html(card: dict) -> str:
             gtx_ = pc_hint_breaks(card["game_text"], pcg.get("lines"), pcg)
             # rev 95: a captive's text starts at the top of its tall box
             l_, tp_, w_, h_, st_ = pc_box(pcg, gy_ + gh_, float(card.get("text_grow") or t.get("_text_up") or 0), gtx_.count("\u2029") + 1 if "\u2029" in gtx_ else pc_card_lines(card["game_text"], pcg) if card.get("_steady") else 0)
+            if str(card.get("set_mark") or "").startswith("vb:"):   # rev 128: laid on 38 block slips, the text stands this much lower (and right) than the PC's files say
+                k_ = card["template"]; tp_ += 8 if re.match("ds-(effect|device)", k_) else 5.5 if "weapon" in k_ else 3.5; l_ += 5 if re.search("weapon|device", k_) else 0
             if "\u2029" in gtx_:
                 w_ += 2 * PT   # the PC's own breaks: a line must never wrap early on our 0.1-0.2 pt wider words
             parts.append(f'<div class="gt fit pctext{" steady" if card.get("_steady") or t.get("_text_up") or str(card.get("set_mark") or "").startswith("vb:") else ""}"{pc_fit_attrs(pcg)} style="position:absolute;left:{l_:.1f}px;top:{tp_:.1f}px;width:{w_:.1f}px;height:{h_:.1f}px;padding:0;{st_}">{game_text_html(gtx_)}</div>')
@@ -4061,7 +4063,7 @@ def build_html(card: dict) -> str:
             parts.append(lang_ja.gt_html(card, t, game_text_html, fit_attrs(card, "game_text")))
         elif card.get("_text_master") or slip_text(card):   # rev 120
             x_, y_, fs_, lh_ = card.get("_text_master") or slip_text(card)
-            parts.append(f'<div class="gt steady setslip" style="position:absolute;left:{x_ - 2:g}px;top:{y_ - _first_line_top(fs_, lh_):.1f}px;padding:0;white-space:pre;letter-spacing:0;'
+            parts.append(f'<div class="gt steady setslip{" icon1" if card["game_text"].startswith("{pilot:") else ""}" style="position:absolute;left:{x_ - 2:g}px;top:{y_ - _first_line_top(fs_, lh_):.1f}px;padding:0;white-space:pre;letter-spacing:0;'
                          f'font-size:{fs_:g}px;line-height:{lh_:g}px">{game_text_html(card["game_text"])}</div>')
         elif dc_text(card, t):   # rev 84: Decipher's own setting (wider face, pitch 63.5, measured measure)
             gtx_, nw_ = dc_hint(card["game_text"], card, "game_text")
@@ -4080,6 +4082,7 @@ def build_html(card: dict) -> str:
                 st_ = f"left:{x_}px;top:{y_ - up_}px;width:{w_}px;height:{h_ + up_}px"
                 if f_.get("size"): st_ += f";font-size:{f_['size']}px;line-height:{f_['lh']}px"
                 elif card["template"].startswith("objective") and str(card.get("set_mark") or "").startswith("vb:"): st_ += ";line-height:61.8px"   # rev 128: nine block slips
+                if card["template"] == "objective-ls" and str(card.get("set_mark") or "").startswith("vb:"): st_ = st_.replace(f"left:{x_}px", f"left:{x_ - 16}px")
                 parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}{nw_}">{pc_gaps(game_text_html(gtx_), card, nw_)}</div>')
             else:
                 h_gt = pc_gaps(game_text_html(gtx_), card, nw_)
@@ -4699,6 +4702,13 @@ def build_html(card: dict) -> str:
     if card.get("decipher_print") and not card.get("pc_type") and t.get("ctype_size", 60) in (60, 62):   # rev 127: Decipher's type line (407 words in 1,133 scans): capitals 40.6 px,
         ct_dy = (t.get("ctype_size", 60) - 57.5) * .5   # EFFECT 195 px wide, VEHICLE: 171; the Players Committee's is 7 % larger
         t = dict(t, ctype_size=57.5, ctype_spacing=9.3 if t.get("ctype_spacing", 11) > 5 else .7)
+    elif (card.get("dc_top") or str(card.get("set_mark") or "").startswith("vb:")) and t.get("ctype_size", 60) in (60, 62):   # rev 128: the slips' (480 measured)
+        vs_ = card.get("virtual_set"); late = not card.get("dc_top") or isinstance(vs_, int) and vs_ > 12; k_ = card["template"]; ct_ = None
+        if re.search("effect|interrupt", k_): ct_ = (58.9, 11.5) if late else (58.6, 8.5 if str(card.get("card_type") or "").upper() == "EFFECT" else 9.5)
+        elif re.search("weapon|device|shield", k_): ct_ = (59.2, 11.4) if late else (59.2, 8.8)
+        elif "starship" in k_: ct_ = (52, 3.4) if late else (55.3, 1.3)
+        elif "vehicle" in k_: ct_ = (49.3, 4)
+        if ct_: ct_dy = (t.get("ctype_size", 60) - ct_[0]) * .5 + (3.5 if "device" in k_ else -3 if re.search("starship|vehicle", k_) else 0); t = dict(t, ctype_size=ct_[0], ctype_spacing=ct_[1])
     elif str(card.get("set_mark") or "").startswith("pc:") and not card.get("pc_type") and t.get("ctype_size", 60) in (60, 62):   # the Players Committee's (110 words): spaced 60.8 px; ships and vehicles 55.3 px, wide gaps
         w_ = t.get("ctype_spacing", 11) > 5 and not card["template"].startswith("creature"); fs_ = 60.8 if w_ else 55.3; ct_ws = 10 if w_ else 3
         ct_dy = (t.get("ctype_size", 60) - fs_) * .5; t = dict(t, ctype_size=fs_, ctype_spacing=9.5 if w_ else 1.6)
@@ -4720,6 +4730,7 @@ def build_html(card: dict) -> str:
     .pcic{{display:inline-flex;justify-content:center;width:{PC_ICON_W - 6}px;margin:0 3px;overflow:visible;white-space:nowrap}}
     .pcic > *{{flex:none;margin-left:0!important;margin-right:0!important}}
     .gt-icon{{vertical-align:-9px;margin:0 3px}}
+    .icon1 > .gt-icon:first-child{{margin:0 -4px 0 -3px}}   /* rev 128: a remaster's first line stands 13 px closer after its pilot icon (67 slips) */
     .steady img, .steady svg, .steady .noicon{{margin-top:-20px!important;margin-bottom:-20px!important;position:relative;top:-20px}}
     .pctext.steady .pcic{{height:0;align-items:center;vertical-align:middle;position:relative;top:-0.06em}}   /* rev 95: on the capitals' middle line */
     .pctext.steady .pcic > *{{margin-top:0!important;margin-bottom:0!important;top:0}}
