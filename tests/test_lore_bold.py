@@ -60,8 +60,9 @@ class LowFrames(unittest.TestCase):
     def test_second_number_follows_its_word(self):
         armor, man = render.build_html(card("203_20")), render.build_html(card("204_34"))
         a = render.OWN_PLACES[("pc", "ls-starship-starfighter")]["stat_adj"]
+        move = render.STAT_MOVE[(False, "ls", "starship")][3]
         for h, k in ((armor, "v2:ARMOR"), (man, "v2")):
-            self.assertIn('data-va="%g %g %g %g"' % a[k], h)
+            self.assertIn('data-va="%g 1 ' % (a[k][0] + move), h)
 
     def test_light_prints_indent_the_lore(self):
         # rev 108 had taken the indent from every Light card whose template says "lore_indent": 0; only a two-disc character has none
