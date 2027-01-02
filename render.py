@@ -1351,7 +1351,10 @@ def art_crop(card: dict, win=None, tag: str = "") -> str:
             ch_ = (x1 - x0) * ah_ / aw_; y0, y1 = (y0 + y1 - ch_) / 2, (y0 + y1 + ch_) / 2
         crop = im.crop(tuple(int(round(v)) for v in (x0, y0, x1, y1))).resize((aw_, ah_), Image.LANCZOS)
         p = OUT / f"_art_{card['id']}{tag}.png"; crop.save(p); return data_uri(p)
-    if card["art"].get("bbox"):
+    if "admirals-order" in card["template"] and im.size == (350, 490):
+        # rev 128: a dark full-art picture has no bright frame to find (it came out 1 % too tall, its own box below ours): the place of the card in the 350 px pictures, measured on three
+        fx0, fy0, fx1, fy1 = (v * q for v, q in zip((17 / 350, 16.5 / 490, 336.7 / 350, 476 / 490), (im.width, im.height) * 2))
+    elif card["art"].get("bbox"):
         fx0, fy0, fx1, fy1 = card["art"]["bbox"]
     elif TEMPLATES[card["template"]].get("system"):
         # no silver frame on a system: the card is everything that is not the black border
