@@ -1314,7 +1314,7 @@ def art_crop(card: dict, win=None, tag: str = "") -> str:
     import numpy as np
     a = np.array(im).astype(int)
     if card["art"].get("card350") and TEMPLATES[card["template"]].get("system") and not win:
-        return system_library_art(card, im)
+        return system_library_art(card, im.crop(tuple(round(v) for v in card["art"]["strip"])) if card["art"].get("strip") else im)   # strip: rev 126
     if card["art"].get("rect") and (not win or tag == "-rect"):
         # the scan's own art rectangle, cover-fitted to the window (tall-slip cards whose window shape differs)
         x0, y0, x1, y1 = card["art"]["rect"]
@@ -4201,7 +4201,7 @@ def build_html(card: dict) -> str:
         if card.get("foot_disc"):   # rev 121: some Virtual Block 5 slips print the Episode I disc above the set mark (Mandalorian Armor (V), Ambush (V))
             fx_, fy_ = x + ss / 2 - 16 + ss * .25, y + ss / 2 + ss * .85 - 36 - 96
             parts.append(f'<img src="{data_uri(ASSETS / "icons/ep1-disc.png")}" style="position:absolute;left:{fx_ - 35:.0f}px;top:{fy_ - 26:.0f}px;width:62px;height:62px">')
-    elif not card.get("number_set") and (card.get("virtual_set") is not None or card.get("set_icon_file")) and "set_icon_abs" in t:
+    elif not card.get("number_set") and not card.get("no_sphere") and (card.get("virtual_set") is not None or card.get("set_icon_file")) and "set_icon_abs" in t:
         x, y = t["set_icon_abs"]
         sym = Path(card["set_icon_file"]) if card.get("set_icon_file") else ASSETS / f"icons/ovs-set-{card['virtual_set']}.png"   # each original set has its own symbol (from its Remaster PDF); card maker: the user's own
         ss = t.get("set_icon_size", 76)
@@ -4437,6 +4437,11 @@ def build_html(card: dict) -> str:
     # margins measured on the frames: Light ≈169–246 / 1389–1433, Dark ≈145–264 / 1361–1483 (div is 40 px wide)
     mx = t.get("credit_mx") or ((187, 1391) if t.get("dark_text") else (185, 1402))
     for key, x in (("margin_left", mx[0]), ("margin_right", mx[1]), ("margin_right_top", mx[1])):
+        if card.get(key) and t.get("system"):   # rev 126: down the black border, halfway up, as the Players Committee's card pictures have it (Nar Shaddaa, Bespin (V))
+            dark_ = card.get("side") == "Dark"   # a Dark card is turned as a whole afterwards
+            parts.append(f'<div class="copy" style="position:absolute;left:{W - 141 if dark_ == (key == "margin_left") else 101}px;top:{H / 2 - 700:g}px;width:40px;height:1400px{"" if dark_ else ";transform:rotate(180deg)"}">'
+                         f'<div class="credit fitcredit" data-avail="1400" style="color:#fff;font-size:48px">{esc(card[key])}</div></div>')
+            continue
         if card.get(key) and "game_text" in t:
             gx, gy, gw, gh = t["game_text"]
             cx_, cy_, cw_, ch_ = t.get("card_type", (gx, gy - 160, gw, 61))

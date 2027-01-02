@@ -33,6 +33,16 @@ class SiteIcons(unittest.TestCase):
                           ("207_16", "scomp planet exterior"), ("1_291", "scomp planet exterior interior")):
             self.assertEqual(" ".join(icons(gid)), want, gid)
 
+    def test_every_location_has_its_force_icons(self):   # rev 126: read them off the card or slip into gempdata/fill.json
+        bad = {g: c["front"]["title"] for g, c in server.CARDS.items() if (c.get("front") or {}).get("type") == "Location"
+               and not all(isinstance(c["front"].get(k), int) for k in ("lightSideIcons", "darkSideIcons"))}
+        self.assertEqual(bad, {})
+
+    def test_force_icons_of_the_slips(self):   # where the Decipher card of the same title has others
+        for g, want in (("1006_L5583", (1, 0)), ("1008_L6120", (1, 2)), ("1006_L6170", (1, 2)), ("1008_L6171", (0, 2)), ("1007_L6235", (0, 1)),
+                        ("1009_L6326", (1, 2)), ("1006_L6681", (1, 2)), ("1008_L6682", (1, 2)), ("1007_L5872", (2, 1))):
+            s = adapter.gemp_to_spec(server.CARDS[g]); self.assertEqual((s["light_force_count"], s["dark_force_count"]), want, g)
+
     def test_exceptions_are_cards(self):
         self.assertEqual([g for g in adapter.SITE_ICONS if g not in server.CARDS], [])
 

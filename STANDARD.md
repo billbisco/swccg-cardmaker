@@ -2444,3 +2444,12 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     slip; the card data has none and CardMaker had put one (`"spec"` in `gempdata/slip_layout.json`).
   - The first printing of Liberation (V) is a back: destiny 7, not its front's 0.
   - The Mandalorian, Father Of Fett has the Episode I disc of its published picture, which the card data lacks.
+- Rev 126 (2027-01-02): **gaps in the card data.**
+  - **Force icons:** 30 Virtual Block locations had no number of Force icons, and took those of the Decipher card with the same title. All have the numbers of their slips now (`gempdata/fill.json`). Eight were
+    drawn wrong: Hoth: Echo Command Center (War Room) 1 Light and none, Bespin, Dining Room, Geonosis, Mos Espa, Watto's Junkyard 1 Light and 2 Dark, Security Tower none and 2, Central Core none and 1.
+    A test fails when a location has no numbers. The other 72 Virtual Block locations were compared with their pictures: right.
+  - **Margin lettering of small card pictures** (`gempdata/scan_strip.json`): a credit or "Artwork not affiliated ..." stood twice or in pieces beside Nar Shaddaa, Bespin (V), both Muunilinst and Geonosis.
+    They take the strip between the bars, Bespin Decipher's own picture. The credits of Nar Shaddaa and Bespin run down the left border, that of Yavin 4 (V) below the box. All 161 cards cut from such pictures were looked at.
+  - **44 more first slips** (`gempdata/first_slips.json`, now 183): Bane Malar (two), Captain Bewil, URoRRuR'R'R, Emperor's Power, Sim Aloo and the others whose picture was made without an entry. Words as on the slip
+    (checked against the file pages), lines read from the slips; three were published as text only and leave their lines to the browser. Civil Disorder's slip has the printed frame. Black 2 of Virtual Set 1 has no
+    number and no sphere (`no_sphere`). Mara Jade With Lightsaber (V) is the slip of 2008 (`1112_38o1`).

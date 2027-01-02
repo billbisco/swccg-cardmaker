@@ -17,16 +17,17 @@ def card(g):
 
 class FirstSlips(unittest.TestCase):
     def test_every_entry_is_a_card(self):
-        self.assertEqual(139, len(FIRST)); self.assertEqual(len(FIRST), len({d["picture"] for d in FIRST.values()}))
+        self.assertEqual(183, len(FIRST)); self.assertEqual(len(FIRST), len({d["picture"] for d in FIRST.values()}))
         for g, d in FIRST.items():
-            c = card(g); self.assertIn(c["template"], render.TEMPLATES, g); self.assertEqual(d["number_set"], c["number_set"]); self.assertTrue(c["title"], g)
+            c = card(g); self.assertIn(c["template"], render.TEMPLATES, g); self.assertEqual(d.get("number_set"), c.get("number_set")); self.assertTrue(c["title"], g)
             if d.get("game_text_lines"):
-                self.assertEqual(re.sub(r"\s", "", d["game_text_lines"]), re.sub(r"\s", "", d["game_text"]), g)
+                plain = lambda t: re.sub(r"[\s_]", "", t)   # noqa: E731
+                self.assertIn(plain(d["game_text"]), (plain(d["game_text_lines"]), plain(d["game_text_lines"].replace("-\n", ""))), g)
 
     def test_frame_only_where_the_slips_have_it(self):
         for g, d in FIRST.items():
             f = first_slips.family(card(g)["template"])
-            if d.get("slip_frame"): self.assertTrue(f, g); self.assertTrue(5 <= int(d["number_set"]) <= 11, g)
+            if d.get("slip_frame"): self.assertTrue(f, g); self.assertTrue(5 <= int(d["card"].split("/")[0]) <= 11, g)
         for g, d in server.OVS.items():
             if not d.get("first_of"): self.assertNotIn("slip_frame", d); self.assertNotIn("number_set", d)
 
@@ -64,6 +65,11 @@ class SlipLayout(unittest.TestCase):
     def test_what_the_data_lacks(self):   # rev 125
         self.assertEqual({"7"}, {str(server.OVS[g]["destiny"]) for g, d in FIRST.items() if d.get("face") == "back"})   # the 7 side of an Objective
         self.assertEqual(2, slip_layout.spec_of("1007_L5872")["light_force_count"]); self.assertNotIn("spec", slip_layout.of("1007_L5872")); self.assertEqual({}, slip_layout.spec_of("x"))
+
+    def test_systems_without_margin_lettering(self):   # rev 126
+        for g, (x0, y0, x1, y1) in server.SCAN_STRIP.items():
+            self.assertEqual("System", server.CARDS[g]["front"]["subType"], g); self.assertTrue(0 < x0 < 40 and 90 < y0 < y1 < 400 and 300 < x1 < 350, g)
+        for g in ("1008_L5751", "1008_L6120"): self.assertTrue(slip_layout.spec_of(g)["margin_left"].startswith("Original concept by "))
 
     def test_mission_grows_with_its_lines(self):
         t = render.TEMPLATES["ls-mission"]
