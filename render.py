@@ -1137,11 +1137,11 @@ def dc_inline(name: str):
 card_ctx: dict = {}   # set by render() so tokens can see the card (virtual_set for {ovs})
 
 
-def dc_star_img(h: float, extra: str = "", ink: str = "#fff") -> str:
+def dc_star_img(h: float, extra: str = "", ink: str = "#fff", inner: float = 4.6, turn: float = 0) -> str:
     """rev 84: Decipher's printed creature star (Bog-wing, Rancor, Sarlacc: FEROCITY and "Ferocity = ..."): an
     eight-pointed burst with a fat centre (inner radius 0.46 of the outer), white, where the slips print the six-point ✶"""
     import math
-    pts = " ".join(f"{(10 if k % 2 == 0 else 4.6) * math.sin(k * math.pi / 8):.2f},{-(10 if k % 2 == 0 else 4.6) * math.cos(k * math.pi / 8):.2f}" for k in range(16))
+    pts = " ".join(f"{(10 if k % 2 == 0 else inner) * math.sin((k + turn) * math.pi / 8):.2f},{-(10 if k % 2 == 0 else inner) * math.cos((k + turn) * math.pi / 8):.2f}" for k in range(16))
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10.5 -10.5 21 21"><polygon points="{pts}" fill="{ink}"/></svg>'
     return f'<img src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}" style="height:{h}px;{extra}">'
 
@@ -1252,7 +1252,7 @@ def game_text_html(text: str) -> str:
     html = re.sub(r"\*(.+?)\*", r"<b>\1</b>", html, flags=re.S)
     html = re.sub(r"(?<![A-Za-z0-9])_(.+?)_(?![A-Za-z0-9])", r"<i>\1</i>", html, flags=re.S)   # italics may span the slip's line breaks
     if card_ctx.get("template") == "creature-dc":   # rev 84: the printed eight-point star, set close to its word (✶Ferocity)
-        html = re.sub(r"✶ ?", lambda _m: dc_star_img(40, "vertical-align:5px;margin-right:4px"), html)
+        html = re.sub(r"✶ ?", lambda _m: dc_star_img(36, "vertical-align:9px;margin:0 7px 0 1px", inner=3.6, turn=1), html)
         # the printed creatures never break a hyphenated name (Bog-wing, Ree-Yees): keep it on one line
         html = "".join(x if x.startswith("<") else re.sub(r"(\w+(?:-\w+)+)", r'<span style="white-space:nowrap">\1</span>', x)
                        for x in re.split(r"(<[^>]*>)", html))
@@ -4961,7 +4961,7 @@ def build_html(card: dict) -> str:
         lines.forEach((L, i) => {
           const n = L.reduce((k, t) => k + t.data.replace(/[\\u2029\\n]/g, '').length, 0), m = M - (i ? 0 : parseFloat(cs.textIndent) || 0);
           if (!n || !nat[i]) return;
-          const to = tr[i] ? nat[i] * tr[i] : Math.min(nat[i], m);
+          const s = tr[i] || tr.rest, to = s ? nat[i] * s : Math.min(nat[i], m);
           if (Math.abs(to - nat[i]) < 1) return;
           const ls = ls0 + (to - nat[i]) / n;
           for (const t of L) { const q = document.createElement('span'); q.style.letterSpacing = ls.toFixed(3) + 'px'; t.parentNode.insertBefore(q, t); q.appendChild(t); }
