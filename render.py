@@ -356,7 +356,7 @@ _RG = {"wide": True, "art": (134, 138, 1952, 1356), "title": (436, 214, 924, 115
        # rev 84: centres (master px) of the two halves of the copyright line in the black border, measured on the
        # playtest photos mapped to the card body (Local Trouble 1957 px: left x 114, y 177-508; right x 2116, y 185-521;
        # Strangle right y 197-523; the run is 12 % longer than our Decipher line: 31.5 px); drawn only when the card has a line (original playtest set 15o; Remastered prints none)
-       "rg_copy": ((112, 352), (2116, 348)), "rg_copy_size": 31.5}
+       "rg_copy": ((112, 352), (2116, 348)), "rg_copy_size": 33.7}
 # Rev 103 (approved 2026-12-25, #49 B4 / B5 / B7; Decipher's proof scans of 2001 over Bardez): the text box's edges where the proofs print
 # them (frames/*-proof.png, make_rg_frames.py), game text from x 347 on a 66 px pitch, coins 67 px on a 25 px step from the
 # corner. The PC's landscape (ALT) faces keep Bardez's frames (_RG_PC).
@@ -2606,10 +2606,7 @@ _PC_ADV: dict = {}
 # Light Alien frame 231 (4; Tarfful's "original" face 243 is the outlier)
 DISC2_TITLE_SHIFT = {"ls-character-rebel": 114, "ls-character-alien": 127}
 DISC2_TITLE_SHIFT_DEFAULT = 136
-# rev 84: Tatooine (set 11) prints the line in a taller face (cap 11.2 px at 745 against 10.5) with wide oval © / ®
-# the height of the capitals (12.8 x 11.2 px at 745), set against the year / ampersand (8 printed cards, 497 px scans)
-DC_COPY_TAT = {"size": 30, "ls": 0.8, "ring_w": 29, "ring_h": 24, "ring_b": 2.4, "ring_letter": 20, "ring_va": -3}
-DC_COPY = {"size": 30, "ls": .9, "ws": 1.5, "cond": 1, "ring": 25, "ring_w": 2.2, "ring_letter": 18, "ring_va": -2, "ring_m": 1}
+DC_COPY = {"size": 30, "ls": .9, "ws": 1.5, "cond": 1}   # rev 128: Holotable Legal, one size in every set (39 scans of 13 sets looked at)
 DC_SPHERE_BEVEL = (6, "rgba(104, 108, 112, 0.5)")   # rev 84: width (master px) and fill of the frame's bevel round the hole: it pulls the frame towards mid grey (darker on Light frames, lighter on Dark ones, as printed)
 DC_PRINT: dict = {
     "creature-dc": {"dc_sphere": (1414, 440, 56), "dc_copy": (1442, 1017), "dc_copy_ink": "#000"},   # printed in black (Bubo, Worrt)
@@ -2649,12 +2646,12 @@ DC_PRINT: dict = {
     # sites: sphere 3 px right and larger (56); the line in black (the frame is silver on both sides), ~4 % larger than
     # on the portrait cards and ~20 px (745) lower than the template had it, ending well below the sphere (Sandcrawler:
     # Loading Bay, Tatooine: Podrace Arena, Cloud City: Upper Walkway)
-    "loc-site": {"dc_sphere": (2022, 480, 56), "dc_copy": (2017, 840), "dc_copy_size": 29, "dc_copy_ink": "#000",
+    "loc-site": {"dc_sphere": (2022, 480, 56), "dc_copy": (2017, 840), "dc_copy_size": 31, "dc_copy_ink": "#000",
                  # rev 84: Episode I-era sites (Tatooine .. Theed, Light and Dark: 13 printed sites) carry Decipher's Episode I
                  # disc 99 px under the sphere, 56 px across (ours: 44 px, 77 px under it, over the end of the line); the
                  # sphere 4 px higher; the line ~12 % smaller and centred 110 px further from the sphere, ending ~40 px
                  # (745) short of the disc
-                 "ep1": {"dc_sphere": (2022, 476, 56), "dc_copy": (2017, 950), "dc_copy_size": 25.5,
+                 "ep1": {"dc_sphere": (2022, 476, 56), "dc_copy": (2017, 950), "dc_copy_size": 27.3,
                          "ring_disc_size": 56, "ring_disc_dx": -2, "ring_disc_dy": 16,
                          "ring_disc_icons": {"episode1": "icons/ep1-disc.png"}}},
     # systems (rev 84, registered on the two bar assemblies of 16 Light and 17 Dark printed systems, every era): the sphere
@@ -2761,14 +2758,6 @@ def maker_mark_args(argv: list[str]) -> tuple[list[str], dict]:
         else:
             rest.append(a)
     return rest, opts
-
-
-def dc_copy_html(text: str) -> str:
-    """The copyright line as Decipher set it (rev 128: Holotable Legal carries its round © and ®)."""
-    if "®&" not in text:
-        return esc(text)
-    # rev 84: Tatooine's own tighter face with wide oval signs ("©2001 … TM, ®& ©2001", adapter.copyright_for)
-    return '<span class="dctat">' + "".join(f'<span class="cr">{"C" if ch == "©" else "R"}</span>' if ch in "©®" else esc(ch) for ch in text) + "</span>"
 
 
 def podracer_flag_file(card: dict):
@@ -4447,7 +4436,7 @@ def build_html(card: dict) -> str:
                 # rev 84: Decipher set the left half reading top to bottom (both halves face the card)
                 down_ = ";transform:rotate(90deg) scaleX(%g)" % DC_COPY["cond"] if dc_ and k_ == 0 and t.get("dc_split_left_down") else ""
                 parts.append(f'<div class="copy" style="position:absolute;left:{cx}px;top:{cy}px;width:{cw}px;height:{ch}px">'
-                             f'<div class="copyin{" dccopy" if dc_ else ""}" style="color:#fff{down_}">{dc_copy_html(part) if dc_ else esc(part)}</div></div>')
+                             f'<div class="copyin{" dccopy" if dc_ else ""}" style="color:#fff{down_}">{esc(part)}</div></div>')
     elif copy_txt and t.get("rg_copy"):
         # rev 84 (geometry 2): Reflections Gold's 2001 playtest prints (wide Effects / Interrupts) split the line over the
         # black border, white, Decipher's typesetting: "© 2001 LUCASFILM LTD. & TM." down the left edge reading top to
@@ -4459,7 +4448,7 @@ def build_html(card: dict) -> str:
             if part:
                 rot_ = "90deg" if k_ == 0 else "-90deg"
                 parts.append(f'<div class="copy" style="position:absolute;left:{cx - 30:g}px;top:{cy - 400:g}px;width:60px;height:800px">'
-                             f'<div class="copyin dccopy" style="color:#fff;font-size:{t.get("rg_copy_size", DC_COPY["size"])}px;transform:rotate({rot_}) scaleX({DC_COPY["cond"]})">{dc_copy_html(part)}</div></div>')
+                             f'<div class="copyin dccopy" style="color:#fff;font-size:{t.get("rg_copy_size", DC_COPY["size"])}px;transform:rotate({rot_}) scaleX({DC_COPY["cond"]})">{esc(part)}</div></div>')
     elif copy_txt and t.get("dc_copy") and (card.get("decipher_print") or card.get("dc_top")) and not (t.get("dc_copy_unless_scan") and card.get("art_scan")):
         # rev 84: Decipher's typesetting of the line (taller, condensed, full-size circled © and ®), centred on dc_copy;
         # full-art Admiral's Orders print it over the picture (a scan already carries it: dc_copy_unless_scan)
@@ -4467,7 +4456,7 @@ def build_html(card: dict) -> str:
         ink_ = (f'color:{t["dc_copy_ink"]};' if t.get("dc_copy_ink") else "") + (f'font-size:{t["dc_copy_size"]}px;' if t.get("dc_copy_size") else "")
         ink_ = f' style="{ink_}"' if ink_ else ""
         parts.append(f'<div class="copy" style="position:absolute;left:{dcx - 30:g}px;top:{dcy - 600:g}px;width:60px;height:1200px">'
-                     f'<div class="copyin dccopy"{ink_}>{dc_copy_html(copy_txt)}</div></div>')
+                     f'<div class="copyin dccopy"{ink_}>{esc(copy_txt)}</div></div>')
     elif copy_txt and not t.get("no_copyright"):   # full-art Admiral's Orders keep the scan's own line
         cx, cy, cw, ch = t.get("copyright", (t.get("copyright_x", 1404), ay, 36, ah))
         if card.get("copyright_dxy"):   # rev 84: a printing's own offset of the line (Tatooine's Light Epic Events)
@@ -4480,7 +4469,7 @@ def build_html(card: dict) -> str:
         dc_ = card.get("decipher_print") or card.get("dc_top")
         ink_ = f' style="color:{card.get("copyright_ink") or t["copy_ink"]}"' if card.get("copyright_ink") or t.get("copy_ink") else ""   # rev 84: Tatooine's Light Epic Events print white
         parts.append(f'<div class="copy" style="position:absolute;left:{cx}px;top:{cy}px;width:{cw}px;height:{ch}px">'
-                     f'<div class="copyin{" dccopy" if dc_ else ""}"{ink_}>{dc_copy_html(copy_txt) if dc_ else esc(copy_txt)}</div></div>')
+                     f'<div class="copyin{" dccopy" if dc_ else ""}"{ink_}>{esc(copy_txt)}</div></div>')
     sec('art_credit')
     # PC art credit up the left side of the art ("Image courtesy of Jesus Conde", Endless Legions VS26; swccg-guild/work#100):
     # the copyright line's mirror image about the art window, same face and size
@@ -4801,9 +4790,6 @@ def build_html(card: dict) -> str:
     .copyin{{font-family:AGBoldCnA;font-size:{t.get("copy_size", 24)}px;color:{ink};letter-spacing:{t.get("copy_ls", 1)}px;white-space:nowrap;transform:rotate(-90deg)}}
     {".copy .copyin:not(.artcredit):not(.dccopy){font-family:PCLegal;text-rendering:geometricPrecision;font-size:28.5px!important;letter-spacing:.85px!important;word-spacing:-.44px}" if "PCLegal" in fonts else ""}
     .copyin.dccopy{{font-family:DCLegal;text-rendering:geometricPrecision;white-space:pre;font-size:{DC_COPY["size"]}px;letter-spacing:{DC_COPY["ls"]}px;word-spacing:{DC_COPY["ws"]}px;transform:rotate(-90deg) scaleX({DC_COPY["cond"]})}}
-    .dccopy .cr{{display:inline-block;box-sizing:border-box;width:{DC_COPY["ring"]}px;height:{DC_COPY["ring"]}px;border:{DC_COPY["ring_w"]}px solid currentColor;border-radius:50%;font-size:{DC_COPY["ring_letter"]}px;line-height:{DC_COPY["ring"] - 2 * DC_COPY["ring_w"]}px;text-align:center;vertical-align:{DC_COPY["ring_va"]}px;overflow:hidden;letter-spacing:0;margin:0 {DC_COPY["ring_m"]}px}}
-    .dccopy .dctat{{font-size:{DC_COPY_TAT["size"]}px;letter-spacing:{DC_COPY_TAT["ls"]}px}}
-    .dccopy .dctat .cr{{width:{DC_COPY_TAT["ring_w"]}px;height:{DC_COPY_TAT["ring_h"]}px;border-width:{DC_COPY_TAT["ring_b"]}px;font-size:{DC_COPY_TAT["ring_letter"]}px;line-height:{DC_COPY_TAT["ring_h"] - 2 * DC_COPY_TAT["ring_b"]}px;vertical-align:{DC_COPY_TAT["ring_va"]}px}}
     """
     if re.fullmatch(r"#[0-9a-fA-F]{6}", str(card.get("caption_color") or "")):   # rev 117: the first slips of Virtual Set 11 (December 2005) print the margin line in yellow (#f5d04a)
         css += f'\n    .cap, .num {{color:{card["caption_color"]}}}'
