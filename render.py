@@ -4961,6 +4961,8 @@ def build_html(card: dict) -> str:
         const nat = lines.map((L, i) => { const g = document.createRange(); ends[i][0] ? g.setStartAfter(ends[i][0]) : g.setStart(el, 0); ends[i][1] ? g.setEndBefore(ends[i][1]) : g.setEnd(el, el.childNodes.length);
           let a = 1e9, b = -1e9; for (const r of g.getClientRects()) if (r.width > .3) { a = Math.min(a, r.left); b = Math.max(b, r.right); } return b > a ? (b - a) / K : 0; });
         el.dataset.nat = nat.map(x => x.toFixed(1)).join(' ');
+        // a line far too long for the box that nobody measured: these are not this card's lines (another printing's words): it wraps by itself
+        if (nat.some((w, i) => w > 1.13 * M && !tr[i] && !tr.rest)) { for (const br of el.querySelectorAll('br.pb')) br.replaceWith(' '); el.style.whiteSpace = 'normal'; return false; }
         lines.forEach((L, i) => {
           const n = L.reduce((k, t) => k + t.data.replace(/[\\u2029\\n]/g, '').length, 0), m = M - (i ? 0 : parseFloat(cs.textIndent) || 0);
           if (!n || !nat[i]) return;
@@ -4972,9 +4974,10 @@ def build_html(card: dict) -> str:
         // too many lines for the box: the leading closes up, the type keeps its size
         for (let l = parseFloat(cs.lineHeight), l0 = l; el.scrollHeight > el.clientHeight + 1 && l > l0 * .9; l -= .5) el.style.lineHeight = l + 'px';
         const fc = getComputedStyle(el); el.dataset.fit = [fc.fontSize, fc.lineHeight, fc.letterSpacing].join(' ');
+        return true;
       };
       for (const el of document.querySelectorAll('.fit')) {
-        if (el.style.whiteSpace === 'nowrap' && el.querySelector('br.pb') && !el.classList.contains('pctext')) { printedLines(el); continue; }
+        if (el.style.whiteSpace === 'nowrap' && el.querySelector('br.pb') && !el.classList.contains('pctext') && printedLines(el)) continue;
         const st0 = el.getAttribute('style');
         if (el.dataset.wide) {   // rev 128: a site's line: one line as long as it can be closed up to the box
           const sp = el.querySelector('span'), W = +el.dataset.wide; sp.style.display = 'inline-block'; sp.style.whiteSpace = 'pre'; el.style.paddingLeft = el.style.paddingRight = '0';
