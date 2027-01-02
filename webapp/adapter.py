@@ -950,6 +950,15 @@ def dc_ellipses(t: str) -> str:
     return re.sub(r"\.[ \u00a0]\.[ \u00a0]\.(?=[A-Za-z0-9])", lambda m: m.group(0) + " ", t)
 
 
+def dc_minus(t: str, spec: dict) -> str:
+    """rev 128: the minus before a number. Decipher set a hyphen up to Jabba's Palace (40 measured, 14 px wide) and a dash from Special Edition
+    on (53 of 53, 20 px); We Can Still Outmaneuver Them (4_50) has the dash already, Commence Primary Ignition prints "Y – Z"."""
+    n = str((spec.get("source") or {}).get("set") or str(spec.get("gempId") or "").split("_")[0])
+    if spec.get("gempId") == "2_130": t = t.replace("Y - Z", "Y – Z").replace("(Yavin 4 or Hoth)", "{indent:82}(Yavin 4 or Hoth)")
+    if not (n.isdigit() and 7 <= int(n) < 100 or spec.get("gempId") == "4_50"): return t
+    return re.sub(r"(?<![^\s(/*_])-(?=\d)", "–", t)
+
+
 def dc_bold(t: str, set_id, slip_type: str = "") -> str:
     """Rev 84 (text data 2): keywords Decipher set bold in game text. "Agenda"/"Agendas" (not the colon) on every
     Coruscant / Reflections III senator (Horox Ryyder, Mas Amedda, Aks Moe, Tikkes, Sio Bibble). "cumulatively" in
@@ -959,6 +968,8 @@ def dc_bold(t: str, set_id, slip_type: str = "") -> str:
     t = re.sub(r"(?<![*\w])(Agendas?)(?=:)", r"*\1*", t)
     if str(set_id or "").isdigit() and 1 <= int(set_id) <= 7:
         t = re.sub(r"(?<![*\w])([Cc]umulatively)(?![*\w])", r"*\1*", t)
+    if "Stakes:" in t:   # rev 128: the eight sabacc Interrupts set their four headings bold
+        t = re.sub(r"(?<![*\w])(Requirements:|Wild cards \(\d-\d\):|Clone cards:|Stakes:)", r"*\1*", t)
     if slip_type in ("Political Effect", "Objective"):
         # rev 84 (Decipher printed text): Political Effects and the senate Objectives bold a named agenda ("If an *order
         # agenda* here", Ascertaining The Truth; *justice agenda*, Plea To The Court; *peace agenda* / *order agenda*,
@@ -995,6 +1006,7 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         for k in ("game_text", "dark_text", "game_text_back"):
             if isinstance(c.get(k), str):
                 c[k] = dc_bold(c[k], (spec.get("source") or {}).get("set"), spec.get("slip_type") or "")
+                c[k] = dc_minus(c[k], spec)
         if isinstance(c.get("lore"), str) and "vehicle" in (spec.get("slip_type") or "").lower():
             # rev 89e (swccg-guild/work#1306): Decipher set the vehicle characteristic "enclosed" bold in every vehicle
             # lore, wherever it falls ("**Enclosed** repulsorlift landspeeder", Ubrikkian 9000 Z001; "Modified Incom
@@ -1016,10 +1028,12 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         card["art_cover_hole"] = True
         if str(card.get("set_mark") or "").startswith("pc:") and (spec.get("language") or "en") == "en":
             card["pc_lines"] = pc_lines(spec.get("gempId"))   # rev 111
+            card["line_scale"] = line_scale(spec.get("gempId"), "pc")
             if _gempdata("pc_credits.json").get(spec.get("gempId")):   # rev 114
                 card["credit_set"] = _gempdata("pc_credits.json")[spec["gempId"]]
             if card.get("back") and card["pc_lines"]:   # rev 112: an Objective's other side
                 card["back"]["pc_lines"] = {"game_text": card["pc_lines"].get("game_text_back")}
+                card["back"]["line_scale"] = {"game_text": (card["line_scale"] or {}).get("game_text_back")}
                 if len(card["pc_lines"].get("game_text_back") or ()) > 10:   # rev 113: eleven lines raise the box by one (We Need Luke Skywalker)
                     card["back"]["text_grow"] = 64
             if (len((card["pc_lines"] or {}).get("game_text") or ()) == 6 or spec.get("gempId") == "201_8") and card["template"] in ("ls-effect", "ds-effect", "ls-interrupt", "ds-interrupt",
@@ -1038,6 +1052,8 @@ def spec_to_card(spec: dict, build_vs) -> dict:
         # (true / false) decides otherwise (custom cards keep the PC look)
         if decipher_print(spec, card):
             card["decipher_print"] = True
+            if spec.get("gempId") == "1_286":   # rev 128: Level 4 Military Corridor prints the dot white on its own bar too (the only one of 150 locations)
+                card["bar_dot_plain"] = True
             card["dc_expansion"] = spec.get("expansion")   # rev 84: Decipher's text setting differs by set (render.DC_EARLY)
             if card.get("lore"):
                 card["lore"] = dc_ellipses(card["lore"])   # rev 84: Decipher spaced its lore ellipses ". . ."
@@ -1049,6 +1065,9 @@ def spec_to_card(spec: dict, build_vs) -> dict:
             dl = decipher_lines(spec.get("gempId"))
             if dl:   # rev 84 (2): the printed card's own line breaks (gempdata/decipher_lines.json)
                 card["dc_lines"] = dl
+                if len(dl.get("game_text") or ()) == 6 and not card.get("no_lore_box") and not card.get("text_grow") and card["template"].endswith("-interrupt"):   # the sabacc Interrupts: banner and box one line higher
+                    card["text_grow"] = 64; card["grow_keep_frame"] = True
+                card["line_scale"] = line_scale(spec.get("gempId"), "dc")
         card["copyright_split"] = True          # systems print Lucasfilm left / Decipher right (Dagobah)
         card["expansion_icon_in_hole"] = True   # printed Decipher cards: the sphere sits in a black hole of the frame (2-1B)
         # rev 84: a card of one of Decipher's own sets (or a new card with no Players Committee set mark) takes the sphere
@@ -1327,7 +1346,17 @@ def pc_printed(spec: dict, gid) -> dict:
         if spec.get("game_text_back"):
             spec["game_text_back"] = re.sub(r"\b(\d+)\^?(st|nd|rd|th)\b", lambda m: f"{m[1]}{{sup:{m[2].upper()}}}", spec["game_text_back"], flags=re.I)
         spec["lore"] = re.sub(r"\b(\d+)(ST|ND|RD|TH)\b", r"\1{sup:\2}", spec.get("lore") or "")
+        for k in ("game_text", "game_text_back", "dark_text"):   # rev 128: read on 72 quoted runs and 21 names of their pictures
+            if spec.get(k):
+                spec[k] = PC_QUOTED.sub("\u201c\\1\u201d", spec[k])
+                spec[k] = "".join(x if i % 2 else PC_SHIPS.sub(r"_\1_", x) for i, x in enumerate(re.split(r"((?<![A-Za-z0-9])_.+?_(?![A-Za-z0-9]))", spec[k])))
     return spec
+
+
+# rev 128: the Players Committee prints the game's two set phrases in double quotes (its other phrases, ‘smoke pipe’, and single words stay single),
+# and these ships in italics, whose names are other words elsewhere (SHIP_AMBIGUOUS); Rogue One and Blockade Support Ship print upright
+PC_QUOTED = re.compile(r"\u2018((?:blown?|blows) away[.,]?|breaks? cover[.,]?)\u2019", re.I)
+PC_SHIPS = re.compile(r"(?<![\w_])(Profundity|Ghost|Resolute|Supremacy|(?<!The )Phantom(?! Menace))(?![\w_])")
 
 
 _PC_DISCS = None
@@ -1553,6 +1582,18 @@ def printed_lore_lines(lore: str) -> list | None:
             if isinstance(v, dict) and len(v.get("lore") or []) > 0: L[_letters(v["lore"])] = v["lore"]
         _LORE_LINES = L   # only when it is whole: the server answers several cards at once
     return _LORE_LINES.get(_letters(lore)) if _letters(lore) else None
+
+
+_LINE_SCALE = None
+
+
+def line_scale(gid, kind: str) -> dict | None:
+    """rev 128: {"game_text": {line no: scale}, "lore": ...}: how wide the printed lines stand that Decipher ("dc") or the Players Committee
+    ("pc") closed up, 1 = the letters' natural width (gempdata/line_scale.json, tools/typeset/line_scale.py). Goes with decipher_lines / pc_lines."""
+    global _LINE_SCALE
+    if _LINE_SCALE is None:
+        _LINE_SCALE = _gempdata("line_scale.json")
+    return (_LINE_SCALE.get(kind) or {}).get(str(gid or "")) or None
 
 
 def decipher_lines(gid) -> dict | None:

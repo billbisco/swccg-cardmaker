@@ -6,7 +6,7 @@ card area at half scale with a ~37 px black border, so one render serves both.
 """
 from __future__ import annotations
 import pc_sites
-import base64, json, os, re, sys
+import base64, itertools, json, os, re, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 import first_slips
@@ -794,10 +794,11 @@ DC_TEXT_FAMILY = re.compile(r"^(ls|ds)-(character|effect|interrupt|weapon|device
 # Objectives both faces 8, Jedi Tests 5 incl. the 1497 px A Jedi's Strength, Defensive Shields 6 and Admiral's Orders 5
 # take the family values). "size" = the box's starting size (the fitter only shrinks: Decipher's Objectives fill to 62).
 DC_TPL = {**{k: {"size": 62, "lh": 64, "early": {"lh": 58.6}} for k in ("epic-event", "ls-epic-event")},   # rev 114: eight scans; up to Cloud City on a 58.6 px pitch
-          "objective": {"size": 62, "lh": 63.5}, "objective-ls": {"size": 62, "lh": 63.5},
-          "ls-jeditest-olive": {"size": 58.5, "lh": 58.4, "dw": -16},
-          "ls-admirals-order": {"dw": -36, "lh": 64.5, "dh": 45}, "ds-admirals-order": {"dw": -36, "lh": 64.5, "dh": 45}}
-DC_TEXT = {"gt": {"k": 1.010, "k_early": 1.023, "size": 62, "lh": 63.5, "dy": 1, "dw": {"early": -36}, "stroke": {"Light": 0.2, "Dark": -0.2}},
+          "objective": {"size": 62, "lh": 64.1}, "objective-ls": {"size": 62, "lh": 64.1},
+          "ls-jeditest-olive": {"size": 57.5, "lh": 57.8, "dw": -16},
+          "ls-admirals-order": {"dw": -36, "lh": 63.5, "dh": 45}, "ds-admirals-order": {"dw": -36, "lh": 63.5, "dh": 45}}
+DC_TEXT = {"gt": {"k": 1.005, "k_early": 1.018, "ws": .6, "size": 62, "lh": 63.9, "dy": 1,   # rev 128: pitch 63.9 (97 cards), blanks .6 px wider (2,843), so the letters half a per cent narrower
+           "dw": {"early": -36}, "stroke": {"Light": 0.2, "Dark": -0.2}},
            "lore": {"k": 1.027, "lh": 60.5, "x": 317, "indent": 75, "w": 1008, "w_early": 996, "min_h": 187,   # w: explains 91 to 96 % of 1,315 printed breaks
                     "stroke": {"Light": 0, "Dark": -0.3}}}
 DC_CHARACTER_W = 945   # rev 127: the measure of a character's game text, both sides: explains 85 % of 2,163 printed breaks
@@ -825,6 +826,37 @@ PC_ITALIC = (" .gt i{font-family:PCItalic;font-style:normal}"
 LORE_BOLD = " .lore b{font-family:LoreBold;font-weight:normal;-webkit-text-stroke:0;letter-spacing:%gpx}"
 
 
+# rev 128: how far the text of each frame had to move to stand on the original's (master px; 165 cards laid over the scans / the Players
+# Committee's pictures by the edges of the frame, tools/typeset): "dc" = Decipher's printings, "pc" = the Players Committee's cards
+TEXT_MOVE = {
+    "dc": {"creature-dc": (-2, 0), "ds-character-alien": (-1, 0), "ds-character-droid-dc": (-1, 0), "ds-character-imperial": (-1, 0), "ds-device": (-2.5, 0),
+           "ds-effect": (-2, 1), "ds-effect-tall": (-2, 1), "ds-interrupt": (-2, 1), "ds-shield-dc": (-2, 1), "ds-starship-starfighter": (-6.5, 0), "ds-vehicle": (-6, 1.5), "ds-weapon": (-3, .5),
+           "ls-character-alien": (-2, 1.5), "ls-character-droid-dc": (-2, 1.5), "ls-character-rebel": (-2, 1.5), "ls-character-alien-rebel": (-2, 1.5), "ls-device": (-2, 1),
+           "ls-effect": (-2, 5), "ls-interrupt": (-1, 6), "ls-shield-dc": (0, 1), "ls-starship-starfighter": (-1, 2), "ls-vehicle": (-4, 1.5), "ls-weapon": (-3, 0), "objective": (.5, 2), "objective-ls": (0, -2), "epic-event": (-5.5, -5), "ls-admirals-order": (24, 1), "ds-admirals-order": (23.5, 0), "ls-jeditest-olive": (1.5, -1.5)},
+    "pc": {"creature-dc-pc": (0, -3), "ds-device": (-2, -1.5), "ds-effect": (.5, -2), "ds-effect-tall": (.5, -2), "ds-interrupt": (0, -1.5), "ds-starship-starfighter": (-7, -1), "ds-vehicle": (-6, -1),
+           "ds-weapon": (-2, -2), "ls-device": (-1, -1), "ls-effect": (0, -2.5), "ls-interrupt": (-1, -2), "ls-starship-starfighter": (0, -2), "ls-vehicle": (-4, -1), "ls-weapon": (-2, -1), "ds-shield-dc": (-2, -1), "ls-shield-dc": (-1.5, -2)},
+}
+LORE_MOVE = {"dc": {"ds-character-alien": (2, 0), "ds-character-droid-dc": (2, 0), "ds-character-imperial": (3, 0), "ls-effect": (-2, 0), "ls-interrupt": (-2, 0)}, "pc": {"ls": (-4, -.5), "ls-character-rebel": (-4, 1.5), "ls-character-alien": (-4, 1.5), "ds": (-.5, -.5), "ds-starship-starfighter": (-.5, -1.8), "ds-vehicle": (-.5, -1.8)}}
+
+
+PC_WHITE = {"gt": .5, "lore": .35, "lore_size": 60.3, "lore_ls": -.7}
+
+
+def text_era(card: dict) -> str:
+    """"dc", "pc" (a card of the Players Committee's Virtual Sets) or "" (remasters, Virtual Blocks, other languages: places of their own)."""
+    if card.get("lang") or card.get("pc_type") or card.get("dc_top") or card.get("virtual_set"): return ""
+    return "dc" if card.get("decipher_print") else "pc" if str(card.get("set_mark") or "").startswith("pc:") else ""
+
+
+def text_move(card: dict, t: dict) -> dict:
+    """The template with the game text box moved onto the original's place (TEXT_MOVE)."""
+    dx, dy = (TEXT_MOVE.get(text_era(card)) or {}).get(card.get("template"), (0, 0))
+    if not (dx or dy) or "game_text" not in t: return t
+    x, y, w, h = t["game_text"]; t = dict(t, game_text=(x + dx, y + dy, w, h))
+    if t.get("fit"): x, y, w, h = t["fit"]["box"]; t["fit"] = dict(t["fit"], box=(x + dx, y + dy, w, h))
+    return t
+
+
 def dc_stroke(card: dict, t: dict, box: str) -> str:
     white = (t.get("gt_ink") or ("#000" if t.get("dark_text") else "#fff")).lower() in ("#fff", "#ffffff") if box == "gt" else not t.get("dark_text")
     s = DC_TEXT[box]["stroke"]["Dark" if white else "Light"]
@@ -839,7 +871,7 @@ def dc_text(card: dict, t: dict) -> bool:
 
 
 def _dc_key(tok: str) -> str:
-    w = "".join(_pc_words(tok))
+    w = "".join(_pc_words(tok)); tok = tok.replace("–", "-").replace("−", "-")
     return w if w else (tok if tok in ("+", "=", "<", ">", "–", "-", "−", "&") else "")
 
 
@@ -869,7 +901,7 @@ def dc_hint(text: str, card: dict, key: str, fallback=None) -> tuple:
         flat, carry = [], None
         for l in lines:
             ws = l.split()
-            first = True
+            first = len(ws) - len(list(itertools.dropwhile(lambda w_: re.fullmatch(r"\{[^}]*\}[.,;]?", w_), ws))) + 1   # 1 = the word opens the line, 2 = an icon before it does (rev 128)
             if carry is not None and ws:
                 w0 = ws.pop(0); flat[carry][0] = _dc_key(flat[carry][3] + w0); flat[carry][2] = True; first = False
             carry = None
@@ -882,14 +914,18 @@ def dc_hint(text: str, card: dict, key: str, fallback=None) -> tuple:
                     carry = len(flat) - 1
         if [f[0] for f in flat] != [k for _, k in keys]:
             continue
-        starts = {keys[n][0] for n, f in enumerate(flat) if f[1] and n > 0}
+        starts = {keys[n][0]: f[1] - 1 for n, f in enumerate(flat) if f[1] and n > 0}
         inner = {keys[n][0] for n, f in enumerate(flat) if f[2]}
         out = []
         for i, x in enumerate(toks):
             if i in starts:   # this token opens a printed line: the run of spaces / paragraph marks before it becomes the break
+                lead = []
+                for _ in range(starts[i]):
+                    at = next((j for j in range(len(out) - 1, -1, -1) if out[j] and not out[j].isspace()), -1)
+                    if at >= 0 and re.fullmatch(r"\{[^}]*\}[.,;]?", out[at]): lead = out[at:] + lead; del out[at:]
                 while out and (not out[-1] or out[-1].isspace() or out[-1] in ("¶", "\n")):
                     out.pop()
-                out.append("\u2029")
+                out += ["\u2029", *lead]
             elif x in ("¶", "\n"):
                 x = " "   # Decipher ran USED: / LOST: on where its lines say so
             if i in inner and "-" in x:   # Decipher broke this word at its hyphen
@@ -962,6 +998,8 @@ def dc_gt_box(card: dict, t: dict) -> str:
     o = DC_TPL.get(tpl, {})
     if o.get("early") and card.get("dc_expansion") in ("A New Hope", "Hoth", "Cloud City"):
         o = dict(dict(o, **o["early"]), **({"size": 53, "lh": 56.4} if len((card.get("dc_lines") or {}).get("game_text") or ()) > 12 else {}))   # Attack Run
+    if (card.get("line_scale") or {}).get("type"):   # rev 128: the few texts Decipher set smaller
+        o = dict(o, size=card["line_scale"]["type"][0], lh=card["line_scale"]["type"][1])
     dw = o.get("dw", DC_CHARACTER_W - w if "-character" in tpl else
                p["dw"]["early"] if re.search(r"-(effect|interrupt)", tpl) and card.get("dc_expansion") in DC_EARLY else
                DC_WIDE.get(card.get("dc_expansion"), 0) if re.search(r"-(effect|interrupt)", tpl) else 0)
@@ -969,7 +1007,7 @@ def dc_gt_box(card: dict, t: dict) -> str:
     if card.get("pc_text"): fs, dw, o = f"font-size:{GT_SIZE}px;", 0, dict(o, lh=GT_PITCH)
     h += o.get("dh", 0)   # Admiral's Orders print seven lines at full pitch, 45 px further down than the PC's box
     return (f"left:{x}px;top:{y + p['dy']}px;width:{(w + dw) / k:.2f}px;height:{h - p['dy']}px;transform:scaleX({k});"
-            f"transform-origin:left top;{fs}letter-spacing:0px;line-height:{o.get('lh', p['lh'])}px;{dc_stroke(card, t, 'gt')}")
+            f"transform-origin:left top;{fs}letter-spacing:0px;word-spacing:{p['ws']}px;line-height:{o.get('lh', p['lh'])}px;{dc_stroke(card, t, 'gt')}")
 
 # rev 127: in the printed letters a stat word has one width on every frame (71 cards, 145 words: the width of our letters, within
 # 2 %); only the Players Committee's Light starships and vehicles set it narrower. Decipher's numbers stand 1.02 x our 63 px high, the
@@ -1099,11 +1137,11 @@ def dc_inline(name: str):
 card_ctx: dict = {}   # set by render() so tokens can see the card (virtual_set for {ovs})
 
 
-def dc_star_img(h: float, extra: str = "", ink: str = "#fff") -> str:
+def dc_star_img(h: float, extra: str = "", ink: str = "#fff", inner: float = 4.6, turn: float = 0) -> str:
     """rev 84: Decipher's printed creature star (Bog-wing, Rancor, Sarlacc: FEROCITY and "Ferocity = ..."): an
     eight-pointed burst with a fat centre (inner radius 0.46 of the outer), white, where the slips print the six-point ✶"""
     import math
-    pts = " ".join(f"{(10 if k % 2 == 0 else 4.6) * math.sin(k * math.pi / 8):.2f},{-(10 if k % 2 == 0 else 4.6) * math.cos(k * math.pi / 8):.2f}" for k in range(16))
+    pts = " ".join(f"{(10 if k % 2 == 0 else inner) * math.sin((k + turn) * math.pi / 8):.2f},{-(10 if k % 2 == 0 else inner) * math.cos((k + turn) * math.pi / 8):.2f}" for k in range(16))
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10.5 -10.5 21 21"><polygon points="{pts}" fill="{ink}"/></svg>'
     return f'<img src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}" style="height:{h}px;{extra}">'
 
@@ -1131,6 +1169,8 @@ def game_text_html(text: str) -> str:
             out.append(esc(seg))
         name, arg = m.group(1), m.group(2)
         n_out = len(out)
+        if name == "indent":   # rev 128: a line that stands further in (Commence Primary Ignition: "(Yavin 4 or Hoth)" under "opponent's")
+            out.append(f'<span style="display:inline-block;width:{float(arg):g}px"></span>'); pos = m.end(); continue
         if name == "sup":   # rev 111: raised small capitals (1ST Marker, 181ST Imperial Fighter Wing)
             out.append(f'<span style="font-size:.62em;line-height:0;vertical-align:.4em">{esc(arg or "")}</span>')
         elif name in ("u", "ub"):   # rev 77: an underlined run as Takara printed some terms ({u:密閉型}, Blizzard Walker (Japanese));
@@ -1212,7 +1252,7 @@ def game_text_html(text: str) -> str:
     html = re.sub(r"\*(.+?)\*", r"<b>\1</b>", html, flags=re.S)
     html = re.sub(r"(?<![A-Za-z0-9])_(.+?)_(?![A-Za-z0-9])", r"<i>\1</i>", html, flags=re.S)   # italics may span the slip's line breaks
     if card_ctx.get("template") == "creature-dc":   # rev 84: the printed eight-point star, set close to its word (✶Ferocity)
-        html = re.sub(r"✶ ?", lambda _m: dc_star_img(40, "vertical-align:5px;margin-right:4px"), html)
+        html = re.sub(r"✶ ?", lambda _m: dc_star_img(36, "vertical-align:9px;margin:0 7px 0 1px", inner=3.6, turn=1), html)
         # the printed creatures never break a hyphenated name (Bog-wing, Ree-Yees): keep it on one line
         html = "".join(x if x.startswith("<") else re.sub(r"(\w+(?:-\w+)+)", r'<span style="white-space:nowrap">\1</span>', x)
                        for x in re.split(r"(<[^>]*>)", html))
@@ -1252,7 +1292,7 @@ def loc_title(card: dict, bar: str = "Light") -> str:
     if pc_sites.on(card):
         t = pc_sites.title(t)
     h = esc_i(t)
-    cls = "dot" if bar == card.get("side", "Light") else "dot plain"
+    cls = "dot" if bar == card.get("side", "Light") and not card.get("bar_dot_plain") else "dot plain"
     return '<span class="lt">' + re.sub(r"^([•◊＊]+)", lambda m: f'<span class="{cls}{" pcdia" if "•" not in m.group(1) else ""}">{m.group(1)}</span>', h) + '</span>'
 
 
@@ -2150,6 +2190,12 @@ def sys_frame(card: dict, t: dict) -> Path:
         import numpy as np
         G = t["sys_grow"]; fa = np.array(sframe); old = fa.copy(); fa[1549 - G:1687 - G] = old[1549:1687]; fa[1687 - G:1687] = old[1720:1720 + G]
         sframe = Image.fromarray(fa, "RGBA")
+    elif t.get("sys_rows"):   # rev 128: a half with three lines of text: its bar stands one line further in, the text box is taller
+        import numpy as np
+        GL, GD = t["sys_rows"]; fa = np.array(sframe); old = fa.copy()
+        if GL: fa[1549 - GL:1687 - GL] = old[1549:1687]; fa[1687 - GL:1687] = old[1720:1720 + GL]
+        if GD: fa[155 + GD:293 + GD] = old[155:293]; fa[155:155 + GD] = old[122 - GD:122]
+        sframe = Image.fromarray(fa, "RGBA")
     canvas.alpha_composite(sframe, (fx, fy))
     for half, light in (("light", True), ("dark", False)):
         # a system that prints one half only (Death Star: no Light Side bar or text): open the other half to the art
@@ -2182,6 +2228,38 @@ def sys_frame(card: dict, t: dict) -> Path:
     return p
 
 
+# rev 128: the text of locations. Systems and sectors print it from the left, the first line at the top of its box, both halves alike as seen from
+# their own side: start of the line and first baseline on the page, size and pitch as the originals have them (21 Decipher cards, 20 of the Players Committee's)
+LOC_TEXT = {"dc": (60, 61), "pc": (GT_SIZE, GT_PITCH), "k": 1.005, "k_early": 1.018, "width": 1094, "dc_width": 1080,
+            "pc_at": ((293, 1929), (282, 1927)), "dc_at": ((292, 1929.5), (282.5, 1930.5)),
+            "site_dy": (2.5, 7), "site_two": (54, 56.5), "site_two_dy": (0, 4), "site_wide": 1641}   # site_two: the 18 sites of Special Edition with two lines; site_wide: no printed line is longer (ink 1637), such a one is closed up
+
+
+def system_text_div(card: dict, light: bool, cls: str, key: str, era: str) -> str:
+    from PIL import ImageFont
+    fs, lh = LOC_TEXT[era]; x, base = LOC_TEXT[era + "_at"][not light]; k = LOC_TEXT["k_early" if card.get("dc_expansion") in DC_WIDER else "k"] if era == "dc" else 1
+    asc, desc = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 1000).getmetrics()
+    w, h = LOC_TEXT["width" if era == "pc" else "dc_width"] / k, 2 * lh + 6; y = base - (lh + (asc - desc) / 1000 * fs) / 2
+    txt, nw = (pc_line_hint if era == "pc" else lambda t_, l_: dc_hint(t_, {"dc_lines": {key: l_}}, key))(card[key], ((card.get("pc_lines") if era == "pc" else card.get("dc_lines")) or {}).get(key))
+    n = txt.count("\u2029") + 1
+    if n > 2: y -= lh * (n - 2); h = n * lh + 6   # its bar stands that much further in (system_rows)
+    at = f"left:{x}px;top:{y:.1f}px;transform-origin:left top;transform:scaleX({k})" if light else f"left:{1632 - x - w * k / 2 - w / 2:.1f}px;top:{2220 - y - h:.1f}px;transform:rotate(180deg) scaleX({k})"
+    return (f'<div class="{cls} gt sysloc fit steady" data-fit-step="1"{fit_attrs(card, "game_text")} style="position:absolute;{at};display:block;width:{w:.1f}px;height:{h}px;padding:0;text-align:left;font-size:{fs}px;'
+            f'line-height:{lh}px;letter-spacing:0;color:{"#000" if light else "#fff"}{nw}">{game_text_html(txt)}</div>')
+
+
+def system_rows(card: dict, t: dict) -> dict:
+    """rev 128: the places of a system whose text has three lines (Rendezvous Point, Decipher's Death Stars): the bar moves in by a line."""
+    L = (card.get("pc_lines") if text_era(card) == "pc" else card.get("dc_lines")) or {}
+    G = [LOC_TEXT["dc"][1] if len(L.get(k) or ()) > 2 else 0 for k in ("game_text", "dark_text")]
+    if not any(G) or not text_era(card): return t
+    t = dict(t, sys_rows=tuple(G))
+    for half, g in (("ls", -G[0]), ("ds", G[1])):
+        for k in ("bar", "parsec"): x, y, w, h = t[f"{half}_{k}"]; t[f"{half}_{k}"] = (x, y + g, w, h)
+        for k in ("icon", "force"): x, y = t[f"{half}_{k}"]; t[f"{half}_{k}"] = (x, y + g)
+    return t
+
+
 def loc_text_div(card: dict, light: bool, x, y, w, h, pre: str, ja: bool, system: bool = False, css: str = "") -> str:
     """A location half's text box (Light: game_text, Dark: dark_text, turned 180° by its CSS). rev 83: a Japanese half
     with printed line breaks is set at Takara's size for those lines, not fitted."""
@@ -2189,6 +2267,14 @@ def loc_text_div(card: dict, light: bool, x, y, w, h, pre: str, ja: bool, system
     if pc_sites.on(card) and not card.get("text_adjust") and not card.get("text_fit") and (card.get(key) or "").strip():
         ht_, nw_ = pc_line_hint(card[key], (card.get("pc_lines") or {}).get(key))
         return pc_sites.text_div(light, game_text_html(ht_), ht_.count("\u2029") + 1, pc_sites.two(card))
+    era = text_era(card) if not css and not card.get("text_adjust") and not card.get("text_fit") and (card.get(key) or "").strip() else ""
+    if era == "dc" and not system:   # rev 128: the sites' text in the size of the systems', without tracking (capitals 42.0, 9 scans)
+        k = LOC_TEXT["k_early" if card.get("dc_expansion") in DC_WIDER else "k"]; two_ = bool(card.get("dc_two_lines")); dy = LOC_TEXT["site_two_dy" if two_ else "site_dy"][not light]
+        fs_, lh_ = LOC_TEXT["site_two" if two_ else "dc"]
+        return (f'<div class="{cls} fit{pre}" data-wide="{LOC_TEXT["site_wide"] / k:.1f}"{fit_attrs(card, "game_text")} style="position:absolute;left:{x + (w - w / k) / 2:.2f}px;top:{y + dy}px;width:{w / k:.2f}px;height:{h}px;font-size:{fs_}px;'
+                f'line-height:{lh_}px;letter-spacing:0;transform:{"" if light else "rotate(180deg) "}scaleX({k})"><span>{game_text_html(card[key])}</span></div>')
+    if era and system:
+        return system_text_div(card, light, cls, key, era)
     if ja:
         import lang_ja
         ll = lang_ja.loc_lines(card, light, w, game_text_html, system)
@@ -2461,6 +2547,12 @@ def label_html(lb: dict, W: int, H: int) -> str:
         body = (esc(a) + f'<span style="display:inline-block;transform:skewX(-10deg);transform-origin:left bottom">{esc(ip)}</span>' + esc(b))
     return (f'<div class="label" style="position:absolute;left:{x:.0f}px;top:{top:.0f}px;transform:translateX({tr}) {skew};'
             f'transform-origin:{"right" if p["anchor"] == "right" else "left"} bottom;{common}">{body}</div>')
+
+
+def track_attr(card: dict, key: str) -> str:
+    """rev 128: how wide each printed line of this text stands (card "line_scale", adapter.line_scale), for the script's printedLines."""
+    tr = (card.get("line_scale") or {}).get(key)
+    return f" data-track='{json.dumps(tr, separators=(',', ':'))}'" if tr else ""
 
 
 def fit_attrs(card: dict, box: str) -> str:
@@ -3541,6 +3633,8 @@ def build_html(card: dict) -> str:
             t = print_nudge(card, t)
     if pc_sites.on(card):   # rev 119
         t = pc_sites.places(card, t)
+    if t.get("system"):
+        t = system_rows(card, t)   # rev 128
     if card["template"] == "objective" and card.get("decipher_print") and str(card.get("dc_expansion") or "").lower().startswith(("coruscant", "reflections iii", "reflections 3", "theed")):
         x_, y_, w_, h_ = t["game_text"]; t = dict(t, game_text=(x_, y_ - 7, w_, h_))   # rev 113: the last three sets' text stands higher (4 of 4)
     if " or " in str(card.get("destiny") or "") and card["template"] == "ls-character-droid-dc" and not card.get("pc_type") and not card.get("dc_top"):
@@ -3931,13 +4025,15 @@ def build_html(card: dict) -> str:
             rgt += 40; cut = 0
         elif slip_ and len(card.get("lore_lines") or ()) == 1 and 0 < lore_line_width(lore_) + ind - rgt + tx0 < 60:
             rgt += 40; cut = 0   # ... and a single printed line stays one (Stop Motion (V))
+        mv_ = (LORE_MOVE.get(text_era(card)) or {}).get(card["template"]) or (LORE_MOVE.get(text_era(card)) or {}).get(card["template"][:2], (0, 0))
+        tx0 += mv_[0]; rgt += mv_[0]; ly_ += mv_[1]
         if dc_text(card, t) and not card.get("no_lore_box"):
             # rev 84: Decipher's lore setting (wider face, pitch 60.5, three lines keep their pitch)
             p = DC_TEXT["lore"]; k = p["k"]
             lore_, nw_ = dc_hint(card["lore"], card, "lore", card.get("lore_lines"))
             cut = 0 if nw_ else cut
             w_ = p["w_early" if card.get("dc_expansion") in DC_WIDER else "w"] / k
-            parts.append(f'<div class="lore fit dct" data-fit-step="1"{fit_attrs(card, "lore")} style="position:absolute;left:{p["x"]}px;top:{ly_}px;width:{w_:.2f}px;height:{max(lh_, p["min_h"])}px;'
+            parts.append(f'<div class="lore fit dct" data-fit-step="1"{fit_attrs(card, "lore")}{track_attr(card, "lore") if nw_ else ""} style="position:absolute;left:{p["x"] + mv_[0]}px;top:{ly_}px;width:{w_:.2f}px;height:{max(lh_, p["min_h"])}px;'
                          f'transform:scaleX({k});transform-origin:left top;line-height:{p["lh"]}px;'
                          f'text-indent:{card.get("lore_indent", t.get("lore_indent", p["indent"]) if t.get("disc2_own") or t.get("destiny_oval") else p["indent"]) / k:.2f}px;letter-spacing:0px;{dc_stroke(card, t, "lore")}{nw_}">'
                          f'<span style="float:right;width:{cut / k:.2f}px;height:58px"></span>{dc_nobreak(game_text_html(lore_))}</div>')
@@ -3945,8 +4041,8 @@ def build_html(card: dict) -> str:
             if not t.get("wide"):
                 lh_ = max(lh_, LORE_MIN_H)   # rev 90: three lines at the full pitch
             if t.get("lore_pc") and not card.get("virtual_set") and not card.get("pc_type"):   # rev 90: on the PC's lines
-                ly_, i_ = t["lore_pc"]; ind = ind if i_ is None else i_
-            parts.append(f'<div class="lore fit"{fit_attrs(card, "lore")} style="position:absolute;left:{tx0}px;top:{ly_}px;width:{rgt - tx0}px;height:{lh_}px;'
+                ly_, i_ = t["lore_pc"]; ly_ += mv_[1]; ind = ind if i_ is None else i_
+            parts.append(f'<div class="lore fit"{fit_attrs(card, "lore")}{track_attr(card, "lore") if pcl_nw else ""} style="position:absolute;left:{tx0}px;top:{ly_}px;width:{rgt - tx0}px;height:{lh_}px;'
                          f'text-indent:{card.get("lore_indent", ind)}px;letter-spacing:{lsp}px{pcl_nw}">'
                          f'<span style="float:right;width:{cut}px;height:58px"></span>{lore_close_lines(game_text_html(lore_), lore_, rgt - tx0, card.get("lore_indent", ind), lsp, tight0, tight0 if len(card["lore_lines"]) == 1 else 0) if card.get("lore_lines") and (card.get("dc_top") or card.get("pc_type")) else game_text_html(lore_)}</div>')
     sec('stats')
@@ -4022,6 +4118,7 @@ def build_html(card: dict) -> str:
             parts.append(f'<img src="{data_uri(ASSETS / ICON_FILES[card["banner_icon"]])}" style="position:absolute;left:{bx + 8}px;top:{by + 8}px;width:73px;height:73px">')
     sec('game_text')
     # game text
+    t0_, t = t, text_move(card, t)
     if card.get("squadron_row") and "game_text" in t and not t.get("squadron_row"):   # the icon row sits above a shorter text box
         gx_, gy_, gw_, gh_ = t["game_text"]; t = dict(t, game_text=(gx_, gy_ + 72, gw_, gh_ - 72))
     if t.get("chart"):   # rows "[N] Planet, Planet" -> a number box and the systems at that parsec; "* note" footnotes
@@ -4064,7 +4161,7 @@ def build_html(card: dict) -> str:
         elif dc_text(card, t):   # rev 84: Decipher's own setting (wider face, pitch 63.5, measured measure)
             gtx_, nw_ = dc_hint(card["game_text"], card, "game_text")
             obj_ = " objhead" if card["template"].startswith("objective") else ""
-            parts.append(f'<div class="gt fit dct{obj_}" data-fit-step="1"{fit_attrs(card, "game_text")} style="position:absolute;{dc_gt_box(card, t)}{nw_}">{dc_nobreak(game_text_html(gtx_))}</div>')
+            parts.append(f'<div class="gt fit dct{obj_}" data-fit-step="1"{fit_attrs(card, "game_text")}{track_attr(card, "game_text") if nw_ else ""} style="position:absolute;{dc_gt_box(card, t)}{nw_}">{dc_nobreak(game_text_html(gtx_))}</div>')
         else:
             f_ = None if card.get("virtual_set") else t.get("fit")
             gtx_, nw_ = pc_line_hint(card["game_text"], card["pc_lines"].get("game_text")) if card.get("pc_lines") else (card["game_text"], "")   # rev 111
@@ -4077,12 +4174,13 @@ def build_html(card: dict) -> str:
                 x_, y_, w_, h_ = f_["box"]; up_ = int(card.get("text_grow") or 0)
                 st_ = f"left:{x_}px;top:{y_ - up_}px;width:{w_}px;height:{h_ + up_}px"
                 if f_.get("size"): st_ += f";font-size:{f_['size']}px;line-height:{f_['lh']}px"
-                parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}{nw_}">{pc_gaps(game_text_html(gtx_), card, nw_)}</div>')
+                parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")}{track_attr(card, "game_text") if nw_ else ""} style="position:absolute;{st_}{nw_}">{pc_gaps(game_text_html(gtx_), card, nw_)}</div>')
             else:
                 h_gt = pc_gaps(game_text_html(gtx_), card, nw_)
                 if tight_:
                     h_gt = '<br class="pb">'.join(f'<span style="letter-spacing:{card["text_tight"][i]}px">{x}</span>' if i in card["text_tight"] else x for i, x in enumerate(h_gt.split('<br class="pb">')))
-                parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}{nw_}">{h_gt}</div>')
+                parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")}{track_attr(card, "game_text") if nw_ else ""} style="position:absolute;{box("game_text")}{nw_}">{h_gt}</div>')
+    t = dict(t, game_text=t0_["game_text"]) if "game_text" in t0_ else t
     # deploy / forfeit
     if card.get("deploy") not in (None, "") and "deploy" not in t and "game_text" in t and not t.get("wide"):
         # a card type whose frame has no deploy/forfeit boxes but the printing has them (artillery: Ewok Catapult):
@@ -4699,6 +4797,12 @@ def build_html(card: dict) -> str:
     elif str(card.get("set_mark") or "").startswith("pc:") and not card.get("pc_type") and t.get("ctype_size", 60) in (60, 62):   # the Players Committee's (110 words): spaced 60.8 px; ships and vehicles 55.3 px, wide gaps
         w_ = t.get("ctype_spacing", 11) > 5 and not card["template"].startswith("creature"); fs_ = 60.8 if w_ else 55.3; ct_ws = 10 if w_ else 3
         ct_dy = (t.get("ctype_size", 60) - fs_) * .5; t = dict(t, ctype_size=fs_, ctype_spacing=9.5 if w_ else 1.6)
+    pcw_ = ""
+    if text_era(card) == "pc" and not t.get("chart"):   # rev 128: the Players Committee's white text is heavier than its black (stroke 5.5 against 4.9 px), its Dark lore
+        gtw_ = (t.get("gt_ink") or ink).lower() in ("#fff", "#ffffff")   # 4 % larger at the same line width
+        if gtw_: pcw_ += f" .gt{{-webkit-text-stroke:{PC_WHITE['gt']}px currentColor}} .gt .gt-icon,.gt svg{{-webkit-text-stroke:0}}"
+        if ink == "#fff": pcw_ += f" .lore{{font-size:{PC_WHITE['lore_size']}px;letter-spacing:{PC_WHITE['lore_ls']}px!important;-webkit-text-stroke:{PC_WHITE['lore']}px currentColor}}"
+        if t.get("system"): pcw_ += f" .dtext{{-webkit-text-stroke:{PC_WHITE['gt']}px currentColor}}"
     css = f"""
     {font_css}
     body{{margin:0;background:#000}}
@@ -4771,6 +4875,7 @@ def build_html(card: dict) -> str:
     .gt .nol{width:59px;height:59px;line-height:61px;font-size:54px}"""
         else:
             css += "\n    .gt img.gtsphere{height:47px!important;box-shadow:none!important;vertical-align:-4px;margin:0 5px}"
+    css += pcw_ + " .dct b{line-height:0}"
     if card.get("lang") == "ja":
         import lang_ja
         css += lang_ja.css(card, t)
@@ -4842,16 +4947,56 @@ def build_html(card: dict) -> str:
         const fc = getComputedStyle(el); el.dataset.fit = [fc.fontSize, fc.lineHeight, fc.letterSpacing].join(' ');
         return parseFloat(fc.fontSize) / maxS;
       };
+      // rev 128: a text with the card's own line breaks is never tightened or made smaller as a whole. Each line has its own width:
+      // the printed one where it was measured (data-track, gempdata/line_scale.json: 1 = the letters' natural width), else its natural one,
+      // closed up only if it is longer than the measure. Decipher and the Players Committee closed up single lines.
+      const printedLines = (el) => {
+        const cs = getComputedStyle(el), R = el.getBoundingClientRect(), K = R.width / el.offsetWidth || 1, tr = JSON.parse(el.dataset.track || '{}');
+        const M = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ls0 = parseFloat(cs.letterSpacing) || 0;
+        const lines = [[]], ends = [[null, null]], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+          if (n.nodeName === 'BR') { ends[ends.length - 1][1] = n; lines.push([]); ends.push([n, null]); }
+          else if (n.nodeType === 3 && n.data && !n.parentElement.closest('svg, .noicon, style')) lines[lines.length - 1].push(n);
+        }
+        const nat = lines.map((L, i) => { const g = document.createRange(); ends[i][0] ? g.setStartAfter(ends[i][0]) : g.setStart(el, 0); ends[i][1] ? g.setEndBefore(ends[i][1]) : g.setEnd(el, el.childNodes.length);
+          let a = 1e9, b = -1e9; for (const r of g.getClientRects()) if (r.width > .3) { a = Math.min(a, r.left); b = Math.max(b, r.right); } return b > a ? (b - a) / K : 0; });
+        el.dataset.nat = nat.map(x => x.toFixed(1)).join(' ');
+        // a line far too long for the box that nobody measured: these are not this card's lines (another printing's words): it wraps by itself
+        if (nat.some((w, i) => w > 1.13 * M && !tr[i] && !tr.rest)) { for (const br of el.querySelectorAll('br.pb')) br.replaceWith(' '); el.style.whiteSpace = 'normal'; return false; }
+        let wide = 0;
+        lines.forEach((L, i) => {
+          const n = L.reduce((k, t) => k + t.data.replace(/[\\u2029\\n]/g, '').length, 0), m = M - (i ? 0 : parseFloat(cs.textIndent) || 0);
+          if (!n || !nat[i]) return;
+          const s = tr[i] || tr.rest, to = s ? nat[i] * s : Math.min(nat[i], m);
+          wide = Math.max(wide, to + M - m);
+          if (Math.abs(to - nat[i]) < 1) return;
+          const ls = ls0 + (to - nat[i]) / n;
+          for (const t of L) { const q = document.createElement('span'); q.style.letterSpacing = ls.toFixed(3) + 'px'; t.parentNode.insertBefore(q, t); q.appendChild(t); }
+        });
+        // too many lines for the box: the leading closes up, the type keeps its size
+        for (let l = parseFloat(cs.lineHeight), l0 = l; el.scrollHeight > el.clientHeight + 12 && l > l0 * .9; l -= .5) el.style.lineHeight = l + 'px';
+        if (wide > M) el.style.width = (el.offsetWidth + wide - M + 1) + 'px';   // the measure is where the browser would wrap; the printed line may run on
+        if (el.scrollHeight > el.clientHeight) el.style.height = el.scrollHeight + 'px';
+        const fc = getComputedStyle(el); el.dataset.fit = [fc.fontSize, fc.lineHeight, fc.letterSpacing].join(' ');
+        return true;
+      };
       for (const el of document.querySelectorAll('.fit')) {
+        if (el.style.whiteSpace === 'nowrap' && el.querySelector('br.pb') && !el.classList.contains('pctext') && printedLines(el)) continue;
         const st0 = el.getAttribute('style');
-        const k = fitBox(el), rw = k < 0.92 && el.classList.contains('dct') && el.style.whiteSpace == 'nowrap', run = k < 1 && el.classList.contains('runon');
-        if (rw || run) {
-          // rev 90: recorded line breaks that only fit at a much smaller size are not the printed ones: wrap normally.
+        if (el.dataset.wide) {   // rev 128: a site's line: one line as long as it can be closed up to the box
+          const sp = el.querySelector('span'), W = +el.dataset.wide; sp.style.display = 'inline-block'; sp.style.whiteSpace = 'pre'; el.style.paddingLeft = el.style.paddingRight = '0';
+          const w = sp.offsetWidth, n = Math.max(1, ...sp.textContent.split('\\n').map(x => x.length));
+          if (w > W && w <= 1.09 * W) sp.style.letterSpacing = -(w - W) / n + 'px';
+          if (w <= 1.09 * W) { const c = getComputedStyle(el); el.dataset.fit = [c.fontSize, c.lineHeight, sp.style.letterSpacing || 'normal'].join(' '); continue; }
+          sp.style.display = ''; sp.style.whiteSpace = ''; el.style.paddingLeft = el.style.paddingRight = '';
+        }
+        const k = fitBox(el), run = k < 1 && el.classList.contains('runon');
+        if (run) {
           // Reflections Gold's three-line box: LOST: opens its own line when the text fits that way and runs on when it
           // would cost type size, as the playtest cards print it (We Don't Need Their Scum, Podracer Collision)
           const html0 = el.innerHTML, nw = [el.style.fontSize, el.style.lineHeight, el.style.letterSpacing], f0 = parseFloat(getComputedStyle(el).fontSize);
           el.setAttribute('style', st0); el.style.whiteSpace = 'normal';
-          for (const br of el.querySelectorAll(rw ? 'br.pb' : 'br')) br.replaceWith(' ');
+          for (const br of el.querySelectorAll('br')) br.replaceWith(' ');
           fitBox(el);
           if (parseFloat(getComputedStyle(el).fontSize) <= f0) { el.setAttribute('style', st0); el.innerHTML = html0; [el.style.fontSize, el.style.lineHeight, el.style.letterSpacing] = nw; }
         }
