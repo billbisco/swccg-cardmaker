@@ -924,12 +924,6 @@ def dc_nobreak(html: str) -> str:
     return "".join(out)
 
 
-def wide_one(html: str, l: float, r: float) -> str:
-    """Rev 113: the 1 has the width of the other figures ("Use 1 Force"): at 62 px Decipher has 4 px more before it and 6.5 after
-    than our face (5 scans), the Players Committee 3 and 4.5. Text outside tags only, not the number in a drawn set mark (svg)."""
-    return "".join(x if x.startswith("<") else x.replace("1", f'<span style="margin:0 {r}em 0 {l}em">1</span>') for x in re.split(r"(<svg.*?</svg>|<[^>]*>)", html, flags=re.S))
-
-
 # rev 114: where the PC sets its legal line depends on the wording: px (master) down from the frame's place, for "ARTWORK NEITHER ...", "TM & (c) 1997 ...",
 # "(c) 2001 LUCASFILM ..." and "(c) LUCASFILM LTD. & TM. ..."; measured by laying the whole line over the PC's (tools/pc_characters/legal_line.py)
 COPY_DY: dict = {**{f"ds-character-{a}": (7, 0, 0, -7) for a in ("alien", "droid-dc")}, "ds-character-imperial": (7, 0, -1, -7), **{f"ls-character-{a}": (0, 3, 2, -4) for a in ("alien", "alien-rebel", "droid-dc", "rebel")},
@@ -957,11 +951,6 @@ def pc_gaps(html: str, card: dict, own_breaks) -> str:
         return html
     p = html.split('<br class="pb">')
     return "".join(x + ('<br class="pb">' if i < len(p) - 1 else "") + (f'<span style="display:block;height:{g[i + 1]}px"></span>' if i + 1 in g else "") for i, x in enumerate(p))
-
-
-def pc_one(html: str, own_breaks) -> str:
-    """Only where the card's own line breaks are known: elsewhere a wider 1 could push a word to the next line."""
-    return wide_one(html, .05, .075) if own_breaks and str(card_ctx.get("set_mark") or "").startswith("pc:") and not card_ctx.get("pc_type") and card_ctx.get("lang") != "ja" else html
 
 
 def dc_gt_k(card: dict) -> float:
@@ -2188,7 +2177,7 @@ def loc_text_div(card: dict, light: bool, x, y, w, h, pre: str, ja: bool, system
     cls, key = ("ltext", "game_text") if light else ("dtext", "dark_text")
     if pc_sites.on(card) and not card.get("text_adjust") and not card.get("text_fit") and (card.get(key) or "").strip():
         ht_, nw_ = pc_line_hint(card[key], (card.get("pc_lines") or {}).get(key))
-        return pc_sites.text_div(light, wide_one(game_text_html(ht_), .05, .075), ht_.count("\u2029") + 1, pc_sites.two(card))
+        return pc_sites.text_div(light, game_text_html(ht_), ht_.count("\u2029") + 1, pc_sites.two(card))
     if ja:
         import lang_ja
         ll = lang_ja.loc_lines(card, light, w, game_text_html, system)
@@ -4001,7 +3990,7 @@ def build_html(card: dict) -> str:
             if t.get("stat_adj"):   # rev 108: word and number where this kind of card has them (OWN_PLACES)
                 sa = t["stat_adj"]; plain_ = re.sub(r"<[^>]+>", "", str(label)).strip().upper()
                 la_ = sa.get(plain_) or sa["*"]
-                adj = " data-la=\"%g %.4g %g %g\"" % (la_[0], la_[1] * label_k(plain_), *la_[2:]) + " data-va=\"%g %g %g %g\"" % (sa.get(f"v{min(i, 2) + 1}:{plain_}") or sa[f"v{min(i, 2) + 1}"])
+                adj = " data-la=\"%g %.4g %g %g\"" % (la_[0], la_[1] * label_k(plain_) / (1 if value else 1.1), *la_[2:]) + " data-va=\"%g %g %g %g\"" % (sa.get(f"v{min(i, 2) + 1}:{plain_}") or sa[f"v{min(i, 2) + 1}"])
                 if re.fullmatch(r"\d\d", str(value)):   # rev 113: 10, 13: the two figures stand close, the word keeps its width
                     adj += ' data-two="1"'
             parts.append(f'<div class="stat"{stat_min}{adj} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:68px">'
@@ -4065,7 +4054,7 @@ def build_html(card: dict) -> str:
         elif dc_text(card, t):   # rev 84: Decipher's own setting (wider face, pitch 63.5, measured measure)
             gtx_, nw_ = dc_hint(card["game_text"], card, "game_text")
             obj_ = " objhead" if card["template"].startswith("objective") else ""
-            parts.append(f'<div class="gt fit dct{obj_}" data-fit-step="1"{fit_attrs(card, "game_text")} style="position:absolute;{dc_gt_box(card, t)}{nw_}">{(lambda h_: wide_one(h_, .065, .1) if nw_ else h_)(dc_nobreak(game_text_html(gtx_)))}</div>')
+            parts.append(f'<div class="gt fit dct{obj_}" data-fit-step="1"{fit_attrs(card, "game_text")} style="position:absolute;{dc_gt_box(card, t)}{nw_}">{dc_nobreak(game_text_html(gtx_))}</div>')
         else:
             f_ = None if card.get("virtual_set") else t.get("fit")
             gtx_, nw_ = pc_line_hint(card["game_text"], card["pc_lines"].get("game_text")) if card.get("pc_lines") else (card["game_text"], "")   # rev 111
@@ -4078,9 +4067,9 @@ def build_html(card: dict) -> str:
                 x_, y_, w_, h_ = f_["box"]; up_ = int(card.get("text_grow") or 0)
                 st_ = f"left:{x_}px;top:{y_ - up_}px;width:{w_}px;height:{h_ + up_}px"
                 if f_.get("size"): st_ += f";font-size:{f_['size']}px;line-height:{f_['lh']}px"
-                parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}{nw_}">{pc_gaps(pc_one(game_text_html(gtx_), nw_), card, nw_)}</div>')
+                parts.append(f'<div class="gt fit steady" data-fit-step="0.5"{fit_attrs(card, "game_text")} style="position:absolute;{st_}{nw_}">{pc_gaps(game_text_html(gtx_), card, nw_)}</div>')
             else:
-                h_gt = pc_gaps(pc_one(game_text_html(gtx_), nw_), card, nw_)
+                h_gt = pc_gaps(game_text_html(gtx_), card, nw_)
                 if tight_:
                     h_gt = '<br class="pb">'.join(f'<span style="letter-spacing:{card["text_tight"][i]}px">{x}</span>' if i in card["text_tight"] else x for i, x in enumerate(h_gt.split('<br class="pb">')))
                 parts.append(f'<div class="gt fit{" grow" if t.get("gt_grow") else ""}{" runon" if card["template"].startswith("rg-") else ""}"{fit_attrs(card, "game_text")} style="position:absolute;{box("game_text")}{nw_}">{h_gt}</div>')
@@ -4693,6 +4682,13 @@ def build_html(card: dict) -> str:
     ink = "#000" if t.get("dark_text") else "#fff"
     LP = dict(LORE_CSS, **t.get("lore_css", {}), **card.get("_lore_css", {}))   # rev 84: a template's own lore size (Podracers)
     title_stroke_css = f"-webkit-text-stroke:{t['title_stroke']}px currentColor;" if t.get("title_stroke") else ""   # the PC's white Dark titles print 0.3 px heavier than Holotable Title (#118 stem check)
+    ct_dy = ct_ws = 0
+    if card.get("decipher_print") and not card.get("pc_type") and t.get("ctype_size", 60) in (60, 62):   # rev 127: Decipher's type line (407 words in 1,133 scans): capitals 40.6 px,
+        ct_dy = (t.get("ctype_size", 60) - 57.5) * .5   # EFFECT 195 px wide, VEHICLE: 171; the Players Committee's is 7 % larger
+        t = dict(t, ctype_size=57.5, ctype_spacing=9.3 if t.get("ctype_spacing", 11) > 5 else .7)
+    elif str(card.get("set_mark") or "").startswith("pc:") and not card.get("pc_type") and t.get("ctype_size", 60) in (60, 62):   # the Players Committee's (110 words): spaced 60.8 px; ships and vehicles 55.3 px, wide gaps
+        w_ = t.get("ctype_spacing", 11) > 5 and not card["template"].startswith("creature"); fs_ = 60.8 if w_ else 55.3; ct_ws = 10 if w_ else 3
+        ct_dy = (t.get("ctype_size", 60) - fs_) * .5; t = dict(t, ctype_size=fs_, ctype_spacing=9.5 if w_ else 1.6)
     css = f"""
     {font_css}
     body{{margin:0;background:#000}}
@@ -4723,7 +4719,7 @@ def build_html(card: dict) -> str:
     .stat .lab{{font-family:AGBoldCnA;font-size:{LAB_FS}px;color:{t.get("stats_ink", ink)};letter-spacing:{LAB_LS}px}}   /* rev 127: drawn and spaced as printed (POWER 148 px wide, HYPERSPEED 268, capitals 40.1): no stroke, no stretching */
     .stat .val{{white-space:nowrap;font-family:AGStat,AGMedExt;font-size:63px;color:{t.get("stats_ink", ink)};margin-left:30px;display:inline-block;transform:scaleX(1.15);transform-origin:left center}}
     .stat .val.r{{margin-left:auto;padding-left:30px;margin-right:{t.get("stat_pl", 16) + 26}px;transform-origin:right center}}
-    .ctype{{font-family:AGBoldCnA;font-size:{t.get("ctype_size", 60)}px;color:{t.get("ctype_ink", ink)};letter-spacing:{t.get("ctype_spacing", 11)}px;text-align:center;line-height:{t.get("ctype_size", 60) + 1}px;white-space:nowrap{(";-webkit-text-stroke:" + str(t["ctype_stroke"]) + "px " + t.get("ctype_ink", ink)) if t.get("ctype_stroke") else ""}}}
+    .ctype{{font-family:AGBoldCnA;margin-top:{ct_dy:g}px;word-spacing:{ct_ws}px;font-size:{t.get("ctype_size", 60)}px;color:{t.get("ctype_ink", ink)};letter-spacing:{t.get("ctype_spacing", 11)}px;text-align:center;line-height:{t.get("ctype_size", 60) + 1}px;white-space:nowrap{(";-webkit-text-stroke:" + str(t["ctype_stroke"]) + "px " + t.get("ctype_ink", ink)) if t.get("ctype_stroke") else ""}}}
     .deploy{{font-family:HoloTitle;font-size:70px;color:#000;display:flex;align-items:center;justify-content:center;padding-top:14px;box-sizing:border-box}}
     .forfeit{{font-family:HoloTitle;font-size:70px;color:#fff;display:flex;align-items:center;justify-content:center;padding-top:14px;box-sizing:border-box}}
     .cap{{font-family:AGBoldCnA;font-size:48px;color:#fff;line-height:52px;white-space:nowrap}}

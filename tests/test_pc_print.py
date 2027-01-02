@@ -125,11 +125,6 @@ class ShieldsObjectives(unittest.TestCase):
     def test_raised_boxes(self):   # one line higher on the PC's own card
         self.assertEqual(card("201_8")["text_grow"], 64); self.assertEqual(card("211_36")["back"]["text_grow"], 64); self.assertNotIn("text_grow", card("208_25")["back"])
 
-    def test_wide_one(self):
-        self.assertEqual(render.wide_one('Use 1 <b a="1">Force</b>', .1, .2), 'Use <span style="margin:0 0.2em 0 0.1em">1</span> <b a="1">Force</b>')
-
-        self.assertIn("<text>17</text>", render.wide_one("<svg><text>17</text></svg> 1", .1, .2))   # not in a drawn set number
-
     def test_virtual_block_objectives_keep_their_frame(self):
         for g, f in (("1002_L5692", "objective-ls"), ("1001_L6396", "objective")):
             self.assertIn(render.data_uri(render.ASSETS / f"frames/{f}.png"), render.build_html(card(g)), g)
