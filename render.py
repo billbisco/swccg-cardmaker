@@ -259,7 +259,7 @@ TEMPLATES = {
         "art": (236, 380, 1150, 855), "title": (382, 204, 878, 95), "destiny": (1310, 204, 105, 107),
         # text box (black) 260..1377 × 1324..2003; the slip's text starts 60 px in and its longest lines run to within
         # ~10 px of the right edge (62 px AGCn, 64 px pitch), so the box reaches almost to the edge and the fitter grows to it
-        "game_text": (300, 1350, 1070, 652), "gt_lh_add": 2,
+        "game_text": (300, 1350, 1070, 652),
         # set sphere in the purple margin at the text box's bottom-right corner, as the slip prints it (centre 39 px right
         # of the box's right edge, 7 px above its bottom; 66 px across)
         "set_icon_abs": (1384, 1964), "set_icon_size": 66,
@@ -268,7 +268,7 @@ TEMPLATES = {
     "objective-ls": {   # Bardez "LS - Epic Objective.xcf" frame + Objective icon, re-hued to the Endor-era purple (make_objective_frames.py)
         "frame": ("frames/objective-ls.png", 0, 0),
         "art": (246, 378, 1148, 886), "title": (382, 204, 878, 95), "destiny": (1330, 204, 111, 113),
-        "game_text": (305, 1358, 1085, 646), "gt_lh_add": 2,   # text box (white) 267..1395 × 1332..2005
+        "game_text": (305, 1358, 1085, 646),   # text box (white) 267..1395 × 1332..2005
         "set_icon_abs": (1401, 1965), "set_icon_size": 66,
         "copyright_x": 1416, "dark_text": True, "no_type": True, "gt_grow": True,
     },
@@ -338,6 +338,11 @@ TEMPLATES = {
         "caption_y": 2082,
     },
 }
+
+
+# rev 127: game text as the Players Committee prints it, measured on 675 of its cards (Virtual Sets 0 to 27): 7.3 pt = 60.8 px on a 64 px pitch,
+# tracking 0. (62 px with a tracking of -0.4 before: the size of the capitals was read off a softer picture, the tracking made up for it.)
+GT_SIZE, GT_PITCH, GT_LS = 60.8, 64, 0
 
 
 # Reflections Gold "wide vision" (Decipher's cancelled last set; Bill 2026-10-15): Effects / Interrupts printed landscape,
@@ -626,7 +631,7 @@ for _k, _f in TEXT_FIT.items():
 for _k in ("rg-ls-effect-pc", "rg-ls-interrupt-pc", "rg-ds-effect-pc", "rg-ds-interrupt-pc"):
     # the PC's landscape (ALT) Effects: 62 px on 64 px lines, 10 px further in (200_41, 204_47 ALT); the Reflections Gold
     # cards themselves keep the 66 px of their published faces
-    TEMPLATES[_k] = dict(TEMPLATES[_k], game_text=(340, 1170, 1575, 214), gt_size=62)
+    TEMPLATES[_k] = dict(TEMPLATES[_k], game_text=(340, 1170, 1575, 214), gt_size=GT_SIZE, gt_lh_add=GT_PITCH - GT_SIZE, gt_ls=GT_LS)
 # Rev 90: lore as the PC sets it, measured on 35 faces (Virtual Sets 0-10: characters, starships, vehicles, Weapons,
 # Devices, Effects, Interrupts, a Shield). Three lines always print at the full 60 px pitch (4 px padding + 180): boxes of
 # 170-178 px made the fitter squeeze the leading to 54 px and then the type to 56-57 px. The first line's capitals start
@@ -721,6 +726,9 @@ SLIP_TEXT = {
 }
 
 
+SLIP_K = .991   # 62.2 px of the face before rev 127 = 61.65 px = the 7.4 pt of the slips
+
+
 def slip_text(card: dict) -> tuple | None:
     """rev 120: x, y, size, line pitch (master px) of a remaster's game text as on its slip; None = set as before."""
     vs = card.get("virtual_set"); gt = card.get("game_text") or ""
@@ -731,7 +739,7 @@ def slip_text(card: dict) -> tuple | None:
     if not p:
         return None
     lh = p[3] if len(p) > 3 else 64 if era == 0 else 62.4
-    x, y, fs = 2 * (p[0] + 35.5), 2 * (p[1] + 35.5) - int(card.get("text_grow") or 0), p[2]
+    x, y, fs = 2 * (p[0] + 35.5), 2 * (p[1] + 35.5) - int(card.get("text_grow") or 0), p[2] * SLIP_K   # the sizes were fitted to the width of the face before rev 127
     if card.get("first_printing") and "game_text" in TEMPLATES.get(card["template"], {}):   # rev 121: a first printing (2002 to 2005) filled a box of its own; in ours its lines go as large as they fit
         from PIL import ImageFont
         gx, gy, gw, gh = TEMPLATES[card["template"]]["game_text"]; f = ImageFont.truetype(str(ASSETS / "fonts/HolotableText/HolotableText-Regular.ttf"), 1000)
@@ -791,9 +799,11 @@ DC_TPL = {**{k: {"size": 62, "lh": 64, "early": {"lh": 58.6}} for k in ("epic-ev
           "objective": {"size": 62, "lh": 63.5}, "objective-ls": {"size": 62, "lh": 63.5},
           "ls-jeditest-olive": {"size": 58.5, "lh": 58.4, "dw": -16},
           "ls-admirals-order": {"dw": -36, "lh": 64.5, "dh": 45}, "ds-admirals-order": {"dw": -36, "lh": 64.5, "dh": 45}}
-DC_TEXT = {"gt": {"k": 1.026, "lh": 63.5, "dy": 1, "dw": {"character": -18, "early": -33}, "stroke": {"Light": 0.2, "Dark": -0.5}},
+DC_TEXT = {"gt": {"k": 1.010, "k_early": 1.023, "size": 62, "lh": 63.5, "dy": 1, "dw": {"early": -36}, "stroke": {"Light": 0.2, "Dark": -0.2}},
            "lore": {"k": 1.044, "lh": 60.5, "x": 317, "indent": 75, "dw": {"Dark": -6, "Light": 6}, "min_h": 187,
                     "stroke": {"Light": 0.3, "Dark": -0.35}}}
+DC_CHARACTER_W = 945   # rev 127: the measure of a character's game text, both sides: explains 89 % of 2,160 printed breaks with the new letters
+DC_WIDER = ("Premiere", "A New Hope", "Hoth", "Dagobah", "Cloud City")   # rev 127: their letters are 1.3 % wider than from Special Edition on (1,040 scans)
 DC_EARLY = ("Premiere", "A New Hope")   # sets whose Effects / Interrupts print the narrower measure
 # rev 84 (3): Reflections II's combo Effects / Interrupts (tall text box, no lore) set a wider measure: printed lines run
 # to x 1337-1349 (ours 1315-1326) on 15 faces; fitted on their printed breaks: +32 px
@@ -953,16 +963,22 @@ def pc_one(html: str, own_breaks) -> str:
     return wide_one(html, .05, .075) if own_breaks and str(card_ctx.get("set_mark") or "").startswith("pc:") and not card_ctx.get("pc_type") and card_ctx.get("lang") != "ja" else html
 
 
+def dc_gt_k(card: dict) -> float:
+    if card.get("pc_text"): return 1   # words Decipher never printed on a card: as the Players Committee set them
+    return DC_TEXT["gt"]["k_early" if card.get("dc_expansion") in DC_WIDER else "k"]
+
+
 def dc_gt_box(card: dict, t: dict) -> str:
     """The game text box's style under dc_text: measure / k, stretched by k, Decipher's pitch and tracking."""
     p = DC_TEXT["gt"]; x, y, w, h = t["game_text"]; tpl = card.get("template", "")
     o = DC_TPL.get(tpl, {})
     if o.get("early") and card.get("dc_expansion") in ("A New Hope", "Hoth", "Cloud City"):
         o = dict(dict(o, **o["early"]), **({"size": 53, "lh": 56.4} if len((card.get("dc_lines") or {}).get("game_text") or ()) > 12 else {}))   # Attack Run
-    dw = o.get("dw", p["dw"]["character"] if "-character" in tpl else
+    dw = o.get("dw", DC_CHARACTER_W - w if "-character" in tpl else
                p["dw"]["early"] if re.search(r"-(effect|interrupt)", tpl) and card.get("dc_expansion") in DC_EARLY else
                DC_WIDE.get(card.get("dc_expansion"), 0) if re.search(r"-(effect|interrupt)", tpl) else 0)
-    k = p["k"]; fs = f"font-size:{o['size']}px;" if o.get("size") else ""
+    k = dc_gt_k(card); fs = f"font-size:{o.get('size') or t.get('gt_size') or p['size']}px;"
+    if card.get("pc_text"): fs, dw, o = f"font-size:{GT_SIZE}px;", 0, dict(o, lh=GT_PITCH)
     h += o.get("dh", 0)   # Admiral's Orders print seven lines at full pitch, 45 px further down than the PC's box
     return (f"left:{x}px;top:{y + p['dy']}px;width:{(w + dw) / k:.2f}px;height:{h - p['dy']}px;transform:scaleX({k});"
             f"transform-origin:left top;{fs}letter-spacing:0px;line-height:{o.get('lh', p['lh'])}px;{dc_stroke(card, t, 'gt')}")
@@ -2730,7 +2746,7 @@ def podracer_flag_file(card: dict):
 _FIT_FONTS: dict = {}
 
 
-def fit_count_lines(text: str, width: float, size: float, track: float = -0.4) -> int:
+def fit_count_lines(text: str, width: float, size: float, track: float = GT_LS) -> int:
     """Rev 90: lines a game text takes at this size in Holotable Text (greedy wrap, as the browser breaks it)."""
     from PIL import ImageFont
     if not _FIT_FONTS:
@@ -3526,7 +3542,7 @@ def build_html(card: dict) -> str:
     if card.get("decipher_print") and card["template"] in ("ls-podracer", "ds-podracer"):
         # rev 84 (2): the five printed Podracers set game text at a 63.0 pitch (ours 63.75) and lore at 60.5 (ours 60);
         # size and width were right (rev 84: printed / ours line width 0.99-1.00)
-        t = dict(t, gt_lh_add=63.0 - t.get("gt_size", 62), lore_css=dict(t.get("lore_css") or {}, lh=60.5))
+        t = dict(t, gt_lh_add=63.0 - t.get("gt_size", GT_SIZE), lore_css=dict(t.get("lore_css") or {}, lh=60.5))
     card_ctx.clear(); card_ctx.update(card); card_ctx["_dark_text"] = bool(t.get("dark_text"))
     card_ctx["_pc_icons"] = bool(card.get("pc_type"))
     card_ctx["_dc_text"] = dc_text(card, t)   # rev 84 (inline icons): Decipher's inline icon size on its own printings
@@ -3553,7 +3569,7 @@ def build_html(card: dict) -> str:
         card = dict(card, text_grow=max(card["text_grow"], int(round((pcg0["y"] - pc_raised_y(pc_card_lines(card["game_text"], pcg0), lore=False)) * PT))), _steady=True)
     if card.get("text_grow") == "auto":   # rev 90: Epic Events: the box rises one line for every line over ten
         f_ = t.get("fit") or {}
-        n_ = fit_count_lines(card.get("game_text") or "", f_["box"][2], t.get("gt_size", 62)) if f_.get("grow_max") else 0
+        n_ = fit_count_lines(card.get("game_text") or "", f_["box"][2], t.get("gt_size", GT_SIZE)) if f_.get("grow_max") else 0
         card = dict(card, text_grow=min(f_["grow_max"], 64 * max(0, n_ - 10)) if n_ else 0)
     fonts = {
         "HoloTitle": "fonts/HolotableTitle/HolotableTitle-Regular.otf",   # titles, deploy / forfeit, caption bullet: our OFL face drawn from the PC titles (#118)
@@ -4672,7 +4688,7 @@ def build_html(card: dict) -> str:
     .destiny{{font-family:AGMedExt;font-size:80px;color:#fff;display:flex;align-items:center;justify-content:center;padding-top:2px;box-sizing:border-box}}
     .lore{{font-family:{LP["ff"]};font-size:{LP["fs"]}px;color:{ink};letter-spacing:{LP["ls"]}px;line-height:{LP["lh"]}px;padding:{LP["pt"]}px 0 0 0;box-sizing:border-box;text-align:{card.get("lore_align", "left")};overflow-wrap:anywhere;text-indent:{card.get("lore_indent", LP["ind"])}px}}
     .lore b{{font-family:AGCn;font-weight:bold}}{(LORE_BOLD % (-0.7 if card.get("decipher_print") else 0)) if lore_b else DCT_BOLD if card.get("decipher_print") and not t.get("dark_text") else ""}{PC_ITALIC if str(card.get("set_mark") or "").startswith("pc:") and not card.get("decipher_print") else ""}
-    .gt{{font-family:AGCn;font-size:{t.get("gt_size", 62)}px;color:{t.get("gt_ink", ink)};letter-spacing:0.5px;line-height:{t.get("gt_size", 62) + t.get("gt_lh_add", 2)}px;box-sizing:border-box;padding:6px 0 0 0;letter-spacing:{t.get("gt_ls", -0.4)}px;white-space:{"pre" if "\n" in card.get("game_text", "") else "normal"}}}
+    .gt{{font-family:AGCn;font-size:{t.get("gt_size", GT_SIZE)}px;color:{t.get("gt_ink", ink)};line-height:{t.get("gt_size", GT_SIZE) + t.get("gt_lh_add", GT_PITCH - GT_SIZE):g}px;box-sizing:border-box;padding:6px 0 0 0;letter-spacing:{t.get("gt_ls", GT_LS if "gt_size" not in t else -0.6)}px;white-space:{"pre" if "\n" in card.get("game_text", "") else "normal"}}}
     .glyph{{font-family:"DejaVu Sans",sans-serif;font-size:1.0em;line-height:0;vertical-align:0.02em}}
     .tri{{font-family:"DejaVu Sans",sans-serif;font-size:0.88em;vertical-align:0.14em;line-height:0}}
     .dia{{font-family:"DejaVu Sans",sans-serif;font-size:0.9em;vertical-align:0.06em;line-height:0}}
@@ -4685,7 +4701,7 @@ def build_html(card: dict) -> str:
     .pctext.steady .pcic{{height:0;align-items:center;vertical-align:middle;position:relative;top:-0.06em}}   /* rev 95: on the capitals' middle line */
     .pctext.steady .pcic > *{{margin-top:0!important;margin-bottom:0!important;top:0}}
     .steady b, .steady .dot, .steady .dia{{line-height:0}}   /* the bold face's other ascent made its lines a pixel taller */
-    .dct .gt-icon{{transform:scaleX({1 / DC_TEXT["gt"]["k"]:.4f})}}
+    .dct .gt-icon{{transform:scaleX({1 / dc_gt_k(card):.4f})}}
     .noicon{{display:inline-block;position:relative;width:62px;height:62px;border:6px solid #e3000f;border-radius:50%;box-sizing:border-box;vertical-align:-16px;margin:0 0 0 4px;overflow:hidden}}
     .noicon::after{{content:"";position:absolute;left:-8px;top:22px;width:70px;height:6px;background:#e3000f;transform:rotate(-45deg)}}
     .nol{{position:absolute;left:0;top:0;width:50px;height:50px;line-height:52px;text-align:center;font-family:AGBoldCnA;font-size:46px;color:{ink}}}

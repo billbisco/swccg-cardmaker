@@ -157,6 +157,7 @@ def decipher_errata_spec(gid: str) -> dict:
     spec.pop("dc_printed", None); spec.pop("dc_errata", None)
     spec["decipher_print"] = True
     spec["maker_mark"] = True
+    if e.get("gametext"): spec["pc_text"] = True   # rev 127: no card of Decipher's has these words: the Players Committee's type size
     return spec
 
 
