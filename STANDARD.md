@@ -2465,3 +2465,16 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Stat row** (`STAT_VAL`, `STAT_MOVE`, `stat_adj_attrs`; 71 cards against their originals): a word has its natural width on every frame, .925 of it on the Players Committee's Light
     starships and vehicles; no stroke, no stretching. A number shares its word's base line: Decipher's 64.4 px x .964, the Players Committee's 69 px. Creatures of Decipher have places of their own.
   - **Type line**: Decipher 57.5 px with 9.3 px tracking (.7 on long lines); Players Committee 60.8 px, 9.5 and 10 px more between words; ships and creatures 55.3 px, 1.6 and 3.
+- Rev 128 (2027-01-02, swccg-guild/work#2022): **titles, numbers, labels, type lines and location names as the cards print them**, measured on 82 printed Decipher cards, 71 pictures of the Players Committee's and 42 locations
+  laid over their frames, every value rendered and measured again.
+  - **Title face**: Holotable Title is drawn anew after the averages of 1,464 printed titles: same design, now with square corners, clean slants (4, 7, X, Z), a round dot, an outline diamond and the printed spacing.
+  - **Titles** (`TITLE_TYPE`): 83.2 px (Decipher, remasters), 84.1 px (Players Committee, Virtual Blocks) without tracking on every kind of card (81.4 and 83.4 px with .55 to 1 px before: characters 5 % too low). Width now within .1 % of the print
+    (143 cards), capitals within .2 px. Ship names lean 11.9 degrees (Decipher) and 9.6 (Players Committee), not the browser's 14.
+    A title too long for its bar (Players Committee, remasters: `data-pfit`) ends at x 1276 and starts further left, down to x 366; longer still, it is set smaller, as the Players Committee does, not condensed.
+  - **Deploy and forfeit**: 70.4 / 75.4 px. `*` is the printed eight-pointed star (Jawa), .5 a fraction (Greedo). **Destiny**: own digits (`HolotableNumbers-Destiny`), 55.6 px high.
+  - **Stat row**: two-digit values (12, 13) in the digits' full size; `*` on Players Committee cards is the heavy star; second numbers after ABILITY and MANEUVER at their printed place. Porg (the one creature of the Players Committee) has its own places.
+  - **Wide starships** (Executor, Finalizer): values of deploy and forfeit in the middle of their boxes (they stood 10 px right and 7 to 10 px low), two-digit values close together.
+  - **Type line**: Decipher 58.7 px, tracked 9.2 px, ships, vehicles and creatures not at all; the Players Committee's ships and vehicles 56.6 px.
+  - **Locations**: names at their printed width; on systems dot and name stand 29 px left of the bar's middle; names of Decipher's sites 9 px (Light bar) and 5 px higher; parsec numbers in the stat digits, 43 px high.
+    Death Star (Special Edition) has its X box. "or" is printed small on Big One: Asteroid Cave or Space Slug Belly.
+  - Known rest: Hunchback (ABILITY 1½) is printed in one wide box, ours keeps the two boxes; the π of Brainiac is another typeface.

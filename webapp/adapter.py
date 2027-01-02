@@ -495,7 +495,8 @@ def _gemp_to_spec(c: dict) -> dict:
         title = ship_italics(title)
     exp = SETS.get(str(c.get("set")))
     # the black caption strip is blank by default (Bill 2026-10-15): only some PC virtual cards print text there
-    spec = {"_printed_stats": f.get("printedStats"), "side": side, "title": title, "caption": "", "number": "", "destiny": f.get("destiny") or "",
+    spec = {"_printed_stats": f.get("printedStats"), "side": side, "title": title, "caption": "", "number": "", "destiny": re.sub(r"^\((\d)\)$", r"\1", f.get("destiny") or ""),   # (4), a destiny that is not drawn (Jabba's Last Chance): the card prints 4
+            
             "lore": "" if (f.get("lore") or "").strip().rstrip(".") == "Blank" else (f.get("lore") or ""), "game_text": game_text(f.get("gametext")), "icons": [], "stats": [],
             "deploy": f.get("deploy"), "forfeit": f.get("forfeit"), "scomp": "Scomp Link" in icons,
             "affiliation": None, "expansion": exp, "card_type": "", "gempId": c.get("gempId"),
@@ -746,7 +747,7 @@ def _gemp_to_spec(c: dict) -> dict:
         spec["light_force"] = bool(f.get("lightSideIcons")); spec["dark_force"] = bool(f.get("darkSideIcons"))
         spec["light_force_count"] = int(f.get("lightSideIcons") or 0); spec["dark_force_count"] = int(f.get("darkSideIcons") or 0)
         if f.get("parsec"): spec["parsec"] = f["parsec"]
-        elif re.match(r"\s*(?:Dark:|Light:)?\s*X = parsec", f.get("gametext") or ""): spec["parsec"] = "X"   # Death Star
+        elif re.search(r"(?:^|Dark:|Light:)\s*X = parsec", f.get("gametext") or ""): spec["parsec"] = "X"   # Death Star
         if spec["slip_type"] == "System" or re.search(r"\((AI|ALT)\)", f.get("title") or ""):
             # one-sided systems (Death Star) and full-art AI / ALT sites: no opponent icons, Force or text
             for half, txt, frc in (("light", "game_text", "light_force_count"), ("dark", "dark_text", "dark_force_count")):

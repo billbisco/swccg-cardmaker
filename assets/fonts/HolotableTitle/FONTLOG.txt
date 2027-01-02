@@ -21,36 +21,26 @@ character in every Players Committee Virtual and Legacy card title and every Car
 from the `_..._` (italic) and `<>` (diamond) markup, which CardMaker renders itself.
 
 
-How it was made
----------------
+How it was made (version 2)
+---------------------------
 
-Nothing in the font comes from another font file. The outlines are traced from the Players Committee's own
-745 x 1039 card images (res.starwarsccg.org), as follows (source/, run in this order):
+Nothing in the font comes from another font file. Every character is the average of its printings, redrawn by us:
 
-1. fetch.py: download the title strip (top 170 rows) of every Virtual card in cards.json (1,267 cards, locations
-   excluded because their titles use a different all-caps face).
-2. extract.py: split each title's ink into letter clusters; use titles whose cluster count equals their letter
-   count (405), plus titles aligned to their letters by dynamic programming on a width table (263); scale every
-   instance to a common cap height (32 card px, 8x super-resolution), register instances to each other at
-   sub-pixel precision (phase correlation, outliers rejected) and average them into glyphs/<codepoint>.png.
-   The measured ink-to-ink gap of every letter pair is written to pairs.json.
-3. build.py: smooth (Gaussian, sigma 4 canonical px) and trace each averaged glyph (potrace); fit left and right
-   side bearings by least squares over the 689 measured pairs (median residual 0.15 card px); the word space is
-   the median measured space; kerning only where at least 8 instances agree (V a, O r, O f). Characters with no
-   instances (: ; ' ‘ “ ” – / # ◊ and the accented letters) are built from traced parts (period, comma,
-   apostrophe, hyphen, e, a, o, u, E) or drawn from the measured stem weight. Cap height 752/1000 em (the same
-   as the face CardMaker used before, so its template sizes carry over), x-height 537. The build is
-   reproducible: `python3 build.py ../HolotableTitle-Regular.otf` gives a byte-identical file.
-4. check_width.py: title ink width against the PC images, our font at each title's own cap height.
+1. The titles of 864 high-resolution scans of Decipher's cards and 600 pictures of the Players Committee's were taken apart into letters
+   (up to 580 printings of a letter). Digits also come from the deploy and forfeit boxes of 1,300 cards.
+2. The averages were redrawn with straight edges, square corners and smooth curves (source/measure/tdraw.py). The dot is a circle.
+3. Side bearings and kerning are fitted to 798 letter pairs in the same pictures (median residual 2.3 units of 1000).
+4. Not printed in any title of the sample and put together from drawn parts: colon, semicolon, quotes, dashes, slash, number sign,
+   accented letters. X, Z, ?, the ampersand and the outline diamond come from five printings or fewer.
 
-Measured against the PC (CardMaker rev 62): title width within 1 px (median |dw| 1.0 px over 24 reference
-cards, against 2.0 px with Fiorello CG); stem weight within 0.1 px. Where it falls short: on long black-on-silver
-titles single letters drift up to 1-2 px and edges are softer, so the pixel difference to the PC is up to 4.4
-levels (0-255) higher than with Fiorello CG, a digital copy of the PC's own face. Details: ACCURACY.md.
+Measured in CardMaker on 143 cards (rev 128): title width within 0.1 % (median; single cards 0.9 %), capitals within 0.2 px of the print.
 
 
 ChangeLog
 ---------
+
+2027-01-02 (swccg-cardmaker contributors) Holotable Title Version 2.000
+- Redrawn from Decipher's scans and the Players Committee's pictures: square corners, clean slants (4, 7, X, Z), round dot, outline diamond, spacing.
 
 2026-11-03 (swccg-cardmaker contributors) Holotable Title Version 1.000
 - First release: 92 glyphs traced from the Players Committee card titles.
