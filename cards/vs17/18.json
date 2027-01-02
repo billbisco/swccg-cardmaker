@@ -14,6 +14,7 @@
  "stats": [],
  "deploy": null,
  "forfeit": null,
+ "text_slip": [107.5, 639.0, 62.2, 62],
  "game_text_lines": "Deploy on table. Instead of firing Galen’s Lightsaber,\nmay ‘throw’ it to Used Pile: draw destiny; choose up to\nhalf that number (round up) of opponent’s ability < 3\ncharacters present to be hit. Galen’s Fighter may deploy\nto sites, moves for free (unless relocating), is immune\nto attrition < 4, and you may use 3 Force to relocate\nit to a battleground site (as a regular move during\nyour move phase). If it just moved to a site opponent\noccupies, may take top card of Used Pile into hand (or\nif it just landed, any one card in Used Pile; reshuffle).",
  "icons": [],
  "scomp": false,

@@ -1,5 +1,5 @@
 {
- "text_slip": [116.0, 801.0, 62.6, 62.4],
+ "text_slip": [114, 801, 62.2, 62.4],
  "lore_lines": ["Luke’s sudden reversal of fortune allowed him to turn", "the tables on Vader."],
  "lore_slip": {"x": 122, "y": 153, "ind": 40, "size": 53.8, "lh": 58},
  "expansion_style": "slip",

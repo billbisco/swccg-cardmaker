@@ -1,5 +1,5 @@
 {
- "text_slip": [142.5, 833.1, 63.6, 62.4],
+ "text_slip": [140.5, 833.1, 63.5, 62.4],
  "lore_lines": ["Modern Corellian design. Length 100 meters. Features", "engine system similar to that of a Corellian corvette. Dorsal", "hatch reveals hangar bay."],
  "lore_slip": {"x": 123, "y": 164, "ind": 42, "size": 53.0, "lh": 58},
  "expansion_style": "slip",

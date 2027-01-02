@@ -15,6 +15,7 @@
  "deploy": null,
  "forfeit": null,
  "game_text": "Deploy on table. During battle, Lightsaber Parry, Tarkin’s Orders, and There Is No Conflict gain: “If Vader or Galen present: USED: Target a vehicle or starship present. Draw destiny. If destiny > 2, target ‘thrown’ (hit and adds its printed defense value to your total power). LOST: Target opponent’s character present and choose (then draw destiny): if destiny > ability, target ‘choked’ (lost); OR if destiny +1 > ability, target ‘drained of life’ (hit and opponent loses 2 Force).”",
+ "text_slip": [111.2, 640.0, 62.6, 62],
  "game_text_lines": "Deploy on table. During battle, Lightsaber Parry,\nTarkin’s Orders, and There Is No Conflict gain: “If Vader\nor Galen present: USED: Target a vehicle or starship\npresent. Draw destiny. If destiny > 2, target ‘thrown’\n(hit and adds its printed defense value to your total\npower). LOST: Target opponent’s character present\nand choose (then draw destiny): if destiny > ability,\ntarget ‘choked’ (lost); OR if destiny +1 > ability, target\n‘drained of life’ (hit and opponent loses 2 Force).”",
  "icons": [],
  "scomp": false,

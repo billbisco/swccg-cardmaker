@@ -1,5 +1,5 @@
 {
- "text_slip": [118, 804.3, 62.6, 62.4],
+ "text_slip": [116, 804.3, 62.5, 62.4],
  "lore_slip": {"x": 122, "y": 162, "ind": 46, "size": 53.6, "lh": 58},
  "lore_lines": ["Hologram."],
  "expansion_style": "slip",

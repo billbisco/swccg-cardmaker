@@ -2465,3 +2465,10 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
   - **Stat row** (`STAT_VAL`, `STAT_MOVE`, `stat_adj_attrs`; 71 cards against their originals): a word has its natural width on every frame, .925 of it on the Players Committee's Light
     starships and vehicles; no stroke, no stretching. A number shares its word's base line: Decipher's 64.4 px x .964, the Players Committee's 69 px. Creatures of Decipher have places of their own.
   - **Type line**: Decipher 57.5 px with 9.3 px tracking (.7 on long lines); Players Committee 60.8 px, 9.5 and 10 px more between words; ships and creatures 55.3 px, 1.6 and 3.
+- Rev 128 (2027-01-02, swccg-guild/work#2008, #2022): **remasters, first printings and block slips in the measures of their slips.** 1,126 cards laid on their published slip, registered on the frame
+  (the slip of Sets 1 to 12 holds a card 1.45 % larger than ours, which the sizes had left out).
+  - `SLIP_TEXT`: 61.5 px on a 63.35 px pitch (Sets 1 to 12; Rebels of Sets 1 to 4 62.6), 62.2 (13 to 15), 63.5 (16, 17); text 1 to 2.3 px (745) further left. `text_slip` of 119 cards and 170 first printings as well.
+  - Type line: Effect, Interrupt 58.6 px / 9.5 (EFFECT alone 8.5), from Set 13 on and in the blocks 58.9 / 11.5; Weapon, Device, Shield 59.2 / 8.8 and 11.4; starships 55.3 / 1.3 and 52 / 3.4; vehicles 49.3 / 4.
+  - After a pilot icon the first line of a remaster stands 13 px closer.
+  - Virtual Blocks: text 3.5 px lower (Dark Effects, Devices 8; Weapons 5.5), Weapons and Devices 5 px further right; Objectives on a 61.8 px pitch.
+  - A recorded lore line may be closed up by 80 px (60 before): Artoo (V), Through The Force Things You Will See.
