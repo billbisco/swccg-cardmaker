@@ -1,25 +1,47 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
- "letters from another font file: Holotable*": {"why": "STANDARD rev 128: Holotable Legal, Legal PC, Set Mark, Lozenge"},
- "letters from another font file: Liberation*": {"why": "STANDARD rev 128: the set mark has its own face; light names of Virtual Block 6", "max": 2500},
- "typeface: copyright": {"why": "STANDARD rev 128: the copyright line has its own faces"},
- "words: copyright": {"why": "STANDARD rev 128: (c) and (R) are letters of the line; Tatooine as printed"},
- "text *: copyright": {"why": "STANDARD rev 128: size and place of the line as on the cards"},
- "stroke: number": {"why": "STANDARD rev 128: slip numbers a fifth heavier"},
- "text *: number": {"why": "STANDARD rev 128: strip of the Virtual Blocks"},
- "text *: caption": {"why": "STANDARD rev 128: strip of the Virtual Blocks, light names of Block 6"},
- "italic: caption": {"why": "STANDARD rev 128: only the ship's name leans", "max": 60},
- "stroke: art_credit": {"why": "STANDARD rev 128: letters in a ring"},
- "text *: art_credit": {"why": "STANDARD rev 128: size, and the place measured on each frame"},
- "stroke: label": {"why": "STANDARD rev 128: letters in a ring"},
- "text *: label": {"why": "STANDARD rev 128: concept credit as on the cards"},
- "words: label": {"why": "six concept credits as their slip words them", "max": 20},
- "icon *: text": {"why": "STANDARD rev 128: the Immune marks stand 8 px higher"},
- "icon *: location_text": {"why": "STANDARD rev 128: the Immune marks stand 8 px higher"},
- "stroke: location_text": {"why": "STANDARD rev 128: full stems of the italics", "max": 30},
- "stroke: text": {"why": "STANDARD rev 128: full stems of the italics"},
- "text *: text": {"why": "STANDARD rev 128: italics .15 px wider set", "max": 200},
- "line breaks: text": {"why": "STANDARD rev 128: italics .15 px wider set", "max": 60},
- "italic: text": {"why": "Invisible Hand on 227_11", "max": 4},
- "icon *: ring_icons": {"why": "STANDARD rev 128: Episode I disc of Decipher's cards", "max": 400}
+ "*: label": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 60
+ },
+ "*: copyright": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 180
+ },
+ "icon *expansion*": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 80
+ },
+ "icon *ring_icons*": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 80
+ },
+ "icon *set_mark*": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 60
+ },
+ "icon *: label": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 30
+ },
+ "icon *": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 80
+ },
+ "*: expansion": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 60
+ },
+ "*: set_mark": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 60
+ },
+ "*: art_credit": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 30
+ },
+ "letters from another font file*": {
+  "why": "STANDARD rev 129: margins of systems",
+  "max": 60
+ }
 }
