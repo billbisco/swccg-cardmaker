@@ -1,167 +1,123 @@
 {
  "_doc": "Kinds of change this Rev is meant to make, with the reason and the largest number of cards. The next Rev writes its own list; run.py ignores this one when it is unchanged.",
- "nothing to see (under 3 px and 2.5 %)": {
-  "why": "as on the slips (STANDARD rev 120, 121): below what the eye sees",
-  "max": 14
- },
- "line breaks: lore": {
-  "why": "as on the slips (STANDARD rev 120, 121): lore lines of the printed cards",
-  "max": 537
- },
- "text larger: label": {
-  "why": "as on the slips (STANDARD rev 120, 121): block credits in the slip's size",
-  "max": 647
- },
- "text moved: label": {
-  "why": "as on the slips (STANDARD rev 120, 121): block credits in the slip's place",
-  "max": 647
- },
- "text moved: text": {
-  "why": "as on the slips (STANDARD rev 120, 121): game text in the slip's place; remasters 3 px further left, tall boxes, slip lines of the blocks",
-  "max": 1140
- },
- "line breaks: text": {
-  "why": "as on the slips (STANDARD rev 120, 121): the slips' lines",
-  "max": 111
- },
- "line count: lore": {
-  "why": "as on the slips (STANDARD rev 120, 121): lore lines of the printed cards",
-  "max": 28
- },
- "card new": {
-  "why": "as on the slips (STANDARD rev 120, 121): four shields that the data lacked",
-  "max": 8
- },
- "icon replaced: set_mark": {
-  "why": "as on the slips (STANDARD rev 120, 121): the Virtual Block mark drawn as on the slips",
-  "max": 4600
- },
- "frame: another one": {
-  "why": "as on the slips (STANDARD rev 120, 121): frame wear of a sister type on block slips; boxes that no longer grow or now grow",
-  "max": 156
- },
- "text larger: caption": {
-  "why": "as on the slips (STANDARD rev 120, 121): droids on the Rebels' wear: caption as the other Light characters",
-  "max": 30
- },
- "text moved: number": {
-  "why": "as on the slips (STANDARD rev 120, 121): the slip's number place",
-  "max": 693
- },
- "text moved: banner": {
-  "why": "as on the slips (STANDARD rev 120, 121): boxes as tall as the slip's",
-  "max": 43
- },
- "line count: text": {
-  "why": "as on the slips (STANDARD rev 120, 121): the slips' lines",
-  "max": 16
- },
- "indent: lore": {
-  "why": "as on the slips (STANDARD rev 120, 121): lore of the full-card slips; Vader (V)",
-  "max": 10
- },
- "words: lore": {
-  "why": "as on the slips (STANDARD rev 120, 121): R5-M2: plot, as printed",
-  "max": 3
- },
- "text smaller: text": {
-  "why": "as on the slips (STANDARD rev 120, 121): full-card slips; lines of the slip",
-  "max": 19
- },
- "text larger: credits": {
-  "why": "as on the slips (STANDARD rev 120, 121): a quarter larger",
-  "max": 97
- },
- "colour: credits": {
-  "why": "as on the slips (STANDARD rev 120, 121): black on Light frames; white with a black ring on Deep Hatred (V)",
-  "max": 38
- },
- "text moved: credits": {
-  "why": "as on the slips (STANDARD rev 120, 121): larger credits",
-  "max": 100
- },
- "icon gained": {
-  "why": "as on the slips (STANDARD rev 120, 121): the Episode I disc above the set mark of four Block 5 cards",
-  "max": 16
- },
  "icon LOST": {
-  "why": "as on the slips (STANDARD rev 120, 121): the Sidious disc on three Block 5 Effects, which their slips do not print",
-  "max": 14
- },
- "text LOST: lore": {
-  "why": "as on the slips (STANDARD rev 120, 121): lore that was only a dash (the card list's sign for none) is no lore",
-  "max": 41
- },
- "icon moved: banner": {
-  "why": "as on the slips (STANDARD rev 120, 121): A Remote Planet: the box no longer grows",
-  "max": 5
- },
- "icon moved: set_mark": {
-  "why": "as on the slips (STANDARD rev 120, 121): remasters: one place per frame, up to 22 px lower than ours",
-  "max": 654
- },
- "text larger: number": {
-  "why": "as on the slips (STANDARD rev 120, 121): Sets 1 to 12: the slip's larger number",
-  "max": 477
- },
- "icon larger: set_mark": {
-  "why": "as on the slips (STANDARD rev 120, 121): Sets 1 to 12: 77 px",
-  "max": 409
- },
- "icon larger: in the text": {
-  "why": "as on the slips (STANDARD rev 120, 121): Immune marks of Sets 1 to 12",
-  "max": 131
- },
- "stroke: credits": {
-  "why": "as on the slips (STANDARD rev 120, 121): the larger credits' face",
-  "max": 49
- },
- "text moved: caption": {
-  "why": "as on the slips (STANDARD rev 120, 121): Sets 13 to 17",
+  "why": "as on the slips (STANDARD rev 122): the big grabber in the banner of A Useless Gesture, the boxes round a free sphere, the black frame strip of the Missions; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
   "max": 60
  },
- "icon smaller: set_mark": {
-  "why": "as on the slips (STANDARD rev 120, 121): Sets 13 to 16: 72 px",
-  "max": 77
+ "frame: another one": {
+  "why": "as on the slips (STANDARD rev 122): the two stat boxes of droids on the Rebels' scratches; the Mission panel; the shields of 2013",
+  "max": 30
  },
- "words: credits": {
-  "why": "as on the slips (STANDARD rev 120, 121): Jek Porkins: no comma at the line's end",
-  "max": 1
+ "icon moved: set_mark": {
+  "why": "as on the slips (STANDARD rev 122): marks of 11 block cards where their slips have them",
+  "max": 45
  },
- "icon smaller: in the text": {
-  "why": "as on the slips (STANDARD rev 120, 121): spheres of Sets 13 to 17",
-  "max": 15
+ "icon larger: icons": {
+  "why": "as on the slips (STANDARD rev 122): three icon boxes keep their size",
+  "max": 32
  },
- "text smaller: lore": {
-  "why": "as on the slips (STANDARD rev 120, 121): lore of the full-card slips in the text face",
-  "max": 35
+ "icon moved: icons": {
+  "why": "as on the slips (STANDARD rev 122): three icon boxes keep their size, the column grows upwards",
+  "max": 32
  },
- "typeface: lore": {
-  "why": "as on the slips (STANDARD rev 120, 121): lore of the full-card slips",
-  "max": 35
+ "icon moved: banner": {
+  "why": "as on the slips (STANDARD rev 122): Mission panel; small grabber of A Useless Gesture",
+  "max": 16
  },
- "text moved: lore": {
-  "why": "as on the slips (STANDARD rev 120, 121): lore of the full-card slips",
-  "max": 28
+ "text moved: banner": {
+  "why": "as on the slips (STANDARD rev 122): Mission panel",
+  "max": 12
+ },
+ "text moved: text": {
+  "why": "as on the slips (STANDARD rev 122): Mission panel",
+  "max": 12
+ },
+ "text moved: location_text": {
+  "why": "as on the slips (STANDARD rev 122): systems from the left; Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
+ },
+ "text larger: location_text": {
+  "why": "as on the slips (STANDARD rev 122): systems in the slip's size; Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
+ },
+ "icon replaced: icons": {
+  "why": "as on the slips (STANDARD rev 122): free Death Star II sphere (Luke Skywalker, Rebel Scout (V))",
+  "max": 6
+ },
+ "icon moved: margin_icon": {
+  "why": "as on the slips (STANDARD rev 122): Mission panel: Objective disc of Rebel Aces",
+  "max": 6
+ },
+ "line count: text": {
+  "why": "as on the slips (STANDARD rev 122): Mission panel: the slip's lines",
+  "max": 8
+ },
+ "icon replaced: text": {
+  "why": "as on the slips (STANDARD rev 122): Coruscant sphere without the black ring (Captain Verrack (V))",
+  "max": 6
+ },
+ "icon smaller: banner": {
+  "why": "as on the slips (STANDARD rev 122): small grabber of A Useless Gesture",
+  "max": 4
+ },
+ "icon gained": {
+  "why": "as on the slips (STANDARD rev 122): Kashyyyk: the printed sphere above, the Episode I disc below; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
+ },
+ "icon larger: expansion": {
+  "why": "as on the slips (STANDARD rev 122): Kashyyyk: disc beside the box",
+  "max": 4
+ },
+ "icon moved: expansion": {
+  "why": "as on the slips (STANDARD rev 122): Kashyyyk: disc beside the box",
+  "max": 4
+ },
+ "icon moved: location_text": {
+  "why": "as on the slips (STANDARD rev 122): Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
  },
  "text larger: text": {
-  "why": "as on the slips (STANDARD rev 120, 121): the PC's one size",
-  "max": 63
+  "why": "as on the slips (STANDARD rev 122): Mission panel",
+  "max": 8
  },
- "bold gained: lore": {
-  "why": "as on the slips (STANDARD rev 120, 121): Shada, The Mandalorian: bold throughout on the slip",
-  "max": 2
+ "text smaller: text": {
+  "why": "as on the slips (STANDARD rev 122): Mission panel",
+  "max": 6
  },
- "typeface: credits": {
-  "why": "as on the slips (STANDARD rev 120, 121): Black Leader's credit",
-  "max": 2
+ "line breaks: text": {
+  "why": "as on the slips (STANDARD rev 122): Mission panel: the slip's lines",
+  "max": 8
  },
- "italic: credits": {
-  "why": "as on the slips (STANDARD rev 120, 121): Black Leader's credit",
-  "max": 2
+ "text moved: title": {
+  "why": "as on the slips (STANDARD rev 122): Spaceport Docking Bay: two lines of text; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
  },
- "words: text": {
-  "why": "as on the slips (STANDARD rev 120, 121): Colonel Feyn Gospic: broken at the hyphen as on the slip",
-  "max": 1
+ "line count: location_text": {
+  "why": "as on the slips (STANDARD rev 122): Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
+ },
+ "line breaks: location_text": {
+  "why": "as on the slips (STANDARD rev 122): systems and Spaceport Docking Bay: the slip's lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
+ },
+ "card new": {
+  "why": "as on the slips (STANDARD rev 122): first printings of 2002 to 2005 and the shields of 2013",
+  "max": 160
+ },
+ "nothing to see (under 3 px and 2.5 %)": {
+  "why": "as on the slips (STANDARD rev 122): below what the eye sees",
+  "max": 20
+ },
+ "icon replaced: location_text": {
+  "why": "as on the slips (STANDARD rev 122): 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
+ },
+ "text smaller: location_text": {
+  "why": "as on the slips (STANDARD rev 122): 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
+ },
+ "words: location_text": {
+  "why": "as on the slips (STANDARD rev 122): systems from the left; Spaceport Docking Bay in two lines; 33 old versions of sites and systems had both halves' text in one half; now each half has its own",
+  "max": 60
  }
 }

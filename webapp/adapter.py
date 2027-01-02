@@ -1158,6 +1158,16 @@ def spec_to_card(spec: dict, build_vs) -> dict:
     if spec.get("pc_typeset") is not False and re.fullmatch(r"10\d\d[a-z]?_L\d+", gid_ or "") and not ovs \
             and not card["template"].startswith(("loc-", "ls-jeditest", "objective", "epic-event")):
         card["pc_type"] = spec["pc_typeset"] if isinstance(spec.get("pc_typeset"), dict) else legacy_typeset(gid_, card["template"], spec.get("side"))   # systems: the scan carries its own sphere; draw ours when there's none or it changed
+    if re.fullmatch(r"10\d\d[a-z]?_L\d+", gid_ or "") and not ovs:   # rev 122: icon column, mark and Mission panel as on the slip
+        import slip_layout
+        card.update(slip_layout.of(gid_))
+        for k_ in ("game_text", "dark_text"):
+            _sl = next((l for l in card.get("lines") or [] if _letters(l) == _letters(card.get(k_))), None)
+            if _sl: card[k_] = "\n".join(_sl); card["text_lines"] = True
+        card.pop("lines", None)
+        if spec.get("slip_frame") == "mission" or card.get("slip_frame") == "mission":
+            _ml = slip_lines(gid_, "text", card.get("game_text"))
+            if _ml: card["game_text"] = "\n".join(_ml)
     if re.fullmatch(r"10\d\d[a-z]?_L\d+", gid_ or "") and not ovs:   # rev 121: a slip's own line breaks; the printed card's lore lines above a half slip
         t_ = slip_lines(gid_, "text", card.get("game_text"))
         if t_ and isinstance(card.get("pc_type"), dict) and card["pc_type"].get("gt"):
@@ -1480,6 +1490,11 @@ def _apply_version(spec: dict, v: dict, text: bool = True, labels: dict | None =
         return spec
     if spec.get("slip_type") == "Objective" and part in ("front", "back"):
         spec["game_text" if part == "front" else "game_text_back"] = objective_text(t, part == "front")
+    elif " || " in t and spec.get("slip_type") in ("Site", "System"):   # rev 122: both halves in one record (Spaceport Docking Bay (V))
+        import difflib
+        a_, b_ = t.split(" || ", 1); g_, d_ = str(spec.get("game_text") or ""), str(spec.get("dark_text") or "")
+        sim_ = lambda x, y: difflib.SequenceMatcher(None, _letters(x), _letters(y), autojunk=False).ratio()   # the half whose present words it resembles
+        spec["game_text"], spec["dark_text"] = (a_, b_) if sim_(a_, g_) + sim_(b_, d_) >= sim_(b_, g_) + sim_(a_, d_) else (b_, a_)
     elif part in ("ds", "dark"):
         spec["dark_text"] = t
     else:   # game_text, ls, and the rotated halves of the few 4-way cards

@@ -26,7 +26,7 @@ from urllib.parse import urlparse, parse_qs
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE))
-import render, build_vs, adapter, paint_mix   # noqa: E402
+import render, build_vs, adapter, first_slips, paint_mix   # noqa: E402
 from render_cache import RenderCache   # noqa: E402
 from PIL import Image   # noqa: E402
 
@@ -225,6 +225,7 @@ for _n in OVS_NAMES:
         _g = f"{ovs_set(_n)[0]}_{_f.stem.lstrip('0') or '0'}"
         _d.update(gempId=_g, virtual_set=_n, style="ovs", number=str(_d.get("number") or _f.stem))
         OVS[_g] = _d
+OVS.update(first_slips.cards(OVS))   # rev 122: the first printings of 2002 to 2005 ("1105_6o")
 
 
 def ovs_type(st: str) -> str:
@@ -254,7 +255,7 @@ def search(q: str, limit: int = 30) -> list[dict]:
 def row(g: str) -> dict:
     if g in OVS:
         d = OVS[g]; n = d["virtual_set"]
-        return {"gempId": g, "title": (d.get("title") or "") + " (V)" + (" AI" if g.endswith("b") else ""), "side": d["side"],
+        return {"gempId": g, "title": (d.get("title") or "") + " (V)" + (", first slip" if d.get("first_of") else " AI" if g.endswith("b") else ""), "side": d["side"],
                 "type": ovs_type(d.get("slip_type")), "subType": d.get("slip_type"),
                 "set": f"{ovs_set(n)[1]} (Original)", "art": "ovs"}
     c = CARDS[g]; f = c["front"]
@@ -670,6 +671,9 @@ class H(BaseHTTPRequestHandler):
                 spec = {k: v for k, v in OVS[gid].items() if k not in ("art", "art_back", "notes", "id")}
                 spec["art"] = {"kind": "ovs", "gempId": gid}
                 return self._json({"spec": spec, "art_sources": ["ovs", "upload", "none"], "art_urls": {}})
+            if path.startswith("/api/card/") and path.rsplit("/", 1)[1] in first_slips.shields():   # rev 122
+                gid = path.rsplit("/", 1)[1]
+                return self._json({"spec": dict(first_slips.shields()[gid]), "art_sources": ["library", "upload", "none"], "art_urls": {}})
             if path.startswith("/api/card/"):
                 gid = urllib.parse.unquote(path.rsplit("/", 1)[1])
                 asked = gid

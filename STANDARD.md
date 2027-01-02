@@ -2410,3 +2410,21 @@ ANH = `icons/set-anh-grainy.png` (from ANH-D-astromechshortage.gif). Do the same
     An Enemy Of The Republic (V), whose slips have none.
   - **First printings** (`first_printing` in a card's data; the sheets of 2002 to 2005): the recorded lines of the first slip, in a box grown by `text_grow` for its
     sixth and seventh line, as large as they fit.
+- Rev 122 (2027-01-01, the same rule for the first slips of 2002 to 2005 and the last odd frames of the Virtual Blocks): **frames, columns and marks as on those slips.**
+  - **First slips** (`first_slips.py`, `slip_frame`: "first", also in the editor and API): the Light slips of Virtual Sets 5 to 11 (May 2003 to December 2005) have frames
+    of their own: one flat deep paint (red, dark green, blue, teal; white for characters), neutral grey boxes, coarse scratches. Colours and the scratches below the
+    picture are cut from the slips of Sets 9 to 11 (742 px wide; the shield's from Weapons Display, 491 px); above the picture, where a half slip shows nothing, the
+    printed scratches stay and take the same colours, so that the card is one piece. The slips of 2006 have the printed frames again.
+  - **The first printings are in the card maker** (`gempdata/first_slips.json`, 139 cards, GEMP ids "1105_6o"; "o1" = the slip corrected once): what differs from the later card of the set:
+    words, line breaks (read from the slips), numbers, credits in the slip's place. Game text in the slip's size (64 px, Sets 2 to 8 67 px; smaller where our box is
+    narrower than the slip's), the box raised for the sixth and seventh line. The number with the set in a disc ("(5) 6", `number_set`), no sphere of the set: those slips have none.
+    Dark boxes stay black: the light grey box of the slips is a drawing, not the printed frame.
+  - **Round P** (`{pdisc:3}`): the pilot icon in the text of the slips of Sets 3 to 10.
+  - **Shields of 27 April 2013** (`shield_style`: "fade-2013", `gempdata/shields_2013.json`, GEMP 1200_19 to 1200_30): the Dark ones run from red to a lighter blue over a longer
+    way; median of six slips. Traffic Control and Reactor Terminal (V) of 2002: the blue begins above the banner without a fade ("hybrid").
+  - **Columns, marks, spheres of the blocks** (`slip_layout.py`, `gempdata/slip_layout.json`, 12 cards): three icon boxes keep their size and the column grows upwards (ours shrank
+    them); the Death Star II sphere stands free; A Useless Gesture's small grabber beside the text box; the mark of Kashyyyk, Roche and Spaceport Docking Bay beside the box or bar.
+  - **Mission panel** (`slip_frame`: "mission"): Rebel Aces and Restore Freedom To The Galaxy on the panel of their slips: deep tan, coarse scratches, round corners, a text box as tall
+    as its lines need. Cut from the 600 dpi slip of Rebel Aces (`tools/slips/make_mission_slip.py`).
+  - R2-D2 (Artoo-Detoo) (V), Virtual Block 1: its two stat boxes again (rev 121 had laid the Rebels' three under them).
+  - Found on the way: 33 old versions of Virtual Block sites and systems record both halves in one text ("... || ..."); they stood together in one half. Each half has its own now.
